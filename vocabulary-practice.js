@@ -4,7 +4,7 @@
 /*
  * Psychology & Neuroscience Research Academy
  * Vocabulary Practice Lab
- * Version: 2.0.0
+ * Version: 2.1.0
  *
  * Features:
  * - Interactive horizontal 3D flip cards
@@ -14,16 +14,19 @@
  * - Know it / Review again tracking
  * - Persistent review progress
  * - Randomized practice sessions
+ * - Automatic panel recovery after curriculum re-rendering
  */
 
 (() => {
   const STORAGE_KEY = "pnra_vocabulary_practice_v1";
   const STYLE_ID = "pnra-vocabulary-practice-styles";
+  const PANEL_ID = "vocabulary-practice";
 
   let terms = [];
   let currentIndex = 0;
   let revealed = false;
   let sessionTerms = [];
+  let panelObserver = null;
 
   function loadProgress() {
     const defaults = {
@@ -124,11 +127,13 @@
         text-align: center;
       }
 
-      /* 3D FLIP CARD */
+      .pnra-practice-card {
+        width: 100%;
+      }
 
       .pnra-flip-scene {
         width: 100%;
-        min-height: 300px;
+        min-height: 320px;
         margin: 18px 0;
         perspective: 1200px;
         cursor: pointer;
@@ -144,7 +149,7 @@
       .pnra-flip-card {
         position: relative;
         width: 100%;
-        min-height: 300px;
+        min-height: 320px;
         transform-style: preserve-3d;
         transition: transform 650ms cubic-bezier(.2,.7,.2,1);
       }
@@ -156,7 +161,7 @@
       .pnra-flip-face {
         position: absolute;
         inset: 0;
-        min-height: 300px;
+        min-height: 320px;
         padding: 28px;
         border: 1px solid #ded3c5;
         border-radius: 10px;
@@ -169,11 +174,11 @@
         align-items: center;
         text-align: center;
         overflow-wrap: anywhere;
+        box-shadow: 0 5px 16px rgba(41, 35, 31, .06);
       }
 
       .pnra-flip-front {
-        background:
-          linear-gradient(145deg, #fffdf8 0%, #f5f0e6 100%);
+        background: linear-gradient(145deg, #fffdf8 0%, #f5f0e6 100%);
       }
 
       .pnra-flip-back {
@@ -341,7 +346,10 @@
     );
 
     button.type = "button";
-    button.addEventListener("click", callback);
+    button.addEventListener("click", event => {
+      event.stopPropagation();
+      callback();
+    });
 
     return button;
   }
@@ -353,9 +361,8 @@
 
     const flipCardElement = container.querySelector(".pnra-flip-card");
     const scene = container.querySelector(".pnra-flip-scene");
-    const actions = container.querySelector(".pnra-practice-actions");
 
-    if (!flipCardElement || !scene || !actions) return;
+    if (!flipCardElement || !scene) return;
 
     flipCardElement.classList.toggle("is-flipped", revealed);
 
@@ -449,15 +456,12 @@
     const scene = createElement("div", "pnra-flip-scene");
     scene.tabIndex = 0;
     scene.setAttribute("role", "button");
-    scene.setAttribute("aria-label", "Vocabulary card. Activate to reveal the answer.");
+    scene.setAttribute(
+      "aria-label",
+      "Vocabulary card showing the question. Activate to reveal the answer."
+    );
 
     const flipCardElement = createElement("div", "pnra-flip-card");
-
-    if (revealed) {
-      flipCardElement.classList.add("is-flipped");
-    }
-
-    // FRONT OF CARD
 
     const front = createElement("div", "pnra-flip-face pnra-flip-front");
 
@@ -479,8 +483,6 @@
         "CLICK CARD TO REVEAL ANSWER"
       )
     );
-
-    // BACK OF CARD
 
     const back = createElement("div", "pnra-flip-face pnra-flip-back");
 
@@ -507,10 +509,8 @@
     scene.append(flipCardElement);
     card.append(scene);
 
-    // Clicking the card flips it.
     scene.addEventListener("click", () => flipCard(container));
 
-    // Keyboard support: Enter and Space flip the card.
     scene.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
@@ -524,6 +524,8 @@
 
   function markTerm(category, container) {
     const term = sessionTerms[currentIndex];
+
+    if (!term) return;
 
     progress.mastered = progress.mastered.filter(item => item !== term);
     progress.review = progress.review.filter(item => item !== term);
@@ -568,15 +570,9 @@
     renderCard(container);
   }
 
-  function buildInterface() {
-    const curriculum = document.getElementById("curriculum");
-
-    if (!curriculum || curriculum.querySelector(".pnra-practice-panel")) {
-      return;
-    }
-
+  function createPanel() {
     const panel = createElement("section", "pnra-practice-panel");
-    panel.id = "vocabulary-practice";
+    panel.id = PANEL_ID;
 
     panel.append(
       createElement("p", "eyebrow", "ACTIVE RECALL"),
@@ -597,10 +593,40 @@
       createElement("p", "pnra-practice-message")
     );
 
-    curriculum.append(panel);
-
     startSession(panel);
     updateStats(panel);
+
+    return panel;
+  }
+
+  function mountPanel() {
+    const curriculum = document.getElementById("curriculum");
+
+    if (!curriculum) return;
+
+    const existingPanel = document.getElementById(PANEL_ID);
+
+    if (existingPanel) return;
+
+    const panel = createPanel();
+    curriculum.append(panel);
+  }
+
+  function watchForCurriculumChanges() {
+    if (panelObserver) return;
+
+    const curriculum = document.getElementById("curriculum");
+    if (!curriculum) return;
+
+    panelObserver = new MutationObserver(() => {
+      if (!document.getElementById(PANEL_ID)) {
+        mountPanel();
+      }
+    });
+
+    panelObserver.observe(curriculum, {
+      childList: true
+    });
   }
 
   function initialize() {
@@ -620,7 +646,8 @@
     }
 
     addStyles();
-    buildInterface();
+    mountPanel();
+    watchForCurriculumChanges();
 
     console.info(
       "Vocabulary Practice Lab initialized successfully:",
