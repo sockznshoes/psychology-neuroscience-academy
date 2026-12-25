@@ -487,6 +487,207 @@ const ErrorHandler = {
    11. APPLICATION INITIALIZATION
    ------------------------------------------------------------ */
 
+/* ============================================================
+   REUSABLE USER INTERFACE COMPONENT SYSTEM
+   Version: 1.0.0
+   ============================================================ */
+
+const AcademyUI = {
+
+  /**
+   * Create a DOM element safely.
+   * Text is inserted using textContent, not raw HTML.
+   */
+  createElement(tag, options = {}) {
+    const element = document.createElement(tag);
+
+    if (options.className) {
+      element.className = options.className;
+    }
+
+    if (options.text !== undefined) {
+      element.textContent = String(options.text);
+    }
+
+    if (options.attributes) {
+      Object.entries(options.attributes).forEach(([name, value]) => {
+        if (value !== null && value !== undefined) {
+          element.setAttribute(name, String(value));
+        }
+      });
+    }
+
+    if (options.children) {
+      options.children.forEach(child => {
+        if (child instanceof Node) {
+          element.appendChild(child);
+        } else {
+          element.appendChild(
+            document.createTextNode(String(child))
+          );
+        }
+      });
+    }
+
+    return element;
+  },
+
+  /**
+   * Remove all child elements from a container.
+   */
+  clear(container) {
+    if (!(container instanceof Element)) {
+      throw new TypeError("A valid DOM container is required.");
+    }
+
+    container.replaceChildren();
+  },
+
+  /**
+   * Create a reusable academic card.
+   */
+  createCard({ eyebrow, title, description, className = "" }) {
+    const card = this.createElement("article", {
+      className: `academy-card ${className}`.trim()
+    });
+
+    if (eyebrow) {
+      card.appendChild(
+        this.createElement("p", {
+          className: "eyebrow",
+          text: eyebrow
+        })
+      );
+    }
+
+    if (title) {
+      card.appendChild(
+        this.createElement("h3", {
+          text: title
+        })
+      );
+    }
+
+    if (description) {
+      card.appendChild(
+        this.createElement("p", {
+          text: description
+        })
+      );
+    }
+
+    return card;
+  },
+
+  /**
+   * Create a reusable section heading.
+   */
+  createSectionHeading({ eyebrow, title, description }) {
+    const wrapper = this.createElement("header", {
+      className: "academy-section-heading"
+    });
+
+    if (eyebrow) {
+      wrapper.appendChild(
+        this.createElement("p", {
+          className: "eyebrow",
+          text: eyebrow
+        })
+      );
+    }
+
+    wrapper.appendChild(
+      this.createElement("h2", {
+        text: title
+      })
+    );
+
+    if (description) {
+      wrapper.appendChild(
+        this.createElement("p", {
+          text: description
+        })
+      );
+    }
+
+    return wrapper;
+  },
+
+  /**
+   * Create an accessible interactive button.
+   */
+  createButton({ label, onClick, variant = "primary" }) {
+    if (typeof onClick !== "function") {
+      throw new TypeError("A button requires an onClick function.");
+    }
+
+    const button = this.createElement("button", {
+      className: `academy-button academy-button--${variant}`,
+      text: label,
+      attributes: {
+        type: "button"
+      }
+    });
+
+    button.addEventListener("click", onClick);
+
+    return button;
+  },
+
+  /**
+   * Create an informative empty state.
+   */
+  createEmptyState({ title, description }) {
+    const container = this.createElement("div", {
+      className: "academy-empty-state"
+    });
+
+    container.appendChild(
+      this.createElement("h3", { text: title })
+    );
+
+    container.appendChild(
+      this.createElement("p", { text: description })
+    );
+
+    return container;
+  },
+
+  /**
+   * Create a labeled form field.
+   */
+  createField({ label, name, type = "text", placeholder = "" }) {
+    const wrapper = this.createElement("div", {
+      className: "academy-field"
+    });
+
+    const id = `field-${AppUtils.generateId()}`;
+
+    const fieldLabel = this.createElement("label", {
+      text: label,
+      attributes: { for: id }
+    });
+
+    const input = this.createElement("input", {
+      attributes: {
+        id,
+        name,
+        type,
+        placeholder
+      }
+    });
+
+    wrapper.append(fieldLabel, input);
+
+    return { wrapper, input, label: fieldLabel };
+  }
+};
+
+/**
+ * Register the component system.
+ */
+ModuleRegistry.register("ui", AcademyUI);
+
 const Academy = {
 
   initialize() {
