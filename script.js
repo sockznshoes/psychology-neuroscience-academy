@@ -2,19 +2,19 @@
 /* ============================================================
    PSYCHOLOGY & NEUROSCIENCE RESEARCH ACADEMY
    APPLICATION CORE
-   Version: 1.0.0
+   Version: 1.1.0
    ============================================================ */
 
 "use strict";
 
 
-/* ------------------------------------------------------------
+/* ============================================================
    01. APPLICATION CONFIGURATION
-   ------------------------------------------------------------ */
+   ============================================================ */
 
 const APP_CONFIG = Object.freeze({
   name: "Psychology & Neuroscience Research Academy",
-  version: "1.0.0",
+  version: "1.1.0",
   storagePrefix: "pnra_",
   defaultRoute: "dashboard",
 
@@ -28,14 +28,12 @@ const APP_CONFIG = Object.freeze({
 });
 
 
-/* ------------------------------------------------------------
+/* ============================================================
    02. APPLICATION STATE
-   Central source of truth for application data
-   ------------------------------------------------------------ */
+   ============================================================ */
 
 const AppState = {
   initialized: false,
-
   currentRoute: APP_CONFIG.defaultRoute,
 
   user: {
@@ -81,10 +79,9 @@ const AppState = {
 };
 
 
-/* ------------------------------------------------------------
+/* ============================================================
    03. STORAGE SERVICE
-   Browser storage for the initial prototype
-   ------------------------------------------------------------ */
+   ============================================================ */
 
 const StorageService = {
 
@@ -128,7 +125,6 @@ const StorageService = {
 
     } catch (error) {
       console.error("Storage load failed:", error);
-
       return fallback;
     }
   },
@@ -150,9 +146,9 @@ const StorageService = {
 };
 
 
-/* ------------------------------------------------------------
+/* ============================================================
    04. APPLICATION STATE PERSISTENCE
-   ------------------------------------------------------------ */
+   ============================================================ */
 
 const StateService = {
 
@@ -172,7 +168,7 @@ const StateService = {
       return false;
     }
 
-        Object.assign(AppState, savedState);
+    Object.assign(AppState, savedState);
 
     // Initialization must run again on every page load.
     AppState.initialized = false;
@@ -193,10 +189,9 @@ const StateService = {
 };
 
 
-/* ------------------------------------------------------------
+/* ============================================================
    05. EVENT SYSTEM
-   Allows independent application modules to communicate
-   ------------------------------------------------------------ */
+   ============================================================ */
 
 const EventBus = {
 
@@ -238,13 +233,13 @@ const EventBus = {
 };
 
 
-/* ------------------------------------------------------------
+/* ============================================================
    06. ROUTING SERVICE
-   Initial section navigation using URL fragments
-   ------------------------------------------------------------ */
-
+   Supports all 19 application departments
+   ============================================================ */
 
 const Router = {
+
   routes: new Set([
     "dashboard",
     "curriculum",
@@ -280,6 +275,7 @@ const Router = {
     }
 
     this.render(route);
+
     return true;
   },
 
@@ -288,7 +284,10 @@ const Router = {
       section.hidden = section.id !== route;
     });
 
-    document.querySelectorAll(".sidebar-navigation .nav-link").forEach(link => {
+    document.querySelectorAll(
+      ".sidebar-navigation .nav-link"
+    ).forEach(link => {
+
       const active = link.getAttribute("href") === `#${route}`;
 
       link.classList.toggle("active", active);
@@ -324,58 +323,15 @@ const Router = {
 };
 
 
-    return true;
-  },
-
-  render(route) {
-    document.querySelectorAll("main section").forEach(section => {
-      section.hidden = section.id !== route;
-    });
-
-    document.querySelectorAll(".main-navigation a").forEach(link => {
-      const active = link.getAttribute("href") === `#${route}`;
-
-      link.classList.toggle("active", active);
-
-      if (active) {
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-
-    EventBus.emit("navigation:changed", { route });
-  },
-
-  initialize() {
-    const requestedRoute = window.location.hash.slice(1);
-
-    const initialRoute = this.routes.has(requestedRoute)
-      ? requestedRoute
-      : APP_CONFIG.defaultRoute;
-
-    window.addEventListener("hashchange", () => {
-      const route = window.location.hash.slice(1);
-
-      if (this.routes.has(route)) {
-        AppState.currentRoute = route;
-        this.render(route);
-      }
-    });
-
-    this.navigate(initialRoute);
-  }
-};
-
-
-/* ------------------------------------------------------------
+/* ============================================================
    07. VALIDATION UTILITIES
-   ------------------------------------------------------------ */
+   ============================================================ */
 
 const Validation = {
 
   isNonEmptyString(value) {
-    return typeof value === "string" && value.trim().length > 0;
+    return typeof value === "string" &&
+      value.trim().length > 0;
   },
 
   isValidArray(value) {
@@ -393,9 +349,9 @@ const Validation = {
 };
 
 
-/* ------------------------------------------------------------
+/* ============================================================
    08. APPLICATION UTILITIES
-   ------------------------------------------------------------ */
+   ============================================================ */
 
 const AppUtils = {
 
@@ -432,10 +388,9 @@ const AppUtils = {
 };
 
 
-/* ------------------------------------------------------------
+/* ============================================================
    09. MODULE REGISTRY
-   Future departments register themselves here
-   ------------------------------------------------------------ */
+   ============================================================ */
 
 const ModuleRegistry = {
 
@@ -465,9 +420,9 @@ const ModuleRegistry = {
 };
 
 
-/* ------------------------------------------------------------
+/* ============================================================
    10. ERROR HANDLING
-   ------------------------------------------------------------ */
+   ============================================================ */
 
 const ErrorHandler = {
 
@@ -483,21 +438,17 @@ const ErrorHandler = {
 };
 
 
-/* ------------------------------------------------------------
-   11. APPLICATION INITIALIZATION
-   ------------------------------------------------------------ */
-
 /* ============================================================
-   REUSABLE USER INTERFACE COMPONENT SYSTEM
-   Version: 1.0.0
+   11. REUSABLE USER INTERFACE COMPONENT SYSTEM
    ============================================================ */
 
 const AcademyUI = {
 
   /**
    * Create a DOM element safely.
-   * Text is inserted using textContent, not raw HTML.
+   * Text is inserted using textContent.
    */
+
   createElement(tag, options = {}) {
     const element = document.createElement(tag);
 
@@ -533,8 +484,9 @@ const AcademyUI = {
   },
 
   /**
-   * Remove all child elements from a container.
+   * Clear a container.
    */
+
   clear(container) {
     if (!(container instanceof Element)) {
       throw new TypeError("A valid DOM container is required.");
@@ -546,6 +498,7 @@ const AcademyUI = {
   /**
    * Create a reusable academic card.
    */
+
   createCard({ eyebrow, title, description, className = "" }) {
     const card = this.createElement("article", {
       className: `academy-card ${className}`.trim()
@@ -582,6 +535,7 @@ const AcademyUI = {
   /**
    * Create a reusable section heading.
    */
+
   createSectionHeading({ eyebrow, title, description }) {
     const wrapper = this.createElement("header", {
       className: "academy-section-heading"
@@ -616,6 +570,7 @@ const AcademyUI = {
   /**
    * Create an accessible interactive button.
    */
+
   createButton({ label, onClick, variant = "primary" }) {
     if (typeof onClick !== "function") {
       throw new TypeError("A button requires an onClick function.");
@@ -637,17 +592,22 @@ const AcademyUI = {
   /**
    * Create an informative empty state.
    */
+
   createEmptyState({ title, description }) {
     const container = this.createElement("div", {
       className: "academy-empty-state"
     });
 
     container.appendChild(
-      this.createElement("h3", { text: title })
+      this.createElement("h3", {
+        text: title
+      })
     );
 
     container.appendChild(
-      this.createElement("p", { text: description })
+      this.createElement("p", {
+        text: description
+      })
     );
 
     return container;
@@ -656,7 +616,13 @@ const AcademyUI = {
   /**
    * Create a labeled form field.
    */
-  createField({ label, name, type = "text", placeholder = "" }) {
+
+  createField({
+    label,
+    name,
+    type = "text",
+    placeholder = ""
+  }) {
     const wrapper = this.createElement("div", {
       className: "academy-field"
     });
@@ -665,7 +631,9 @@ const AcademyUI = {
 
     const fieldLabel = this.createElement("label", {
       text: label,
-      attributes: { for: id }
+      attributes: {
+        for: id
+      }
     });
 
     const input = this.createElement("input", {
@@ -679,14 +647,25 @@ const AcademyUI = {
 
     wrapper.append(fieldLabel, input);
 
-    return { wrapper, input, label: fieldLabel };
+    return {
+      wrapper,
+      input,
+      label: fieldLabel
+    };
   }
 };
 
-/**
- * Register the component system.
- */
+
+/* ============================================================
+   12. REGISTER APPLICATION MODULES
+   ============================================================ */
+
 ModuleRegistry.register("ui", AcademyUI);
+
+
+/* ============================================================
+   13. APPLICATION INITIALIZATION
+   ============================================================ */
 
 const Academy = {
 
@@ -720,9 +699,9 @@ const Academy = {
 };
 
 
-/* ------------------------------------------------------------
-   12. START APPLICATION
-   ------------------------------------------------------------ */
+/* ============================================================
+   14. START APPLICATION
+   ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
   Academy.initialize();
