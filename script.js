@@ -172,7 +172,10 @@ const StateService = {
       return false;
     }
 
-    Object.assign(AppState, savedState);
+        Object.assign(AppState, savedState);
+
+    // Initialization must run again on every page load.
+    AppState.initialized = false;
 
     return true;
   },
