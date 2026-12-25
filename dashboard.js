@@ -1,7 +1,8 @@
 
 /* ============================================================
-   PNRA | DASHBOARD MODULE
-   Version: 1.0.0
+   PSYCHOLOGY & NEUROSCIENCE RESEARCH ACADEMY
+   DASHBOARD MODULE
+   Version: 1.1.0
    ============================================================ */
 
 "use strict";
@@ -21,24 +22,34 @@ const DashboardModule = (() => {
     completedModules: 0
   };
 
-  let data = structuredClone(DEFAULT_DATA);
+  let data = { ...DEFAULT_DATA, sessions: [], tasks: [], activity: [] };
   let sessionStartedAt = null;
   let sessionInterval = null;
+  let elements = {};
 
-  const elements = {};
+  function createId() {
+    return window.crypto?.randomUUID
+      ? window.crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  }
 
   function loadData() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
 
       if (saved) {
+        const parsed = JSON.parse(saved);
+
         data = {
-          ...structuredClone(DEFAULT_DATA),
-          ...JSON.parse(saved)
+          ...DEFAULT_DATA,
+          ...parsed,
+          sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+          activity: Array.isArray(parsed.activity) ? parsed.activity : []
         };
       }
     } catch (error) {
-      console.error("Dashboard data could not be loaded:", error);
+      console.error("Dashboard data loading failed:", error);
     }
   }
 
@@ -47,7 +58,7 @@ const DashboardModule = (() => {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       return true;
     } catch (error) {
-      console.error("Dashboard data could not be saved:", error);
+      console.error("Dashboard data saving failed:", error);
       return false;
     }
   }
@@ -65,12 +76,46 @@ const DashboardModule = (() => {
   function todayMinutes() {
     return data.sessions
       .filter(session => session.date === todayKey())
-      .reduce((total, session) => total + session.minutes, 0);
+      .reduce((sum, session) => sum + Number(session.minutes || 0), 0);
+  }
+
+  function element(tag, className = "", content = "") {
+    const node = document.createElement(tag);
+
+    if (className) node.className = className;
+    if (content !== undefined) node.textContent = content;
+
+    return node;
+  }
+
+  function sectionHeading(eyebrow, heading, description) {
+    const wrapper = element("div", "dashboard-section-heading");
+
+    wrapper.append(
+      element("p", "eyebrow", eyebrow),
+      element("h2", "", heading),
+      element("p", "dashboard-section-description", description)
+    );
+
+    return wrapper;
+  }
+
+  function makeButton(label, callback, secondary = false) {
+    const button = element(
+      "button",
+      secondary ? "dashboard-button dashboard-button-secondary" : "dashboard-button",
+      label
+    );
+
+    button.type = "button";
+    button.addEventListener("click", callback);
+
+    return button;
   }
 
   function recordActivity(message) {
     data.activity.unshift({
-      id: crypto.randomUUID(),
+      id: createId(),
       message,
       timestamp: new Date().toISOString()
     });
@@ -81,22 +126,13 @@ const DashboardModule = (() => {
     renderActivity();
   }
 
-  function createElement(tag, className, text) {
-    const element = document.createElement(tag);
-
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
-
-    return element;
-  }
-
-  function createCard(label, value, description) {
-    const card = createElement("article", "dashboard-stat-card");
+  function createStatCard(label, value, description) {
+    const card = element("article", "dashboard-stat-card");
 
     card.append(
-      createElement("p", "eyebrow", label),
-      createElement("strong", "dashboard-stat-value", value),
-      createElement("p", "dashboard-stat-description", description)
+      element("p", "eyebrow", label),
+      element("strong", "dashboard-stat-value", String(value)),
+      element("p", "dashboard-stat-description", description)
     );
 
     return card;
@@ -106,33 +142,30 @@ const DashboardModule = (() => {
     const grid = elements.statistics;
     grid.replaceChildren();
 
-    const stats = [
-      createCard(
+    const cards = [
+      createStatCard(
         "TOTAL STUDY TIME",
         `${Math.floor(data.totalStudyMinutes / 60)}h ${data.totalStudyMinutes % 60}m`,
-        "Recorded study time"
+        "Total recorded study time"
       ),
-
-      createCard(
+      createStatCard(
         "COMPLETED LESSONS",
         data.completedLessons,
         "Lessons marked complete"
       ),
-
-      createCard(
+      createStatCard(
         "COMPLETED OBJECTIVES",
         data.completedObjectives,
         "Learning objectives achieved"
       ),
-
-      createCard(
+      createStatCard(
         "COMPLETED MODULES",
         data.completedModules,
         "Academic modules completed"
       )
     ];
 
-    grid.append(...stats);
+    grid.append(...cards);
   }
 
   function renderGoal() {
@@ -140,19 +173,13 @@ const DashboardModule = (() => {
     const goal = Math.max(1, Number(data.dailyGoalMinutes) || 60);
     const percentage = Math.min(100, Math.round(minutes / goal * 100));
 
-    elements.goalValue.textContent =
-      `${minutes} / ${goal} minutes`;
-
+    elements.goalValue.textContent = `${minutes} / ${goal} minutes`;
     elements.goalProgress.style.width = `${percentage}%`;
-
-    elements.goalProgress.setAttribute(
-      "aria-valuenow",
-      String(percentage)
-    );
+    elements.goalProgress.setAttribute("aria-valuenow", String(percentage));
 
     elements.goalMessage.textContent =
       percentage >= 100
-        ? "Daily study goal achieved."
+        ? "Your daily study goal has been achieved."
         : `${goal - minutes} minutes remaining to reach your goal.`;
 
     elements.goalInput.value = goal;
@@ -164,25 +191,20 @@ const DashboardModule = (() => {
 
     if (data.tasks.length === 0) {
       list.append(
-        createElement(
-          "p",
-          "dashboard-empty-message",
-          "No tasks yet. Add your first academic task above."
-        )
+        element("p", "dashboard-empty-message",
+          "No tasks yet. Add your first academic task.")
       );
-
       return;
     }
 
     data.tasks.forEach(task => {
-      const item = createElement("div", "dashboard-task");
-
+      const row = element("div", "dashboard-task-row");
       const label = document.createElement("label");
       label.className = "dashboard-task-label";
 
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
-      checkbox.checked = task.completed;
+      checkbox.checked = Boolean(task.completed);
 
       checkbox.addEventListener("change", () => {
         task.completed = checkbox.checked;
@@ -195,32 +217,22 @@ const DashboardModule = (() => {
         renderTasks();
       });
 
-      const text = createElement(
+      const title = element(
         "span",
-        task.completed ? "is-completed" : "",
+        task.completed ? "dashboard-task-completed" : "",
         task.title
       );
 
-      label.append(checkbox, text);
+      label.append(checkbox, title);
 
-      const remove = createElement(
-        "button",
-        "dashboard-remove-task",
-        "Remove"
-      );
-
-      remove.type = "button";
-      remove.addEventListener("click", () => {
-        data.tasks = data.tasks.filter(
-          current => current.id !== task.id
-        );
-
+      const removeButton = makeButton("Remove", () => {
+        data.tasks = data.tasks.filter(item => item.id !== task.id);
         saveData();
         renderTasks();
-      });
+      }, true);
 
-      item.append(label, remove);
-      list.append(item);
+      row.append(label, removeButton);
+      list.append(row);
     });
   }
 
@@ -230,30 +242,22 @@ const DashboardModule = (() => {
 
     if (data.activity.length === 0) {
       list.append(
-        createElement(
-          "p",
-          "dashboard-empty-message",
-          "Your academic activity will appear here."
-        )
+        element("p", "dashboard-empty-message",
+          "Your academic activity will appear here.")
       );
-
       return;
     }
 
-    data.activity.slice(0, 8).forEach(activity => {
-      const item = createElement("article", "dashboard-activity-item");
+    data.activity.slice(0, 10).forEach(activity => {
+      const item = element("article", "dashboard-activity-item");
 
-      const message = createElement("p", "", activity.message);
+      const date = new Date(activity.timestamp);
 
-      const timestamp = createElement(
-        "time",
-        "dashboard-activity-time",
-        new Date(activity.timestamp).toLocaleString()
+      item.append(
+        element("p", "", activity.message),
+        element("time", "dashboard-activity-time", date.toLocaleString())
       );
 
-      timestamp.dateTime = activity.timestamp;
-
-      item.append(message, timestamp);
       list.append(item);
     });
   }
@@ -266,54 +270,49 @@ const DashboardModule = (() => {
   }
 
   function buildInterface() {
-    const dashboard = document.querySelector("#dashboard");
+    const dashboard = document.getElementById("dashboard");
 
     if (!dashboard) {
       throw new Error("Dashboard section was not found.");
     }
 
-    const container = createElement("div", "dashboard-functional-area");
+    if (document.getElementById("dashboard-functional-area")) {
+      return;
+    }
 
-    const statisticsHeading = AcademyUI.createSectionHeading({
-      eyebrow: "ACADEMIC PERFORMANCE",
-      title: "Your Progress",
-      description: "A live overview of your recorded academic activity."
-    });
+    const container = element("div", "dashboard-functional-area");
+    container.id = "dashboard-functional-area";
 
-    elements.statistics = createElement(
-      "div",
-      "dashboard-statistics-grid"
+    /* ACADEMIC STATISTICS */
+
+    container.append(
+      sectionHeading(
+        "ACADEMIC PERFORMANCE",
+        "Your Progress",
+        "A live overview of your recorded academic activity."
+      )
     );
 
-    const goalSection = createElement(
-      "section",
-      "dashboard-feature-panel"
-    );
+    elements.statistics = element("div", "dashboard-statistics-grid");
+    container.append(elements.statistics);
+
+    /* DAILY STUDY GOAL */
+
+    const goalSection = element("section", "dashboard-feature-panel");
 
     goalSection.append(
-      AcademyUI.createSectionHeading({
-        eyebrow: "DAILY STUDY TARGET",
-        title: "Study Goal",
-        description: "Set a daily target and track your recorded study time."
-      })
+      sectionHeading(
+        "DAILY STUDY TARGET",
+        "Study Goal",
+        "Set a daily target and monitor your recorded study time."
+      )
     );
 
-    elements.goalValue = createElement(
-      "strong",
-      "dashboard-goal-value",
-      "0 / 60 minutes"
-    );
+    elements.goalValue = element("strong", "dashboard-goal-value");
 
-    const progressTrack = createElement(
-      "div",
-      "dashboard-progress-track"
-    );
+    const progressTrack = element("div", "dashboard-progress-track");
 
-    elements.goalProgress = createElement(
-      "div",
-      "dashboard-progress-fill"
-    );
-
+    elements.goalProgress = element("div", "dashboard-progress-fill");
     elements.goalProgress.setAttribute("role", "progressbar");
     elements.goalProgress.setAttribute("aria-valuemin", "0");
     elements.goalProgress.setAttribute("aria-valuemax", "100");
@@ -321,10 +320,7 @@ const DashboardModule = (() => {
 
     progressTrack.append(elements.goalProgress);
 
-    elements.goalMessage = createElement(
-      "p",
-      "dashboard-goal-message"
-    );
+    elements.goalMessage = element("p", "dashboard-goal-message");
 
     const goalForm = document.createElement("form");
     goalForm.className = "dashboard-inline-form";
@@ -336,26 +332,22 @@ const DashboardModule = (() => {
     elements.goalInput.required = true;
     elements.goalInput.setAttribute("aria-label", "Daily study goal in minutes");
 
-    const goalButton = AcademyUI.createButton({
-      label: "Save daily goal",
-      onClick: () => {
-        if (!elements.goalInput.reportValidity()) return;
+    const goalButton = element("button", "dashboard-button", "Save daily goal");
+    goalButton.type = "submit";
 
-        data.dailyGoalMinutes = Number(elements.goalInput.value);
-
-        saveData();
-        renderGoal();
-
-        recordActivity("Updated daily study goal.");
-      }
-    });
+    goalForm.append(elements.goalInput, goalButton);
 
     goalForm.addEventListener("submit", event => {
       event.preventDefault();
-      goalButton.click();
-    });
 
-    goalForm.append(elements.goalInput, goalButton);
+      if (!goalForm.reportValidity()) return;
+
+      data.dailyGoalMinutes = Number(elements.goalInput.value);
+
+      saveData();
+      renderGoal();
+      recordActivity("Updated daily study goal.");
+    });
 
     goalSection.append(
       elements.goalValue,
@@ -364,61 +356,47 @@ const DashboardModule = (() => {
       goalForm
     );
 
-    const sessionSection = createElement(
-      "section",
-      "dashboard-feature-panel"
-    );
+    container.append(goalSection);
+
+    /* STUDY SESSION TRACKER */
+
+    const sessionSection = element("section", "dashboard-feature-panel");
 
     sessionSection.append(
-      AcademyUI.createSectionHeading({
-        eyebrow: "STUDY TRACKER",
-        title: "Study Session",
-        description: "Record a study session when you finish working."
-      })
+      sectionHeading(
+        "STUDY TRACKER",
+        "Study Session",
+        "Track the time you spend studying."
+      )
     );
 
-    const sessionControls = createElement(
-      "div",
-      "dashboard-session-controls"
-    );
-
-    elements.sessionStatus = createElement(
+    elements.sessionStatus = element(
       "p",
       "dashboard-session-status",
       "No active study session."
     );
 
-    const startButton = AcademyUI.createButton({
-      label: "Start study session",
-      onClick: startSession
-    });
+    const sessionControls = element("div", "dashboard-session-controls");
 
-    elements.stopButton = AcademyUI.createButton({
-      label: "Finish and save session",
-      variant: "secondary",
-      onClick: stopSession
-    });
-
+    elements.startButton = makeButton("Start study session", startSession);
+    elements.stopButton = makeButton("Finish and save session", stopSession, true);
     elements.stopButton.disabled = true;
 
-    sessionControls.append(startButton, elements.stopButton);
+    sessionControls.append(elements.startButton, elements.stopButton);
 
-    sessionSection.append(
-      elements.sessionStatus,
-      sessionControls
-    );
+    sessionSection.append(elements.sessionStatus, sessionControls);
+    container.append(sessionSection);
 
-    const taskSection = createElement(
-      "section",
-      "dashboard-feature-panel"
-    );
+    /* TASK MANAGER */
+
+    const taskSection = element("section", "dashboard-feature-panel");
 
     taskSection.append(
-      AcademyUI.createSectionHeading({
-        eyebrow: "ACADEMIC ORGANIZATION",
-        title: "My Study Tasks",
-        description: "Create and manage your academic to-do list."
-      })
+      sectionHeading(
+        "ACADEMIC ORGANIZATION",
+        "My Study Tasks",
+        "Create and manage your academic to-do list."
+      )
     );
 
     const taskForm = document.createElement("form");
@@ -431,53 +409,37 @@ const DashboardModule = (() => {
     elements.taskInput.required = true;
     elements.taskInput.setAttribute("aria-label", "New academic task");
 
-    const addTaskButton = AcademyUI.createButton({
-      label: "Add task",
-      onClick: addTask
-    });
+    const taskButton = element("button", "dashboard-button", "Add task");
+    taskButton.type = "submit";
+
+    taskForm.append(elements.taskInput, taskButton);
 
     taskForm.addEventListener("submit", event => {
       event.preventDefault();
       addTask();
     });
 
-    taskForm.append(elements.taskInput, addTaskButton);
-
-    elements.taskList = createElement(
-      "div",
-      "dashboard-task-list"
-    );
+    elements.taskList = element("div", "dashboard-task-list");
 
     taskSection.append(taskForm, elements.taskList);
+    container.append(taskSection);
 
-    const activitySection = createElement(
-      "section",
-      "dashboard-feature-panel"
-    );
+    /* RECENT ACTIVITY */
+
+    const activitySection = element("section", "dashboard-feature-panel");
 
     activitySection.append(
-      AcademyUI.createSectionHeading({
-        eyebrow: "ACADEMIC HISTORY",
-        title: "Recent Activity",
-        description: "A record of your recent dashboard actions."
-      })
+      sectionHeading(
+        "ACADEMIC HISTORY",
+        "Recent Activity",
+        "Review your recent dashboard actions."
+      )
     );
 
-    elements.activityList = createElement(
-      "div",
-      "dashboard-activity-list"
-    );
+    elements.activityList = element("div", "dashboard-activity-list");
 
     activitySection.append(elements.activityList);
-
-    container.append(
-      statisticsHeading,
-      elements.statistics,
-      goalSection,
-      sessionSection,
-      taskSection,
-      activitySection
-    );
+    container.append(activitySection);
 
     dashboard.append(container);
   }
@@ -488,7 +450,7 @@ const DashboardModule = (() => {
     if (!title) return;
 
     data.tasks.unshift({
-      id: crypto.randomUUID(),
+      id: createId(),
       title,
       completed: false,
       createdAt: new Date().toISOString()
@@ -498,7 +460,6 @@ const DashboardModule = (() => {
 
     saveData();
     renderTasks();
-
     recordActivity(`Added task: ${title}`);
   }
 
@@ -507,22 +468,23 @@ const DashboardModule = (() => {
 
     sessionStartedAt = Date.now();
 
-    elements.sessionStatus.textContent =
-      "Study session in progress.";
-
+    elements.startButton.disabled = true;
     elements.stopButton.disabled = false;
 
-    sessionInterval = window.setInterval(() => {
-      const elapsed = Math.floor(
-        (Date.now() - sessionStartedAt) / 1000
-      );
+    updateSessionClock();
 
-      const minutes = Math.floor(elapsed / 60);
-      const seconds = elapsed % 60;
+    sessionInterval = window.setInterval(updateSessionClock, 1000);
+  }
 
-      elements.sessionStatus.textContent =
-        `Session in progress: ${minutes}m ${seconds}s`;
-    }, 1000);
+  function updateSessionClock() {
+    if (sessionStartedAt === null) return;
+
+    const elapsed = Math.floor((Date.now() - sessionStartedAt) / 1000);
+    const minutes = Math.floor(elapsed / 60);
+    const seconds = elapsed % 60;
+
+    elements.sessionStatus.textContent =
+      `Study session in progress: ${minutes}m ${seconds}s`;
   }
 
   function stopSession() {
@@ -535,13 +497,13 @@ const DashboardModule = (() => {
 
     window.clearInterval(sessionInterval);
 
-    sessionStartedAt = null;
     sessionInterval = null;
+    sessionStartedAt = null;
 
     data.totalStudyMinutes += elapsedMinutes;
 
     data.sessions.push({
-      id: crypto.randomUUID(),
+      id: createId(),
       date: todayKey(),
       minutes: elapsedMinutes,
       createdAt: new Date().toISOString()
@@ -552,14 +514,13 @@ const DashboardModule = (() => {
     elements.sessionStatus.textContent =
       `Session saved: ${elapsedMinutes} minutes.`;
 
+    elements.startButton.disabled = false;
     elements.stopButton.disabled = true;
 
     renderGoal();
     renderStatistics();
 
-    recordActivity(
-      `Recorded a ${elapsedMinutes}-minute study session.`
-    );
+    recordActivity(`Recorded a ${elapsedMinutes}-minute study session.`);
   }
 
   function initialize() {
@@ -567,14 +528,14 @@ const DashboardModule = (() => {
     buildInterface();
     renderAll();
 
-    EventBus.emit("dashboard:initialized");
+    console.info("Dashboard module initialized successfully.");
   }
 
   return {
     initialize,
 
     getData() {
-      return structuredClone(data);
+      return JSON.parse(JSON.stringify(data));
     },
 
     recordLessonCompletion() {
@@ -603,13 +564,12 @@ const DashboardModule = (() => {
 
 
 /* ============================================================
-   DASHBOARD INITIALIZATION
+   INITIALIZE DASHBOARD AFTER DOCUMENT LOAD
    ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
   try {
     DashboardModule.initialize();
-    console.info("Dashboard module initialized successfully.");
   } catch (error) {
     console.error("Dashboard initialization failed:", error);
   }
