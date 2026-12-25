@@ -2,38 +2,52 @@
 /* ============================================================
    PSYCHOLOGY & NEUROSCIENCE RESEARCH ACADEMY
    APPLICATION CORE
-   Version: 1.1.0
+   Version: 2.0.0
    ============================================================ */
 
 "use strict";
 
-
-/* ============================================================
+/* ------------------------------------------------------------
    01. APPLICATION CONFIGURATION
-   ============================================================ */
+   ------------------------------------------------------------ */
 
 const APP_CONFIG = Object.freeze({
   name: "Psychology & Neuroscience Research Academy",
-  version: "1.1.0",
+  version: "2.0.0",
   storagePrefix: "pnra_",
   defaultRoute: "dashboard",
 
   departments: [
-    "psychology",
+    "dashboard",
+    "curriculum",
+    "library",
+    "encyclopedia",
     "neuroscience",
+    "brain-atlas",
+    "flashcards",
+    "examinations",
     "research",
     "statistics",
-    "prevention"
+    "academic-library",
+    "researchers",
+    "case-studies",
+    "concept-maps",
+    "knowledge-base",
+    "notebook",
+    "planner",
+    "analytics",
+    "settings"
   ]
 });
 
 
-/* ============================================================
-   02. APPLICATION STATE
-   ============================================================ */
+/* ------------------------------------------------------------
+   02. CENTRAL APPLICATION STATE
+   ------------------------------------------------------------ */
 
 const AppState = {
   initialized: false,
+
   currentRoute: APP_CONFIG.defaultRoute,
 
   user: {
@@ -79,9 +93,9 @@ const AppState = {
 };
 
 
-/* ============================================================
+/* ------------------------------------------------------------
    03. STORAGE SERVICE
-   ============================================================ */
+   ------------------------------------------------------------ */
 
 const StorageService = {
 
@@ -141,14 +155,19 @@ const StorageService = {
   },
 
   exists(key) {
-    return localStorage.getItem(this.getKey(key)) !== null;
+    try {
+      return localStorage.getItem(this.getKey(key)) !== null;
+    } catch (error) {
+      console.error("Storage check failed:", error);
+      return false;
+    }
   }
 };
 
 
-/* ============================================================
+/* ------------------------------------------------------------
    04. APPLICATION STATE PERSISTENCE
-   ============================================================ */
+   ------------------------------------------------------------ */
 
 const StateService = {
 
@@ -170,15 +189,28 @@ const StateService = {
 
     Object.assign(AppState, savedState);
 
-    // Initialization must run again on every page load.
+    // Initialization must run again after every page load.
     AppState.initialized = false;
 
     return true;
   },
 
   update(section, property, value) {
-    if (!Object.prototype.hasOwnProperty.call(AppState, section)) {
+    if (
+      !Object.prototype.hasOwnProperty.call(
+        AppState,
+        section
+      )
+    ) {
       console.error("Unknown state section:", section);
+      return false;
+    }
+
+    if (
+      !AppState[section] ||
+      typeof AppState[section] !== "object"
+    ) {
+      console.error("Invalid state section:", section);
       return false;
     }
 
@@ -189,9 +221,9 @@ const StateService = {
 };
 
 
-/* ============================================================
-   05. EVENT SYSTEM
-   ============================================================ */
+/* ------------------------------------------------------------
+   05. APPLICATION EVENT SYSTEM
+   ------------------------------------------------------------ */
 
 const EventBus = {
 
@@ -233,34 +265,14 @@ const EventBus = {
 };
 
 
-/* ============================================================
-   06. ROUTING SERVICE
-   Supports all 19 application departments
-   ============================================================ */
+/* ------------------------------------------------------------
+   06. ROUTING AND NAVIGATION SYSTEM
+   Supports all 19 academy departments.
+   ------------------------------------------------------------ */
 
 const Router = {
 
-  routes: new Set([
-    "dashboard",
-    "curriculum",
-    "library",
-    "encyclopedia",
-    "neuroscience",
-    "brain-atlas",
-    "flashcards",
-    "examinations",
-    "research",
-    "statistics",
-    "academic-library",
-    "researchers",
-    "case-studies",
-    "concept-maps",
-    "knowledge-base",
-    "notebook",
-    "planner",
-    "analytics",
-    "settings"
-  ]),
+  routes: new Set(APP_CONFIG.departments),
 
   navigate(route) {
     if (!this.routes.has(route)) {
@@ -280,15 +292,19 @@ const Router = {
   },
 
   render(route) {
+    if (!this.routes.has(route)) {
+      route = APP_CONFIG.defaultRoute;
+    }
+
+    // Display only the selected department.
     document.querySelectorAll(".page-section").forEach(section => {
       section.hidden = section.id !== route;
     });
 
-    document.querySelectorAll(
-      ".sidebar-navigation .nav-link"
-    ).forEach(link => {
-
-      const active = link.getAttribute("href") === `#${route}`;
+    // Update active sidebar navigation.
+    document.querySelectorAll(".sidebar-navigation a").forEach(link => {
+      const active =
+        link.getAttribute("href") === `#${route}`;
 
       link.classList.toggle("active", active);
 
@@ -299,39 +315,52 @@ const Router = {
       }
     });
 
-    EventBus.emit("navigation:changed", { route });
+    AppState.currentRoute = route;
+
+    // Notify independent application modules.
+    EventBus.emit("navigation:changed", {
+      route,
+      timestamp: AppUtils.getTimestamp()
+    });
   },
 
   initialize() {
-    const requestedRoute = window.location.hash.slice(1);
+    // Respond to browser back and forward navigation.
+    window.addEventListener("hashchange", () => {
+      const requestedRoute =
+        window.location.hash.slice(1);
+
+      if (this.routes.has(requestedRoute)) {
+        this.render(requestedRoute);
+      } else {
+        this.navigate(APP_CONFIG.defaultRoute);
+      }
+    });
+
+    // Support direct links and page refreshes.
+    const requestedRoute =
+      window.location.hash.slice(1);
 
     const initialRoute = this.routes.has(requestedRoute)
       ? requestedRoute
       : APP_CONFIG.defaultRoute;
-
-    window.addEventListener("hashchange", () => {
-      const route = window.location.hash.slice(1);
-
-      if (this.routes.has(route)) {
-        AppState.currentRoute = route;
-        this.render(route);
-      }
-    });
 
     this.navigate(initialRoute);
   }
 };
 
 
-/* ============================================================
+/* ------------------------------------------------------------
    07. VALIDATION UTILITIES
-   ============================================================ */
+   ------------------------------------------------------------ */
 
 const Validation = {
 
   isNonEmptyString(value) {
-    return typeof value === "string" &&
-      value.trim().length > 0;
+    return (
+      typeof value === "string" &&
+      value.trim().length > 0
+    );
   },
 
   isValidArray(value) {
@@ -343,15 +372,17 @@ const Validation = {
   },
 
   isValidIdentifier(value) {
-    return typeof value === "string" &&
-      /^[a-zA-Z0-9_-]+$/.test(value);
+    return (
+      typeof value === "string" &&
+      /^[a-zA-Z0-9_-]+$/.test(value)
+    );
   }
 };
 
 
-/* ============================================================
+/* ------------------------------------------------------------
    08. APPLICATION UTILITIES
-   ============================================================ */
+   ------------------------------------------------------------ */
 
 const AppUtils = {
 
@@ -388,9 +419,10 @@ const AppUtils = {
 };
 
 
-/* ============================================================
+/* ------------------------------------------------------------
    09. MODULE REGISTRY
-   ============================================================ */
+   Allows independent departments to register functionality.
+   ------------------------------------------------------------ */
 
 const ModuleRegistry = {
 
@@ -398,11 +430,15 @@ const ModuleRegistry = {
 
   register(name, module) {
     if (!Validation.isNonEmptyString(name)) {
-      throw new Error("Module name must be a non-empty string.");
+      throw new Error(
+        "Module name must be a non-empty string."
+      );
     }
 
     if (this.modules.has(name)) {
-      throw new Error(`Module already registered: ${name}`);
+      throw new Error(
+        `Module already registered: ${name}`
+      );
     }
 
     this.modules.set(name, module);
@@ -420,9 +456,9 @@ const ModuleRegistry = {
 };
 
 
-/* ============================================================
-   10. ERROR HANDLING
-   ============================================================ */
+/* ------------------------------------------------------------
+   10. APPLICATION ERROR HANDLING
+   ------------------------------------------------------------ */
 
 const ErrorHandler = {
 
@@ -438,16 +474,11 @@ const ErrorHandler = {
 };
 
 
-/* ============================================================
+/* ------------------------------------------------------------
    11. REUSABLE USER INTERFACE COMPONENT SYSTEM
-   ============================================================ */
+   ------------------------------------------------------------ */
 
 const AcademyUI = {
-
-  /**
-   * Create a DOM element safely.
-   * Text is inserted using textContent.
-   */
 
   createElement(tag, options = {}) {
     const element = document.createElement(tag);
@@ -461,11 +492,13 @@ const AcademyUI = {
     }
 
     if (options.attributes) {
-      Object.entries(options.attributes).forEach(([name, value]) => {
-        if (value !== null && value !== undefined) {
-          element.setAttribute(name, String(value));
+      Object.entries(options.attributes).forEach(
+        ([name, value]) => {
+          if (value !== null && value !== undefined) {
+            element.setAttribute(name, String(value));
+          }
         }
-      });
+      );
     }
 
     if (options.children) {
@@ -483,23 +516,22 @@ const AcademyUI = {
     return element;
   },
 
-  /**
-   * Clear a container.
-   */
-
   clear(container) {
     if (!(container instanceof Element)) {
-      throw new TypeError("A valid DOM container is required.");
+      throw new TypeError(
+        "A valid DOM container is required."
+      );
     }
 
     container.replaceChildren();
   },
 
-  /**
-   * Create a reusable academic card.
-   */
-
-  createCard({ eyebrow, title, description, className = "" }) {
+  createCard({
+    eyebrow,
+    title,
+    description,
+    className = ""
+  }) {
     const card = this.createElement("article", {
       className: `academy-card ${className}`.trim()
     });
@@ -532,11 +564,11 @@ const AcademyUI = {
     return card;
   },
 
-  /**
-   * Create a reusable section heading.
-   */
-
-  createSectionHeading({ eyebrow, title, description }) {
+  createSectionHeading({
+    eyebrow,
+    title,
+    description
+  }) {
     const wrapper = this.createElement("header", {
       className: "academy-section-heading"
     });
@@ -567,13 +599,15 @@ const AcademyUI = {
     return wrapper;
   },
 
-  /**
-   * Create an accessible interactive button.
-   */
-
-  createButton({ label, onClick, variant = "primary" }) {
+  createButton({
+    label,
+    onClick,
+    variant = "primary"
+  }) {
     if (typeof onClick !== "function") {
-      throw new TypeError("A button requires an onClick function.");
+      throw new TypeError(
+        "A button requires an onClick function."
+      );
     }
 
     const button = this.createElement("button", {
@@ -589,11 +623,10 @@ const AcademyUI = {
     return button;
   },
 
-  /**
-   * Create an informative empty state.
-   */
-
-  createEmptyState({ title, description }) {
+  createEmptyState({
+    title,
+    description
+  }) {
     const container = this.createElement("div", {
       className: "academy-empty-state"
     });
@@ -612,10 +645,6 @@ const AcademyUI = {
 
     return container;
   },
-
-  /**
-   * Create a labeled form field.
-   */
 
   createField({
     label,
@@ -656,16 +685,13 @@ const AcademyUI = {
 };
 
 
-/* ============================================================
-   12. REGISTER APPLICATION MODULES
-   ============================================================ */
-
+// Register reusable interface components.
 ModuleRegistry.register("ui", AcademyUI);
 
 
-/* ============================================================
-   13. APPLICATION INITIALIZATION
-   ============================================================ */
+/* ------------------------------------------------------------
+   12. ACADEMY APPLICATION CONTROLLER
+   ------------------------------------------------------------ */
 
 const Academy = {
 
@@ -675,8 +701,10 @@ const Academy = {
     }
 
     try {
+      // Restore previously saved application state.
       StateService.restore();
 
+      // Initialize department navigation.
       Router.initialize();
 
       AppState.initialized = true;
@@ -693,15 +721,18 @@ const Academy = {
       );
 
     } catch (error) {
-      ErrorHandler.report(error, "Initialization");
+      ErrorHandler.report(
+        error,
+        "Application Initialization"
+      );
     }
   }
 };
 
 
-/* ============================================================
-   14. START APPLICATION
-   ============================================================ */
+/* ------------------------------------------------------------
+   13. START APPLICATION
+   ------------------------------------------------------------ */
 
 document.addEventListener("DOMContentLoaded", () => {
   Academy.initialize();
