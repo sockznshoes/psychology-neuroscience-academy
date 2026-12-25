@@ -4,14 +4,16 @@
 /*
  * Psychology & Neuroscience Research Academy
  * Vocabulary Practice Lab
- * Version: 1.0.0
+ * Version: 1.1.0
  *
  * Features:
  * - Active-recall vocabulary practice
  * - Revealable academic definitions
  * - Applied examples
+ * - Related academic concepts
  * - Know it / Review again tracking
  * - Persistent review progress
+ * - Randomized practice sessions
  */
 
 (() => {
@@ -24,25 +26,37 @@
   let sessionTerms = [];
 
   function loadProgress() {
+    const defaults = {
+      mastered: [],
+      review: [],
+      reviewed: 0
+    };
+
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-        mastered: [],
-        review: [],
-        reviewed: 0
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+      if (!saved || typeof saved !== "object") {
+        return defaults;
+      }
+
+      return {
+        mastered: Array.isArray(saved.mastered) ? saved.mastered : [],
+        review: Array.isArray(saved.review) ? saved.review : [],
+        reviewed: Number.isFinite(saved.reviewed) ? saved.reviewed : 0
       };
     } catch {
-      return {
-        mastered: [],
-        review: [],
-        reviewed: 0
-      };
+      return defaults;
     }
   }
 
   let progress = loadProgress();
 
   function saveProgress() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (error) {
+      console.error("Could not save vocabulary progress:", error);
+    }
   }
 
   function shuffle(items) {
@@ -191,40 +205,59 @@
   function createElement(tag, className, text) {
     const element = document.createElement(tag);
 
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
+    if (className) {
+      element.className = className;
+    }
+
+    if (text !== undefined) {
+      element.textContent = String(text);
+    }
 
     return element;
   }
 
-  function updateStats(container) {
-    const stats = container.querySelector(".pnra-practice-stats");
-    if (!stats) return;
-
-    const mastered = progress.mastered.length;
-    const needsReview = progress.review.length;
-    const total = terms.length;
-
-    stats.replaceChildren(
-      createStat("Mastered", mastered),
-      createStat("Review again", needsReview),
-      createStat("Total terms", total)
-    );
-  }
-
   function createStat(label, value) {
     const card = createElement("div", "pnra-practice-stat");
+
     card.append(
       createElement("strong", "", value),
       createElement("span", "", label)
     );
+
     return card;
+  }
+
+  function updateStats(container) {
+    const stats = container.querySelector(".pnra-practice-stats");
+
+    if (!stats) return;
+
+    stats.replaceChildren(
+      createStat("Mastered", progress.mastered.length),
+      createStat("Review again", progress.review.length),
+      createStat("Total terms", terms.length)
+    );
+  }
+
+  function createButton(label, callback, secondary = false) {
+    const button = createElement(
+      "button",
+      `pnra-practice-button${secondary ? " secondary" : ""}`,
+      label
+    );
+
+    button.type = "button";
+    button.addEventListener("click", callback);
+
+    return button;
   }
 
   function renderCard(container) {
     const card = container.querySelector(".pnra-practice-card");
     const message = container.querySelector(".pnra-practice-message");
     const actions = container.querySelector(".pnra-practice-actions");
+
+    if (!card || !message || !actions) return;
 
     card.replaceChildren();
     actions.replaceChildren();
@@ -233,7 +266,11 @@
     if (!sessionTerms.length || currentIndex >= sessionTerms.length) {
       card.append(
         createElement("p", "pnra-practice-label", "SESSION COMPLETE"),
-        createElement("h3", "", "You've reached the end of this practice session."),
+        createElement(
+          "h3",
+          "",
+          "You've reached the end of this practice session."
+        ),
         createElement(
           "p",
           "",
@@ -241,17 +278,38 @@
         )
       );
 
-      const restart = createButton("Start another session", () => {
-        startSession(container);
-      });
+      actions.append(
+        createButton("Start another session", () => {
+          startSession(container);
+        })
+      );
 
-      actions.append(restart);
       updateStats(container);
       return;
     }
 
     const term = sessionTerms[currentIndex];
+
+    // Each session entry is now a term string, not an entire object.
     const data = window.AcademyVocabulary.getDefinition(term);
+
+    if (!data) {
+      card.append(
+        createElement("p", "pnra-practice-label", "VOCABULARY ERROR"),
+        createElement("p", "", `Could not find the definition for: ${term}`)
+      );
+
+      actions.append(
+        createButton("Skip term", () => {
+          currentIndex += 1;
+          revealed = false;
+          renderCard(container);
+        })
+      );
+
+      updateStats(container);
+      return;
+    }
 
     card.append(
       createElement(
@@ -262,7 +320,7 @@
       createElement("h3", "pnra-practice-term", term)
     );
 
-    if (revealed && data) {
+    if (revealed) {
       const answer = createElement("div", "pnra-practice-answer");
 
       answer.append(
@@ -271,14 +329,26 @@
         createElement("p", "pnra-practice-label", "APPLIED EXAMPLE"),
         createElement("p", "", data.example),
         createElement("p", "pnra-practice-label", "RELATED CONCEPTS"),
-        createElement("p", "", data.related.join(" · "))
+        createElement(
+          "p",
+          "",
+          Array.isArray(data.related) ? data.related.join(" · ") : ""
+        )
       );
 
       card.append(answer);
 
       actions.append(
-        createButton("Know it", () => markTerm("mastered", container)),
-        createButton("Review again", () => markTerm("review", container), true)
+        createButton("Know it", () => {
+          markTerm("mastered", container);
+        }),
+        createButton(
+          "Review again",
+          () => {
+            markTerm("review", container);
+          },
+          true
+        )
       );
     } else {
       card.append(
@@ -300,19 +370,6 @@
     updateStats(container);
   }
 
-  function createButton(label, callback, secondary = false) {
-    const button = createElement(
-      "button",
-      `pnra-practice-button${secondary ? " secondary" : ""}`,
-      label
-    );
-
-    button.type = "button";
-    button.addEventListener("click", callback);
-
-    return button;
-  }
-
   function markTerm(category, container) {
     const term = sessionTerms[currentIndex];
 
@@ -326,6 +383,7 @@
     }
 
     progress.reviewed += 1;
+
     saveProgress();
 
     currentIndex += 1;
@@ -344,10 +402,14 @@
     );
 
     const selectedTerms = reviewTerms.length
-      ? [...reviewTerms, ...unmasteredTerms.filter(term => !reviewTerms.includes(term))]
+      ? [
+          ...reviewTerms,
+          ...unmasteredTerms.filter(term => !reviewTerms.includes(term))
+        ]
       : unmasteredTerms;
 
     sessionTerms = shuffle(selectedTerms.length ? selectedTerms : terms);
+
     currentIndex = 0;
     revealed = false;
 
@@ -356,7 +418,10 @@
 
   function buildInterface() {
     const curriculum = document.getElementById("curriculum");
-    if (!curriculum || curriculum.querySelector(".pnra-practice-panel")) return;
+
+    if (!curriculum || curriculum.querySelector(".pnra-practice-panel")) {
+      return;
+    }
 
     const panel = createElement("section", "pnra-practice-panel");
     panel.id = "vocabulary-practice";
@@ -371,18 +436,14 @@
       )
     );
 
-    const stats = createElement("div", "pnra-practice-stats");
-    panel.append(stats);
+    panel.append(createElement("div", "pnra-practice-stats"));
 
     const card = createElement("div", "pnra-practice-card");
     card.setAttribute("aria-live", "polite");
     panel.append(card);
 
-    const actions = createElement("div", "pnra-practice-actions");
-    panel.append(actions);
-
-    const message = createElement("p", "pnra-practice-message");
-    panel.append(message);
+    panel.append(createElement("div", "pnra-practice-actions"));
+    panel.append(createElement("p", "pnra-practice-message"));
 
     curriculum.append(panel);
 
@@ -392,27 +453,45 @@
 
   function initialize() {
     if (!window.AcademyVocabulary) {
-      console.warn("Vocabulary Practice Lab is waiting for AcademyVocabulary.");
+      console.warn(
+        "Vocabulary Practice Lab is waiting for AcademyVocabulary."
+      );
       return;
     }
 
-    terms = window.AcademyVocabulary.getTerms();
+    // IMPORTANT FIX:
+    // Convert vocabulary objects into their actual term strings.
+    terms = window.AcademyVocabulary
+      .getTerms()
+      .map(entry => entry.term)
+      .filter(term => typeof term === "string" && term.length > 0);
 
-    if (!terms.length) return;
+    if (!terms.length) {
+      console.warn("No vocabulary terms were found.");
+      return;
+    }
 
     addStyles();
     buildInterface();
 
-    console.log("Vocabulary Practice Lab initialized successfully.");
+    console.info(
+      "Vocabulary Practice Lab initialized successfully:",
+      terms.length,
+      "terms loaded."
+    );
   }
 
   window.AcademyVocabularyPractice = {
     initialize,
-    getProgress: () => ({ ...progress })
+    getProgress: () => ({
+      mastered: [...progress.mastered],
+      review: [...progress.review],
+      reviewed: progress.reviewed
+    })
   };
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialize);
+    document.addEventListener("DOMContentLoaded", initialize, { once: true });
   } else {
     initialize();
   }
