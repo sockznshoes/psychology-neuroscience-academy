@@ -1,28 +1,47 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Psychology and Neuroscience Research Academy: an integrated academic learning and research environment.">
+  <meta
+    name="description"
+    content="Psychology and Neuroscience Research Academy: an integrated academic learning and research environment."
+  >
+
   <meta name="theme-color" content="#4e0000">
+
+  <meta name="application-name" content="Psychology & Neuroscience Research Academy">
 
   <title>Psychology & Neuroscience Research Academy</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
 
   <link rel="stylesheet" href="style.css">
+
+  <!-- APPLICATION CORE -->
   <script src="script.js" defer></script>
+
+  <!-- DASHBOARD MODULE -->
+  <script src="dashboard.js" defer></script>
 </head>
 
 <body>
   <div id="app">
+
+    <!-- APPLICATION HEADER -->
     <header class="app-header">
+
       <a class="brand" href="#dashboard">
         <span class="brand-mark">Ψ</span>
+
         <span class="brand-text">
           <strong>Psychology & Neuroscience</strong>
           <small>RESEARCH ACADEMY</small>
@@ -33,240 +52,462 @@
         <span class="status-indicator"></span>
         ACADEMIC WORKSPACE
       </div>
+
     </header>
 
+
+    <!-- APPLICATION LAYOUT -->
     <div class="application-layout">
+
+      <!-- SIDEBAR -->
       <aside class="sidebar">
+
         <div class="sidebar-heading">ACADEMY</div>
 
-        <nav class="sidebar-navigation" aria-label="Academy navigation">
+        <nav
+          class="sidebar-navigation"
+          aria-label="Academy navigation"
+        >
+
           <a href="#dashboard" class="nav-link active">
             <span>01</span> Dashboard
           </a>
+
           <a href="#curriculum" class="nav-link">
             <span>02</span> Curriculum
           </a>
+
           <a href="#library" class="nav-link">
             <span>03</span> Learning Library
           </a>
+
           <a href="#encyclopedia" class="nav-link">
             <span>04</span> Psychology Encyclopedia
           </a>
+
           <a href="#neuroscience" class="nav-link">
             <span>05</span> Neuroscience Center
           </a>
+
           <a href="#brain-atlas" class="nav-link">
             <span>06</span> Interactive Brain Atlas
           </a>
 
-          <div class="sidebar-heading">LEARNING & ASSESSMENT</div>
+
+          <div class="sidebar-heading">
+            LEARNING & ASSESSMENT
+          </div>
 
           <a href="#flashcards" class="nav-link">
             <span>07</span> Flashcard Studio
           </a>
+
           <a href="#examinations" class="nav-link">
             <span>08</span> Examination Center
           </a>
 
-          <div class="sidebar-heading">SCIENTIFIC RESEARCH</div>
+
+          <div class="sidebar-heading">
+            SCIENTIFIC RESEARCH
+          </div>
 
           <a href="#research" class="nav-link">
             <span>09</span> Research Laboratory
           </a>
+
           <a href="#statistics" class="nav-link">
             <span>10</span> Statistics Laboratory
           </a>
+
           <a href="#academic-library" class="nav-link">
             <span>11</span> Academic Library
           </a>
+
           <a href="#researchers" class="nav-link">
             <span>12</span> Researcher Database
           </a>
+
           <a href="#case-studies" class="nav-link">
             <span>13</span> Case Study Library
           </a>
 
-          <div class="sidebar-heading">KNOWLEDGE & ORGANIZATION</div>
+
+          <div class="sidebar-heading">
+            KNOWLEDGE & ORGANIZATION
+          </div>
 
           <a href="#concept-maps" class="nav-link">
             <span>14</span> Concept Maps
           </a>
+
           <a href="#knowledge-base" class="nav-link">
             <span>15</span> Knowledge Base
           </a>
+
           <a href="#notebook" class="nav-link">
             <span>16</span> Academic Notebook
           </a>
+
           <a href="#planner" class="nav-link">
             <span>17</span> Study Planner
           </a>
+
           <a href="#analytics" class="nav-link">
             <span>18</span> Progress Analytics
           </a>
+
           <a href="#settings" class="nav-link">
             <span>19</span> Settings
           </a>
+
         </nav>
       </aside>
 
+
+      <!-- MAIN WORKSPACE -->
       <main id="main-content" class="main-content">
 
+
+        <!-- 01 DASHBOARD -->
         <section id="dashboard" class="page-section">
-          <p class="eyebrow">INDEPENDENT ACADEMIC STUDY</p>
-          <h1>Psychology & Neuroscience <em>Research Academy</em></h1>
+
+          <p class="eyebrow">
+            INDEPENDENT ACADEMIC STUDY
+          </p>
+
+          <h1>
+            Psychology & Neuroscience
+            <em>Research Academy</em>
+          </h1>
 
           <p class="welcome-description">
-            A structured academic environment for the study of psychological
-            science, neuroscience, research methodology, statistics, and
-            prevention science.
+            A structured academic environment for the study of
+            psychological science, neuroscience, research methodology,
+            statistics, and prevention science.
           </p>
 
           <div class="dashboard-grid">
+
             <article class="dashboard-card">
               <p class="eyebrow">ACADEMIC PROGRAM</p>
               <h2>19 Departments</h2>
-              <p>Integrated learning, research, assessment, and organization.</p>
+              <p>
+                Integrated learning, research, assessment,
+                and organization.
+              </p>
             </article>
 
             <article class="dashboard-card">
               <p class="eyebrow">LEARNING SYSTEM</p>
               <h2>Structured Curriculum</h2>
-              <p>Progressive study from foundational concepts to advanced research.</p>
+              <p>
+                Progressive study from foundational concepts
+                to advanced research.
+              </p>
             </article>
 
             <article class="dashboard-card">
               <p class="eyebrow">RESEARCH SYSTEM</p>
               <h2>Scientific Workspace</h2>
-              <p>Literature reviews, research projects, statistics, and academic notes.</p>
+              <p>
+                Literature reviews, research projects,
+                statistics, and academic notes.
+              </p>
             </article>
+
           </div>
 
           <div class="section-introduction">
-            <p class="eyebrow">YOUR ACADEMIC ENVIRONMENT</p>
+
+            <p class="eyebrow">
+              YOUR ACADEMIC ENVIRONMENT
+            </p>
+
             <h2>Welcome to the Academy</h2>
+
             <p>
               Each department will become an interconnected workspace.
-              Learning activities, academic resources, assessments, and
-              research projects will contribute to a unified progress system.
+              Learning activities, academic resources, assessments,
+              and research projects will contribute to a unified
+              progress system.
             </p>
+
           </div>
+
+          <!-- DASHBOARD MODULE INSERTS ITS INTERFACE HERE -->
+
         </section>
 
+
+        <!-- 02 CURRICULUM -->
         <section id="curriculum" class="page-section" hidden>
+
           <p class="eyebrow">02 / ACADEMIC DEPARTMENTS</p>
           <h1>Curriculum</h1>
-          <p>Structured psychology and neuroscience courses, learning objectives, and academic progression.</p>
+
+          <p>
+            Structured psychology and neuroscience courses,
+            learning objectives, and academic progression.
+          </p>
+
         </section>
 
+
+        <!-- 03 LEARNING LIBRARY -->
         <section id="library" class="page-section" hidden>
+
           <p class="eyebrow">03 / LEARNING RESOURCES</p>
           <h1>Learning Library</h1>
-          <p>Curated lectures, educational videos, textbooks, and guided learning materials.</p>
+
+          <p>
+            Curated lectures, educational videos, textbooks,
+            and guided learning materials.
+          </p>
+
         </section>
 
+
+        <!-- 04 PSYCHOLOGY ENCYCLOPEDIA -->
         <section id="encyclopedia" class="page-section" hidden>
+
           <p class="eyebrow">04 / PSYCHOLOGICAL SCIENCE</p>
           <h1>Psychology Encyclopedia</h1>
-          <p>Psychological theories, concepts, conditions, mechanisms, and scientific terminology.</p>
+
+          <p>
+            Psychological theories, concepts, conditions,
+            mechanisms, and scientific terminology.
+          </p>
+
         </section>
 
+
+        <!-- 05 NEUROSCIENCE CENTER -->
         <section id="neuroscience" class="page-section" hidden>
+
           <p class="eyebrow">05 / BIOLOGICAL FOUNDATIONS</p>
           <h1>Neuroscience Center</h1>
-          <p>Neuroanatomy, neurophysiology, neurotransmitters, neural systems, and brain function.</p>
+
+          <p>
+            Neuroanatomy, neurophysiology, neurotransmitters,
+            neural systems, and brain function.
+          </p>
+
         </section>
 
+
+        <!-- 06 INTERACTIVE BRAIN ATLAS -->
         <section id="brain-atlas" class="page-section" hidden>
+
           <p class="eyebrow">06 / INTERACTIVE ANATOMY</p>
           <h1>Interactive Brain Atlas</h1>
-          <p>A scientific 3D anatomy environment with labeled structures and guided exploration.</p>
+
+          <p>
+            A scientific 3D anatomy environment with labeled
+            structures and guided exploration.
+          </p>
+
         </section>
 
+
+        <!-- 07 FLASHCARD STUDIO -->
         <section id="flashcards" class="page-section" hidden>
+
           <p class="eyebrow">07 / ACTIVE RECALL</p>
           <h1>Flashcard Studio</h1>
-          <p>Organized flashcard decks, spaced repetition, review history, and knowledge retention.</p>
+
+          <p>
+            Organized flashcard decks, spaced repetition,
+            review history, and knowledge retention.
+          </p>
+
         </section>
 
+
+        <!-- 08 EXAMINATION CENTER -->
         <section id="examinations" class="page-section" hidden>
+
           <p class="eyebrow">08 / ACADEMIC ASSESSMENT</p>
           <h1>Examination Center</h1>
-          <p>Practice examinations, quizzes, question banks, and performance analysis.</p>
+
+          <p>
+            Practice examinations, quizzes, question banks,
+            and performance analysis.
+          </p>
+
         </section>
 
+
+        <!-- 09 RESEARCH LABORATORY -->
         <section id="research" class="page-section" hidden>
+
           <p class="eyebrow">09 / SCIENTIFIC INQUIRY</p>
           <h1>Research Laboratory</h1>
-          <p>Research design, literature reviews, hypotheses, methodology, and project management.</p>
+
+          <p>
+            Research design, literature reviews, hypotheses,
+            methodology, and project management.
+          </p>
+
         </section>
 
+
+        <!-- 10 STATISTICS LABORATORY -->
         <section id="statistics" class="page-section" hidden>
+
           <p class="eyebrow">10 / QUANTITATIVE METHODS</p>
           <h1>Statistics Laboratory</h1>
-          <p>Statistical reasoning, data analysis, research interpretation, and methodology.</p>
+
+          <p>
+            Statistical reasoning, data analysis,
+            research interpretation, and methodology.
+          </p>
+
         </section>
 
+
+        <!-- 11 ACADEMIC LIBRARY -->
         <section id="academic-library" class="page-section" hidden>
+
           <p class="eyebrow">11 / SCHOLARLY RESOURCES</p>
           <h1>Academic Library</h1>
-          <p>Research papers, academic publications, textbooks, and citation management.</p>
+
+          <p>
+            Research papers, academic publications,
+            textbooks, and citation management.
+          </p>
+
         </section>
 
+
+        <!-- 12 RESEARCHER DATABASE -->
         <section id="researchers" class="page-section" hidden>
+
           <p class="eyebrow">12 / PEOPLE IN SCIENCE</p>
           <h1>Researcher Database</h1>
-          <p>Psychologists, neuroscientists, research institutions, and scholarly contributions.</p>
+
+          <p>
+            Psychologists, neuroscientists, research institutions,
+            and scholarly contributions.
+          </p>
+
         </section>
 
+
+        <!-- 13 CASE STUDY LIBRARY -->
         <section id="case-studies" class="page-section" hidden>
+
           <p class="eyebrow">13 / APPLIED SCIENCE</p>
           <h1>Case Study Library</h1>
-          <p>Ethical, educational case studies for examining psychological and neurological concepts.</p>
+
+          <p>
+            Ethical, educational case studies for examining
+            psychological and neurological concepts.
+          </p>
+
         </section>
 
+
+        <!-- 14 CONCEPT MAPS -->
         <section id="concept-maps" class="page-section" hidden>
+
           <p class="eyebrow">14 / VISUAL KNOWLEDGE</p>
           <h1>Concept Maps</h1>
-          <p>Connected concepts, theoretical frameworks, and visual representations of knowledge.</p>
+
+          <p>
+            Connected concepts, theoretical frameworks,
+            and visual representations of knowledge.
+          </p>
+
         </section>
 
+
+        <!-- 15 KNOWLEDGE BASE -->
         <section id="knowledge-base" class="page-section" hidden>
+
           <p class="eyebrow">15 / KNOWLEDGE MANAGEMENT</p>
           <h1>Knowledge Base</h1>
-          <p>A searchable collection of definitions, explanations, references, and connected concepts.</p>
+
+          <p>
+            A searchable collection of definitions,
+            explanations, references, and connected concepts.
+          </p>
+
         </section>
 
+
+        <!-- 16 ACADEMIC NOTEBOOK -->
         <section id="notebook" class="page-section" hidden>
+
           <p class="eyebrow">16 / PERSONAL ACADEMIC WORKSPACE</p>
           <h1>Academic Notebook</h1>
-          <p>Organized notes, annotations, study summaries, and research observations.</p>
+
+          <p>
+            Organized notes, annotations, study summaries,
+            and research observations.
+          </p>
+
         </section>
 
+
+        <!-- 17 STUDY PLANNER -->
         <section id="planner" class="page-section" hidden>
+
           <p class="eyebrow">17 / ACADEMIC ORGANIZATION</p>
           <h1>Study Planner</h1>
-          <p>Study schedules, academic goals, tasks, deadlines, and learning sessions.</p>
+
+          <p>
+            Study schedules, academic goals, tasks,
+            deadlines, and learning sessions.
+          </p>
+
         </section>
 
+
+        <!-- 18 PROGRESS ANALYTICS -->
         <section id="analytics" class="page-section" hidden>
+
           <p class="eyebrow">18 / LEARNING ANALYTICS</p>
           <h1>Progress Analytics</h1>
-          <p>Learning progress, assessment performance, study activity, and knowledge retention.</p>
+
+          <p>
+            Learning progress, assessment performance,
+            study activity, and knowledge retention.
+          </p>
+
         </section>
 
+
+        <!-- 19 SETTINGS -->
         <section id="settings" class="page-section" hidden>
+
           <p class="eyebrow">19 / APPLICATION CONFIGURATION</p>
           <h1>Settings</h1>
-          <p>Personal preferences, accessibility, data management, and application configuration.</p>
+
+          <p>
+            Personal preferences, accessibility,
+            data management, and application configuration.
+          </p>
+
         </section>
+
 
       </main>
     </div>
 
+
+    <!-- APPLICATION FOOTER -->
     <footer class="app-footer">
-      <span>PSYCHOLOGY & NEUROSCIENCE RESEARCH ACADEMY</span>
-      <span>INDEPENDENT ACADEMIC STUDY · 2026</span>
+
+      <span>
+        PSYCHOLOGY & NEUROSCIENCE RESEARCH ACADEMY
+      </span>
+
+      <span>
+        INDEPENDENT ACADEMIC STUDY · 2026
+      </span>
+
     </footer>
+
   </div>
 </body>
 </html>
