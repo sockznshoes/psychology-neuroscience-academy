@@ -4,13 +4,13 @@
 /*
  * Psychology & Neuroscience Research Academy
  * Vocabulary Practice Lab
- * Version: 1.1.0
+ * Version: 2.0.0
  *
  * Features:
- * - Active-recall vocabulary practice
- * - Revealable academic definitions
- * - Applied examples
+ * - Interactive horizontal 3D flip cards
+ * - Academic definitions and applied examples
  * - Related academic concepts
+ * - Keyboard-accessible card interaction
  * - Know it / Review again tracking
  * - Persistent review progress
  * - Randomized practice sessions
@@ -35,14 +35,10 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
 
-      if (!saved || typeof saved !== "object") {
-        return defaults;
-      }
-
       return {
-        mastered: Array.isArray(saved.mastered) ? saved.mastered : [],
-        review: Array.isArray(saved.review) ? saved.review : [],
-        reviewed: Number.isFinite(saved.reviewed) ? saved.reviewed : 0
+        mastered: Array.isArray(saved?.mastered) ? saved.mastered : [],
+        review: Array.isArray(saved?.review) ? saved.review : [],
+        reviewed: Number.isFinite(saved?.reviewed) ? saved.reviewed : 0
       };
     } catch {
       return defaults;
@@ -121,38 +117,132 @@
         font-size: 0.8rem;
       }
 
-      .pnra-practice-card {
-        margin: 18px 0;
-        padding: 25px;
-        border: 1px solid #ded3c5;
-        border-radius: 8px;
-        background: #f5f0e6;
+      .pnra-practice-instructions {
+        margin: 18px 0 10px;
+        color: #766c63;
+        font-size: 0.9rem;
+        text-align: center;
       }
 
-      .pnra-practice-term {
-        margin: 8px 0 18px;
+      /* 3D FLIP CARD */
+
+      .pnra-flip-scene {
+        width: 100%;
+        min-height: 300px;
+        margin: 18px 0;
+        perspective: 1200px;
+        cursor: pointer;
+        outline: none;
+      }
+
+      .pnra-flip-scene:focus-visible {
+        outline: 3px solid #9c7777;
+        outline-offset: 5px;
+        border-radius: 10px;
+      }
+
+      .pnra-flip-card {
+        position: relative;
+        width: 100%;
+        min-height: 300px;
+        transform-style: preserve-3d;
+        transition: transform 650ms cubic-bezier(.2,.7,.2,1);
+      }
+
+      .pnra-flip-card.is-flipped {
+        transform: rotateY(180deg);
+      }
+
+      .pnra-flip-face {
+        position: absolute;
+        inset: 0;
+        min-height: 300px;
+        padding: 28px;
+        border: 1px solid #ded3c5;
+        border-radius: 10px;
+        background: #f5f0e6;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+
+      .pnra-flip-front {
+        background:
+          linear-gradient(145deg, #fffdf8 0%, #f5f0e6 100%);
+      }
+
+      .pnra-flip-back {
+        transform: rotateY(180deg);
+        background: #eee6d9;
+        text-align: left;
+        align-items: stretch;
+        justify-content: flex-start;
+        overflow-y: auto;
+      }
+
+      .pnra-flip-term {
+        margin: 14px 0;
         color: #4e0000;
         font-family: Georgia, serif;
-        font-size: clamp(1.4rem, 4vw, 2rem);
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        line-height: 1.25;
       }
 
-      .pnra-practice-answer {
-        padding-top: 16px;
-        border-top: 1px solid #ded3c5;
-        line-height: 1.7;
-      }
-
-      .pnra-practice-label {
+      .pnra-flip-number {
         color: #766c63;
         font-size: 0.75rem;
         font-weight: 700;
-        letter-spacing: 0.08em;
+        letter-spacing: .1em;
         text-transform: uppercase;
+      }
+
+      .pnra-flip-prompt {
+        max-width: 440px;
+        color: #766c63;
+        line-height: 1.7;
+      }
+
+      .pnra-flip-hint {
+        margin-top: 22px;
+        color: #4e0000;
+        font-size: .85rem;
+        font-weight: 700;
+      }
+
+      .pnra-flip-back .pnra-practice-label {
+        margin: 10px 0 4px;
+        color: #766c63;
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+
+      .pnra-flip-back h3 {
+        margin: 5px 0 12px;
+        font-size: 1.5rem;
+      }
+
+      .pnra-flip-back p:not(.pnra-practice-label) {
+        margin: 5px 0 12px;
+        color: #29231f;
+        line-height: 1.7;
+      }
+
+      .pnra-flip-related {
+        color: #766c63 !important;
+        font-size: .9rem;
       }
 
       .pnra-practice-actions {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         gap: 10px;
         margin-top: 18px;
       }
@@ -172,9 +262,8 @@
         color: #4e0000;
       }
 
-      .pnra-practice-button:disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
+      .pnra-practice-button:hover {
+        filter: brightness(1.12);
       }
 
       .pnra-practice-button:focus-visible {
@@ -186,6 +275,13 @@
         min-height: 24px;
         margin-top: 12px;
         color: #766c63;
+        text-align: center;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pnra-flip-card {
+          transition: none;
+        }
       }
 
       @media (max-width: 560px) {
@@ -196,6 +292,10 @@
         .pnra-practice-panel {
           padding: 16px;
         }
+
+        .pnra-flip-face {
+          padding: 20px;
+        }
       }
     `;
 
@@ -205,13 +305,8 @@
   function createElement(tag, className, text) {
     const element = document.createElement(tag);
 
-    if (className) {
-      element.className = className;
-    }
-
-    if (text !== undefined) {
-      element.textContent = String(text);
-    }
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = String(text);
 
     return element;
   }
@@ -229,7 +324,6 @@
 
   function updateStats(container) {
     const stats = container.querySelector(".pnra-practice-stats");
-
     if (!stats) return;
 
     stats.replaceChildren(
@@ -252,15 +346,60 @@
     return button;
   }
 
+  function flipCard(container) {
+    if (currentIndex >= sessionTerms.length) return;
+
+    revealed = !revealed;
+
+    const flipCardElement = container.querySelector(".pnra-flip-card");
+    const scene = container.querySelector(".pnra-flip-scene");
+    const actions = container.querySelector(".pnra-practice-actions");
+
+    if (!flipCardElement || !scene || !actions) return;
+
+    flipCardElement.classList.toggle("is-flipped", revealed);
+
+    scene.setAttribute(
+      "aria-label",
+      revealed
+        ? "Vocabulary card showing the answer. Activate to return to the question."
+        : "Vocabulary card showing the question. Activate to reveal the answer."
+    );
+
+    renderActions(container);
+  }
+
+  function renderActions(container) {
+    const actions = container.querySelector(".pnra-practice-actions");
+    if (!actions) return;
+
+    actions.replaceChildren();
+
+    if (currentIndex >= sessionTerms.length) return;
+
+    if (revealed) {
+      actions.append(
+        createButton("Know it", () => markTerm("mastered", container)),
+        createButton(
+          "Review again",
+          () => markTerm("review", container),
+          true
+        )
+      );
+    } else {
+      actions.append(
+        createButton("Flip card to reveal", () => flipCard(container))
+      );
+    }
+  }
+
   function renderCard(container) {
     const card = container.querySelector(".pnra-practice-card");
     const message = container.querySelector(".pnra-practice-message");
-    const actions = container.querySelector(".pnra-practice-actions");
 
-    if (!card || !message || !actions) return;
+    if (!card || !message) return;
 
     card.replaceChildren();
-    actions.replaceChildren();
     message.textContent = "";
 
     if (!sessionTerms.length || currentIndex >= sessionTerms.length) {
@@ -278,10 +417,8 @@
         )
       );
 
-      actions.append(
-        createButton("Start another session", () => {
-          startSession(container);
-        })
+      container.querySelector(".pnra-practice-actions").replaceChildren(
+        createButton("Start another session", () => startSession(container))
       );
 
       updateStats(container);
@@ -289,8 +426,6 @@
     }
 
     const term = sessionTerms[currentIndex];
-
-    // Each session entry is now a term string, not an entire object.
     const data = window.AcademyVocabulary.getDefinition(term);
 
     if (!data) {
@@ -299,9 +434,9 @@
         createElement("p", "", `Could not find the definition for: ${term}`)
       );
 
-      actions.append(
+      container.querySelector(".pnra-practice-actions").replaceChildren(
         createButton("Skip term", () => {
-          currentIndex += 1;
+          currentIndex++;
           revealed = false;
           renderCard(container);
         })
@@ -311,62 +446,79 @@
       return;
     }
 
-    card.append(
+    const scene = createElement("div", "pnra-flip-scene");
+    scene.tabIndex = 0;
+    scene.setAttribute("role", "button");
+    scene.setAttribute("aria-label", "Vocabulary card. Activate to reveal the answer.");
+
+    const flipCardElement = createElement("div", "pnra-flip-card");
+
+    if (revealed) {
+      flipCardElement.classList.add("is-flipped");
+    }
+
+    // FRONT OF CARD
+
+    const front = createElement("div", "pnra-flip-face pnra-flip-front");
+
+    front.append(
+      createElement(
+        "p",
+        "pnra-flip-number",
+        `TERM ${currentIndex + 1} OF ${sessionTerms.length}`
+      ),
+      createElement("h3", "pnra-flip-term", term),
+      createElement(
+        "p",
+        "pnra-flip-prompt",
+        "Try to recall the definition. Think about what this concept means and how it could appear in a psychology study."
+      ),
+      createElement(
+        "p",
+        "pnra-flip-hint",
+        "CLICK CARD TO REVEAL ANSWER"
+      )
+    );
+
+    // BACK OF CARD
+
+    const back = createElement("div", "pnra-flip-face pnra-flip-back");
+
+    back.append(
+      createElement("p", "pnra-practice-label", "ACADEMIC DEFINITION"),
+      createElement("h3", "", term),
+      createElement("p", "", data.definition),
+      createElement("p", "pnra-practice-label", "APPLIED EXAMPLE"),
+      createElement("p", "", data.example),
+      createElement("p", "pnra-practice-label", "RELATED CONCEPTS"),
+      createElement(
+        "p",
+        "pnra-flip-related",
+        Array.isArray(data.related) ? data.related.join(" · ") : ""
+      ),
       createElement(
         "p",
         "pnra-practice-label",
-        `TERM ${currentIndex + 1} OF ${sessionTerms.length}`
-      ),
-      createElement("h3", "pnra-practice-term", term)
+        "CLICK CARD TO FLIP BACK"
+      )
     );
 
-    if (revealed) {
-      const answer = createElement("div", "pnra-practice-answer");
+    flipCardElement.append(front, back);
+    scene.append(flipCardElement);
+    card.append(scene);
 
-      answer.append(
-        createElement("p", "pnra-practice-label", "ACADEMIC DEFINITION"),
-        createElement("p", "", data.definition),
-        createElement("p", "pnra-practice-label", "APPLIED EXAMPLE"),
-        createElement("p", "", data.example),
-        createElement("p", "pnra-practice-label", "RELATED CONCEPTS"),
-        createElement(
-          "p",
-          "",
-          Array.isArray(data.related) ? data.related.join(" · ") : ""
-        )
-      );
+    // Clicking the card flips it.
+    scene.addEventListener("click", () => flipCard(container));
 
-      card.append(answer);
+    // Keyboard support: Enter and Space flip the card.
+    scene.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        flipCard(container);
+      }
+    });
 
-      actions.append(
-        createButton("Know it", () => {
-          markTerm("mastered", container);
-        }),
-        createButton(
-          "Review again",
-          () => {
-            markTerm("review", container);
-          },
-          true
-        )
-      );
-    } else {
-      card.append(
-        createElement(
-          "p",
-          "",
-          "Try to recall the definition. Think about what the concept means and how it could appear in a psychology study."
-        )
-      );
-
-      actions.append(
-        createButton("Reveal definition", () => {
-          revealed = true;
-          renderCard(container);
-        })
-      );
-    }
-
+    renderActions(container);
     updateStats(container);
   }
 
@@ -386,7 +538,7 @@
 
     saveProgress();
 
-    currentIndex += 1;
+    currentIndex++;
     revealed = false;
 
     renderCard(container);
@@ -433,17 +585,17 @@
         "p",
         "pnra-practice-description",
         "Strengthen your academic vocabulary through active recall, applied examples, and structured review."
-      )
+      ),
+      createElement(
+        "p",
+        "pnra-practice-instructions",
+        "Read the term, recall its meaning, then flip the card to check your understanding."
+      ),
+      createElement("div", "pnra-practice-stats"),
+      createElement("div", "pnra-practice-card"),
+      createElement("div", "pnra-practice-actions"),
+      createElement("p", "pnra-practice-message")
     );
-
-    panel.append(createElement("div", "pnra-practice-stats"));
-
-    const card = createElement("div", "pnra-practice-card");
-    card.setAttribute("aria-live", "polite");
-    panel.append(card);
-
-    panel.append(createElement("div", "pnra-practice-actions"));
-    panel.append(createElement("p", "pnra-practice-message"));
 
     curriculum.append(panel);
 
@@ -453,17 +605,13 @@
 
   function initialize() {
     if (!window.AcademyVocabulary) {
-      console.warn(
-        "Vocabulary Practice Lab is waiting for AcademyVocabulary."
-      );
+      console.warn("Vocabulary Practice Lab is waiting for AcademyVocabulary.");
       return;
     }
 
-    // IMPORTANT FIX:
-    // Convert vocabulary objects into their actual term strings.
     terms = window.AcademyVocabulary
       .getTerms()
-      .map(entry => entry.term)
+      .map(entry => typeof entry === "string" ? entry : entry.term)
       .filter(term => typeof term === "string" && term.length > 0);
 
     if (!terms.length) {
