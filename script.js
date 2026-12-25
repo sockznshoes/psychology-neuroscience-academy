@@ -243,13 +243,28 @@ const EventBus = {
    Initial section navigation using URL fragments
    ------------------------------------------------------------ */
 
-const Router = {
 
+const Router = {
   routes: new Set([
     "dashboard",
     "curriculum",
     "library",
-    "research"
+    "encyclopedia",
+    "neuroscience",
+    "brain-atlas",
+    "flashcards",
+    "examinations",
+    "research",
+    "statistics",
+    "academic-library",
+    "researchers",
+    "case-studies",
+    "concept-maps",
+    "knowledge-base",
+    "notebook",
+    "planner",
+    "analytics",
+    "settings"
   ]),
 
   navigate(route) {
@@ -265,6 +280,49 @@ const Router = {
     }
 
     this.render(route);
+    return true;
+  },
+
+  render(route) {
+    document.querySelectorAll(".page-section").forEach(section => {
+      section.hidden = section.id !== route;
+    });
+
+    document.querySelectorAll(".sidebar-navigation .nav-link").forEach(link => {
+      const active = link.getAttribute("href") === `#${route}`;
+
+      link.classList.toggle("active", active);
+
+      if (active) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    EventBus.emit("navigation:changed", { route });
+  },
+
+  initialize() {
+    const requestedRoute = window.location.hash.slice(1);
+
+    const initialRoute = this.routes.has(requestedRoute)
+      ? requestedRoute
+      : APP_CONFIG.defaultRoute;
+
+    window.addEventListener("hashchange", () => {
+      const route = window.location.hash.slice(1);
+
+      if (this.routes.has(route)) {
+        AppState.currentRoute = route;
+        this.render(route);
+      }
+    });
+
+    this.navigate(initialRoute);
+  }
+};
+
 
     return true;
   },
