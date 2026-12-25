@@ -1,252 +1,393 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+"use strict";
 
-  <meta name="description" content="Psychology and Neuroscience Research Academy: an integrated academic learning and research environment.">
-  <meta name="theme-color" content="#4e0000">
-  <meta name="application-name" content="Psychology & Neuroscience Research Academy">
+/*
+ * Psychology & Neuroscience Research Academy
+ * Interactive Academic Vocabulary
+ * Version: 1.0.0
+ *
+ * Features:
+ * - Academic definitions
+ * - Psychology-specific examples
+ * - Related concepts
+ * - Expandable vocabulary entries
+ * - Automatic integration with Curriculum
+ * - No changes to existing curriculum storage
+ */
 
-  <title>Psychology & Neuroscience Research Academy</title>
+(() => {
+  const VOCABULARY = {
+    "Empiricism": {
+      definition: "The philosophical position that knowledge is acquired primarily through observation and experience.",
+      example: "A psychologist collects experimental data to determine whether sleep affects memory.",
+      related: ["Scientific method", "Observation", "Evidence"]
+    },
+    "Rationalism": {
+      definition: "The philosophical position that reason and logical thought are important sources of knowledge.",
+      example: "A researcher uses logical reasoning to develop a theoretical explanation of human cognition.",
+      related: ["Epistemology", "Logic", "Theory"]
+    },
+    "Introspection": {
+      definition: "The examination and reporting of one's own conscious thoughts, feelings, and experiences.",
+      example: "A participant describes their immediate experience while completing a carefully structured task.",
+      related: ["Consciousness", "Structuralism", "Self-report"]
+    },
+    "Epistemology": {
+      definition: "The branch of philosophy concerned with the nature, sources, limits, and justification of knowledge.",
+      example: "A psychologist considers whether a conclusion is supported by observation, reasoning, or both.",
+      related: ["Empiricism", "Rationalism", "Scientific knowledge"]
+    },
+    "Psychophysics": {
+      definition: "The scientific study of relationships between physical stimuli and the sensations or perceptions they produce.",
+      example: "Researchers investigate the smallest difference in sound intensity that a person can detect.",
+      related: ["Sensation", "Perception", "Measurement"]
+    },
+    "Reaction time": {
+      definition: "The interval between the presentation of a stimulus and a person's measurable response.",
+      example: "A researcher measures how quickly participants press a key after seeing a visual signal.",
+      related: ["Experimental method", "Cognition", "Measurement"]
+    },
+    "Experimental method": {
+      definition: "A research approach in which variables are systematically manipulated and measured to investigate causal relationships.",
+      example: "Researchers assign participants to different study conditions and compare their memory performance.",
+      related: ["Independent variable", "Dependent variable", "Control"]
+    },
+    "Measurement": {
+      definition: "The systematic assignment of values or categories to characteristics according to defined rules.",
+      example: "A researcher measures attention using performance on a standardized task.",
+      related: ["Operational definition", "Psychometrics", "Validity"]
+    },
+    "Hypothesis": {
+      definition: "A specific, testable prediction about a relationship between variables or an expected research outcome.",
+      example: "Students who sleep longer will perform better on a memory test.",
+      related: ["Theory", "Falsifiability", "Research design"]
+    },
+    "Theory": {
+      definition: "An organized, evidence-informed framework that explains observations and generates predictions.",
+      example: "A theory of memory proposes mechanisms that explain how information is encoded and retrieved.",
+      related: ["Hypothesis", "Evidence", "Scientific explanation"]
+    },
+    "Operational definition": {
+      definition: "A precise description of how a variable will be defined, observed, or measured in a particular study.",
+      example: "A study defines attention as the number of correct responses on a concentration task.",
+      related: ["Measurement", "Construct", "Validity"]
+    },
+    "Falsifiability": {
+      definition: "The principle that a scientific claim must be capable of being tested in a way that could show it to be incorrect.",
+      example: "A prediction that specifies measurable outcomes can be evaluated against collected evidence.",
+      related: ["Hypothesis", "Scientific method", "Testability"]
+    },
+    "Structuralism": {
+      definition: "An early school of psychology that attempted to identify the basic components of conscious experience.",
+      example: "Researchers examined reported sensations and perceptions to investigate the structure of conscious experience.",
+      related: ["Introspection", "Consciousness", "Functionalism"]
+    },
+    "Functionalism": {
+      definition: "An early school of psychology concerned with how mental processes and behavior help organisms adapt to their environments.",
+      example: "A functionalist might investigate how attention helps a person respond to important information.",
+      related: ["Adaptation", "Evolution", "Structuralism"]
+    },
+    "Consciousness": {
+      definition: "The state of awareness of oneself and one's internal or external environment.",
+      example: "A person notices a sound, recognizes it, and becomes aware of their response to it.",
+      related: ["Introspection", "Attention", "Perception"]
+    },
+    "Adaptation": {
+      definition: "A process through which characteristics or responses become suited to environmental conditions.",
+      example: "A behavioral response may help an organism respond effectively to recurring environmental demands.",
+      related: ["Functionalism", "Evolution", "Behavior"]
+    },
+    "Behaviorism": {
+      definition: "A psychological approach that emphasizes the scientific study of observable behavior and its relationship with the environment.",
+      example: "A researcher studies how environmental consequences influence the frequency of a behavior.",
+      related: ["Conditioning", "Reinforcement", "Stimulus"]
+    },
+    "Conditioning": {
+      definition: "A learning process through which associations or consequences influence behavior.",
+      example: "A person learns to associate a particular sound with an event after repeated experiences.",
+      related: ["Behaviorism", "Reinforcement", "Learning"]
+    },
+    "Reinforcement": {
+      definition: "A consequence that increases the likelihood that a behavior will occur again.",
+      example: "Specific positive feedback may increase the likelihood that a student repeats an effective study strategy.",
+      related: ["Conditioning", "Behaviorism", "Operant learning"]
+    },
+    "Stimulus": {
+      definition: "An event or feature in the internal or external environment that can produce a response.",
+      example: "A flash of light can serve as a visual stimulus in a reaction-time experiment.",
+      related: ["Response", "Sensation", "Conditioning"]
+    },
+    "Gestalt": {
+      definition: "An approach to psychology emphasizing that people organize experiences into meaningful patterns and wholes.",
+      example: "People often perceive separate visual elements as one organized shape.",
+      related: ["Perception", "Organization", "Cognition"]
+    },
+    "Unconscious": {
+      definition: "Mental processes that occur outside an individual's current conscious awareness.",
+      example: "A person may respond to familiar information without being able to report every process involved.",
+      related: ["Consciousness", "Psychoanalytic theory", "Cognition"]
+    },
+    "Humanism": {
+      definition: "A psychological perspective emphasizing personal meaning, individual experience, agency, and human potential.",
+      example: "A humanistic approach may explore how personal values influence an individual's goals.",
+      related: ["Self-actualization", "Motivation", "Agency"]
+    },
+    "Self-actualization": {
+      definition: "In humanistic psychology, the process of developing and expressing one's capacities and potential.",
+      example: "A person pursues meaningful learning and creative goals as part of personal development.",
+      related: ["Humanism", "Motivation", "Personal growth"]
+    },
+    "Cognitive revolution": {
+      definition: "A major shift in psychology toward studying internal mental processes such as memory, language, attention, and reasoning.",
+      example: "Researchers began developing experimental methods to investigate how people process and store information.",
+      related: ["Cognitive psychology", "Information processing", "Mental representation"]
+    },
+    "Information processing": {
+      definition: "An approach that examines how information is received, encoded, stored, transformed, and retrieved.",
+      example: "A memory study investigates how information moves from initial encoding to later retrieval.",
+      related: ["Cognition", "Memory", "Mental representation"]
+    },
+    "Mental representation": {
+      definition: "An internal representation of information about objects, events, concepts, or relationships.",
+      example: "A person can mentally represent the layout of a familiar building without currently seeing it.",
+      related: ["Cognition", "Memory", "Information processing"]
+    },
+    "Biopsychosocial": {
+      definition: "A framework explaining health and behavior through interacting biological, psychological, and social influences.",
+      example: "A researcher considers neurological processes, individual experiences, and social conditions when studying stress.",
+      related: ["Biological factors", "Psychological factors", "Social context"]
+    },
+    "Cognitive": {
+      definition: "Relating to mental processes involved in acquiring, processing, storing, and using information.",
+      example: "Attention, memory, language, and problem-solving are cognitive processes.",
+      related: ["Memory", "Perception", "Reasoning"]
+    },
+    "Developmental": {
+      definition: "Relating to changes and continuities in behavior, cognition, and functioning across the lifespan.",
+      example: "A developmental study examines how reasoning changes from childhood into adolescence.",
+      related: ["Lifespan development", "Learning", "Maturation"]
+    },
+    "Sociocultural": {
+      definition: "Relating to the influence of social relationships, cultural practices, institutions, and historical contexts on behavior and development.",
+      example: "A researcher examines how cultural expectations influence communication.",
+      related: ["Social psychology", "Culture", "Development"]
+    },
+    "Reductionism": {
+      definition: "An explanatory approach that attempts to understand complex phenomena by examining their smaller components or underlying mechanisms.",
+      example: "A researcher studies neural activity to investigate one biological component of memory.",
+      related: ["Levels of analysis", "Emergence", "Systems theory"]
+    },
+    "Emergence": {
+      definition: "The appearance of properties or patterns at a higher level of organization that cannot be fully understood by examining individual components alone.",
+      example: "Complex patterns of cognition arise through interactions among many neural systems.",
+      related: ["Systems theory", "Reductionism", "Complexity"]
+    },
+    "Multilevel analysis": {
+      definition: "An approach that examines a phenomenon across multiple interconnected levels of explanation.",
+      example: "A study of learning considers neural activity, individual cognition, classroom conditions, and broader social influences.",
+      related: ["Biopsychosocial", "Reductionism", "Emergence"]
+    },
+    "Informed consent": {
+      definition: "A research ethics process in which participants receive relevant information about a study and voluntarily agree to participate.",
+      example: "Before a study begins, participants are informed about its purpose, procedures, risks, and their right to withdraw.",
+      related: ["Research ethics", "Autonomy", "Voluntary participation"]
+    },
+    "Confidentiality": {
+      definition: "The ethical responsibility to protect private participant information and limit its disclosure to authorized purposes.",
+      example: "A research team stores identifiable participant records securely and reports findings without revealing identities.",
+      related: ["Privacy", "Research ethics", "Data protection"]
+    },
+    "Replication": {
+      definition: "Repeating a study or experiment to examine whether its findings can be obtained again.",
+      example: "A separate research team conducts a new study using the original methods to evaluate the finding.",
+      related: ["Reproducibility", "Reliability", "Open science"]
+    },
+    "Reproducibility": {
+      definition: "The ability to obtain consistent results when the same data and analysis procedures are used again.",
+      example: "Another researcher uses the original dataset and documented analysis code to reproduce the reported statistical results.",
+      related: ["Replication", "Transparency", "Open science"]
+    }
+  };
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  const STYLE_ID = "pnra-vocabulary-styles";
+  const PROCESSED_ATTRIBUTE = "data-pnra-vocabulary";
 
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  function normalize(value) {
+    return String(value || "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
 
-  <link rel="stylesheet" href="style.css">
+  function addStyles() {
+    if (document.getElementById(STYLE_ID)) return;
 
-  <!-- APPLICATION CORE -->
-  <script src="script.js" defer></script>
+    const style = document.createElement("style");
+    style.id = STYLE_ID;
 
-  <!-- ACADEMY MODULES -->
-  <script src="dashboard.js" defer></script>
-  <script src="curriculum.js" defer></script>
-</head>
+    style.textContent = `
+      .pnra-vocabulary-entry {
+        margin: 9px 0;
+        border: 1px solid #ded3c5;
+        border-radius: 7px;
+        background: #fffdf8;
+        overflow: hidden;
+      }
 
-<body>
-  <div id="app">
+      .pnra-vocabulary-entry > summary {
+        padding: 12px 14px;
+        color: #4e0000;
+        font-family: Georgia, serif;
+        font-weight: 700;
+        cursor: pointer;
+        list-style-position: inside;
+      }
 
-    <header class="app-header">
-      <a class="brand" href="#dashboard">
-        <span class="brand-mark">Ψ</span>
-        <span class="brand-text">
-          <strong>Psychology & Neuroscience</strong>
-          <small>RESEARCH ACADEMY</small>
-        </span>
-      </a>
+      .pnra-vocabulary-entry > summary:hover {
+        background: #f5f0e6;
+      }
 
-      <div class="header-status">
-        <span class="status-indicator"></span>
-        ACADEMIC WORKSPACE
-      </div>
-    </header>
+      .pnra-vocabulary-entry[open] > summary {
+        border-bottom: 1px solid #ded3c5;
+        background: #f5f0e6;
+      }
 
-    <div class="application-layout">
+      .pnra-vocabulary-definition {
+        padding: 13px 15px 15px;
+        color: #29231f;
+        line-height: 1.65;
+      }
 
-      <aside class="sidebar">
-        <div class="sidebar-heading">ACADEMY</div>
+      .pnra-vocabulary-definition p {
+        margin: 7px 0;
+      }
 
-        <nav class="sidebar-navigation" aria-label="Academy navigation">
+      .pnra-vocabulary-label {
+        color: #766c63;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
 
-          <a href="#dashboard" class="nav-link active"><span>01</span> Dashboard</a>
-          <a href="#curriculum" class="nav-link"><span>02</span> Curriculum</a>
-          <a href="#library" class="nav-link"><span>03</span> Learning Library</a>
-          <a href="#encyclopedia" class="nav-link"><span>04</span> Psychology Encyclopedia</a>
-          <a href="#neuroscience" class="nav-link"><span>05</span> Neuroscience Center</a>
-          <a href="#brain-atlas" class="nav-link"><span>06</span> Interactive Brain Atlas</a>
+      .pnra-vocabulary-related {
+        color: #4e0000;
+        font-size: 0.92rem;
+      }
 
-          <div class="sidebar-heading">LEARNING & ASSESSMENT</div>
+      .pnra-vocabulary-count {
+        display: inline-block;
+        margin: 5px 0 12px;
+        color: #766c63;
+        font-size: 0.85rem;
+      }
+    `;
 
-          <a href="#flashcards" class="nav-link"><span>07</span> Flashcard Studio</a>
-          <a href="#examinations" class="nav-link"><span>08</span> Examination Center</a>
+    document.head.appendChild(style);
+  }
 
-          <div class="sidebar-heading">SCIENTIFIC RESEARCH</div>
+  function createEntry(term, data) {
+    const details = document.createElement("details");
+    details.className = "pnra-vocabulary-entry";
+    details.setAttribute(PROCESSED_ATTRIBUTE, "true");
 
-          <a href="#research" class="nav-link"><span>09</span> Research Laboratory</a>
-          <a href="#statistics" class="nav-link"><span>10</span> Statistics Laboratory</a>
-          <a href="#academic-library" class="nav-link"><span>11</span> Academic Library</a>
-          <a href="#researchers" class="nav-link"><span>12</span> Researcher Database</a>
-          <a href="#case-studies" class="nav-link"><span>13</span> Case Study Library</a>
+    const summary = document.createElement("summary");
+    summary.textContent = term;
 
-          <div class="sidebar-heading">KNOWLEDGE & ORGANIZATION</div>
+    const content = document.createElement("div");
+    content.className = "pnra-vocabulary-definition";
 
-          <a href="#concept-maps" class="nav-link"><span>14</span> Concept Maps</a>
-          <a href="#knowledge-base" class="nav-link"><span>15</span> Knowledge Base</a>
-          <a href="#notebook" class="nav-link"><span>16</span> Academic Notebook</a>
-          <a href="#planner" class="nav-link"><span>17</span> Study Planner</a>
-          <a href="#analytics" class="nav-link"><span>18</span> Progress Analytics</a>
-          <a href="#settings" class="nav-link"><span>19</span> Settings</a>
+    const definitionLabel = document.createElement("p");
+    definitionLabel.className = "pnra-vocabulary-label";
+    definitionLabel.textContent = "Academic definition";
 
-        </nav>
-      </aside>
+    const definition = document.createElement("p");
+    definition.textContent = data.definition;
 
-      <main id="main-content" class="main-content">
+    const exampleLabel = document.createElement("p");
+    exampleLabel.className = "pnra-vocabulary-label";
+    exampleLabel.textContent = "Applied example";
 
-        <section id="dashboard" class="page-section">
-          <p class="eyebrow">INDEPENDENT ACADEMIC STUDY</p>
+    const example = document.createElement("p");
+    example.textContent = data.example;
 
-          <h1>
-            Psychology & Neuroscience
-            <em>Research Academy</em>
-          </h1>
+    const relatedLabel = document.createElement("p");
+    relatedLabel.className = "pnra-vocabulary-label";
+    relatedLabel.textContent = "Related concepts";
 
-          <p class="welcome-description">
-            A structured academic environment for the study of
-            psychological science, neuroscience, research methodology,
-            statistics, and prevention science.
-          </p>
+    const related = document.createElement("p");
+    related.className = "pnra-vocabulary-related";
+    related.textContent = data.related.join(" · ");
 
-          <div class="dashboard-grid">
-            <article class="dashboard-card">
-              <p class="eyebrow">ACADEMIC PROGRAM</p>
-              <h2>19 Departments</h2>
-              <p>Integrated learning, research, assessment, and organization.</p>
-            </article>
+    content.append(
+      definitionLabel,
+      definition,
+      exampleLabel,
+      example,
+      relatedLabel,
+      related
+    );
 
-            <article class="dashboard-card">
-              <p class="eyebrow">LEARNING SYSTEM</p>
-              <h2>Structured Curriculum</h2>
-              <p>Progressive study from foundational concepts to advanced research.</p>
-            </article>
+    details.append(summary, content);
+    return details;
+  }
 
-            <article class="dashboard-card">
-              <p class="eyebrow">RESEARCH SYSTEM</p>
-              <h2>Scientific Workspace</h2>
-              <p>Literature reviews, research projects, statistics, and academic notes.</p>
-            </article>
-          </div>
+  function enhanceVocabulary() {
+    const curriculum = document.getElementById("curriculum");
+    if (!curriculum) return;
 
-          <div class="section-introduction">
-            <p class="eyebrow">YOUR ACADEMIC ENVIRONMENT</p>
-            <h2>Welcome to the Academy</h2>
-            <p>
-              Each department will become an interconnected workspace.
-              Learning activities, academic resources, assessments,
-              and research projects will contribute to a unified
-              progress system.
-            </p>
-          </div>
-        </section>
+    const terms = new Map(
+      Object.entries(VOCABULARY).map(([term, data]) => [
+        normalize(term),
+        { term, data }
+      ])
+    );
 
-        <section id="curriculum" class="page-section" hidden>
-          <p class="eyebrow">02 / ACADEMIC DEPARTMENTS</p>
-          <h1>Curriculum</h1>
-          <p>Structured psychology and neuroscience courses, learning objectives, and academic progression.</p>
-        </section>
+    const candidates = curriculum.querySelectorAll(
+      "li, p, span, strong, b, div"
+    );
 
-        <section id="library" class="page-section" hidden>
-          <p class="eyebrow">03 / LEARNING RESOURCES</p>
-          <h1>Learning Library</h1>
-          <p>Curated lectures, educational videos, textbooks, and guided learning materials.</p>
-        </section>
+    candidates.forEach(element => {
+      if (element.hasAttribute(PROCESSED_ATTRIBUTE)) return;
 
-        <section id="encyclopedia" class="page-section" hidden>
-          <p class="eyebrow">04 / PSYCHOLOGICAL SCIENCE</p>
-          <h1>Psychology Encyclopedia</h1>
-          <p>Psychological theories, concepts, conditions, mechanisms, and scientific terminology.</p>
-        </section>
+      if (element.children.length !== 0) return;
 
-        <section id="neuroscience" class="page-section" hidden>
-          <p class="eyebrow">05 / BIOLOGICAL FOUNDATIONS</p>
-          <h1>Neuroscience Center</h1>
-          <p>Neuroanatomy, neurophysiology, neurotransmitters, neural systems, and brain function.</p>
-        </section>
+      const match = terms.get(normalize(element.textContent));
+      if (!match) return;
 
-        <section id="brain-atlas" class="page-section" hidden>
-          <p class="eyebrow">06 / INTERACTIVE ANATOMY</p>
-          <h1>Interactive Brain Atlas</h1>
-          <p>A scientific 3D anatomy environment with labeled structures and guided exploration.</p>
-        </section>
+      const entry = createEntry(match.term, match.data);
+      element.replaceWith(entry);
+    });
+  }
 
-        <section id="flashcards" class="page-section" hidden>
-          <p class="eyebrow">07 / ACTIVE RECALL</p>
-          <h1>Flashcard Studio</h1>
-          <p>Organized flashcard decks, spaced repetition, review history, and knowledge retention.</p>
-        </section>
+  function initialize() {
+    addStyles();
+    enhanceVocabulary();
 
-        <section id="examinations" class="page-section" hidden>
-          <p class="eyebrow">08 / ACADEMIC ASSESSMENT</p>
-          <h1>Examination Center</h1>
-          <p>Practice examinations, quizzes, question banks, and performance analysis.</p>
-        </section>
+    const curriculum = document.getElementById("curriculum");
+    if (!curriculum) return;
 
-        <section id="research" class="page-section" hidden>
-          <p class="eyebrow">09 / SCIENTIFIC INQUIRY</p>
-          <h1>Research Laboratory</h1>
-          <p>Research design, literature reviews, hypotheses, methodology, and project management.</p>
-        </section>
+    const observer = new MutationObserver(() => {
+      enhanceVocabulary();
+    });
 
-        <section id="statistics" class="page-section" hidden>
-          <p class="eyebrow">10 / QUANTITATIVE METHODS</p>
-          <h1>Statistics Laboratory</h1>
-          <p>Statistical reasoning, data analysis, research interpretation, and methodology.</p>
-        </section>
+    observer.observe(curriculum, {
+      childList: true,
+      subtree: true
+    });
 
-        <section id="academic-library" class="page-section" hidden>
-          <p class="eyebrow">11 / SCHOLARLY RESOURCES</p>
-          <h1>Academic Library</h1>
-          <p>Research papers, academic publications, textbooks, and citation management.</p>
-        </section>
+    console.log("Interactive vocabulary module initialized successfully.");
+  }
 
-        <section id="researchers" class="page-section" hidden>
-          <p class="eyebrow">12 / PEOPLE IN SCIENCE</p>
-          <h1>Researcher Database</h1>
-          <p>Psychologists, neuroscientists, research institutions, and scholarly contributions.</p>
-        </section>
+  window.AcademyVocabulary = {
+    initialize,
+    getTerms: () => Object.keys(VOCABULARY),
+    getDefinition: term => VOCABULARY[term] || null
+  };
 
-        <section id="case-studies" class="page-section" hidden>
-          <p class="eyebrow">13 / APPLIED SCIENCE</p>
-          <h1>Case Study Library</h1>
-          <p>Ethical, educational case studies for examining psychological and neurological concepts.</p>
-        </section>
-
-        <section id="concept-maps" class="page-section" hidden>
-          <p class="eyebrow">14 / VISUAL KNOWLEDGE</p>
-          <h1>Concept Maps</h1>
-          <p>Connected concepts, theoretical frameworks, and visual representations of knowledge.</p>
-        </section>
-
-        <section id="knowledge-base" class="page-section" hidden>
-          <p class="eyebrow">15 / KNOWLEDGE MANAGEMENT</p>
-          <h1>Knowledge Base</h1>
-          <p>A searchable collection of definitions, explanations, references, and connected concepts.</p>
-        </section>
-
-        <section id="notebook" class="page-section" hidden>
-          <p class="eyebrow">16 / PERSONAL ACADEMIC WORKSPACE</p>
-          <h1>Academic Notebook</h1>
-          <p>Organized notes, annotations, study summaries, and research observations.</p>
-        </section>
-
-        <section id="planner" class="page-section" hidden>
-          <p class="eyebrow">17 / ACADEMIC ORGANIZATION</p>
-          <h1>Study Planner</h1>
-          <p>Study schedules, academic goals, tasks, deadlines, and learning sessions.</p>
-        </section>
-
-        <section id="analytics" class="page-section" hidden>
-          <p class="eyebrow">18 / LEARNING ANALYTICS</p>
-          <h1>Progress Analytics</h1>
-          <p>Learning progress, assessment performance, study activity, and knowledge retention.</p>
-        </section>
-
-        <section id="settings" class="page-section" hidden>
-          <p class="eyebrow">19 / APPLICATION CONFIGURATION</p>
-          <h1>Settings</h1>
-          <p>Personal preferences, accessibility, data management, and application configuration.</p>
-        </section>
-
-      </main>
-    </div>
-
-    <footer class="app-footer">
-      <span>PSYCHOLOGY & NEUROSCIENCE RESEARCH ACADEMY</span>
-      <span>INDEPENDENT ACADEMIC STUDY · 2026</span>
-    </footer>
-
-  </div>
-</body>
-</html>
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize);
+  } else {
+    initialize();
+  }
+})();
