@@ -4037,6 +4037,217 @@
             "minimumLength": 35
         }
     ]
+,
+"jL9en6NvQfk": [
+        {
+            "id": "stats17-01",
+            "time": 145,
+            "type": "multiple-choice",
+            "title": "Expected Value",
+            "question": "What does the expected value of a random variable represent?",
+            "answers": [
+                "Its long-run average value under the probability model",
+                "The largest value the variable can take",
+                "The value that must occur in the next observation",
+                "The difference between its maximum and minimum values"
+            ],
+            "correct": 0,
+            "explanation": "Expected value is the probability-weighted average of possible outcomes and describes the long-run center of a random process."
+        },
+        {
+            "id": "stats17-02",
+            "time": 306,
+            "type": "multiple-choice",
+            "title": "Variance",
+            "question": "What does variance measure?",
+            "answers": [
+                "How spread out values are around the mean",
+                "The most frequent value in a dataset",
+                "The order in which data were collected",
+                "The probability that a hypothesis is true"
+            ],
+            "correct": 0,
+            "explanation": "Variance measures dispersion around the mean by considering squared deviations from the mean."
+        },
+        {
+            "id": "stats17-03",
+            "time": 477,
+            "type": "written-response",
+            "title": "Skewness and Kurtosis",
+            "question": "Explain how skewness and kurtosis describe different features of a distribution.",
+            "instruction": "Refer to asymmetry and the weight of the tails, respectively.",
+            "explanation": "Skewness describes asymmetry around the center, while kurtosis describes aspects of tail heaviness and the frequency of extreme deviations.",
+            "minimumLength": 35
+        }
+    ],
+    "rBjft49MAO8": [
+        {
+            "id": "stats19-01",
+            "time": 58,
+            "type": "multiple-choice",
+            "title": "Central Limit Theorem",
+            "question": "What does the Central Limit Theorem describe?",
+            "answers": [
+                "The distribution of sample means tends toward a normal shape as sample size increases under suitable conditions",
+                "Every population must have a normal distribution",
+                "A larger sample always makes the population variance equal zero",
+                "A sample mean is always identical to the population mean"
+            ],
+            "correct": 0,
+            "explanation": "The Central Limit Theorem explains why the sampling distribution of the mean becomes approximately normal as sample size grows under suitable conditions."
+        },
+        {
+            "id": "stats19-02",
+            "time": 192,
+            "type": "multiple-choice",
+            "title": "Sample Size and Shape",
+            "question": "How does increasing sample size generally affect the sampling distribution of sample means?",
+            "answers": [
+                "It tends to become more concentrated around the population mean and more nearly normal",
+                "It becomes more spread out without limit",
+                "It always becomes uniform",
+                "It becomes identical to the original population distribution"
+            ],
+            "correct": 0,
+            "explanation": "Larger samples generally produce a narrower sampling distribution of the mean and support the normal approximation."
+        },
+        {
+            "id": "stats19-03",
+            "time": 396,
+            "type": "written-response",
+            "title": "Standard Error",
+            "question": "Explain how standard error differs from the standard deviation of individual observations.",
+            "instruction": "Describe what each quantity measures and how sample size affects standard error.",
+            "explanation": "Standard deviation describes variability among individual observations, while standard error describes variability of a statistic across repeated samples and generally decreases as sample size increases.",
+            "minimumLength": 35
+        }
+    ],
+    "bf3egy7TQ2Q": [
+        {
+            "id": "stats21-01",
+            "time": 70,
+            "type": "multiple-choice",
+            "title": "Statistical Inference",
+            "question": "What is the purpose of statistical inference?",
+            "answers": [
+                "To use sample data to make carefully qualified conclusions about a population or model",
+                "To guarantee that every sample represents a population perfectly",
+                "To remove uncertainty from all scientific conclusions",
+                "To replace data collection with intuition"
+            ],
+            "correct": 0,
+            "explanation": "Statistical inference uses sample evidence to draw conclusions while accounting for uncertainty and sampling variation."
+        },
+        {
+            "id": "stats21-02",
+            "time": 362,
+            "type": "multiple-choice",
+            "title": "P-Values",
+            "question": "What does a p-value represent in null-hypothesis significance testing?",
+            "answers": [
+                "The probability, assuming the null hypothesis and model conditions, of observing data at least as extreme as those obtained",
+                "The probability that the null hypothesis is true",
+                "The size of the effect being measured",
+                "The probability that a study will replicate exactly"
+            ],
+            "correct": 0,
+            "explanation": "A p-value measures how unusual the observed result, or a more extreme result, would be if the null hypothesis and model assumptions held."
+        },
+        {
+            "id": "stats21-03",
+            "time": 549,
+            "type": "written-response",
+            "title": "One-Sided and Two-Sided Tests",
+            "question": "Explain the difference between a one-sided and a two-sided hypothesis test and why the direction of the research question matters.",
+            "instruction": "Describe whether the test considers an effect in one specified direction or deviations in either direction.",
+            "explanation": "A one-sided test evaluates departures in one prespecified direction, while a two-sided test considers departures in either direction; the choice should follow the research question.",
+            "minimumLength": 35
+        }
+    ],
+    "9TDjifpGj-k": [
+        {
+            "id": "stats24-01",
+            "time": 46,
+            "type": "multiple-choice",
+            "title": "Bayes' Theorem",
+            "question": "What is the central purpose of Bayes' Theorem?",
+            "answers": [
+                "To update the probability of a hypothesis when new evidence becomes available",
+                "To calculate a sample mean without collecting data",
+                "To guarantee that a prior belief is correct",
+                "To eliminate the need for a probability model"
+            ],
+            "correct": 0,
+            "explanation": "Bayes' Theorem combines prior information with the likelihood of new evidence to produce an updated probability."
+        },
+        {
+            "id": "stats24-02",
+            "time": 91,
+            "type": "multiple-choice",
+            "title": "Prior and Posterior",
+            "question": "What is a posterior probability?",
+            "answers": [
+                "A probability updated after considering evidence",
+                "A probability chosen before any evidence is considered",
+                "The probability of an event occurring by chance alone",
+                "The difference between two sample means"
+            ],
+            "correct": 0,
+            "explanation": "A posterior probability represents an updated belief after evidence is incorporated."
+        },
+        {
+            "id": "stats24-03",
+            "time": 335,
+            "type": "written-response",
+            "title": "Bayes Factors",
+            "question": "Explain how a Bayes factor helps compare two competing models or hypotheses.",
+            "instruction": "Describe what it means when the observed evidence is more likely under one model than the other.",
+            "explanation": "A Bayes factor compares how well the observed evidence is predicted by two models and indicates how the evidence shifts their relative support.",
+            "minimumLength": 35
+        }
+    ],
+    "51bLRF02b4w": [
+        {
+            "id": "stats25-01",
+            "time": 51,
+            "type": "multiple-choice",
+            "title": "Discrete and Continuous Variables",
+            "question": "Which statement best distinguishes a discrete variable from a continuous variable?",
+            "answers": [
+                "A discrete variable has distinct countable outcomes, while a continuous variable can take values across an interval",
+                "A discrete variable must be a category, while a continuous variable must be a date",
+                "A continuous variable can take only whole-number values",
+                "The two terms describe the same type of data"
+            ],
+            "correct": 0,
+            "explanation": "Discrete variables have countable possible values, whereas continuous variables can take values across a continuum."
+        },
+        {
+            "id": "stats25-02",
+            "time": 98,
+            "type": "multiple-choice",
+            "title": "Prior and Likelihood",
+            "question": "In Bayesian inference, what role does the likelihood play?",
+            "answers": [
+                "It describes how probable the observed data are under a particular parameter value or hypothesis",
+                "It describes the researcher's belief before seeing data",
+                "It is the probability that the data contain no measurement error",
+                "It is the final updated belief after all evidence is considered"
+            ],
+            "correct": 0,
+            "explanation": "The likelihood evaluates how well a proposed parameter value or hypothesis predicts the observed evidence."
+        },
+        {
+            "id": "stats25-03",
+            "time": 350,
+            "type": "written-response",
+            "title": "Bayesian Updating",
+            "question": "Explain how prior beliefs can change when evidence is collected, while still allowing the evidence to constrain the final conclusion.",
+            "instruction": "Use the terms prior, likelihood, and posterior in your explanation.",
+            "explanation": "Bayesian updating combines a prior with the likelihood of observed data to produce a posterior, so initial beliefs matter but are updated in light of evidence.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
