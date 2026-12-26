@@ -4,7 +4,7 @@
 /*
  * Psychology & Neuroscience Research Academy
  * Dynamic Interactive Video Timeline
- * Version: 1.3.0
+ * Version: 1.4.0
  *
  * Supports dynamically discovered curriculum lessons.
  * Preserves checkpoint navigation, saved-answer review,
@@ -15,7 +15,7 @@
   const MODULE_ID = "pnra-video-timeline";
 
   if (window.AcademyVideoTimeline &&
-      window.AcademyVideoTimeline.version === "1.3.0") {
+      window.AcademyVideoTimeline.version === "1.4.0") {
     return;
   }
 
@@ -681,7 +681,7 @@
   window.AcademyVideoTimeline = {
     initialize,
     refresh,
-    version: "1.3.0"
+    version: "1.4.0"
   };
 
   if (document.readyState === "loading") {
