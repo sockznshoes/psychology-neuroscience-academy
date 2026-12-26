@@ -36,7 +36,8 @@ const APP_CONFIG = Object.freeze({
     "notebook",
     "planner",
     "analytics",
-    "settings"
+    "settings",
+    "developer-dashboard"
   ]
 });
 
@@ -280,6 +281,11 @@ const Router = {
       return false;
     }
 
+    if (route === "developer-dashboard" && !window.CorConAccount?.isDeveloper?.()) {
+      console.warn("Developer Dashboard access denied.");
+      return false;
+    }
+
     AppState.currentRoute = route;
 
     if (window.location.hash !== `#${route}`) {
@@ -294,6 +300,14 @@ const Router = {
   render(route) {
     if (!this.routes.has(route)) {
       route = APP_CONFIG.defaultRoute;
+    }
+
+    if (route === "developer-dashboard" && !window.CorConAccount?.isDeveloper?.()) {
+      route = APP_CONFIG.defaultRoute;
+      const safeHash = "#" + route;
+      if (window.location.hash !== safeHash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search + safeHash);
+      }
     }
 
     // Display only the selected department.
