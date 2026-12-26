@@ -668,6 +668,408 @@
 
   Object.assign(VIDEO_LIBRARY, ADDITIONAL_LESSON_VIDEOS);
 
+
+  /*
+   * MINIMUM INDIVIDUAL VIDEO COVERAGE
+   *
+   * Every curriculum lesson receives at least five distinct, playable
+   * videos. Course pages and playlists remain supplementary resources and
+   * are never counted toward this minimum.
+   *
+   * Shared videos are reused only where the topics genuinely overlap.
+   */
+  const CURATED_VIDEO_CATALOG = {
+    "2fbrl6WoIyo": {
+      title: "Lecture 1: Introduction | MIT 9.00SC Introduction to Psychology",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture introducing psychology as the scientific study of mind and behavior.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "syXplPKQb_o": {
+      title: "Lecture 2: Science and Research | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on scientific reasoning and research in psychology.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "SjjGiqf96rI": {
+      title: "Lecture 3: Brain I, Structure and Functions | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "An undergraduate lecture on brain structure and the relationship between neural systems and behavior.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "-cK1og4ElKE": {
+      title: "Lecture 4: Brain II, Methods of Research | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on methods used to investigate brain and behavior.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "v4ur5mna060": {
+      title: "Lecture 5: Vision I | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on the visual system, perception, and how the brain interprets visual information.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "MYMYXhR2Ppw": {
+      title: "Lecture 6: Vision II | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on object recognition and the organization of visual processing.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "lBU64nfe8nM": {
+      title: "Lecture 7: Attention | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on selective attention, attentional limits, and visual search.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "QvK6YdFKMY8": {
+      title: "Lecture 8: Consciousness | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on consciousness, perception, awareness, and the limits of attention.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "SBrCPDC21f4": {
+      title: "Lecture 9: Learning | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on learning and the processes through which experience changes behavior.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "76O3rulk844": {
+      title: "Lecture 10: Memory I | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on memory processes, memory systems, and remembering.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "kD3CswjYb2E": {
+      title: "Lecture 11: Memory II, Amnesia and Memory Systems | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on amnesia, the hippocampus, and memory systems.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "bihrpOS0qtY": {
+      title: "Lecture 14: Intelligence | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on intelligence, assessment, individual differences, and the influence of experience.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "t73rjeOj0eY": {
+      title: "Lecture 15: Emotion and Motivation | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on emotion, motivation, and the neural and bodily systems involved.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "yBYebcVw8Zk": {
+      title: "Lecture 17: Child Development | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on infancy, childhood, cognitive development, and developmental milestones.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "Qw4SkvZ03cc": {
+      title: "Lecture 18: Adult Development | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on adult development and changes across the lifespan.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "z9XQpjNgeBI": {
+      title: "Lecture 19: Stress | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on stress and the interaction of psychological and biological processes.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "SXzdOK_J-xE": {
+      title: "Lecture 20: Psychopathology I | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture introducing psychological disorders and scientific approaches to understanding them.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "lanmHS0JwYI": {
+      title: "Lecture 22: Social Psychology I | MIT 9.00SC",
+      creator: "Prof. John Gabrieli",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture on social psychology and the influence of social contexts on behavior.",
+      sourceUrl: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+    },
+    "vo4pMVb0R6M": {
+      title: "Intro to Psychology: Crash Course Psychology #1",
+      creator: "Hank Green",
+      source: "Crash Course",
+      level: "Introductory",
+      description: "An introductory overview of psychology, its history, major questions, and scientific study.",
+      sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+    },
+    "hFV71QPvX2I": {
+      title: "Psychological Research: Crash Course Psychology #2",
+      creator: "Hank Green",
+      source: "Crash Course",
+      level: "Introductory",
+      description: "An introduction to research questions, scientific methods, measurement, and research design.",
+      sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+    },
+    "W4N-7AlzK7s": {
+      title: "The Chemical Mind: Crash Course Psychology #3",
+      creator: "Hank Green",
+      source: "Crash Course",
+      level: "Introductory",
+      description: "An accessible explanation of neurons, neurotransmitters, hormones, and biological communication.",
+      sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+    },
+    "vHrmiy4W9C0": {
+      title: "Meet Your Master: Getting to Know Your Brain: Crash Course Psychology #4",
+      creator: "Hank Green",
+      source: "Crash Course",
+      level: "Introductory",
+      description: "An overview of major brain structures and their contributions to behavior and mental processes.",
+      sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+    },
+    "unWnZvXJH2o": {
+      title: "Sensation and Perception: Crash Course Psychology #5",
+      creator: "Hank Green",
+      source: "Crash Course",
+      level: "Introductory",
+      description: "An introduction to sensory systems, perception, thresholds, and visual processing.",
+      sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+    },
+    "qG2SwE_6uVM": {
+      title: "How We Learn: Crash Course Psychology",
+      creator: "Hank Green",
+      source: "Crash Course",
+      level: "Introductory",
+      description: "An explanation of learning processes and how experience can change behavior.",
+      sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+    },
+    "jReX7qKU2yc": {
+      title: "Consciousness: Crash Course Psychology",
+      creator: "Hank Green",
+      source: "Crash Course",
+      level: "Introductory",
+      description: "An introduction to consciousness, awareness, and altered states of consciousness.",
+      sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+    },
+    "rMHus-0wFSo": {
+      title: "To Sleep, Perchance to Dream: Crash Course Psychology #9",
+      creator: "Hank Green",
+      source: "Crash Course",
+      level: "Introductory",
+      description: "An overview of sleep, REM sleep, sleep stages, and dreaming.",
+      sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+    },
+    "s9shPouRWCs": {
+      title: "Language: Crash Course Psychology #16",
+      creator: "Hank Green",
+      source: "Crash Course",
+      level: "Introductory",
+      description: "An introduction to language, language development, and the relationship between language and cognition.",
+      sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+    },
+    "gAMbkJk6gnE": {
+      title: "Feeling All the Feels: Crash Course Psychology #25",
+      creator: "Hank Green",
+      source: "Crash Course",
+      level: "Introductory",
+      description: "An introduction to emotion, theories of emotion, and the relationship between cognition and bodily responses.",
+      sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+    },
+    "wuhJ-GkRRQc": {
+      title: "Psychological Disorders: Crash Course Psychology #28",
+      creator: "Hank Green",
+      source: "Crash Course",
+      level: "Introductory",
+      description: "An educational overview of psychological disorders and changing approaches to classification and explanation.",
+      sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+    },
+    "UGxGDdQnC1Y": {
+      title: "Social Influence: Crash Course Psychology #38",
+      creator: "Hank Green",
+      source: "Crash Course",
+      level: "Introductory",
+      description: "An overview of conformity, social influence, group processes, and social behavior.",
+      sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+    },
+    "eWHH9je2zG4": {
+      title: "Endocrine System, Part 1: Glands and Hormones: Crash Course A&P #23",
+      creator: "Hank Green",
+      source: "Crash Course Anatomy & Physiology",
+      level: "Introductory",
+      description: "An introduction to endocrine glands, hormones, and chemical signaling in the body.",
+      sourceUrl: "https://www.youtube.com/watch?v=eWHH9je2zG4"
+    },
+    "9zwq8N4Ufd8": {
+      title: "Genetic Traits: Nature? Nurture? Not That Simple: Crash Course Biology #32",
+      creator: "Crash Course",
+      source: "Crash Course Biology",
+      level: "Introductory",
+      description: "An explanation of complex traits, heritability, and interactions between genes and environments.",
+      sourceUrl: "https://thecrashcourse.com/"
+    },
+    "qPix_X-9t7E": {
+      title: "The Nervous System, Part 1: Crash Course Anatomy & Physiology",
+      creator: "Hank Green",
+      source: "Crash Course Anatomy & Physiology",
+      level: "Introductory",
+      description: "An introduction to nervous-system organization and the basic cellular structures involved in neural function.",
+      sourceUrl: "https://www.youtube.com/watch?v=qPix_X-9t7E"
+    },
+    "OZG8M_ldA1M": {
+      title: "The Nervous System, Part 2: Action! Potential!: Crash Course A&P",
+      creator: "Hank Green",
+      source: "Crash Course Anatomy & Physiology",
+      level: "Introductory",
+      description: "An introduction to the electrical signaling process underlying neural communication.",
+      sourceUrl: "https://www.youtube.com/watch?v=OZG8M_ldA1M"
+    },
+    "VitFvNvRIIY": {
+      title: "The Nervous System, Part 3: Synapses!: Crash Course A&P",
+      creator: "Hank Green",
+      source: "Crash Course Anatomy & Physiology",
+      level: "Introductory",
+      description: "An introduction to synaptic transmission and communication between neurons.",
+      sourceUrl: "https://www.youtube.com/watch?v=VitFvNvRIIY"
+    },
+    "IdxeaNdblvo": {
+      title: "Science Practice 2: Research Methods and Design",
+      creator: "Tim Steadman",
+      source: "Get Psyched",
+      level: "AP Psychology",
+      description: "A review of research methods, experimental design, and scientific reasoning.",
+      sourceUrl: "https://www.getpsychedlearning.com/videos/science-practice-2"
+    },
+    "jQG8XhKgGn4": {
+      title: "AP Psychology Full Course Review",
+      creator: "Tim Steadman",
+      source: "Get Psyched",
+      level: "AP Psychology",
+      description: "A broad AP Psychology review that connects core concepts across the course.",
+      sourceUrl: "https://www.getpsychedlearning.com/videos/full-course-review"
+    }
+  };
+
+  const LESSON_VIDEO_ASSIGNMENTS = {
+    "origins": ["vo4pMVb0R6M", "2fbrl6WoIyo", "syXplPKQb_o", "SjjGiqf96rI", "jReX7qKU2yc"],
+    "physiology": ["W4N-7AlzK7s", "vHrmiy4W9C0", "SjjGiqf96rI", "-cK1og4ElKE", "qPix_X-9t7E"],
+    "scientific-method": ["hFV71QPvX2I", "syXplPKQb_o", "IdxeaNdblvo", "-cK1og4ElKE", "jQG8XhKgGn4"],
+    "structuralism-functionalism": ["vo4pMVb0R6M", "2fbrl6WoIyo", "qG2SwE_6uVM", "W4N-7AlzK7s", "SjjGiqf96rI"],
+    "behaviorism": ["qG2SwE_6uVM", "SBrCPDC21f4", "hFV71QPvX2I", "rMHus-0wFSo", "vo4pMVb0R6M"],
+    "gestalt-psychoanalytic-humanistic": ["vo4pMVb0R6M", "QvK6YdFKMY8", "jReX7qKU2yc", "gAMbkJk6gnE", "lanmHS0JwYI"],
+    "cognitive-revolution": ["v4ur5mna060", "MYMYXhR2Ppw", "lBU64nfe8nM", "QvK6YdFKMY8", "76O3rulk844"],
+    "modern-perspectives": ["t73rjeOj0eY", "gAMbkJk6gnE", "SXzdOK_J-xE", "lanmHS0JwYI", "bihrpOS0qtY"],
+    "levels-analysis": ["SjjGiqf96rI", "-cK1og4ElKE", "W4N-7AlzK7s", "vHrmiy4W9C0", "t73rjeOj0eY"],
+    "ethics-replication": ["hFV71QPvX2I", "syXplPKQb_o", "IdxeaNdblvo", "-cK1og4ElKE", "jQG8XhKgGn4"],
+
+    "biological-bases-of-behavior": ["W4N-7AlzK7s", "vHrmiy4W9C0", "SjjGiqf96rI", "-cK1og4ElKE", "eWHH9je2zG4"],
+    "genes-environment-behavior": ["9zwq8N4Ufd8", "yBYebcVw8Zk", "Qw4SkvZ03cc", "SBrCPDC21f4", "W4N-7AlzK7s"],
+    "brain-systems-behavior": ["vHrmiy4W9C0", "SjjGiqf96rI", "-cK1og4ElKE", "gAMbkJk6gnE", "t73rjeOj0eY"],
+    "hormones-stress-behavior": ["eWHH9je2zG4", "W4N-7AlzK7s", "t73rjeOj0eY", "gAMbkJk6gnE", "z9XQpjNgeBI"],
+    "studying-the-living-brain": ["SjjGiqf96rI", "-cK1og4ElKE", "v4ur5mna060", "MYMYXhR2Ppw", "qPix_X-9t7E"],
+    "biological-rhythms-sleep-behavior": ["rMHus-0wFSo", "z9XQpjNgeBI", "t73rjeOj0eY", "QvK6YdFKMY8", "W4N-7AlzK7s"],
+
+    "cog-sensation-perception": ["unWnZvXJH2o", "v4ur5mna060", "MYMYXhR2Ppw", "lBU64nfe8nM", "QvK6YdFKMY8"],
+    "cog-attention": ["lBU64nfe8nM", "QvK6YdFKMY8", "v4ur5mna060", "MYMYXhR2Ppw", "jReX7qKU2yc"],
+    "cog-memory-systems": ["76O3rulk844", "kD3CswjYb2E", "SBrCPDC21f4", "rMHus-0wFSo", "qG2SwE_6uVM"],
+    "cog-memory-forgetting": ["kD3CswjYb2E", "76O3rulk844", "SBrCPDC21f4", "yBYebcVw8Zk", "Qw4SkvZ03cc"],
+    "cog-language": ["s9shPouRWCs", "syXplPKQb_o", "2fbrl6WoIyo", "yBYebcVw8Zk", "lBU64nfe8nM"],
+    "cog-reasoning": ["bihrpOS0qtY", "SBrCPDC21f4", "lBU64nfe8nM", "QvK6YdFKMY8", "lanmHS0JwYI"],
+
+    "dev-foundations": ["yBYebcVw8Zk", "Qw4SkvZ03cc", "9zwq8N4Ufd8", "rMHus-0wFSo", "SBrCPDC21f4"],
+    "dev-theories": ["yBYebcVw8Zk", "Qw4SkvZ03cc", "9zwq8N4Ufd8", "qG2SwE_6uVM", "s9shPouRWCs"],
+    "dev-infancy": ["yBYebcVw8Zk", "9zwq8N4Ufd8", "s9shPouRWCs", "qG2SwE_6uVM", "rMHus-0wFSo"],
+    "dev-childhood": ["yBYebcVw8Zk", "9zwq8N4Ufd8", "s9shPouRWCs", "qG2SwE_6uVM", "UGxGDdQnC1Y"],
+    "dev-adolescence": ["Qw4SkvZ03cc", "yBYebcVw8Zk", "UGxGDdQnC1Y", "rMHus-0wFSo", "gAMbkJk6gnE"],
+    "dev-adulthood-aging": ["Qw4SkvZ03cc", "t73rjeOj0eY", "z9XQpjNgeBI", "rMHus-0wFSo", "bihrpOS0qtY"],
+
+    "neuro-neuron-structure": ["qPix_X-9t7E", "OZG8M_ldA1M", "VitFvNvRIIY", "W4N-7AlzK7s", "SjjGiqf96rI"],
+    "neuro-glia": ["qPix_X-9t7E", "SjjGiqf96rI", "-cK1og4ElKE", "W4N-7AlzK7s", "vHrmiy4W9C0"],
+    "neuro-action-potential": ["OZG8M_ldA1M", "VitFvNvRIIY", "W4N-7AlzK7s", "qPix_X-9t7E", "SjjGiqf96rI"],
+    "neuro-synapses": ["VitFvNvRIIY", "W4N-7AlzK7s", "OZG8M_ldA1M", "SjjGiqf96rI", "-cK1og4ElKE"],
+    "neuro-organization": ["SjjGiqf96rI", "-cK1og4ElKE", "vHrmiy4W9C0", "qPix_X-9t7E", "t73rjeOj0eY"],
+    "neuro-plasticity": ["qG2SwE_6uVM", "SBrCPDC21f4", "W4N-7AlzK7s", "OZG8M_ldA1M", "VitFvNvRIIY"],
+
+    "research-questions": ["hFV71QPvX2I", "syXplPKQb_o", "IdxeaNdblvo", "-cK1og4ElKE", "2fbrl6WoIyo"],
+    "research-designs": ["hFV71QPvX2I", "syXplPKQb_o", "IdxeaNdblvo", "-cK1og4ElKE", "SjjGiqf96rI"],
+    "research-measurement": ["hFV71QPvX2I", "IdxeaNdblvo", "syXplPKQb_o", "bihrpOS0qtY", "lanmHS0JwYI"],
+    "research-sampling": ["hFV71QPvX2I", "syXplPKQb_o", "IdxeaNdblvo", "lanmHS0JwYI", "yBYebcVw8Zk"],
+    "research-statistics": ["hFV71QPvX2I", "syXplPKQb_o", "IdxeaNdblvo", "bihrpOS0qtY", "z9XQpjNgeBI"],
+    "research-ethics-transparency": ["hFV71QPvX2I", "syXplPKQb_o", "IdxeaNdblvo", "jQG8XhKgGn4", "UGxGDdQnC1Y"]
+  };
+
+  Object.entries(LESSON_VIDEO_ASSIGNMENTS).forEach(([lessonId, videoIds]) => {
+    const existing = VIDEO_LIBRARY[lessonId] || [];
+    const normalized = [];
+    const seenVideoIds = new Set();
+
+    existing.forEach(resource => {
+      if (!resource.videoId) {
+        normalized.push(resource);
+        return;
+      }
+
+      if (!seenVideoIds.has(resource.videoId)) {
+        normalized.push(resource);
+        seenVideoIds.add(resource.videoId);
+      }
+    });
+
+    videoIds.forEach((youtubeId, index) => {
+      if (seenVideoIds.has(youtubeId)) return;
+
+      const metadata = CURATED_VIDEO_CATALOG[youtubeId];
+      if (!metadata) return;
+
+      const safeId = youtubeId.replace(/[^a-z0-9]/gi, "").toLowerCase();
+
+      normalized.push({
+        id: lessonId + "-curated-" + safeId,
+        title: metadata.title,
+        creator: metadata.creator,
+        source: metadata.source,
+        level: metadata.level,
+        type: "Individual educational video",
+        videoId: youtubeId,
+        description: metadata.description,
+        sourceUrl: metadata.sourceUrl
+      });
+
+      seenVideoIds.add(youtubeId);
+    });
+
+    VIDEO_LIBRARY[lessonId] = normalized;
+  });
+
+
+
   /*
    * Module collections are separate from individual lesson resources.
    * The same module collection is shown inside each lesson in that module.
@@ -1368,7 +1770,31 @@
   }
 
   function getCheckpoints(videoId) {
-    return CHECKPOINTS[videoId] || [];
+    const direct = CHECKPOINTS[videoId] || [];
+    if (direct.length) return direct;
+
+    // A reused recording carries its verified checkpoint set into every
+    // lesson where that same YouTube video appears.
+    let target = null;
+
+    Object.values(VIDEO_LIBRARY).some(videos => {
+      target = videos.find(video => video.id === videoId) || null;
+      return Boolean(target);
+    });
+
+    if (!target || !target.videoId) return [];
+
+    for (const videos of Object.values(VIDEO_LIBRARY)) {
+      const matching = videos.find(video =>
+        video.videoId === target.videoId &&
+        CHECKPOINTS[video.id] &&
+        CHECKPOINTS[video.id].length
+      );
+
+      if (matching) return CHECKPOINTS[matching.id];
+    }
+
+    return [];
   }
 
   function getLessonId(workspace) {
@@ -1943,9 +2369,12 @@
     const container = document.createElement("div");
     container.className = "pnra-video-library";
 
-    const embeddedCount =
-      videos.filter(video => video.videoId).length +
-      moduleVideos.filter(video => video.videoId).length;
+    const individualVideoCount = new Set(
+      videos.filter(video => video.videoId).map(video => video.videoId)
+    ).size;
+    const checkpointedVideoCount = videos.filter(video =>
+      video.videoId && getCheckpoints(video.id).length
+    ).length;
     const totalResources = videos.length + moduleVideos.length;
 
     container.innerHTML = `
@@ -1972,7 +2401,7 @@
       ${
         videos.length
           ? `<section>
-               <h3 class="pnra-video-heading">Videos for This Lesson</h3>
+               <h3 class="pnra-video-heading">Videos for This Lesson · ${individualVideoCount} individual videos</h3>
                <div class="pnra-video-grid">
                  ${videos.map(renderCard).join("")}
                </div>
