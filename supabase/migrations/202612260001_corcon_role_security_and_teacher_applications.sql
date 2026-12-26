@@ -17,13 +17,13 @@ begin
   ) then
     raise exception 'public.user_roles must contain user_id and role columns. Review the existing schema before applying this migration.';
   end if;
-end $;
+end $$;
 
 -- Allow the new Teacher role for either a text-based role column or an enum.
 -- For enum columns, add the enum label. For text columns, replace a simple
 -- role-only allowlist check (if present) with a NOT VALID check so existing
 -- rows are not forced through a risky bulk rewrite.
-do $
+do $$
 declare
   role_attnum smallint;
   role_type_kind "char";
@@ -77,7 +77,7 @@ begin
         check (role::text in ('student','teacher','developer')) not valid;
     end if;
   end if;
-end $;
+end $$;
 
 -- This SECURITY DEFINER helper reads the authoritative role row without
 -- relying on client-supplied role values or recursive role-table RLS.
