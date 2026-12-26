@@ -36,7 +36,8 @@
     "https://unpkg.com/three@0.137.0/examples/js/loaders/DRACOLoader.js",
     "brain-atlas-companion.js?v=hip-expression-map-20261226b",
     "academy-departments.js",
-    "developer-dashboard.js?v=developer-dashboard-20261226a"
+    "developer-dashboard.js?v=account-management-20261226",
+    "teacher-application.js?v=teacher-application-20261226"
   ];
 
   const nativeSet = Storage.prototype.setItem;
