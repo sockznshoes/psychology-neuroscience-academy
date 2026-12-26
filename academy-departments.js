@@ -340,8 +340,7 @@
     intro.append(eyebrow,heading,description);
     const controls=document.createElement("div");controls.className="pnra-suite-actions";controls.style.display="flex";controls.style.gap="10px";controls.style.flexWrap="wrap";controls.style.margin="12px 0";
     const open=document.createElement("a");open.href="https://itayinbarr.github.io/brainproject/";open.target="_blank";open.rel="noopener noreferrer";open.className="pnra-suite-button";open.textContent="Open full-screen 3D atlas";open.style.textDecoration="none";
-    const source=document.createElement("a");source.href="https://github.com/itayinbarr/brainproject";source.target="_blank";source.rel="noopener noreferrer";source.className="pnra-suite-button secondary";source.textContent="View original project";source.style.textDecoration="none";
-    controls.append(open,source);
+    controls.append(open);
     const viewer=document.createElement("div");viewer.id="pnra-brain-3d-viewer";
     const guide=document.createElement("section");guide.className="pnra-suite-panel";guide.style.marginTop="14px";
     const gh=document.createElement("h3");gh.textContent="How to explore";const ul=document.createElement("ul");
