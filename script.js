@@ -12,7 +12,7 @@
    ------------------------------------------------------------ */
 
 const APP_CONFIG = Object.freeze({
-  name: "Psychology & Neuroscience Research Academy",
+  name: "Cortex / Context | CorCon Academy",
   version: "2.0.0",
   storagePrefix: "pnra_",
   defaultRoute: "dashboard",
