@@ -605,6 +605,53 @@
     ) || null;
   }
 
+  function addTerms(entries) {
+    if (!Array.isArray(entries)) {
+      throw new TypeError("Vocabulary additions must be an array.");
+    }
+
+    const existing = new Set(vocabulary.map(item => normalize(item.term)));
+    const accepted = [];
+
+    for (const entry of entries) {
+      if (!entry || typeof entry !== "object") {
+        throw new TypeError("Every vocabulary entry must be an object.");
+      }
+
+      const term = String(entry.term || "").trim();
+      const category = String(entry.category || "").trim();
+      const level = String(entry.level || "").trim();
+      const definition = String(entry.definition || "").trim();
+      const example = String(entry.example || "").trim();
+      const related = Array.isArray(entry.related)
+        ? entry.related.map(value => String(value).trim()).filter(Boolean)
+        : [];
+
+      if (!term || !category || !definition || !example || !related.length) {
+        throw new Error("Incomplete vocabulary entry: " + (term || "(unnamed term)"));
+      }
+
+      if (!getLevels().includes(level)) {
+        throw new Error("Unknown academic level for " + term + ": " + level);
+      }
+
+      const key = normalize(term);
+      if (existing.has(key)) {
+        throw new Error("Duplicate vocabulary term: " + term);
+      }
+
+      existing.add(key);
+      accepted.push({ term, category, level, definition, example, related });
+    }
+
+    vocabulary.push(...accepted);
+    return {
+      added: accepted.length,
+      total: vocabulary.length,
+      categories: getCategories().length
+    };
+  }
+
   function getCategories() {
     return [...new Set(
       vocabulary.map(item => item.category)
@@ -744,6 +791,7 @@
     initialize,
     getTerms,
     getDefinition,
+    addTerms,
     getCategories,
     getLevels,
     search,
