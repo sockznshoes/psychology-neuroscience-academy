@@ -1849,14 +1849,29 @@
   function validateVideoLibrary() {
     const occurrences = new Map();
     const lessonSummaries = [];
+    const videoRecordsMissingCheckpoints = [];
+    let totalIndividualVideoRecords = 0;
+    let videoRecordsWithCheckpoints = 0;
 
     Object.entries(VIDEO_LIBRARY).forEach(([lessonId, videos]) => {
       const uniqueIds = new Set();
+      const lessonVideoRecords = videos.filter(video => video.videoId);
 
-      videos.forEach(video => {
-        if (!video.videoId) return;
-
+      lessonVideoRecords.forEach(video => {
+        totalIndividualVideoRecords += 1;
         uniqueIds.add(video.videoId);
+
+        const checkpoints = getCheckpoints(video.id);
+        if (checkpoints.length) {
+          videoRecordsWithCheckpoints += 1;
+        } else {
+          videoRecordsMissingCheckpoints.push({
+            lessonId,
+            recordId: video.id,
+            youtubeId: video.videoId,
+            title: video.title
+          });
+        }
 
         if (!occurrences.has(video.videoId)) {
           occurrences.set(video.videoId, []);
@@ -1872,6 +1887,7 @@
       lessonSummaries.push({
         lessonId,
         individualVideos: uniqueIds.size,
+        videoRecords: lessonVideoRecords.length,
         meetsFiveVideoMinimum: uniqueIds.size >= 5
       });
     });
@@ -1883,19 +1899,19 @@
     const uniqueRecordings = occurrences.size;
     const checkpointedUniqueRecordings = [...occurrences.entries()]
       .filter(([, locations]) =>
-        locations.some(location =>
+        locations.every(location =>
           getCheckpoints(location.recordId).length > 0
         )
       ).length;
 
     return {
       lessonCount: lessonSummaries.length,
-      totalIndividualVideoPlacements: lessonSummaries.reduce(
-        (sum, lesson) => sum + lesson.individualVideos, 0
-      ),
+      totalIndividualVideoPlacements: totalIndividualVideoRecords,
       uniqueRecordings,
       duplicateRecordingCount: duplicates.length,
       duplicates,
+      videoRecordsWithCheckpoints,
+      videoRecordsMissingCheckpoints,
       checkpointedUniqueRecordings,
       recordingsMissingCheckpoints: uniqueRecordings - checkpointedUniqueRecordings,
       lessonsBelowFiveVideos: lessonSummaries.filter(
