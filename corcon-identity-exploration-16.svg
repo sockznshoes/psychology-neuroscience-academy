@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1560" viewBox="0 0 1600 1560">
+<title>CorCon visual identity exploration, 16 directions</title>
+<desc>Sixteen original vector logo studies exploring editorial, institutional, scientific, geometric, architectural, and experimental identities for Cortex Context.</desc>
+<rect width="1600" height="1560" fill="#e9e4da"/>
+<g transform="translate(0,0)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">01 · EDITORIAL</text>
+ <g transform="translate(200,160)" style="color:#651f2b"><text x="0" y="8" text-anchor="middle" font-family="Georgia,serif" font-size="86" letter-spacing="-8">Cc</text><path d="M-72 25H72" stroke="currentColor" stroke-width="1.5"/></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#651f2b" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#651f2b" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(400,0)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">02 · INSTITUTE</text>
+ <g transform="translate(200,160)" style="color:#243b36"><path d="M-70 0L0 -72 70 0 0 72Z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M-36 0H36M0 -36V36" stroke="currentColor" stroke-width="3"/><circle r="13" fill="currentColor"/></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#243b36" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#243b36" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(800,0)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">03 · JOURNAL</text>
+ <g transform="translate(200,160)" style="color:#343b52"><path d="M-66 -52H66M-66 -36H66M-66 36H66M-66 52H66" stroke="currentColor" stroke-width="2"/><text x="0" y="20" text-anchor="middle" font-family="Georgia,serif" font-size="76">C</text></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#343b52" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#343b52" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(1200,0)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">04 · SOCIETY</text>
+ <g transform="translate(200,160)" style="color:#785b35"><circle r="68" fill="none" stroke="currentColor" stroke-width="3"/><circle r="52" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M-38 0H38M0 -38V38" stroke="currentColor" stroke-width="2"/><text x="0" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="42">CC</text></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#785b35" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#785b35" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(0,390)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">05 · LABORATORY</text>
+ <g transform="translate(200,160)" style="color:#651f2b"><path d="M-62 55V-55H-42V35H-12V-55H8V35H38V-55H58V55Z" fill="none" stroke="currentColor" stroke-width="3"/></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#651f2b" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#651f2b" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(400,390)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">06 · ARCHIVE</text>
+ <g transform="translate(200,160)" style="color:#243b36"><path d="M-58 -54H58V54H-58Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M-42 -36H42M-42 -18H42M-42 0H28M-42 18H42M-42 36H18" stroke="currentColor" stroke-width="3"/></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#243b36" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#243b36" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(800,390)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">07 · OBSERVATORY</text>
+ <g transform="translate(200,160)" style="color:#343b52"><circle r="64" fill="none" stroke="currentColor" stroke-width="2"/><ellipse rx="28" ry="64" fill="none" stroke="currentColor" stroke-width="2"/><ellipse rx="64" ry="28" fill="none" stroke="currentColor" stroke-width="2"/><circle r="8" fill="currentColor"/></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#343b52" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#343b52" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(1200,390)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">08 · THINK TANK</text>
+ <g transform="translate(200,160)" style="color:#785b35"><path d="M-64 -48L0 -76 64 -48V48L0 76 -64 48Z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M-30 25L0 -30 30 25Z" fill="none" stroke="currentColor" stroke-width="3"/></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#785b35" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#785b35" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(0,780)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">09 · GEOMETRY</text>
+ <g transform="translate(200,160)" style="color:#651f2b"><path d="M-64 -64H64V64H-64Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M-64 0H64M0 -64V64M-32 -64V64M32 -64V64" stroke="currentColor" stroke-width="1.5"/></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#651f2b" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#651f2b" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(400,780)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">10 · ABSTRACT MIND</text>
+ <g transform="translate(200,160)" style="color:#243b36"><path d="M-56 30C-80 -24 -20 -80 30 -50C80 -20 50 50 0 56C-35 60 -58 28 -35 5C-12 -18 18 -6 16 14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#243b36" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#243b36" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(800,780)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">11 · NETWORK</text>
+ <g transform="translate(200,160)" style="color:#343b52"><g stroke="currentColor" stroke-width="2.5" fill="none"><path d="M-55 -42L0 0 55 -42M-55 42L0 0 55 42M-55 -42V42M55 -42V42"/><circle cx="-55" cy="-42" r="8" fill="currentColor"/><circle cx="55" cy="-42" r="8" fill="currentColor"/><circle cx="-55" cy="42" r="8" fill="currentColor"/><circle cx="55" cy="42" r="8" fill="currentColor"/><circle r="12" fill="currentColor"/></g></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#343b52" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#343b52" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(1200,780)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">12 · ARCHITECTURE</text>
+ <g transform="translate(200,160)" style="color:#785b35"><path d="M-62 58V-58H-42V38H-10V-38H10V38H42V-58H62V58Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M-72 66H72" stroke="currentColor" stroke-width="3"/></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#785b35" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#785b35" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(0,1170)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">13 · CREST</text>
+ <g transform="translate(200,160)" style="color:#651f2b"><path d="M0 -76L66 -48V10C66 48 30 68 0 82C-30 68 -66 48 -66 10V-48Z" fill="none" stroke="currentColor" stroke-width="4"/><text x="0" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="62">C</text></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#651f2b" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#651f2b" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(400,1170)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">14 · MONOGRAM</text>
+ <g transform="translate(200,160)" style="color:#243b36"><path d="M-55 -48C-88 -48 -88 48 -55 48H-5M55 -48C88 -48 88 48 55 48H5" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="square"/><path d="M-18 62L18 -62" stroke="currentColor" stroke-width="5"/></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#243b36" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#243b36" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(800,1170)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">15 · MINIMAL MARK</text>
+ <g transform="translate(200,160)" style="color:#343b52"><path d="M-54 0A54 54 0 1 1 54 0" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="0" cy="-54" r="7" fill="currentColor"/></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#343b52" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#343b52" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g><g transform="translate(1200,1170)">
+ <rect x="12" y="12" width="376" height="366" rx="8" fill="#fbfaf6" stroke="#d8d1c5"/>
+ <text x="32" y="48" fill="#857d71" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">16 · EXPERIMENTAL</text>
+ <g transform="translate(200,160)" style="color:#785b35"><path d="M-65 -55L-5 -55L-5 5L55 5L55 65M-65 55L-5 -5L55 -65" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="-65" cy="-55" r="7" fill="currentColor"/><circle cx="55" cy="65" r="7" fill="currentColor"/></g>
+ <text x="200" y="270" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CORTEX</text>
+ <text x="200" y="302" text-anchor="middle" fill="#25231f" font-family="Georgia,serif" font-size="27" letter-spacing="5">CONTEXT</text>
+ <path d="M110 318H290" stroke="#785b35" stroke-width="1.5"/>
+ <text x="200" y="350" text-anchor="middle" fill="#785b35" font-family="Arial,sans-serif" font-size="19" letter-spacing="4">CorCon</text>
+ </g>
+</svg>
