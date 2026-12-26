@@ -322,7 +322,7 @@
   const generatedCardCache = Object.create(null);
 
   function compactCardText(value, limit = 520) {
-    const text = String(value || "").replace(/\\s+/g, " ").trim();
+    const text = String(value || "").replace(/\s+/g, " ").trim();
     if (text.length <= limit) return text;
     const shortened = text.slice(0, limit - 1);
     const lastSpace = shortened.lastIndexOf(" ");
