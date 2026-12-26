@@ -50,8 +50,9 @@
    return m&&m.userData.bx_id!=null?m:null;
   }
   function paint(mesh,mode){
-   if(!mesh||!mesh.material)return;const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];
-   mats.forEach(mat=>{if(!mat.emissive)return;mat.emissive.set(mode==="selected"?0xffb45e:mode==="hover"?0x5ee7ff:0x000000);mat.emissiveIntensity=mode==="selected"?1.15:mode==="hover"?.72:0;});
+   if(!mesh)return;
+   const apply=object=>{if(!object.material)return;const mats=Array.isArray(object.material)?object.material:[object.material];mats.forEach(mat=>{if(!mat.emissive)return;mat.emissive.set(mode==="selected"?0xffb45e:mode==="hover"?0x5ee7ff:0x000000);mat.emissiveIntensity=mode==="selected"?1.15:mode==="hover"?.72:0;});};
+   if(typeof mesh.traverse==="function")mesh.traverse(apply);else apply(mesh);
   }
   function setHover(mesh){
    if(mesh===hovered)return;if(hovered&&hovered!==selected)paint(hovered,"none");hovered=mesh;
