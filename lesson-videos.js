@@ -1,24 +1,27 @@
-
 "use strict";
 
 /*
  * Psychology & Neuroscience Research Academy
  * Interactive Video Learning Engine
- * Version: 3.0.0
+ * Version: 4.0.0
  *
- * Nearpod-inspired student-paced video learning.
+ * Nearpod-inspired interactive video learning.
  *
  * FEATURES
- * - Embedded YouTube video player
- * - Timed interactive checkpoints
- * - Multiple-choice questions
- * - Written-response questions
+ * - Expanded academic video library
+ * - Embedded YouTube player
+ * - Multiple timed checkpoints per video
+ * - Mostly multiple-choice assessments
+ * - Written-response activities
+ * - Automatic video pausing
+ * - Visual checkpoint timeline
+ * - Question and completion counters
  * - Immediate answer feedback
+ * - Saved checkpoint responses
+ * - Review previously answered questions
  * - Video progress persistence
- * - Checkpoint answer persistence
  * - Automatic lecture notes
- * - Completion tracking
- * - Lesson-specific video libraries
+ * - Lesson-specific video collections
  * - External academic resource collections
  */
 
@@ -46,12 +49,28 @@
   /*
    * VIDEO LIBRARY
    *
-   * videoId must be an individual YouTube video ID.
-   * Do not put channel IDs or playlist IDs here.
+   * Embedded videos use individual YouTube video IDs.
+   * External resources are clearly identified as external.
+   *
+   * Video IDs in this initial expansion are individually
+   * identified Crash Course and MIT resources.
    */
 
   const VIDEO_LIBRARY = {
     origins: [
+      {
+        id: "crash-course-intro",
+        title: "Intro to Psychology: Crash Course Psychology #1",
+        creator: "Hank Green",
+        source: "Crash Course",
+        level: "Introductory",
+        type: "Educational explainer",
+        duration: "10:54",
+        videoId: "vo4pMVb0R6M",
+        description:
+          "Explore the origins of psychology, early thinkers, major perspectives, and the development of psychological inquiry.",
+        sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+      },
       {
         id: "mit-introduction",
         title: "Introduction to Psychology",
@@ -62,41 +81,51 @@
         duration: "49 minutes",
         videoId: "2fbrl6WoIyo",
         description:
-          "An academic introduction to psychology and the scientific study of behavior and mental processes.",
+          "An academic introduction to psychology, perception, attention, memory, and the scientific study of human nature.",
         sourceUrl:
           "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
       },
       {
-        id: "crash-course-intro",
-        title: "Intro to Psychology: Crash Course Psychology #1",
-        creator: "Crash Course",
-        source: "Crash Course",
-        level: "Introductory",
-        type: "Educational explainer",
-        videoId: "vo4pMVb0R6M",
+        id: "yale-psychology-course",
+        title: "Introduction to Psychology: Yale University",
+        creator: "Professor Paul Bloom",
+        source: "Yale University",
+        level: "University",
+        type: "University lecture collection",
         description:
-          "An introductory overview of psychology and its major questions.",
-        sourceUrl:
-          "https://thecrashcourse.com/topic/psychology/"
+          "A university-level psychology course exploring the brain, cognition, development, emotion, and human behavior.",
+        externalUrl:
+          "https://www.youtube.com/playlist?list=PL6A08EB4EEFF3E91F"
       }
     ],
 
     physiology: [
       {
         id: "crash-course-chemical-mind",
-        title: "The Chemical Mind",
-        creator: "Crash Course Psychology",
+        title: "The Chemical Mind: Crash Course Psychology #3",
+        creator: "Hank Green",
         source: "Crash Course",
         level: "Introductory",
         type: "Educational explainer",
+        duration: "10:14",
+        videoId: "W4N-7AlzK7s",
         description:
-          "Explore chemical signaling and its relationship to brain function.",
-        externalUrl:
-          "https://thecrashcourse.com/topic/psychology/"
-      }
-    ],
-
-    "scientific-method": [
+          "Explore neurons, synapses, neurotransmitters, hormones, and the relationship between biological processes and psychological experience.",
+        sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+      },
+      {
+        id: "crash-course-brain",
+        title: "Meet Your Master: Getting to Know Your Brain #4",
+        creator: "Hank Green",
+        source: "Crash Course",
+        level: "Introductory",
+        type: "Educational explainer",
+        duration: "12:34",
+        videoId: "vHrmiy4W9C0",
+        description:
+          "Explore the central nervous system, major brain structures, the limbic system, and specialized cortical regions.",
+        sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+      },
       {
         id: "mit-research-methods",
         title: "Brain II: Methods of Research",
@@ -107,9 +136,25 @@
         duration: "71 minutes",
         videoId: "-cK1og4ElKE",
         description:
-          "A university lecture introducing methods used in brain and behavioral research.",
+          "An introduction to methods used in brain and behavioral research.",
         sourceUrl:
           "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+      }
+    ],
+
+    "scientific-method": [
+      {
+        id: "crash-course-research",
+        title: "Psychological Research: Crash Course Psychology #2",
+        creator: "Hank Green",
+        source: "Crash Course",
+        level: "Introductory",
+        type: "Research methods explainer",
+        duration: "10:51",
+        videoId: "hFV71QPvX2I",
+        description:
+          "Examine the scientific method, case studies, naturalistic observation, surveys, correlation, experimentation, and research bias.",
+        sourceUrl: "https://thecrashcourse.com/topic/psychology/"
       },
       {
         id: "tim-research-methods",
@@ -123,41 +168,80 @@
           "A review of research methods, experimental design, and scientific reasoning.",
         sourceUrl:
           "https://www.getpsychedlearning.com/videos/science-practice-2"
+      },
+      {
+        id: "mit-methods",
+        title: "Brain II: Methods of Research",
+        creator: "John Gabrieli",
+        source: "MIT OpenCourseWare",
+        level: "University",
+        type: "University lecture",
+        duration: "71 minutes",
+        videoId: "-cK1og4ElKE",
+        description:
+          "Explore research methods used to investigate brain structure and function.",
+        sourceUrl:
+          "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
       }
     ],
 
     "structuralism-functionalism": [
       {
-        id: "crash-course-perspectives",
-        title: "Introduction to Psychology",
-        creator: "Crash Course",
+        id: "history-perspectives",
+        title: "Intro to Psychology: Historical Perspectives",
+        creator: "Hank Green",
         source: "Crash Course",
         level: "Introductory",
         type: "Educational explainer",
+        duration: "10:54",
         videoId: "vo4pMVb0R6M",
         description:
-          "An introduction to historical psychological perspectives.",
-        sourceUrl:
-          "https://thecrashcourse.com/topic/psychology/"
+          "Explore early psychological thinkers, structuralism, functionalism, psychoanalysis, and behaviorism.",
+        sourceUrl: "https://thecrashcourse.com/topic/psychology/"
       }
     ],
 
     behaviorism: [
       {
         id: "crash-course-learning",
-        title: "Learning and Conditioning",
+        title: "How to Train a Brain: Crash Course Psychology #11",
         creator: "Crash Course",
         source: "Crash Course",
         level: "Introductory",
-        type: "Educational collection",
+        type: "Educational video collection",
         description:
-          "Explore learning, conditioning, and behavioral explanations.",
+          "Explore learning and conditioning through the Crash Course Psychology series.",
+        externalUrl:
+          "https://thecrashcourse.com/topic/psychology/"
+      },
+      {
+        id: "crash-course-psychology-series",
+        title: "Complete Crash Course Psychology Series",
+        creator: "Crash Course",
+        source: "Crash Course",
+        level: "Introductory",
+        type: "Forty-episode video series",
+        description:
+          "A structured series covering learning, conditioning, memory, cognition, development, social psychology, and psychological disorders.",
         externalUrl:
           "https://thecrashcourse.com/topic/psychology/"
       }
     ],
 
     "gestalt-psychoanalytic-humanistic": [
+      {
+        id: "perspectives-introduction",
+        title: "Introduction to Psychology: Historical Perspectives",
+        creator: "Crash Course",
+        source: "Crash Course",
+        level: "Introductory",
+        type: "Educational explainer",
+        duration: "10:54",
+        videoId: "vo4pMVb0R6M",
+        description:
+          "An introduction to the development of major psychological perspectives.",
+        sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+      },
       {
         id: "ted-psychology",
         title: "TED: Best Talks on Psychology",
@@ -166,7 +250,7 @@
         level: "Supplemental",
         type: "Research and ideas collection",
         description:
-          "A collection of talks exploring psychological research and human behavior.",
+          "A collection of talks exploring psychological research, human behavior, and the mind.",
         externalUrl:
           "https://www.ted.com/playlists/173/best_ted_talks_on_psychology"
       }
@@ -174,16 +258,29 @@
 
     "cognitive-revolution": [
       {
-        id: "crash-course-memory",
-        title: "Memory and Cognition",
-        creator: "Crash Course",
+        id: "crash-course-perception",
+        title: "Sensation and Perception: Crash Course Psychology #5",
+        creator: "Hank Green",
         source: "Crash Course",
         level: "Introductory",
-        type: "Educational collection",
+        type: "Educational explainer",
+        duration: "10:46",
+        videoId: "unWnZvXJH2o",
         description:
-          "Explore memory and cognitive processes through introductory psychology resources.",
+          "Explore sensation, perception, sensory thresholds, vision, rods and cones, and visual processing.",
+        sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+      },
+      {
+        id: "mit-psychology-course",
+        title: "MIT Introduction to Psychology",
+        creator: "MIT OpenCourseWare",
+        source: "MIT",
+        level: "University",
+        type: "University course",
+        description:
+          "A university course exploring perception, attention, memory, cognition, and psychological research.",
         externalUrl:
-          "https://thecrashcourse.com/topic/psychology/"
+          "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
       }
     ],
 
@@ -199,6 +296,19 @@
           "A discussion of emotion, brain processes, and psychological theories.",
         externalUrl:
           "https://www.ted.com/talks/lisa_feldman_barrett_you_aren_t_at_the_mercy_of_your_emotions"
+      },
+      {
+        id: "crash-course-brain-modern",
+        title: "Meet Your Master: Getting to Know Your Brain",
+        creator: "Crash Course",
+        source: "Crash Course",
+        level: "Introductory",
+        type: "Educational explainer",
+        duration: "12:34",
+        videoId: "vHrmiy4W9C0",
+        description:
+          "An introduction to brain structures and their relationship to behavior.",
+        sourceUrl: "https://thecrashcourse.com/topic/psychology/"
       }
     ],
 
@@ -213,9 +323,21 @@
         duration: "49 minutes",
         videoId: "2fbrl6WoIyo",
         description:
-          "A university-level introduction to psychological inquiry.",
+          "An introduction to psychological inquiry and the relationship between the brain, mind, and behavior.",
         sourceUrl:
           "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/"
+      },
+      {
+        id: "neuroscience-tutorial",
+        title: "MIT Basic Neuroscience Tutorial",
+        creator: "MIT",
+        source: "MIT",
+        level: "University",
+        type: "Neuroscience learning collection",
+        description:
+          "Supplemental neuroscience materials covering neurons, action potentials, synapses, and neural systems.",
+        externalUrl:
+          "https://ocw.mit.edu/"
       }
     ],
 
@@ -229,88 +351,489 @@
         type: "Comprehensive course review",
         videoId: "jQG8XhKgGn4",
         description:
-          "A comprehensive AP Psychology review.",
+          "A comprehensive AP Psychology review resource.",
         sourceUrl:
           "https://www.getpsychedlearning.com/videos/full-course-review"
+      },
+      {
+        id: "crash-course-research-ethics",
+        title: "Crash Course Psychology: Research and Scientific Inquiry",
+        creator: "Crash Course",
+        source: "Crash Course",
+        level: "Introductory",
+        type: "Educational collection",
+        description:
+          "Explore research methods and scientific inquiry through introductory psychology resources.",
+        externalUrl:
+          "https://thecrashcourse.com/topic/psychology/"
       }
     ]
   };
 
   /*
-   * TIMED CHECKPOINTS
+   * CHECKPOINT BANK
    *
-   * Time is measured in seconds.
+   * Times are taken from published chapter markers
+   * for the individual Crash Course videos.
    *
-   * Types:
-   * - multiple-choice
-   * - written-response
+   * These are content-aligned chapter transition points.
    *
-   * Add additional checkpoints after reviewing each video's
-   * actual content and timestamps.
+   * Multiple-choice questions are the primary format.
+   * Written responses are included for deeper application.
    */
 
   const CHECKPOINTS = {
-    "mit-introduction": [
-      {
-        id: "mit-intro-reflection",
-        time: 300,
-        type: "written-response",
-        title: "Pause and Reflect",
-        question:
-          "What question about human behavior or mental processes would you most want psychology to investigate?",
-        instruction:
-          "Write a thoughtful response. Connect your question to something you have learned so far.",
-        minimumLength: 15,
-        explanation:
-          "Psychological inquiry begins with questions that can be investigated systematically."
-      }
-    ],
-
     "crash-course-intro": [
       {
-        id: "crash-intro-reflection",
-        time: 240,
-        type: "written-response",
-        title: "Concept Reflection",
+        id: "intro-01",
+        time: 46,
+        type: "multiple-choice",
+        title: "Early Psychological Thinkers",
         question:
-          "How would you explain the purpose of psychology to someone who has never studied it?",
-        instruction:
-          "Use your own words and identify at least one aspect of human behavior or mental processes.",
-        minimumLength: 15,
+          "Which development helped establish psychology as a distinct scientific discipline?",
+        answers: [
+          "The establishment of systematic psychological research",
+          "The replacement of all philosophy with medicine",
+          "The discovery that behavior cannot be studied",
+          "The rejection of observation as a research method"
+        ],
+        correct: 0,
         explanation:
-          "A strong explanation recognizes psychology as the scientific study of behavior and mental processes."
+          "Psychology developed as a distinct discipline through systematic investigation of mental processes and behavior."
+      },
+      {
+        id: "intro-02",
+        time: 141,
+        type: "multiple-choice",
+        title: "Freud and Psychoanalysis",
+        question:
+          "Which idea is most closely associated with Freud's psychoanalytic perspective?",
+        answers: [
+          "Behavior is shaped exclusively by reinforcement",
+          "Unconscious processes can influence behavior",
+          "All mental activity is consciously controlled",
+          "Learning occurs only through observation"
+        ],
+        correct: 1,
+        explanation:
+          "Freud emphasized unconscious processes and their possible influence on thoughts, emotions, and behavior."
+      },
+      {
+        id: "intro-03",
+        time: 209,
+        type: "multiple-choice",
+        title: "Structuralism",
+        question:
+          "What was a central goal of structuralism?",
+        answers: [
+          "Understanding the basic elements of conscious experience",
+          "Measuring only observable muscular movement",
+          "Explaining behavior through social institutions",
+          "Studying only inherited characteristics"
+        ],
+        correct: 0,
+        explanation:
+          "Structuralists attempted to identify the basic components of conscious experience."
+      },
+      {
+        id: "intro-04",
+        time: 268,
+        type: "multiple-choice",
+        title: "Functionalism",
+        question:
+          "How did functionalism differ from structuralism?",
+        answers: [
+          "It rejected the study of mental processes",
+          "It focused on how mental processes help organisms adapt",
+          "It examined only unconscious conflicts",
+          "It treated all behavior as random"
+        ],
+        correct: 1,
+        explanation:
+          "Functionalism emphasized the purposes and adaptive functions of mental processes and behavior."
+      },
+      {
+        id: "intro-05",
+        time: 471,
+        type: "written-response",
+        title: "Connecting Historical Perspectives",
+        question:
+          "Choose two early psychological perspectives discussed in this lecture. Explain one important difference between their approaches to understanding behavior or mental processes.",
+        instruction:
+          "Use specific concepts from the lecture. Aim for a developed explanation rather than a single phrase.",
+        minimumLength: 40,
+        explanation:
+          "Different perspectives ask different questions and emphasize different explanations. A strong response accurately identifies two perspectives and explains their distinction."
       }
     ],
 
-    "mit-research-methods": [
+    "crash-course-research": [
       {
-        id: "mit-methods-reflection",
-        time: 300,
-        type: "written-response",
-        title: "Research Reflection",
+        id: "research-01",
+        time: 125,
+        type: "multiple-choice",
+        title: "The Scientific Method",
         question:
-          "Why is it important for psychological researchers to use systematic research methods?",
-        instruction:
-          "Explain your reasoning in your own words.",
-        minimumLength: 15,
+          "Why do researchers operationally define the variables in a study?",
+        answers: [
+          "To make concepts measurable and clearly testable",
+          "To guarantee that every hypothesis is supported",
+          "To eliminate the need for data collection",
+          "To ensure that all participants behave identically"
+        ],
+        correct: 0,
         explanation:
-          "Systematic methods help researchers evaluate evidence, reduce bias, and develop reliable conclusions."
+          "Operational definitions specify how a variable will be measured or manipulated, making research procedures clearer and more replicable."
+      },
+      {
+        id: "research-02",
+        time: 185,
+        type: "multiple-choice",
+        title: "Case Studies",
+        question:
+          "What is an important limitation of relying on a single case study?",
+        answers: [
+          "It cannot provide detailed information",
+          "Its findings may not generalize to a larger population",
+          "It always requires random assignment",
+          "It cannot generate new research questions"
+        ],
+        correct: 1,
+        explanation:
+          "Case studies provide detailed information about an individual or case, but their findings may not generalize broadly."
+      },
+      {
+        id: "research-03",
+        time: 228,
+        type: "multiple-choice",
+        title: "Naturalistic Observation",
+        question:
+          "What distinguishes naturalistic observation from an experiment?",
+        answers: [
+          "Researchers observe behavior in its natural setting without manipulating the situation",
+          "Researchers always assign participants to treatment groups",
+          "Researchers manipulate an independent variable",
+          "Researchers must use laboratory equipment"
+        ],
+        correct: 0,
+        explanation:
+          "Naturalistic observation examines behavior in a natural environment without deliberately manipulating the variables being studied."
+      },
+      {
+        id: "research-04",
+        time: 315,
+        type: "multiple-choice",
+        title: "Correlation",
+        question:
+          "A study finds that two variables are associated. What can the researcher conclude from correlation alone?",
+        answers: [
+          "One variable definitely causes the other",
+          "The variables are related, but causation has not been established",
+          "The study has proven the hypothesis",
+          "There are no possible third variables"
+        ],
+        correct: 1,
+        explanation:
+          "Correlation describes an association. It does not independently establish a cause-and-effect relationship."
+      },
+      {
+        id: "research-05",
+        time: 395,
+        type: "multiple-choice",
+        title: "Experimentation",
+        question:
+          "In an experiment, what is the independent variable?",
+        answers: [
+          "The outcome being measured",
+          "The variable deliberately manipulated by the researcher",
+          "The number of participants who completed the study",
+          "The final interpretation of the results"
+        ],
+        correct: 1,
+        explanation:
+          "The independent variable is manipulated to investigate its possible effect on a dependent variable."
+      },
+      {
+        id: "research-06",
+        time: 468,
+        type: "written-response",
+        title: "Apply Research Methods",
+        question:
+          "A researcher wants to investigate whether background music is associated with students' concentration. Describe one research method they could use and identify one limitation of that method.",
+        instruction:
+          "Consider observation, surveys, correlation, or experimentation. Explain your choice.",
+        minimumLength: 40,
+        explanation:
+          "Different research methods answer different questions. A strong response identifies a suitable method and recognizes a limitation, such as confounding variables, self-report bias, or limited generalizability."
       }
     ],
 
-    "tim-research-methods": [
+    "crash-course-chemical-mind": [
       {
-        id: "tim-methods-reflection",
-        time: 180,
-        type: "written-response",
-        title: "Research Design Reflection",
+        id: "chemical-01",
+        time: 91,
+        type: "multiple-choice",
+        title: "Neurons",
         question:
-          "What is one question you would need to answer before deciding how to investigate a psychological topic?",
-        instruction:
-          "Think about variables, participants, and how evidence could be collected.",
-        minimumLength: 15,
+          "What is the primary role of a neuron?",
+        answers: [
+          "To transmit and process information through electrical and chemical signaling",
+          "To produce all hormones in the body",
+          "To store oxygen for nearby tissues",
+          "To prevent communication between brain regions"
+        ],
+        correct: 0,
         explanation:
-          "Research design requires researchers to consider the question, variables, sample, and appropriate methods."
+          "Neurons are specialized cells that communicate through electrical signals and chemical transmission."
+      },
+      {
+        id: "chemical-02",
+        time: 127,
+        type: "multiple-choice",
+        title: "Neuron Structure",
+        question:
+          "Which neuronal structure typically receives incoming signals from other neurons?",
+        answers: [
+          "Dendrites",
+          "Myelin sheath",
+          "Axon terminals",
+          "The synaptic cleft"
+        ],
+        correct: 0,
+        explanation:
+          "Dendrites receive many incoming signals and convey information toward the cell body."
+      },
+      {
+        id: "chemical-03",
+        time: 188,
+        type: "multiple-choice",
+        title: "Synaptic Communication",
+        question:
+          "What happens at a chemical synapse?",
+        answers: [
+          "Neurotransmitters are released and interact with receptors on another cell",
+          "Two neurons permanently merge into one cell",
+          "The receiving neuron stops all electrical activity",
+          "Hormones are converted directly into DNA"
+        ],
+        correct: 0,
+        explanation:
+          "Chemical synaptic transmission involves neurotransmitter release and receptor binding on a receiving cell."
+      },
+      {
+        id: "chemical-04",
+        time: 238,
+        type: "multiple-choice",
+        title: "Neurotransmitters",
+        question:
+          "What is a neurotransmitter?",
+        answers: [
+          "A chemical messenger involved in communication between cells",
+          "A type of sensory organ",
+          "A structure that protects the skull",
+          "A research method for measuring intelligence"
+        ],
+        correct: 0,
+        explanation:
+          "Neurotransmitters carry chemical signals between neurons and other target cells."
+      },
+      {
+        id: "chemical-05",
+        time: 368,
+        type: "multiple-choice",
+        title: "Nervous and Endocrine Systems",
+        question:
+          "Which statement best distinguishes typical nervous-system signaling from endocrine signaling?",
+        answers: [
+          "Nervous signaling is often rapid, while hormonal signaling can be slower and longer-lasting",
+          "The endocrine system uses only electrical impulses",
+          "The nervous system communicates exclusively through hormones",
+          "Both systems operate at exactly the same speed"
+        ],
+        correct: 0,
+        explanation:
+          "Neural signaling is often rapid and targeted, whereas endocrine signaling through hormones can have slower and more sustained effects."
+      },
+      {
+        id: "chemical-06",
+        time: 513,
+        type: "written-response",
+        title: "Biological Application",
+        question:
+          "Explain how communication between neurons can influence a psychological process such as learning, attention, or emotion.",
+        instruction:
+          "Include at least one relevant biological concept from the lecture.",
+        minimumLength: 40,
+        explanation:
+          "A strong response connects neural communication, neurotransmitters, or synaptic activity to a psychological process without reducing complex behavior to a single chemical."
+      }
+    ],
+
+    "crash-course-brain": [
+      {
+        id: "brain-01",
+        time: 61,
+        type: "multiple-choice",
+        title: "Localization of Function",
+        question:
+          "What does localization of function mean in neuroscience?",
+        answers: [
+          "Some brain regions are especially involved in particular functions",
+          "Every brain region performs exactly the same function",
+          "Only one brain region participates in all behavior",
+          "Brain functions cannot be investigated scientifically"
+        ],
+        correct: 0,
+        explanation:
+          "Localization refers to specialized contributions of particular brain regions, although complex functions usually involve networks."
+      },
+      {
+        id: "brain-02",
+        time: 135,
+        type: "multiple-choice",
+        title: "Central Nervous System",
+        question:
+          "Which structures make up the central nervous system?",
+        answers: [
+          "The brain and spinal cord",
+          "The heart and lungs",
+          "The glands and muscles",
+          "The sensory organs alone"
+        ],
+        correct: 0,
+        explanation:
+          "The central nervous system consists of the brain and spinal cord."
+      },
+      {
+        id: "brain-03",
+        time: 315,
+        type: "multiple-choice",
+        title: "Brain Structures",
+        question:
+          "Which structure is particularly important for coordinating movement and balance?",
+        answers: [
+          "Cerebellum",
+          "Amygdala",
+          "Hippocampus",
+          "Hypothalamus"
+        ],
+        correct: 0,
+        explanation:
+          "The cerebellum contributes to movement coordination, balance, and motor learning."
+      },
+      {
+        id: "brain-04",
+        time: 451,
+        type: "multiple-choice",
+        title: "Limbic System",
+        question:
+          "Which structure is especially associated with forming new declarative memories?",
+        answers: [
+          "Hippocampus",
+          "Medulla",
+          "Occipital lobe",
+          "Primary motor cortex"
+        ],
+        correct: 0,
+        explanation:
+          "The hippocampus plays a central role in forming new declarative memories."
+      },
+      {
+        id: "brain-05",
+        time: 571,
+        type: "written-response",
+        title: "Brain Structure Application",
+        question:
+          "Explain why it is inaccurate to assume that a complex psychological process is controlled by only one isolated brain structure.",
+        instruction:
+          "Use the idea of specialized brain regions and interconnected networks.",
+        minimumLength: 40,
+        explanation:
+          "Complex psychological functions generally depend on interactions among multiple specialized regions and distributed neural networks."
+      }
+    ],
+
+    "crash-course-perception": [
+      {
+        id: "perception-01",
+        time: 54,
+        type: "multiple-choice",
+        title: "Sensation and Perception",
+        question:
+          "Which statement correctly distinguishes sensation from perception?",
+        answers: [
+          "Sensation detects incoming information; perception organizes and interprets it",
+          "Sensation is memory; perception is language",
+          "Sensation is voluntary; perception is always unconscious",
+          "They are identical processes"
+        ],
+        correct: 0,
+        explanation:
+          "Sensation involves detecting sensory information, while perception involves organizing and interpreting that information."
+      },
+      {
+        id: "perception-02",
+        time: 103,
+        type: "multiple-choice",
+        title: "Sensory Thresholds",
+        question:
+          "What does a difference threshold describe?",
+        answers: [
+          "The smallest detectable difference between two stimuli",
+          "The maximum amount of information stored in memory",
+          "The time required to form a long-term memory",
+          "The number of neurons in a sensory system"
+        ],
+        correct: 0,
+        explanation:
+          "A difference threshold concerns the smallest difference between stimuli that can be detected under specified conditions."
+      },
+      {
+        id: "perception-03",
+        time: 263,
+        type: "multiple-choice",
+        title: "Visual Processing",
+        question:
+          "Where are rods and cones located?",
+        answers: [
+          "The retina",
+          "The cochlea",
+          "The hippocampus",
+          "The spinal cord"
+        ],
+        correct: 0,
+        explanation:
+          "Rods and cones are photoreceptors located in the retina."
+      },
+      {
+        id: "perception-04",
+        time: 391,
+        type: "multiple-choice",
+        title: "Rods and Cones",
+        question:
+          "Which statement about rods and cones is correct?",
+        answers: [
+          "Rods are especially useful in low light; cones support color and fine detail",
+          "Rods detect sound; cones detect temperature",
+          "Both are located in the auditory system",
+          "Cones function only in complete darkness"
+        ],
+        correct: 0,
+        explanation:
+          "Rods are highly sensitive in dim light, while cones support color vision and high-acuity detail."
+      },
+      {
+        id: "perception-05",
+        time: 482,
+        type: "written-response",
+        title: "Perceptual Application",
+        question:
+          "Describe an everyday example in which the brain must interpret incoming sensory information rather than simply detect it.",
+        instruction:
+          "Explain the difference between the sensory information and the interpretation your brain makes.",
+        minimumLength: 40,
+        explanation:
+          "Perception involves organizing and interpreting sensory input using context, expectations, and prior knowledge."
       }
     ]
   };
@@ -326,14 +849,14 @@
     {
       name: "Crash Course Psychology",
       description:
-        "A structured introductory psychology video series.",
+        "A forty-episode introductory psychology series.",
       level: "Introductory",
       url: "https://thecrashcourse.com/topic/psychology/"
     },
     {
       name: "TED Psychology",
       description:
-        "Talks about psychological research, behavior, and the mind.",
+        "Talks exploring psychological research, behavior, and the mind.",
       level: "Supplemental",
       url:
         "https://www.ted.com/playlists/173/best_ted_talks_on_psychology"
@@ -344,6 +867,14 @@
         "University lectures and academic course materials.",
       level: "University",
       url: "https://ocw.mit.edu/"
+    },
+    {
+      name: "Yale Psychology",
+      description:
+        "University-level introductory psychology lectures.",
+      level: "University",
+      url:
+        "https://www.youtube.com/playlist?list=PL6A08EB4EEFF3E91F"
     },
     {
       name: "SciShow Psych",
@@ -448,6 +979,10 @@
     return VIDEO_LIBRARY[lessonId] || [];
   }
 
+  function getCheckpoints(videoId) {
+    return CHECKPOINTS[videoId] || [];
+  }
+
   function getLessonId(workspace) {
     if (workspace.dataset.lessonId) {
       return workspace.dataset.lessonId;
@@ -472,7 +1007,7 @@
     style.textContent = `
       .pnra-video-library {
         display: grid;
-        gap: 18px;
+        gap: 20px;
         margin-top: 18px;
       }
 
@@ -489,14 +1024,14 @@
       .pnra-video-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit,minmax(245px,1fr));
-        gap: 14px;
+        gap: 15px;
       }
 
       .pnra-video-card {
         display: flex;
         flex-direction: column;
-        gap: 10px;
-        padding: 17px;
+        gap: 11px;
+        padding: 18px;
         border: 1px solid #ded3c3;
         border-radius: 12px;
         background: #fffdf8;
@@ -521,16 +1056,17 @@
       }
 
       .pnra-video-tag {
-        padding: 4px 9px;
+        display: inline-block;
+        padding: 5px 10px;
         border-radius: 20px;
         background: #f1e9dc;
         color: #4e0000;
-        font-size: .75rem;
+        font-size: .76rem;
       }
 
       .pnra-video-button {
         display: inline-block;
-        padding: 10px 15px;
+        padding: 11px 16px;
         border: 1px solid #4e0000;
         border-radius: 7px;
         background: #4e0000;
@@ -545,9 +1081,24 @@
         background: #390000;
       }
 
+      .pnra-video-button:disabled {
+        opacity: .55;
+        cursor: not-allowed;
+      }
+
+      .pnra-video-secondary {
+        padding: 9px 13px;
+        border: 1px solid #cbbda9;
+        border-radius: 7px;
+        background: #fffdf8;
+        color: #4e0000;
+        cursor: pointer;
+        font: inherit;
+      }
+
       .pnra-video-player {
         display: grid;
-        gap: 17px;
+        gap: 19px;
       }
 
       .pnra-video-frame {
@@ -558,10 +1109,10 @@
         background: #171717;
       }
 
-      .pnra-video-frame iframe {
+      .pnra-video-frame iframe,
+      .pnra-video-frame > div {
         width: 100%;
         height: 100%;
-        border: 0;
       }
 
       .pnra-video-progress-track {
@@ -598,7 +1149,7 @@
       }
 
       .pnra-video-resource {
-        padding: 13px;
+        padding: 15px;
         border: 1px solid #ded3c3;
         border-radius: 9px;
         background: #fffdf8;
@@ -613,29 +1164,91 @@
         color: #62584d;
       }
 
+      .pnra-video-stat-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .pnra-video-stat {
+        flex: 1 1 115px;
+        padding: 12px;
+        border: 1px solid #ded3c3;
+        border-radius: 9px;
+        background: #fffdf8;
+      }
+
+      .pnra-video-stat strong {
+        display: block;
+        color: #4e0000;
+        font-size: 1.2rem;
+      }
+
+      .pnra-video-stat span {
+        color: #62584d;
+        font-size: .8rem;
+      }
+
+      .pnra-checkpoint-timeline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pnra-timeline-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 11px;
+        border: 1px solid #d5c8b7;
+        border-radius: 7px;
+        background: #fffdf8;
+        color: #62584d;
+        font: inherit;
+        font-size: .82rem;
+      }
+
+      .pnra-timeline-item.is-complete {
+        border-color: #789276;
+        background: #edf3e9;
+        color: #355333;
+      }
+
+      .pnra-timeline-item.is-current {
+        border-color: #4e0000;
+        box-shadow: 0 0 0 2px rgba(78,0,0,.12);
+      }
+
       .pnra-checkpoint-overlay {
-        padding: 20px;
+        display: grid;
+        gap: 13px;
+        padding: 22px;
         border: 1px solid #cbbda9;
         border-radius: 12px;
         background: #f5f0e6;
       }
 
       .pnra-checkpoint-overlay h4 {
-        margin-top: 0;
+        margin: 0;
         color: #4e0000;
+        font-family: Georgia, serif;
       }
 
       .pnra-checkpoint-question {
+        margin: 0;
         color: #29231d;
         font-size: 1.08rem;
+        font-weight: 600;
         line-height: 1.6;
       }
 
       .pnra-checkpoint-option {
-        display: block;
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
         width: 100%;
         margin: 9px 0;
-        padding: 12px;
+        padding: 13px;
         border: 1px solid #cbbda9;
         border-radius: 8px;
         background: #fffdf8;
@@ -643,29 +1256,66 @@
         cursor: pointer;
         text-align: left;
         font: inherit;
+        line-height: 1.5;
+      }
+
+      .pnra-checkpoint-option:hover:not(:disabled) {
+        border-color: #4e0000;
+        background: #f9f3e9;
       }
 
       .pnra-checkpoint-option:disabled {
-        opacity: .7;
         cursor: default;
+        opacity: .8;
+      }
+
+      .pnra-option-letter {
+        display: inline-grid;
+        flex: 0 0 25px;
+        width: 25px;
+        height: 25px;
+        place-items: center;
+        border-radius: 50%;
+        background: #f1e9dc;
+        color: #4e0000;
+        font-weight: bold;
       }
 
       .pnra-checkpoint-feedback {
-        padding: 12px;
+        padding: 14px;
+        border: 1px solid #ded3c3;
         border-radius: 8px;
         background: #fffdf8;
-        line-height: 1.6;
+        color: #29231d;
+        line-height: 1.65;
+      }
+
+      .pnra-checkpoint-feedback strong {
+        color: #4e0000;
       }
 
       .pnra-checkpoint-textarea {
         width: 100%;
-        min-height: 110px;
+        min-height: 125px;
         box-sizing: border-box;
         padding: 12px;
         border: 1px solid #cbbda9;
         border-radius: 8px;
         background: #fffdf8;
         font: inherit;
+        line-height: 1.6;
+      }
+
+      .pnra-checkpoint-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+
+      .pnra-checkpoint-counter {
+        color: #62584d;
+        font-size: .85rem;
+        font-weight: bold;
       }
 
       .pnra-video-empty {
@@ -676,9 +1326,37 @@
         color: #62584d;
       }
 
+      .pnra-review-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .pnra-review-item {
+        padding: 14px;
+        border: 1px solid #ded3c3;
+        border-radius: 9px;
+        background: #fffdf8;
+      }
+
+      .pnra-review-item h5 {
+        margin: 0 0 8px;
+        color: #4e0000;
+      }
+
+      .pnra-review-item p {
+        margin: 5px 0;
+        color: #62584d;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
       @media(max-width:650px) {
         .pnra-video-grid {
           grid-template-columns: 1fr;
+        }
+
+        .pnra-checkpoint-overlay {
+          padding: 15px;
         }
       }
     `;
@@ -696,18 +1374,37 @@
     apiPromise = new Promise((resolve, reject) => {
       const previous = window.onYouTubeIframeAPIReady;
 
+      const timeout = setTimeout(() => {
+        apiPromise = null;
+        reject(new Error("YouTube player API timed out."));
+      }, 20000);
+
       window.onYouTubeIframeAPIReady = () => {
         if (typeof previous === "function") previous();
-        resolve(window.YT);
+
+        clearTimeout(timeout);
+
+        if (window.YT && window.YT.Player) {
+          resolve(window.YT);
+        } else {
+          apiPromise = null;
+          reject(new Error("YouTube player API did not initialize."));
+        }
       };
 
-      if (!document.querySelector(
+      const existing = document.querySelector(
         'script[src="https://www.youtube.com/iframe_api"]'
-      )) {
+      );
+
+      if (!existing) {
         const script = document.createElement("script");
         script.src = "https://www.youtube.com/iframe_api";
         script.async = true;
-        script.onerror = reject;
+        script.onerror = () => {
+          clearTimeout(timeout);
+          apiPromise = null;
+          reject(new Error("Could not load YouTube player API."));
+        };
         document.head.appendChild(script);
       }
     });
@@ -740,12 +1437,21 @@
     pendingCheckpoint = null;
   }
 
+  function formatTime(seconds) {
+    const total = Math.max(0, Math.floor(seconds || 0));
+    const minutes = Math.floor(total / 60);
+    const remainder = total % 60;
+
+    return `${minutes}:${String(remainder).padStart(2, "0")}`;
+  }
+
   function renderChannels() {
     return `
       <section>
-        <h3 class="pnra-video-heading">Additional Learning Channels</h3>
+        <h3 class="pnra-video-heading">Additional Academic Video Channels</h3>
         <p class="pnra-video-intro">
-          Explore additional psychology educators and academic resources.
+          Explore additional psychology educators, university courses,
+          and research-focused video collections.
         </p>
 
         <div class="pnra-video-grid">
@@ -760,7 +1466,7 @@
                 <a href="${escapeHTML(channel.url)}"
                    target="_blank"
                    rel="noopener noreferrer">
-                  Explore channel or collection
+                  Explore collection
                 </a>
               </p>
             </article>
@@ -772,6 +1478,12 @@
 
   function renderCard(video) {
     const progress = getVideoProgress(video.id);
+    const checkpoints = getCheckpoints(video.id);
+    const answers = getAnswers()[video.id] || {};
+    const completedQuestions = checkpoints.filter(
+      checkpoint => answers[checkpoint.id]
+    ).length;
+
     const percent = progress.duration
       ? Math.min(100, Math.round(
           progress.currentTime / progress.duration * 100
@@ -787,6 +1499,9 @@
           <span class="pnra-video-tag">
             ${escapeHTML(video.level)}
           </span>
+          <span class="pnra-video-tag">
+            ${video.videoId ? "Interactive video" : "External resource"}
+          </span>
         </div>
 
         <h4>${escapeHTML(video.title)}</h4>
@@ -799,21 +1514,31 @@
 
         ${
           video.videoId
-            ? `<p class="pnra-video-status">
-                 ${progress.completed ? "Completed" : percent + "% watched"}
-               </p>
-               <button class="pnra-video-button"
-                 data-open-video="${escapeHTML(video.id)}">
-                 ${progress.currentTime > 0 && !progress.completed
-                   ? "Resume video"
-                   : "Start interactive video"}
-               </button>`
-            : `<a class="pnra-video-button"
+            ? `
+              <p class="pnra-video-status">
+                ${progress.completed
+                  ? "Video completed"
+                  : percent + "% watched"}
+                ${checkpoints.length
+                  ? " · " + completedQuestions + "/" +
+                    checkpoints.length + " checkpoints"
+                  : ""}
+              </p>
+              <button class="pnra-video-button"
+                data-open-video="${escapeHTML(video.id)}">
+                ${progress.currentTime > 0 && !progress.completed
+                  ? "Resume interactive video"
+                  : "Start interactive video"}
+              </button>
+            `
+            : `
+              <a class="pnra-video-button"
                  href="${escapeHTML(video.externalUrl)}"
                  target="_blank"
                  rel="noopener noreferrer">
-                 Open resource
-               </a>`
+                 Explore academic resource
+              </a>
+            `
         }
       </article>
     `;
@@ -828,13 +1553,27 @@
     const container = document.createElement("div");
     container.className = "pnra-video-library";
 
+    const embeddedCount = videos.filter(video => video.videoId).length;
+
     container.innerHTML = `
       <section>
-        <h3 class="pnra-video-heading">Interactive Video Lessons</h3>
+        <h3 class="pnra-video-heading">Interactive Video Learning</h3>
         <p class="pnra-video-intro">
-          Watch the lesson, respond to timed checkpoints, and
-          record your notes. Your progress is saved on this device.
+          Explore the video collection for this lesson. Embedded
+          videos include interactive checkpoints when available.
+          Your progress, answers, and lecture notes save on this device.
         </p>
+
+        <div class="pnra-video-stat-row">
+          <div class="pnra-video-stat">
+            <strong>${videos.length}</strong>
+            <span>Learning resources</span>
+          </div>
+          <div class="pnra-video-stat">
+            <strong>${embeddedCount}</strong>
+            <span>Embedded videos</span>
+          </div>
+        </div>
       </section>
 
       ${
@@ -865,22 +1604,37 @@
     });
   }
 
-  async function renderPlayer(panel, lessonId, video) {
+  function renderPlayer(panel, lessonId, video) {
     destroyPlayer();
 
     const version = ++renderVersion;
     const saved = getVideoProgress(video.id);
+
     activeVideo = video;
     activePanel = panel;
     activeCheckpointIds = new Set();
 
+    const checkpoints = getCheckpoints(video.id);
+    const savedAnswers = getAnswers()[video.id] || {};
+
+    const completedCount = checkpoints.filter(
+      checkpoint => savedAnswers[checkpoint.id]
+    ).length;
+
+    checkpoints.forEach(checkpoint => {
+      if (savedAnswers[checkpoint.id]) {
+        activeCheckpointIds.add(checkpoint.id);
+      }
+    });
+
     const container = document.createElement("div");
     container.className = "pnra-video-library pnra-video-player";
 
-    const playerId = "pnra-youtube-" + Date.now();
+    const playerId = "pnra-youtube-" +
+      Date.now() + "-" + Math.floor(Math.random() * 10000);
 
     container.innerHTML = `
-      <button class="pnra-video-button pnra-back-button" type="button">
+      <button class="pnra-video-secondary pnra-back-button" type="button">
         ← Back to video library
       </button>
 
@@ -899,20 +1653,86 @@
 
       <section>
         <div class="pnra-video-status pnra-progress-label">
-          ${saved.completed ? "Completed" : "Video progress"}
+          ${saved.completed ? "Video completed" : "Video progress"}
         </div>
         <div class="pnra-video-progress-track">
-          <div class="pnra-video-progress-fill"></div>
+          <div class="pnra-video-progress-fill"
+            style="width:${saved.duration
+              ? Math.min(100, saved.currentTime / saved.duration * 100)
+              : 0}%"></div>
+        </div>
+      </section>
+
+      <section>
+        <h4 class="pnra-video-heading">Your Learning Progress</h4>
+        <div class="pnra-video-stat-row">
+          <div class="pnra-video-stat">
+            <strong class="pnra-question-completed">${completedCount}</strong>
+            <span>Checkpoints completed</span>
+          </div>
+          <div class="pnra-video-stat">
+            <strong>${checkpoints.length}</strong>
+            <span>Total checkpoints</span>
+          </div>
+          <div class="pnra-video-stat">
+            <strong class="pnra-question-remaining">${Math.max(
+              0, checkpoints.length - completedCount
+            )}</strong>
+            <span>Remaining</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h4 class="pnra-video-heading">Checkpoint Timeline</h4>
+        <p class="pnra-video-intro">
+          Follow your progress through the lecture. Completed
+          checkpoints can be reviewed below.
+        </p>
+        <div class="pnra-checkpoint-timeline">
+          ${
+            checkpoints.length
+              ? checkpoints.map((checkpoint, index) => `
+                <span class="pnra-timeline-item ${
+                  savedAnswers[checkpoint.id] ? "is-complete" : ""
+                }">
+                  ${savedAnswers[checkpoint.id] ? "✓" : index + 1}
+                  ${formatTime(checkpoint.time)}
+                </span>
+              `).join("")
+              : `<span class="pnra-video-status">
+                   No verified timed checkpoints are available for this video yet.
+                 </span>`
+          }
         </div>
       </section>
 
       <section>
         <h4 class="pnra-video-heading">Interactive Checkpoints</h4>
         <p class="pnra-video-intro">
-          The video will pause when it reaches a checkpoint.
-          Complete the activity to continue.
+          The video pauses automatically at each checkpoint.
+          Complete the question before continuing.
         </p>
-        <div class="pnra-checkpoint-area"></div>
+        <div class="pnra-checkpoint-area">
+          ${
+            checkpoints.length
+              ? `<div class="pnra-video-empty">
+                   Your checkpoints will appear here as you watch.
+                 </div>`
+              : `<div class="pnra-video-empty">
+                   This video is available for viewing. Content-aligned
+                   checkpoint questions will be added after its transcript
+                   and timestamps have been reviewed.
+                 </div>`
+          }
+        </div>
+      </section>
+
+      <section>
+        <h4 class="pnra-video-heading">Review Your Responses</h4>
+        <div class="pnra-review-list">
+          ${renderAnswerReview(video.id, checkpoints)}
+        </div>
       </section>
 
       <section>
@@ -957,63 +1777,101 @@
       saveNotes(video.id, notes.value);
     });
 
-    try {
-      const YT = await loadYouTubeAPI();
+    loadYouTubeAPI()
+      .then(YT => {
+        if (version !== renderVersion) return;
 
-      if (version !== renderVersion) return;
-
-      player = new YT.Player(playerId, {
-        videoId: video.videoId,
-        playerVars: {
-          start: saved.completed ? 0 : Math.floor(saved.currentTime || 0),
-          rel: 0,
-          playsinline: 1
-        },
-        events: {
-          onReady: event => {
-            if (version !== renderVersion) return;
-
-            if (saved.currentTime > 0 && !saved.completed) {
-              event.target.seekTo(saved.currentTime, true);
-            }
-
-            startProgressTracking(video, container, version);
-            startCheckpointTracking(video, container, version);
+        player = new YT.Player(playerId, {
+          videoId: video.videoId,
+          playerVars: {
+            start: saved.completed ? 0 : Math.floor(saved.currentTime || 0),
+            rel: 0,
+            playsinline: 1
           },
+          events: {
+            onReady: event => {
+              if (version !== renderVersion) return;
 
-          onStateChange: event => {
-            if (version !== renderVersion) return;
+              if (saved.currentTime > 0 && !saved.completed) {
+                event.target.seekTo(saved.currentTime, true);
+              }
 
-            if (event.data === YT.PlayerState.ENDED) {
-              saveProgress(video.id, {
-                currentTime: event.target.getDuration(),
-                duration: event.target.getDuration(),
-                completed: true,
-                watched: true
-              });
+              startProgressTracking(video, container, version);
+              startCheckpointTracking(video, container, version);
+            },
 
-              container.querySelector(
-                ".pnra-progress-label"
-              ).textContent = "Video completed";
+            onStateChange: event => {
+              if (version !== renderVersion) return;
 
-              container.querySelector(
-                ".pnra-video-progress-fill"
-              ).style.width = "100%";
+              if (event.data === YT.PlayerState.ENDED) {
+                const duration = event.target.getDuration();
+
+                saveProgress(video.id, {
+                  currentTime: duration,
+                  duration,
+                  completed: true,
+                  watched: true
+                });
+
+                container.querySelector(
+                  ".pnra-progress-label"
+                ).textContent = "Video completed";
+
+                container.querySelector(
+                  ".pnra-video-progress-fill"
+                ).style.width = "100%";
+              }
             }
           }
-        }
+        });
+      })
+      .catch(error => {
+        console.error(`[${MODULE_ID}] YouTube player error`, error);
+
+        const errorMessage = document.createElement("div");
+        errorMessage.className = "pnra-video-empty";
+        errorMessage.textContent =
+          "The embedded video could not load. Check your connection or open the original source.";
+
+        const frame = container.querySelector(".pnra-video-frame");
+        if (frame) frame.replaceWith(errorMessage);
       });
-    } catch (error) {
-      console.error(`[${MODULE_ID}] YouTube player error`, error);
+  }
 
-      const errorMessage = document.createElement("div");
-      errorMessage.className = "pnra-video-empty";
-      errorMessage.textContent =
-        "The embedded video could not load. Check your connection or open the original source.";
+  function renderAnswerReview(videoId, checkpoints) {
+    const answers = getAnswers()[videoId] || {};
 
-      container.querySelector(".pnra-video-frame")
-        .replaceWith(errorMessage);
+    const completed = checkpoints.filter(
+      checkpoint => answers[checkpoint.id]
+    );
+
+    if (!completed.length) {
+      return `
+        <div class="pnra-video-empty">
+          Your submitted responses will appear here after you complete checkpoints.
+        </div>
+      `;
     }
+
+    return completed.map(checkpoint => {
+      const response = answers[checkpoint.id];
+
+      return `
+        <article class="pnra-review-item">
+          <h5>${escapeHTML(checkpoint.title)}</h5>
+          <p><strong>Question:</strong> ${escapeHTML(checkpoint.question)}</p>
+          <p><strong>Your response:</strong> ${escapeHTML(response.answer)}</p>
+          ${
+            response.type === "multiple-choice"
+              ? `<p><strong>Result:</strong> ${
+                  response.correct ? "Correct" : "Incorrect"
+                }</p>`
+              : ""
+          }
+          <p><strong>Explanation:</strong> ${escapeHTML(checkpoint.explanation)}</p>
+        </article>
+      `;
+    }).join("");
   }
 
   function startProgressTracking(video, container, version) {
@@ -1035,13 +1893,16 @@
           Math.round(currentTime / duration * 100)
         );
 
-        container.querySelector(
+        const fill = container.querySelector(
           ".pnra-video-progress-fill"
-        ).style.width = percent + "%";
+        );
 
-        container.querySelector(
+        const label = container.querySelector(
           ".pnra-progress-label"
-        ).textContent = percent + "% watched";
+        );
+
+        if (fill) fill.style.width = percent + "%";
+        if (label) label.textContent = percent + "% watched";
 
         saveProgress(video.id, {
           currentTime,
@@ -1055,17 +1916,9 @@
   }
 
   function startCheckpointTracking(video, container, version) {
-    const checkpoints = CHECKPOINTS[video.id] || [];
+    const checkpoints = getCheckpoints(video.id);
 
     if (!checkpoints.length) return;
-
-    const previousAnswers = getAnswers()[video.id] || {};
-
-    checkpoints.forEach(checkpoint => {
-      if (previousAnswers[checkpoint.id]) {
-        activeCheckpointIds.add(checkpoint.id);
-      }
-    });
 
     checkpointTimer = setInterval(() => {
       if (
@@ -1074,9 +1927,9 @@
         pendingCheckpoint
       ) return;
 
-      if (player.getPlayerState() !== window.YT.PlayerState.PLAYING) {
-        return;
-      }
+      if (
+        player.getPlayerState() !== window.YT.PlayerState.PLAYING
+      ) return;
 
       const currentTime = player.getCurrentTime();
 
@@ -1088,39 +1941,68 @@
       if (!checkpoint) return;
 
       pendingCheckpoint = checkpoint;
+
       player.pauseVideo();
-      renderCheckpoint(checkpoint, container);
+
+      renderCheckpoint(
+        checkpoint,
+        container,
+        checkpoints
+      );
     }, 250);
   }
 
-  function renderCheckpoint(checkpoint, container) {
+  function renderCheckpoint(checkpoint, container, checkpoints) {
     const area = container.querySelector(".pnra-checkpoint-area");
 
     const box = document.createElement("div");
     box.className = "pnra-checkpoint-overlay";
 
+    const checkpointIndex = checkpoints.findIndex(
+      item => item.id === checkpoint.id
+    );
+
     box.innerHTML = `
       <span class="pnra-video-tag">VIDEO CHECKPOINT</span>
+
+      <div class="pnra-checkpoint-counter">
+        QUESTION ${checkpointIndex + 1} OF ${checkpoints.length}
+        · ${formatTime(checkpoint.time)}
+      </div>
+
       <h4>${escapeHTML(checkpoint.title || "Knowledge Check")}</h4>
+
       <p class="pnra-checkpoint-question">
         ${escapeHTML(checkpoint.question)}
       </p>
+
       <p class="pnra-video-intro">
         ${escapeHTML(checkpoint.instruction || "")}
       </p>
+
       <div class="pnra-checkpoint-input"></div>
-      <div class="pnra-checkpoint-feedback"></div>
+      <div class="pnra-checkpoint-feedback" hidden></div>
+      <div class="pnra-checkpoint-actions"></div>
     `;
 
     const inputArea = box.querySelector(".pnra-checkpoint-input");
     const feedback = box.querySelector(".pnra-checkpoint-feedback");
+    const actions = box.querySelector(".pnra-checkpoint-actions");
 
     if (checkpoint.type === "multiple-choice") {
       checkpoint.answers.forEach((answer, index) => {
         const button = document.createElement("button");
         button.className = "pnra-checkpoint-option";
         button.type = "button";
-        button.textContent = answer;
+
+        const letter = document.createElement("span");
+        letter.className = "pnra-option-letter";
+        letter.textContent = String.fromCharCode(65 + index);
+
+        const text = document.createElement("span");
+        text.textContent = answer;
+
+        button.append(letter, text);
 
         button.addEventListener("click", () => {
           if (box.dataset.submitted === "true") return;
@@ -1135,15 +2017,23 @@
             type: checkpoint.type
           });
 
-          feedback.className = "pnra-checkpoint-feedback";
-          feedback.textContent =
-            (correct ? "Correct! " : "Not quite. ") +
-            checkpoint.explanation;
-
-          inputArea.querySelectorAll("button").forEach(item => {
+          inputArea.querySelectorAll("button").forEach((item, i) => {
             item.disabled = true;
+
+            if (i === checkpoint.correct) {
+              item.style.borderColor = "#789276";
+              item.style.background = "#edf3e9";
+            }
           });
 
+          feedback.hidden = false;
+
+          feedback.innerHTML = `
+            <strong>${correct ? "Correct!" : "Not quite."}</strong>
+            <p>${escapeHTML(checkpoint.explanation)}</p>
+          `;
+
+          updateCheckpointProgress(container, checkpoints);
           addContinueButton(box, checkpoint);
         });
 
@@ -1166,6 +2056,7 @@
         const minimum = checkpoint.minimumLength || 1;
 
         if (response.length < minimum) {
+          feedback.hidden = false;
           feedback.textContent =
             `Please write at least ${minimum} characters before submitting.`;
           return;
@@ -1181,9 +2072,13 @@
         textarea.disabled = true;
         submit.disabled = true;
 
-        feedback.textContent =
-          "Response saved. " + checkpoint.explanation;
+        feedback.hidden = false;
+        feedback.innerHTML = `
+          <strong>Response saved.</strong>
+          <p>${escapeHTML(checkpoint.explanation)}</p>
+        `;
 
+        updateCheckpointProgress(container, checkpoints);
         addContinueButton(box, checkpoint);
       });
 
@@ -1192,6 +2087,57 @@
 
     area.replaceChildren(box);
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function updateCheckpointProgress(container, checkpoints) {
+    const answers = getAnswers()[activeVideo.id] || {};
+
+    const completed = checkpoints.filter(
+      checkpoint => answers[checkpoint.id]
+    ).length;
+
+    const completedElement = container.querySelector(
+      ".pnra-question-completed"
+    );
+
+    const remainingElement = container.querySelector(
+      ".pnra-question-remaining"
+    );
+
+    if (completedElement) {
+      completedElement.textContent = completed;
+    }
+
+    if (remainingElement) {
+      remainingElement.textContent = Math.max(
+        0,
+        checkpoints.length - completed
+      );
+    }
+
+    const timeline = container.querySelector(
+      ".pnra-checkpoint-timeline"
+    );
+
+    if (timeline) {
+      timeline.innerHTML = checkpoints.map((checkpoint, index) => `
+        <span class="pnra-timeline-item ${
+          answers[checkpoint.id] ? "is-complete" : ""
+        }">
+          ${answers[checkpoint.id] ? "✓" : index + 1}
+          ${formatTime(checkpoint.time)}
+        </span>
+      `).join("");
+    }
+
+    const review = container.querySelector(".pnra-review-list");
+
+    if (review) {
+      review.innerHTML = renderAnswerReview(
+        activeVideo.id,
+        checkpoints
+      );
+    }
   }
 
   function addContinueButton(box, checkpoint) {
@@ -1203,12 +2149,13 @@
     button.addEventListener("click", () => {
       activeCheckpointIds.add(checkpoint.id);
       pendingCheckpoint = null;
+
       box.remove();
 
       if (player) player.playVideo();
     });
 
-    box.appendChild(button);
+    box.querySelector(".pnra-checkpoint-actions").appendChild(button);
   }
 
   function attachToLesson(workspace) {
@@ -1252,6 +2199,7 @@
 
     window.AcademyLessonVideos = {
       getLessonVideos,
+      getCheckpoints,
       getProgress,
       getNotes,
       getAnswers,
