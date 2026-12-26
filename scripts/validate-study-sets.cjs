@@ -80,6 +80,10 @@ const terms = sandbox.AcademyVocabulary?.getTerms?.() || [];
 const flashcards = sandbox.AcademyLessonFlashcards;
 const quizzes = sandbox.AcademyLessonQuizzes;
 
+const courses = sandbox.CurriculumModule?.getCourses?.() || [];
+if (courses.some(course => !Array.isArray(course.modules) || course.modules.length === 0)) {
+  errors.push("A course in the active catalogue has no structured modules.");
+}
 if (lessons.length < 40) {
   errors.push("Expected at least 40 lessons; found " + lessons.length + ".");
 }
