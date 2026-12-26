@@ -649,12 +649,12 @@
     intro.className="pnra-suite-panel";
     const eyebrow=document.createElement("p");eyebrow.className="pnra-suite-count";eyebrow.textContent="INTERACTIVE 3D NEUROANATOMY";
     const heading=document.createElement("h2");heading.textContent="Explore the human brain with Hip";
-    const description=document.createElement("p");description.textContent="Rotate the detailed 3D brain and select an individual structure. Hip, whose full name is Hip O. Campus, is CorCon's book-loving neuroscience guide. Hip introduces each structure's function, anatomical context, and relevance to psychology.";
+    const description=document.createElement("p");description.textContent="Rotate the detailed 3D brain and select an individual structure. Hip O. Campus is CorCon's neuroscience guide, presenting each structure through a visual-novel dialogue with approachable explanations and deeper anatomical detail.";
     intro.append(eyebrow,heading,description);
     const viewer=document.createElement("div");viewer.id="pnra-brain-3d-viewer";
     const guide=document.createElement("section");guide.className="pnra-suite-panel";guide.style.marginTop="14px";
     const gh=document.createElement("h3");gh.textContent="How to explore";const ul=document.createElement("ul");
-    ["Drag on the brain to rotate it.","Scroll to zoom in and out.","Click a visible anatomical structure to hear Hip's explanation.","Use Reset view to return to the starting orientation.","The model is for learning anatomy, not clinical diagnosis or surgical planning."].forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.append(li);});
+    ["Drag on the brain to rotate it.","Scroll to zoom in and out.","Click a visible anatomical structure to open Hip's visual-novel dialogue.","Use Next to move through Hip's explanation.","Choose Tell me more to open additional anatomical detail.","Use Reset view to return to the starting orientation.","The model is for learning anatomy, not clinical diagnosis or surgical planning."].forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.append(li);});
     guide.append(gh,ul);
     root.append(intro,viewer,guide);
     if(window.PNRA3DBrain)window.PNRA3DBrain.mount(viewer);
