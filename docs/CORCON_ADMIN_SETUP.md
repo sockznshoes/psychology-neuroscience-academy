@@ -16,7 +16,7 @@ This feature is intentionally split between the public website and Supabase's pr
 4. The student-facing application form is added to Settings. Developers can review applications in the Developer Dashboard once the function is deployed.
 5. Confirm the function has these server-side secrets configured:
    - `SUPABASE_URL`
-   - `SUPABASE_ANON_KEY`
+   - `SUPABASE_ANON_KEY` or `SUPABASE_PUBLISHABLE_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
 
 Supabase normally provides the project URL and anon key to Edge Functions; verify the names shown in the project's function settings. The service-role key must be stored only as an Edge Function secret. Never paste it into `index.html`, browser JavaScript, GitHub files, or a public environment variable.
