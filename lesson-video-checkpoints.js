@@ -975,6 +975,217 @@
             "minimumLength": 35
         }
     ]
+,
+"YcQg1EshfIE": [
+        {
+            "id": "psych19-01",
+            "time": 136,
+            "type": "multiple-choice",
+            "title": "Attachment and Familiarity",
+            "question": "Which finding helped researchers understand that attachment involves more than simply receiving food?",
+            "answers": [
+                "The importance of comfort and familiarity in early relationships",
+                "The idea that infants do not learn from experience",
+                "The claim that attachment is unrelated to caregiving",
+                "The idea that all attachment patterns are identical"
+            ],
+            "correct": 0,
+            "explanation": "Attachment research considers comfort, familiarity, and the quality of early relationships, not only feeding."
+        },
+        {
+            "id": "psych19-02",
+            "time": 237,
+            "type": "multiple-choice",
+            "title": "Attachment Styles",
+            "question": "What is one reason researchers study different attachment patterns?",
+            "answers": [
+                "They can help describe differences in how people respond to closeness and separation",
+                "They determine every future relationship with certainty",
+                "They show that early experiences cannot change",
+                "They are identical to personality test scores"
+            ],
+            "correct": 0,
+            "explanation": "Attachment patterns describe ways people may respond to relationships and are not fixed predictions of a person's future."
+        },
+        {
+            "id": "psych19-03",
+            "time": 498,
+            "type": "written-response",
+            "title": "Moral Development",
+            "question": "Explain how Kohlberg's theory describes changes in moral reasoning across development.",
+            "instruction": "Distinguish between reasoning based on consequences, social rules, and broader principles.",
+            "explanation": "Kohlberg proposed that moral reasoning can become more complex, moving beyond immediate consequences toward social expectations and broader principles.",
+            "minimumLength": 35
+        }
+    ],
+    "h6HLDV0T5Q8": [
+        {
+            "id": "psych37-01",
+            "time": 89,
+            "type": "multiple-choice",
+            "title": "Attribution Theory",
+            "question": "What does attribution theory examine?",
+            "answers": [
+                "How people explain the causes of behavior",
+                "How neurons transmit electrical signals",
+                "How memories are stored over time",
+                "How reinforcement schedules are arranged"
+            ],
+            "correct": 0,
+            "explanation": "Attribution theory examines how people explain behavior, including whether they emphasize personal characteristics or situational factors."
+        },
+        {
+            "id": "psych37-02",
+            "time": 142,
+            "type": "multiple-choice",
+            "title": "Fundamental Attribution Error",
+            "question": "What is the fundamental attribution error?",
+            "answers": [
+                "Overemphasizing personal traits and underestimating situational influences when explaining others' behavior",
+                "Assuming behavior is always caused by biology",
+                "Ignoring all information about a person's actions",
+                "Remembering the first item in a list better than later items"
+            ],
+            "correct": 0,
+            "explanation": "The fundamental attribution error involves giving too much weight to dispositional explanations for another person's behavior."
+        },
+        {
+            "id": "psych37-03",
+            "time": 488,
+            "type": "written-response",
+            "title": "Cognitive Dissonance",
+            "question": "Explain how cognitive dissonance can arise when a person's behavior conflicts with their beliefs.",
+            "instruction": "Describe one way a person might try to reduce the inconsistency.",
+            "explanation": "Cognitive dissonance is tension from inconsistent beliefs or actions, and people may change an attitude or reinterpret a situation to reduce it.",
+            "minimumLength": 35
+        }
+    ],
+    "UGxGDdQnC1Y": [
+        {
+            "id": "psych38-01",
+            "time": 202,
+            "type": "multiple-choice",
+            "title": "Conformity",
+            "question": "What is conformity in social psychology?",
+            "answers": [
+                "Changing behavior or judgments in response to real or imagined group pressure",
+                "Learning a behavior through direct reinforcement only",
+                "Remembering information through rehearsal",
+                "Changing a behavior because of a hormone"
+            ],
+            "correct": 0,
+            "explanation": "Conformity involves adjusting behavior or judgments in response to group norms or pressure."
+        },
+        {
+            "id": "psych38-02",
+            "time": 248,
+            "type": "multiple-choice",
+            "title": "Asch's Research",
+            "question": "What did Asch's conformity studies demonstrate?",
+            "answers": [
+                "Group pressure can influence people's judgments even when the answer is clear",
+                "People always agree with a group regardless of the situation",
+                "Conformity occurs only in childhood",
+                "Social influence has no effect on perception"
+            ],
+            "correct": 0,
+            "explanation": "Asch's studies showed that group pressure can influence responses to simple judgment tasks."
+        },
+        {
+            "id": "psych38-03",
+            "time": 478,
+            "type": "written-response",
+            "title": "Groupthink",
+            "question": "Explain why groupthink can reduce the quality of a group's decisions.",
+            "instruction": "Mention pressure to agree, limited consideration of alternatives, or reduced critical evaluation.",
+            "explanation": "Groupthink can discourage dissent and careful evaluation, making a group more likely to overlook alternatives or risks.",
+            "minimumLength": 35
+        }
+    ],
+    "7P0iP2Zm6a4": [
+        {
+            "id": "psych39-01",
+            "time": 71,
+            "type": "multiple-choice",
+            "title": "Implicit Bias",
+            "question": "What is implicit bias?",
+            "answers": [
+                "An automatic association that can influence judgment without deliberate awareness",
+                "A deliberate decision to ignore all evidence",
+                "A measure of intelligence",
+                "A type of long-term memory"
+            ],
+            "correct": 0,
+            "explanation": "Implicit biases are automatic associations that can influence judgments and behavior, sometimes without conscious awareness."
+        },
+        {
+            "id": "psych39-02",
+            "time": 239,
+            "type": "multiple-choice",
+            "title": "Dual-Process Theory",
+            "question": "What does a dual-process account of judgment propose?",
+            "answers": [
+                "Judgments can involve both rapid automatic processing and slower deliberate processing",
+                "All judgments are made consciously and slowly",
+                "People use only one fixed reasoning process",
+                "Automatic processing cannot influence social judgments"
+            ],
+            "correct": 0,
+            "explanation": "Dual-process models distinguish rapid automatic processes from slower, more deliberate reasoning."
+        },
+        {
+            "id": "psych39-03",
+            "time": 449,
+            "type": "written-response",
+            "title": "In-Group and Out-Group Effects",
+            "question": "Explain how categorizing people into in-groups and out-groups can influence social judgments.",
+            "instruction": "Describe one possible effect on expectations or interpretation without assuming everyone responds the same way.",
+            "explanation": "Group categorization can shape expectations and judgments, but its effects vary with context, learning, and individual differences.",
+            "minimumLength": 35
+        }
+    ],
+    "XoTx7Rt4dig": [
+        {
+            "id": "psych40-01",
+            "time": 185,
+            "type": "multiple-choice",
+            "title": "Aggression and Context",
+            "question": "Which statement best reflects a social-psychological approach to studying aggression?",
+            "answers": [
+                "Researchers examine how individual, social, and situational factors can interact",
+                "Aggression has one universal cause",
+                "Aggression is unrelated to context",
+                "Aggression can be explained only by personality"
+            ],
+            "correct": 0,
+            "explanation": "Social psychology considers multiple interacting influences rather than assuming one explanation fits every situation."
+        },
+        {
+            "id": "psych40-02",
+            "time": 348,
+            "type": "multiple-choice",
+            "title": "Bystander Effect",
+            "question": "What does the bystander effect describe?",
+            "answers": [
+                "The tendency for an individual's likelihood of helping to decrease when other observers are present in some situations",
+                "The tendency to remember information more accurately in groups",
+                "The effect of reinforcement on learned behavior",
+                "The process of changing an attitude after making a decision"
+            ],
+            "correct": 0,
+            "explanation": "The bystander effect describes how the presence of other people can influence whether an individual intervenes."
+        },
+        {
+            "id": "psych40-03",
+            "time": 467,
+            "type": "written-response",
+            "title": "Helping Behavior",
+            "question": "Explain how social responsibility or reciprocity norms can influence helping behavior.",
+            "instruction": "Give a general example of how a social expectation could affect a decision to help.",
+            "explanation": "Social norms can shape helping by creating expectations about responsibility, fairness, and mutual support.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
