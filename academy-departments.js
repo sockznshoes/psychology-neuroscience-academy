@@ -458,25 +458,40 @@
   function renderSettings(){
     const root=$("#settings-app");if(!root)return;root.replaceChildren();
     const panel=document.createElement("div");panel.className="pnra-suite-panel";const h=document.createElement("h2");h.textContent="Local data and preferences";
-    const p=document.createElement("p");p.textContent="Your notes, planner tasks, projects, concept maps, and exam history are stored in this browser. Clearing browser storage or switching devices may make them unavailable.";
+    const p=document.createElement("p");p.textContent="Your notes, planner tasks, projects, maps, case analyses, and research outlines are stored in this browser. Export backups regularly if you want to move your work to another device.";
     const exportButton=document.createElement("button");exportButton.className="pnra-suite-button";exportButton.textContent="Export Academy workspace";
     exportButton.addEventListener("click",()=>{
-      const keys=["research_projects","concept_maps","planner_tasks","notebook_entries","examination_center_history"];
-      const data={exportedAt:new Date().toISOString(),data:Object.fromEntries(keys.map(k=>[k,load(k,[])]))};
-      const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+      const keys=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries"];
+      const data=Object.fromEntries(keys.map(k=>[k,load(k,[])]));
+      data.examination_center_history=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history")||"[]");}catch(_){return [];}})();
+      data.case_analyses=Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).map(k=>({key:k,value:localStorage.getItem(k)}));
+      const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});
       const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="pnra-workspace-backup.json";a.click();URL.revokeObjectURL(url);
+      status.textContent="Workspace backup exported.";
     });
     const importLabel=document.createElement("label");importLabel.className="pnra-suite-form";importLabel.textContent="Import workspace backup (JSON)";
     const file=document.createElement("input");file.type="file";file.accept=".json,application/json";
     file.addEventListener("change",async()=>{
       const f=file.files&&file.files[0];if(!f)return;
-      try{const parsed=JSON.parse(await f.text());const data=parsed.data||parsed;Object.entries(data).forEach(([key,value])=>{if(["research_projects","concept_maps","planner_tasks","notebook_entries","examination_center_history"].includes(key)&&Array.isArray(value))save(key,value);});status.textContent="Workspace backup imported.";}
-      catch(_){status.textContent="That file could not be read as a valid Academy backup.";}
+      try{
+        const parsed=JSON.parse(await f.text()),data=parsed.data||parsed;
+        const allowed=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries"];
+        allowed.forEach(key=>{if(Array.isArray(data[key]))save(key,data[key]);});
+        if(Array.isArray(data.examination_center_history))localStorage.setItem("pnra_examination_center_history",JSON.stringify(data.examination_center_history));
+        if(Array.isArray(data.case_analyses))data.case_analyses.forEach(item=>{if(item&&typeof item.key==="string"&&item.key.startsWith("pnra_suite_case_response_")&&typeof item.value==="string")localStorage.setItem(item.key,item.value);});
+        status.textContent="Workspace backup imported. Reload the relevant department to refresh its display.";
+      }catch(_){status.textContent="That file could not be read as a valid Academy backup.";}
     });
     importLabel.append(file);
     const status=document.createElement("p");status.className="pnra-suite-count";status.setAttribute("aria-live","polite");
     const clear=document.createElement("button");clear.className="pnra-suite-button secondary";clear.textContent="Clear locally saved Academy workspace";
-    clear.addEventListener("click",()=>{if(!confirm("Delete locally saved notes, projects, maps, planner tasks, and exam history from this browser? This cannot be undone."))return;["research_projects","concept_maps","planner_tasks","notebook_entries","examination_center_history"].forEach(k=>localStorage.removeItem("pnra_suite_"+k));status.textContent="Local workspace data cleared.";});
+    clear.addEventListener("click",()=>{
+      if(!confirm("Delete locally saved notes, projects, maps, planner tasks, case analyses, and exam history from this browser? This cannot be undone."))return;
+      ["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries"].forEach(k=>localStorage.removeItem("pnra_suite_"+k));
+      Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).forEach(k=>localStorage.removeItem(k));
+      localStorage.removeItem("pnra_examination_center_history");
+      status.textContent="Local workspace data cleared.";
+    });
     panel.append(h,p,exportButton,importLabel,clear,status);root.append(panel);
   }
 
