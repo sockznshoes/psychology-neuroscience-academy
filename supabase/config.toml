@@ -1,4 +1,6 @@
 project_id = "kwctekfmqngnbqvbgtcp"
 
 [functions.corcon-admin]
-verify_jwt = true
+# The function verifies the signed-in user itself with auth.getUser().
+# Disable the gateway's legacy JWT check for modern publishable/secret API keys.
+verify_jwt = false
