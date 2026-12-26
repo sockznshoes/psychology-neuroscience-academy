@@ -20,7 +20,7 @@
 (() => {
   const STORAGE_KEY = "pnra_vocabulary_practice_v1";
   const STYLE_ID = "pnra-vocabulary-practice-styles";
-  const PANEL_ID = "vocabulary-practice";
+  const PANEL_ID = "flashcard-practice-studio";
 
   let terms = [];
   let currentIndex = 0;
@@ -575,17 +575,17 @@
     panel.id = PANEL_ID;
 
     panel.append(
-      createElement("p", "eyebrow", "ACTIVE RECALL"),
-      createElement("h2", "", "Vocabulary Practice Lab"),
+      createElement("p", "eyebrow", "VOCABULARY DECK"),
+      createElement("h2", "", "Vocabulary Flashcards"),
       createElement(
         "p",
         "pnra-practice-description",
-        "Strengthen your academic vocabulary through active recall, applied examples, and structured review."
+        "Practice the Academy glossary through active recall, applied examples, and structured review."
       ),
       createElement(
         "p",
         "pnra-practice-instructions",
-        "Read the term, recall its meaning, then flip the card to check your understanding."
+        "Try to define each term from memory, then flip the card to reveal its definition, example, and related concepts."
       ),
       createElement("div", "pnra-practice-stats"),
       createElement("div", "pnra-practice-card"),
@@ -600,23 +600,23 @@
   }
 
   function mountPanel() {
-    const vocabularyPage = document.getElementById("vocabulary");
+    const flashcardsPage = document.getElementById("flashcards");
 
-    if (!vocabularyPage) return;
+    if (!flashcardsPage) return;
 
     const existingPanel = document.getElementById(PANEL_ID);
 
     if (existingPanel) return;
 
     const panel = createPanel();
-    vocabularyPage.append(panel);
+    flashcardsPage.append(panel);
   }
 
-  function watchForVocabularyChanges() {
+  function watchForFlashcardPageChanges() {
     if (panelObserver) return;
 
-    const vocabularyPage = document.getElementById("vocabulary");
-    if (!vocabularyPage) return;
+    const flashcardsPage = document.getElementById("flashcards");
+    if (!flashcardsPage) return;
 
     panelObserver = new MutationObserver(() => {
       if (!document.getElementById(PANEL_ID)) {
@@ -624,14 +624,14 @@
       }
     });
 
-    panelObserver.observe(vocabularyPage, {
+    panelObserver.observe(flashcardsPage, {
       childList: true
     });
   }
 
   function initialize() {
     if (!window.AcademyVocabulary) {
-      console.warn("Vocabulary Practice Lab is waiting for AcademyVocabulary.");
+      console.warn("Flashcard Studio is waiting for AcademyVocabulary.");
       return;
     }
 
@@ -647,10 +647,10 @@
 
     addStyles();
     mountPanel();
-    watchForVocabularyChanges();
+    watchForFlashcardPageChanges();
 
     console.info(
-      "Vocabulary Practice Lab initialized successfully:",
+      "Flashcard Studio initialized successfully:",
       terms.length,
       "terms loaded."
     );
