@@ -1,4 +1,4 @@
-project_id = "corconacademy"
+project_id = "kwctekfmqngnbqvbgtcp"
 
 [functions.corcon-admin]
 verify_jwt = true
