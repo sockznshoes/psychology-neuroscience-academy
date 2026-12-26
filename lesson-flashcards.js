@@ -1,19 +1,20 @@
-```javascript
+
 "use strict";
 
 /*
  * Psychology & Neuroscience Research Academy
  * Lesson Flashcard System
- * Version: 1.1.0
+ * Version: 1.2.0
  *
  * Features:
- * - Lesson-specific flashcard collections
- * - Automatic lesson identification by title
+ * - 80 lesson-specific academic flashcards
+ * - Definitions, theories, researchers, and applications
+ * - Conceptual distinctions and scientific principles
  * - Interactive 3D card flipping
  * - Know it / Review again tracking
  * - Persistent review progress
  * - Integration with the lesson Study tab
- * - Expandable flashcard architecture
+ * - Expandable lesson-specific architecture
  */
 
 (() => {
@@ -21,10 +22,6 @@
 
   const progress = loadProgress();
 
-  /*
-   * Maps the actual lesson titles in curriculum.js
-   * to their corresponding lesson IDs.
-   */
   const lessonTitleMap = {
     "The Origins of Psychological Inquiry": "origins",
     "The Development of Experimental Psychology": "physiology",
@@ -57,143 +54,268 @@
     }
   }
 
-  function createCard(front, back, category = "Lesson content") {
+  function createCard(front, back, category = "Core concepts") {
     return { front, back, category };
   }
 
+  /*
+   * Existing cards remain in their original positions.
+   * New cards are appended to preserve saved review indexes.
+   */
+
   const lessonCards = {
-    "origins": [
-      createCard(
-        "What does psychology scientifically study?",
-        "Behavior and mental processes."
-      ),
-      createCard(
-        "What distinguishes modern psychology?",
-        "Systematic empirical investigation of behavior and mental processes."
-      ),
-      createCard(
-        "Why is psychology interdisciplinary?",
-        "It draws on biology, neuroscience, sociology, philosophy, and other fields."
-      )
+    origins: [
+      createCard("What does psychology scientifically study?",
+        "Behavior and mental processes."),
+      createCard("What distinguishes modern psychology?",
+        "Systematic empirical investigation of behavior and mental processes."),
+      createCard("Why is psychology interdisciplinary?",
+        "It draws on biology, neuroscience, sociology, philosophy, and other fields."),
+
+      createCard("What is empiricism?",
+        "The view that knowledge develops through observation and experience.",
+        "Philosophy"),
+      createCard("How did philosophy contribute to psychology?",
+        "It raised questions about the mind, knowledge, consciousness, and human nature.",
+        "History"),
+      createCard("What is rationalism?",
+        "The view that reason is a major source of knowledge.",
+        "Philosophy"),
+      createCard("Why is introspection historically important?",
+        "It was used to examine and describe conscious experience.",
+        "Historical methods"),
+      createCard("Why did psychology develop as a separate science?",
+        "Researchers began systematically testing questions about mind and behavior.",
+        "History")
     ],
 
-    "physiology": [
-      createCard(
-        "What is biological psychology?",
-        "The study of biological processes underlying behavior and mental activity."
-      ),
-      createCard(
-        "What is the nervous system?",
-        "A network of structures that coordinates communication and activity throughout the body."
-      ),
-      createCard(
-        "What is a neuron?",
-        "A specialized cell that receives, processes, and transmits information."
-      )
+    physiology: [
+      createCard("What is biological psychology?",
+        "The study of biological processes underlying behavior and mental activity."),
+      createCard("What is the nervous system?",
+        "A network of structures that coordinates communication and activity throughout the body."),
+      createCard("What is a neuron?",
+        "A specialized cell that receives, processes, and transmits information."),
+
+      createCard("Who established the first experimental psychology laboratory?",
+        "Wilhelm Wundt, in Leipzig, Germany, in 1879.",
+        "Researchers"),
+      createCard("What is psychophysics?",
+        "The study of relationships between physical stimuli and psychological experience.",
+        "Research traditions"),
+      createCard("What is a sensory threshold?",
+        "The boundary at which a stimulus becomes detectable or distinguishable.",
+        "Sensation"),
+      createCard("What is reaction time?",
+        "The interval between presentation of a stimulus and a response.",
+        "Experimental methods"),
+      createCard("How did physiology influence psychology?",
+        "It demonstrated that sensation and behavior could be investigated experimentally.",
+        "Historical contributions")
     ],
 
     "scientific-method": [
-      createCard(
-        "What is an operational definition?",
-        "A precise description of how a variable is measured or manipulated."
-      ),
-      createCard(
-        "What is a hypothesis?",
-        "A testable prediction about a relationship or phenomenon."
-      ),
-      createCard(
-        "What is replication?",
-        "Repeating a study to evaluate the reliability of its findings."
-      )
+      createCard("What is an operational definition?",
+        "A precise description of how a variable is measured or manipulated."),
+      createCard("What is a hypothesis?",
+        "A testable prediction about a relationship or phenomenon."),
+      createCard("What is replication?",
+        "Repeating a study to evaluate the reliability of its findings."),
+
+      createCard("What is a theory in science?",
+        "An organized explanation supported by evidence and used to generate predictions.",
+        "Scientific reasoning"),
+      createCard("What is a variable?",
+        "A characteristic or condition that can take different values.",
+        "Research methods"),
+      createCard("What is an independent variable?",
+        "The variable manipulated or used to define groups in an experiment.",
+        "Experimental design"),
+      createCard("What is a dependent variable?",
+        "The measured outcome in a study.",
+        "Experimental design"),
+      createCard("What is falsifiability?",
+        "The possibility that evidence could demonstrate a claim is incorrect.",
+        "Scientific reasoning")
     ],
 
     "structuralism-functionalism": [
-      createCard(
-        "What did structuralism investigate?",
-        "The basic components and structures of conscious experience."
-      ),
-      createCard(
-        "What did functionalism investigate?",
-        "How mental processes and behavior help organisms adapt."
-      )
+      createCard("What did structuralism investigate?",
+        "The basic components and structures of conscious experience."),
+      createCard("What did functionalism investigate?",
+        "How mental processes and behavior help organisms adapt."),
+
+      createCard("Who is associated with structuralism?",
+        "Edward Titchener, who developed structuralist psychology.",
+        "Researchers"),
+      createCard("Who is associated with functionalism?",
+        "William James, an influential early American psychologist.",
+        "Researchers"),
+      createCard("What method did structuralists emphasize?",
+        "Trained introspection to describe elements of conscious experience.",
+        "Historical methods"),
+      createCard("What influenced functionalist thinking?",
+        "Evolutionary ideas about adaptation and the usefulness of mental activity.",
+        "Theoretical foundations"),
+      createCard("How did structuralism and functionalism differ?",
+        "Structuralism examined mental components; functionalism examined their purposes.",
+        "Conceptual distinctions"),
+      createCard("What is adaptation in functionalist thinking?",
+        "Adjustment that helps an organism respond to environmental demands.",
+        "Core concepts")
     ],
 
-    "behaviorism": [
-      createCard(
-        "What does behaviorism emphasize?",
-        "Observable behavior and the effects of environmental learning."
-      ),
-      createCard(
-        "What is classical conditioning?",
-        "Learning through associations between stimuli."
-      ),
-      createCard(
-        "What is operant conditioning?",
-        "Learning through the consequences of behavior."
-      )
+    behaviorism: [
+      createCard("What does behaviorism emphasize?",
+        "Observable behavior and the effects of environmental learning."),
+      createCard("What is classical conditioning?",
+        "Learning through associations between stimuli."),
+      createCard("What is operant conditioning?",
+        "Learning through the consequences of behavior."),
+
+      createCard("Who is associated with classical conditioning?",
+        "Ivan Pavlov, whose research examined learned stimulus associations.",
+        "Researchers"),
+      createCard("Who developed the law of effect?",
+        "Edward Thorndike, who studied how consequences influence behavior.",
+        "Researchers"),
+      createCard("Who is strongly associated with operant conditioning?",
+        "B. F. Skinner, a major figure in experimental behavior analysis.",
+        "Researchers"),
+      createCard("What is reinforcement?",
+        "A consequence that increases the future likelihood of a behavior.",
+        "Learning principles"),
+      createCard("What is punishment?",
+        "A consequence that decreases the future likelihood of a behavior.",
+        "Learning principles")
     ],
 
     "gestalt-psychoanalytic-humanistic": [
-      createCard(
-        "What is the central idea of Gestalt psychology?",
-        "Experience is organized into meaningful wholes."
-      ),
-      createCard(
-        "What does psychoanalytic theory emphasize?",
-        "Unconscious processes and their influence on behavior."
-      ),
-      createCard(
-        "What does humanistic psychology emphasize?",
-        "Personal meaning, agency, growth, and human potential."
-      )
+      createCard("What is the central idea of Gestalt psychology?",
+        "Experience is organized into meaningful wholes."),
+      createCard("What does psychoanalytic theory emphasize?",
+        "Unconscious processes and their influence on behavior."),
+      createCard("What does humanistic psychology emphasize?",
+        "Personal meaning, agency, growth, and human potential."),
+
+      createCard("What does the Gestalt principle of proximity describe?",
+        "The tendency to perceive nearby elements as belonging together.",
+        "Perception"),
+      createCard("What does the Gestalt principle of similarity describe?",
+        "The tendency to group elements that share visual characteristics.",
+        "Perception"),
+      createCard("Who founded psychoanalysis?",
+        "Sigmund Freud, who emphasized unconscious psychological processes.",
+        "Researchers"),
+      createCard("Who is associated with person-centered therapy?",
+        "Carl Rogers, a major humanistic psychologist.",
+        "Researchers"),
+      createCard("What is self-actualization?",
+        "The development and expression of an individual's potential.",
+        "Humanistic concepts")
     ],
 
     "cognitive-revolution": [
-      createCard(
-        "What did the cognitive revolution emphasize?",
-        "Scientific investigation of internal mental processes."
-      ),
-      createCard(
-        "What is cognition?",
-        "Mental processes involved in acquiring, processing, storing, and using information."
-      )
+      createCard("What did the cognitive revolution emphasize?",
+        "Scientific investigation of internal mental processes."),
+      createCard("What is cognition?",
+        "Mental processes involved in acquiring, processing, storing, and using information."),
+
+      createCard("What is information processing?",
+        "The study of how information is received, transformed, stored, and retrieved.",
+        "Core concepts"),
+      createCard("What is working memory?",
+        "A limited-capacity system for temporarily holding and manipulating information.",
+        "Memory"),
+      createCard("What is attention?",
+        "The selection of information for enhanced cognitive processing.",
+        "Cognition"),
+      createCard("What is a cognitive schema?",
+        "An organized mental framework used to interpret information.",
+        "Cognition"),
+      createCard("How did computers influence cognitive psychology?",
+        "They provided models for studying information processing and computation.",
+        "Historical influences"),
+      createCard("Why was the cognitive revolution significant?",
+        "It restored internal mental processes as legitimate scientific subjects.",
+        "Historical significance")
     ],
 
     "modern-perspectives": [
-      createCard(
-        "What is the biopsychosocial perspective?",
-        "An approach integrating biological, psychological, and social influences."
-      ),
-      createCard(
-        "What is cognitive neuroscience?",
-        "The study of neural mechanisms underlying cognitive processes."
-      )
+      createCard("What is the biopsychosocial perspective?",
+        "An approach integrating biological, psychological, and social influences."),
+      createCard("What is cognitive neuroscience?",
+        "The study of neural mechanisms underlying cognitive processes."),
+
+      createCard("What is evolutionary psychology?",
+        "The study of psychological processes in relation to evolutionary principles.",
+        "Contemporary perspectives"),
+      createCard("What is cultural psychology?",
+        "The study of how culture and psychological processes influence one another.",
+        "Contemporary perspectives"),
+      createCard("What is behavioral genetics?",
+        "The study of genetic and environmental contributions to behavioral variation.",
+        "Biological perspectives"),
+      createCard("What is computational neuroscience?",
+        "The use of mathematical and computational models to study nervous systems.",
+        "Neuroscience"),
+      createCard("What is social neuroscience?",
+        "The study of neural, hormonal, and biological processes in social behavior.",
+        "Interdisciplinary perspectives"),
+      createCard("Why do modern psychologists use multiple perspectives?",
+        "Different approaches reveal complementary aspects of complex phenomena.",
+        "Scientific integration")
     ],
 
     "levels-analysis": [
-      createCard(
-        "What are levels of analysis?",
-        "Different explanatory levels used to investigate a phenomenon."
-      ),
-      createCard(
-        "Why use multiple levels of analysis?",
-        "Complex behavior often requires complementary biological, psychological, and social explanations."
-      )
+      createCard("What are levels of analysis?",
+        "Different explanatory levels used to investigate a phenomenon."),
+      createCard("Why use multiple levels of analysis?",
+        "Complex behavior often requires complementary biological, psychological, and social explanations."),
+
+      createCard("What is a biological explanation?",
+        "An account involving genes, brain activity, hormones, or physiology.",
+        "Explanatory levels"),
+      createCard("What is a psychological explanation?",
+        "An account involving cognition, emotion, motivation, or learning.",
+        "Explanatory levels"),
+      createCard("What is a social explanation?",
+        "An account involving relationships, groups, institutions, and social environments.",
+        "Explanatory levels"),
+      createCard("What is reductionism?",
+        "Explaining a complex phenomenon primarily through simpler components.",
+        "Philosophy of science"),
+      createCard("What is an integrative explanation?",
+        "An explanation combining evidence across multiple levels of analysis.",
+        "Scientific reasoning"),
+      createCard("Why is correlation across levels not automatically causation?",
+        "An observed relationship does not establish which process causes another.",
+        "Research reasoning")
     ],
 
     "ethics-replication": [
-      createCard(
-        "Why is informed consent important?",
-        "It supports voluntary participation through an understanding of relevant research information."
-      ),
-      createCard(
-        "What is research replication?",
-        "Repeating research to assess the consistency and reliability of findings."
-      ),
-      createCard(
-        "Why is research transparency important?",
-        "It allows methods and findings to be evaluated and scrutinized."
-      )
+      createCard("Why is informed consent important?",
+        "It supports voluntary participation through an understanding of relevant research information."),
+      createCard("What is research replication?",
+        "Repeating research to assess the consistency and reliability of findings."),
+      createCard("Why is research transparency important?",
+        "It allows methods and findings to be evaluated and scrutinized."),
+
+      createCard("What is confidentiality in research?",
+        "Protecting participants' identifiable information from unauthorized disclosure.",
+        "Research ethics"),
+      createCard("What is an institutional review board?",
+        "A committee that reviews research involving human participants for ethical protections.",
+        "Research oversight"),
+      createCard("What is the right to withdraw?",
+        "A participant's ability to leave a study without penalty.",
+        "Participant protections"),
+      createCard("What is preregistration?",
+        "Recording research questions and planned methods before analyzing results.",
+        "Open science"),
+      createCard("What is publication bias?",
+        "The tendency for studies with certain results to be published more often.",
+        "Research integrity")
     ]
   };
 
@@ -245,7 +367,7 @@
       }
 
       .lesson-flashcard {
-        min-height: 230px;
+        min-height: 250px;
         perspective: 1000px;
         cursor: pointer;
         outline-offset: 5px;
@@ -254,7 +376,7 @@
       .lesson-flashcard-inner {
         position: relative;
         width: 100%;
-        min-height: 230px;
+        min-height: 250px;
         transform-style: preserve-3d;
         transition: transform .55s ease;
       }
@@ -266,9 +388,11 @@
       .lesson-flashcard-face {
         position: absolute;
         inset: 0;
-        min-height: 230px;
+        min-height: 250px;
         display: grid;
-        place-content: center;
+        align-content: center;
+        justify-items: center;
+        gap: 14px;
         padding: 28px;
         border: 1px solid #ded3c5;
         border-radius: 12px;
@@ -291,10 +415,23 @@
       .lesson-flashcard-face h3 {
         font-family: "Book Antiqua", Georgia, serif;
         line-height: 1.5;
+        margin: 0;
       }
 
       .lesson-flashcard-back h3 {
         color: #fffdf8;
+      }
+
+      .lesson-flashcard-category {
+        font-size: .76rem;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: #806b58;
+      }
+
+      .lesson-flashcard-back .lesson-flashcard-category {
+        color: #e7d5c5;
       }
 
       .lesson-flashcard-hint {
@@ -392,11 +529,13 @@
     const front = createElement("div", "lesson-flashcard-face lesson-flashcard-front");
     const back = createElement("div", "lesson-flashcard-face lesson-flashcard-back");
 
+    const frontCategory = createElement("span", "lesson-flashcard-category");
+    const backCategory = createElement("span", "lesson-flashcard-category");
     const frontHeading = createElement("h3");
     const backHeading = createElement("h3");
 
-    front.appendChild(frontHeading);
-    back.appendChild(backHeading);
+    front.append(frontCategory, frontHeading);
+    back.append(backCategory, backHeading);
     inner.append(front, back);
     card.appendChild(inner);
 
@@ -428,6 +567,8 @@
     function render() {
       const current = cards[currentIndex];
 
+      frontCategory.textContent = current.category;
+      backCategory.textContent = current.category;
       frontHeading.textContent = current.front;
       backHeading.textContent = current.back;
 
@@ -500,11 +641,6 @@
     return area;
   }
 
-  /*
-   * Identify the current lesson using its title.
-   * This avoids depending on a data attribute that
-   * curriculum.js does not currently create.
-   */
   function getLessonId(workspace) {
     if (workspace.dataset.lessonId) {
       return workspace.dataset.lessonId;
@@ -538,7 +674,7 @@
     const description = createElement(
       "p",
       "",
-      "Use active recall to strengthen your understanding of this lesson's key concepts."
+      "Build active recall through lesson-specific questions covering core concepts, theories, researchers, and applications."
     );
 
     studyPanel.append(
@@ -550,7 +686,9 @@
     workspace.dataset.lessonId = lessonId;
     workspace.dataset.lessonFlashcardsReady = "true";
 
-    console.info(`Flashcards connected to lesson: ${lessonId}`);
+    console.info(
+      `Flashcards connected to lesson: ${lessonId} (${getCards(lessonId).length} cards)`
+    );
   }
 
   function initialize() {
@@ -593,4 +731,3 @@
     initialize();
   }
 })();
-```
