@@ -288,30 +288,41 @@
     });
     const listWrap=document.createElement("div");listWrap.className="pnra-suite-panel";
     const heading=document.createElement("h2");heading.textContent="Saved "+title.toLowerCase();
+    const list=load(key,[]),search=document.createElement("input");search.type="search";search.placeholder="Search saved "+title.toLowerCase()+"...";search.setAttribute("aria-label","Search saved "+title);
+    const count=document.createElement("p");count.className="pnra-suite-count";
+    const listItems=document.createElement("div");
     listWrap.append(heading);
-    const list=load(key,[]);
     if(!list.length){const p=document.createElement("p");p.className="pnra-suite-empty";p.textContent="Nothing saved yet. Use the form above to create your first item.";listWrap.append(p);}
-    list.slice().reverse().forEach(item=>{
-      const row=document.createElement("div");row.className="pnra-suite-row";
-      const body=document.createElement("div");const h=document.createElement("strong");h.textContent=item.title||item.name||item.goal||"Untitled";const p=document.createElement("p");p.textContent=[item.category,item.date,item.description,item.notes,item.question,item.hypothesis,item.method].filter(Boolean).join(" · ");body.append(h,p);
-      const actions=document.createElement("div");actions.className="pnra-suite-atlas-buttons";
-      const edit=document.createElement("button");edit.className="pnra-suite-button secondary";edit.type="button";edit.textContent="Edit";
-      const remove=document.createElement("button");remove.className="pnra-suite-button secondary";remove.type="button";remove.textContent="Delete";
-      remove.addEventListener("click",()=>{save(key,load(key,[]).filter(x=>x.id!==item.id));renderWorkspace(id,title,description,key,fields);});
-      let editor=null;
-      edit.addEventListener("click",()=>{
-        if(editor){editor.remove();editor=null;edit.textContent="Edit";return;}
-        editor=makeForm(fields,"Save changes",data=>{
-          const all=load(key,[]),index=all.findIndex(x=>x.id===item.id);
-          if(index>=0)all[index]={...all[index],...data,updated:new Date().toISOString()};
-          save(key,all);renderWorkspace(id,title,description,key,fields);
-        },item);
-        const cancel=document.createElement("button");cancel.type="button";cancel.className="pnra-suite-button secondary";cancel.textContent="Cancel";
-        cancel.addEventListener("click",()=>{editor.remove();editor=null;edit.textContent="Edit";});
-        editor.append(cancel);row.after(editor);edit.textContent="Close editor";
+    else listWrap.append(search,count,listItems);
+    function draw(){
+      const query=search.value.trim().toLowerCase();
+      const visible=list.slice().reverse().filter(item=>Object.values(item).some(value=>String(value??"").toLowerCase().includes(query)));
+      count.textContent=visible.length+" of "+list.length+" saved entries";
+      listItems.replaceChildren();
+      if(!visible.length){const empty=document.createElement("p");empty.className="pnra-suite-empty";empty.textContent="No saved entries match this search.";listItems.append(empty);}
+      visible.forEach(item=>{
+        const row=document.createElement("div");row.className="pnra-suite-row";
+        const body=document.createElement("div");const h=document.createElement("strong");h.textContent=item.title||item.name||item.goal||"Untitled";const p=document.createElement("p");p.textContent=[item.category,item.date,item.description,item.notes,item.question,item.hypothesis,item.method].filter(Boolean).join(" · ");body.append(h,p);
+        const actions=document.createElement("div");actions.className="pnra-suite-atlas-buttons";
+        const edit=document.createElement("button");edit.className="pnra-suite-button secondary";edit.type="button";edit.textContent="Edit";
+        const remove=document.createElement("button");remove.className="pnra-suite-button secondary";remove.type="button";remove.textContent="Delete";
+        remove.addEventListener("click",()=>{save(key,load(key,[]).filter(x=>x.id!==item.id));renderWorkspace(id,title,description,key,fields);});
+        let editor=null;
+        edit.addEventListener("click",()=>{
+          if(editor){editor.remove();editor=null;edit.textContent="Edit";return;}
+          editor=makeForm(fields,"Save changes",data=>{
+            const all=load(key,[]),index=all.findIndex(x=>x.id===item.id);
+            if(index>=0)all[index]={...all[index],...data,updated:new Date().toISOString()};
+            save(key,all);renderWorkspace(id,title,description,key,fields);
+          },item);
+          const cancel=document.createElement("button");cancel.type="button";cancel.className="pnra-suite-button secondary";cancel.textContent="Cancel";
+          cancel.addEventListener("click",()=>{editor.remove();editor=null;edit.textContent="Edit";});
+          editor.append(cancel);row.after(editor);edit.textContent="Close editor";
+        });
+        actions.append(edit,remove);row.append(body,actions);listItems.append(row);
       });
-      actions.append(edit,remove);row.append(body,actions);listWrap.append(row);
-    });
+    }
+    search.addEventListener("input",draw);if(list.length)draw();
     root.append(form,listWrap);
   }
 
