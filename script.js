@@ -20,6 +20,7 @@ const APP_CONFIG = Object.freeze({
   departments: [
     "dashboard",
     "curriculum",
+    "vocabulary",
     "library",
     "encyclopedia",
     "neuroscience",
@@ -267,7 +268,7 @@ const EventBus = {
 
 /* ------------------------------------------------------------
    06. ROUTING AND NAVIGATION SYSTEM
-   Supports all 19 academy departments.
+   Supports all 20 academy departments.
    ------------------------------------------------------------ */
 
 const Router = {
