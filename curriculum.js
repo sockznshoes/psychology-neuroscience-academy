@@ -3563,9 +3563,5 @@
       lessonContent[lessonId] || null
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialize);
-  } else {
-    initialize();
-  }
+  document.addEventListener("corcon:academy-ready", initialize, { once: true });
 })();
