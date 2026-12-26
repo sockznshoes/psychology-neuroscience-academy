@@ -90,3 +90,55 @@
   .corcon-account-control { align-items: flex-start; padding: 9px 12px; }
   .corcon-account-identity small { max-width: 180px; overflow-wrap: anywhere; }
 }
+
+
+/* Live registration password requirements */
+.corcon-password-guide {
+  margin: 5px 0 2px;
+  padding: 12px 13px;
+  border: 1px solid #e1d5c5;
+  border-radius: 7px;
+  background: #f8f4ed;
+}
+.corcon-password-guide-title {
+  margin: 0 0 9px;
+  color: #4d3a34;
+  font-size: 11px;
+  font-weight: 700;
+}
+.corcon-password-rules {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.corcon-password-rules li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #776b61;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.corcon-password-rules li[data-valid="true"] {
+  color: #315c37;
+}
+.corcon-password-rule-icon {
+  display: inline-grid;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border: 1px solid #c9bda9;
+  border-radius: 50%;
+  color: #827464;
+  font-size: 11px;
+  font-weight: 700;
+}
+.corcon-password-rules li[data-valid="true"] .corcon-password-rule-icon {
+  border-color: #9fbea0;
+  background: #eaf2e8;
+  color: #315c37;
+}
