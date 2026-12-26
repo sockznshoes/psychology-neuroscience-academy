@@ -311,13 +311,7 @@
       <nav class="ve-pagination" id="ve-pagination" aria-label="Vocabulary result pages"></nav>
     `;
 
-    const practicePanel = document.getElementById("vocabulary-practice");
-
-    if (practicePanel && practicePanel.parentElement === vocabularyPage) {
-      vocabularyPage.insertBefore(explorer, practicePanel);
-    } else {
-      vocabularyPage.appendChild(explorer);
-    }
+    vocabularyPage.appendChild(explorer);
 
     populateFilters();
     attachEvents();
