@@ -548,16 +548,43 @@
   function renderAnalytics(){
     const root=$("#analytics-app");if(!root)return;root.replaceChildren();
     const videos=window.AcademyLearningLibrary?.getCount?.()||Object.values(window.PNRA_UNIQUE_VIDEO_LIBRARY||{}).reduce((n,a)=>n+a.length,0);
-    const exams=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history_v1")||"[]").length;}catch(_){return 0;}})();
+    const exams=window.AcademyExaminationCenter?.getHistory?.().length||0;
     const tasks=load("planner_tasks",[]),done=tasks.filter(x=>x.done).length;
     const notes=load("notebook_entries",[]).length,projects=load("research_projects",[]).length;
     const designs=load("research_designs",[]).length,maps=load("concept_maps",[]).length,citations=load("saved_citations",[]).length;
     const caseNotes=Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")&&localStorage.getItem(k)).length;
-    const stats=[["Catalogue videos",videos],["Practice exams completed",exams],["Planner tasks completed",done+" / "+tasks.length],["Notebook entries",notes],["Research projects",projects],["Study outlines",designs],["Concept maps",maps],["Case analyses saved",caseNotes],["References saved",citations]];
+    const curriculum=window.CurriculumModule?.getProgress?.()||{completedLessons:0,totalLessons:0,percent:0};
+    const flashcards=window.AcademyVocabularyPractice?.getProgress?.()||{mastered:[],review:[],reviewed:0};
+    const videoProgress=window.AcademyLessonVideos?.getProgress?.()||{};
+    const videoEntries=Object.values(videoProgress);
+    const videosCompleted=videoEntries.filter(x=>x.completed).length;
+    const checkpointAnswers=window.AcademyLessonVideos?.getAnswers?.()||{};
+    const checkpointCount=Object.values(checkpointAnswers).reduce((n,bank)=>n+Object.keys(bank||{}).length,0);
+    const dashboard=window.DashboardModule?.getData?.()||{totalStudyMinutes:0};
+    const stats=[
+      ["Structured lessons",curriculum.completedLessons+" / "+curriculum.totalLessons],
+      ["Curriculum progress",curriculum.percent+"%"],
+      ["Video catalogue",videos+" unique videos"],
+      ["Videos completed",videosCompleted],
+      ["Checkpoint responses",checkpointCount],
+      ["Flashcards mastered",flashcards.mastered.length],
+      ["Flashcards for review",flashcards.review.length],
+      ["Practice exams",exams],
+      ["Study time recorded",dashboard.totalStudyMinutes+" minutes"],
+      ["Planner tasks completed",done+" / "+tasks.length],
+      ["Notebook entries",notes],
+      ["Research projects",projects],
+      ["Study outlines",designs],
+      ["Concept maps",maps],
+      ["Case analyses saved",caseNotes],
+      ["References saved",citations]
+    ];
+    const heading=document.createElement("h2");heading.textContent="Your learning activity";
     const grid=document.createElement("div");grid.className="pnra-suite-grid";
     stats.forEach(([label,value])=>{const c=document.createElement("article");c.className="pnra-suite-card";const h=document.createElement("h3");h.textContent=value;const p=document.createElement("p");p.textContent=label;c.append(h,p);grid.append(c);});
-    const note=document.createElement("p");note.className="pnra-suite-count";note.textContent="Analytics are calculated from activity stored in this browser. They do not include activity on other devices or private account data.";
-    root.append(grid,note);
+    const note=document.createElement("p");note.className="pnra-suite-count";note.textContent="These figures are read from this browser's saved Academy activity. Some counts update when you revisit this page; they do not represent activity on other devices.";
+    const refresh=document.createElement("button");refresh.type="button";refresh.className="pnra-suite-button secondary";refresh.textContent="Refresh activity totals";refresh.addEventListener("click",renderAnalytics);
+    root.append(heading,grid,note,refresh);
   }
 
   function renderSettings(){
