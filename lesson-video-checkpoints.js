@@ -2,9 +2,9 @@
 
 /*
  * Per-video checkpoint question banks.
- * Chapter offsets are taken from the official Open Yale Courses lecture
- * pages/transcripts. Times are seconds from the beginning of each video.
- * Each video has an independent bank and independent answer IDs.
+ * Timestamps are anchored to published chapter markers or transcript
+ * section headings for the individual recording. Times are seconds from
+ * the beginning of the video. Each recording has independent question IDs.
  */
 (() => {
   const mc = (id, time, title, question, answers, correct, explanation) => ({
@@ -4262,7 +4262,7 @@
             "explanation": "Variance summarizes squared deviations from the mean, while standard deviation is its square root and returns the measure to the original units.",
             "minimumLength": 35
         }
-    ]
+    ],
 
     "tZE_fQFK8EY": [
       mc("bio1-01", 134, "Characteristics of Life",
