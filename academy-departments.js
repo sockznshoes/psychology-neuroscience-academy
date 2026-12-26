@@ -443,7 +443,7 @@
   function renderAnalytics(){
     const root=$("#analytics-app");if(!root)return;root.replaceChildren();
     const videos=window.AcademyLearningLibrary?.getCount?.()||Object.values(window.PNRA_UNIQUE_VIDEO_LIBRARY||{}).reduce((n,a)=>n+a.length,0);
-    const exams=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history")||"[]").length;}catch(_){return 0;}})();
+    const exams=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history_v1")||"[]").length;}catch(_){return 0;}})();
     const tasks=load("planner_tasks",[]),done=tasks.filter(x=>x.done).length;
     const notes=load("notebook_entries",[]).length,projects=load("research_projects",[]).length;
     const designs=load("research_designs",[]).length,maps=load("concept_maps",[]).length;
@@ -463,7 +463,7 @@
     exportButton.addEventListener("click",()=>{
       const keys=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries"];
       const data=Object.fromEntries(keys.map(k=>[k,load(k,[])]));
-      data.examination_center_history=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history")||"[]");}catch(_){return [];}})();
+      data.examination_center_history=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history_v1")||"[]");}catch(_){return [];}})();
       data.case_analyses=Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).map(k=>({key:k,value:localStorage.getItem(k)}));
       const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});
       const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="pnra-workspace-backup.json";a.click();URL.revokeObjectURL(url);
@@ -477,7 +477,7 @@
         const parsed=JSON.parse(await f.text()),data=parsed.data||parsed;
         const allowed=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries"];
         allowed.forEach(key=>{if(Array.isArray(data[key]))save(key,data[key]);});
-        if(Array.isArray(data.examination_center_history))localStorage.setItem("pnra_examination_center_history",JSON.stringify(data.examination_center_history));
+        if(Array.isArray(data.examination_center_history))localStorage.setItem("pnra_examination_center_history_v1",JSON.stringify(data.examination_center_history));
         if(Array.isArray(data.case_analyses))data.case_analyses.forEach(item=>{if(item&&typeof item.key==="string"&&item.key.startsWith("pnra_suite_case_response_")&&typeof item.value==="string")localStorage.setItem(item.key,item.value);});
         status.textContent="Workspace backup imported. Reload the relevant department to refresh its display.";
       }catch(_){status.textContent="That file could not be read as a valid Academy backup.";}
@@ -489,7 +489,7 @@
       if(!confirm("Delete locally saved notes, projects, maps, planner tasks, case analyses, and exam history from this browser? This cannot be undone."))return;
       ["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries"].forEach(k=>localStorage.removeItem("pnra_suite_"+k));
       Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).forEach(k=>localStorage.removeItem(k));
-      localStorage.removeItem("pnra_examination_center_history");
+      localStorage.removeItem("pnra_examination_center_history_v1");
       status.textContent="Local workspace data cleared.";
     });
     panel.append(h,p,exportButton,importLabel,clear,status);root.append(panel);
