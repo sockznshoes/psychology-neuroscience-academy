@@ -1441,6 +1441,217 @@
             "minimumLength": 35
         }
     ]
+,
+"9PW1fwKjo-Y": [
+        {
+            "id": "psych10-01",
+            "time": 120,
+            "type": "multiple-choice",
+            "title": "Hypnosis and Awareness",
+            "question": "Which statement best reflects a scientific approach to hypnosis?",
+            "answers": [
+                "It is a topic studied through research on attention, expectation, and suggestibility",
+                "It gives a hypnotist complete control over another person's mind",
+                "It always causes a person to forget what happened",
+                "It is the same as ordinary sleep"
+            ],
+            "correct": 0,
+            "explanation": "Research on hypnosis examines changes in attention, expectation, and responsiveness rather than assuming total loss of control."
+        },
+        {
+            "id": "psych10-02",
+            "time": 185,
+            "type": "multiple-choice",
+            "title": "Hypnosis and Suggestibility",
+            "question": "Why should claims about hypnosis be evaluated using controlled research?",
+            "answers": [
+                "Because popular portrayals can exaggerate what hypnosis can reliably do",
+                "Because hypnosis is impossible to investigate scientifically",
+                "Because every person responds identically",
+                "Because anecdotes are always more reliable than experiments"
+            ],
+            "correct": 0,
+            "explanation": "Controlled research helps distinguish reliable effects from expectations, performance, and popular myths."
+        },
+        {
+            "id": "psych10-03",
+            "time": 245,
+            "type": "written-response",
+            "title": "Altered States of Consciousness",
+            "question": "Explain why hypnosis should be considered one topic within the broader scientific study of consciousness rather than treated as a mysterious loss of control.",
+            "instruction": "Discuss attention, expectation, or suggestibility.",
+            "explanation": "Hypnosis is investigated as a change in attention and responsiveness, and its effects vary across people and situations.",
+            "minimumLength": 35
+        }
+    ],
+    "75g4d5sF3xI": [
+        {
+            "id": "psych24-01",
+            "time": 69,
+            "type": "multiple-choice",
+            "title": "Standardized Testing",
+            "question": "What is one purpose of standardizing a psychological test?",
+            "answers": [
+                "To make administration and scoring more consistent across people",
+                "To guarantee that the test measures every human ability",
+                "To remove the need to evaluate validity",
+                "To ensure every person receives the same score"
+            ],
+            "correct": 0,
+            "explanation": "Standardized procedures make results more comparable by controlling how a test is administered and scored."
+        },
+        {
+            "id": "psych24-02",
+            "time": 226,
+            "type": "multiple-choice",
+            "title": "Reliability and Validity",
+            "question": "Which statement correctly distinguishes reliability from validity?",
+            "answers": [
+                "Reliability concerns consistency; validity concerns whether the interpretation is supported",
+                "Reliability means a test is fair, while validity means it is popular",
+                "Reliability and validity are interchangeable terms",
+                "Validity only concerns whether a test produces the same score twice"
+            ],
+            "correct": 0,
+            "explanation": "A measure can be consistent without measuring the intended construct, so reliability and validity are different properties."
+        },
+        {
+            "id": "psych24-03",
+            "time": 485,
+            "type": "written-response",
+            "title": "Testing Bias",
+            "question": "Describe one way cultural or environmental context could influence the interpretation of a standardized test result.",
+            "instruction": "Explain why a test score should not be treated as a complete description of a person.",
+            "explanation": "Scores need to be interpreted in the context of the test's design, the experiences of the person taking it, and the evidence supporting the measure.",
+            "minimumLength": 35
+        }
+    ],
+    "4mxJbgdiyIY": [
+        {
+            "id": "bio16-01",
+            "time": 75,
+            "type": "multiple-choice",
+            "title": "Macroevolution",
+            "question": "What does macroevolution describe?",
+            "answers": [
+                "Large-scale evolutionary patterns and changes across populations and lineages over long periods",
+                "Only changes that occur during one individual's lifetime",
+                "The process by which cells divide",
+                "The inheritance of a single learned behavior"
+            ],
+            "correct": 0,
+            "explanation": "Macroevolution describes large-scale evolutionary patterns, including diversification and changes across lineages."
+        },
+        {
+            "id": "bio16-02",
+            "time": 163,
+            "type": "multiple-choice",
+            "title": "Molecular Evidence",
+            "question": "Why can comparisons of DNA and RNA-related evidence help scientists investigate evolutionary history?",
+            "answers": [
+                "Molecular similarities and differences can provide evidence about relationships among organisms",
+                "Molecules remain identical across every species",
+                "Molecular data eliminate the need for other evidence",
+                "DNA comparisons reveal an organism's exact future traits"
+            ],
+            "correct": 0,
+            "explanation": "Molecular evidence can help scientists infer relatedness and reconstruct aspects of evolutionary history."
+        },
+        {
+            "id": "bio16-03",
+            "time": 600,
+            "type": "written-response",
+            "title": "Drivers of Evolutionary Change",
+            "question": "Explain how variation and environmental conditions can contribute to changes in populations across generations.",
+            "instruction": "Use the general idea of differential survival or reproduction.",
+            "explanation": "Heritable variation and differences in reproductive success can change the frequency of traits in populations over generations.",
+            "minimumLength": 35
+        }
+    ],
+    "YM6Ekb5De2o": [
+        {
+            "id": "bio17-01",
+            "time": 93,
+            "type": "multiple-choice",
+            "title": "Taxonomy and Systematics",
+            "question": "What is the main purpose of biological systematics?",
+            "answers": [
+                "To study and organize the diversity of life and the relationships among organisms",
+                "To classify organisms only by where they live",
+                "To describe the behavior of one individual animal",
+                "To identify organisms using only their size"
+            ],
+            "correct": 0,
+            "explanation": "Systematics investigates biological diversity and evolutionary relationships, informing how organisms are classified."
+        },
+        {
+            "id": "bio17-02",
+            "time": 272,
+            "type": "multiple-choice",
+            "title": "Phylogeny and Genetics",
+            "question": "How can genetic evidence contribute to a phylogenetic hypothesis?",
+            "answers": [
+                "Shared molecular patterns can help infer common ancestry",
+                "Genetic evidence always identifies the exact date a species appeared",
+                "Genes are unrelated to evolutionary relationships",
+                "Genetic evidence makes anatomical comparisons unnecessary"
+            ],
+            "correct": 0,
+            "explanation": "Genetic similarities and differences provide evidence that can be used alongside other data to infer evolutionary relationships."
+        },
+        {
+            "id": "bio17-03",
+            "time": 416,
+            "type": "written-response",
+            "title": "Reading Phylogenetic Trees",
+            "question": "Explain what a branch point on a phylogenetic tree represents.",
+            "instruction": "Describe how branch points communicate hypotheses about common ancestry.",
+            "explanation": "A branch point represents a hypothesized common ancestor from which lineages diverged.",
+            "minimumLength": 35
+        }
+    ],
+    "TmNHk7kIxr8": [
+        {
+            "id": "bio19-01",
+            "time": 78,
+            "type": "multiple-choice",
+            "title": "Human Evolution",
+            "question": "What is the central question in the scientific study of human evolution?",
+            "answers": [
+                "How the human lineage changed and diversified over evolutionary time",
+                "How modern individuals acquire language during childhood",
+                "How a single person changes across one school year",
+                "How organisms learn through reinforcement"
+            ],
+            "correct": 0,
+            "explanation": "Human-evolution research investigates changes and relationships across the human lineage over long periods."
+        },
+        {
+            "id": "bio19-02",
+            "time": 151,
+            "type": "multiple-choice",
+            "title": "Hominins",
+            "question": "What does the term hominin refer to in evolutionary biology?",
+            "answers": [
+                "Members of the evolutionary group more closely related to modern humans than to chimpanzees",
+                "Every primate that has ever lived",
+                "Only modern human populations",
+                "All mammals that walk on two legs"
+            ],
+            "correct": 0,
+            "explanation": "Hominins are members of the human evolutionary lineage after its divergence from the lineage leading to chimpanzees."
+        },
+        {
+            "id": "bio19-03",
+            "time": 422,
+            "type": "written-response",
+            "title": "Evidence for Human Evolution",
+            "question": "Explain why scientists use multiple kinds of evidence when reconstructing human evolutionary history.",
+            "instruction": "You may refer to fossils, comparative anatomy, or molecular evidence.",
+            "explanation": "Different sources of evidence have different strengths and limitations, and combining them can support a more robust reconstruction.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
