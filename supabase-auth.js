@@ -180,14 +180,15 @@
 
   async function restorePrivateData() {
     const legacy = getLegacyData();
-    const { data: rows, error } = await client
+    const { data: fetchedRows, error } = await client
       .from("user_app_data")
       .select("storage_key,data")
       .eq("user_id", activeUser.id);
 
     if (error) throw new Error("We couldn't load this account's private learning data: " + error.message);
+    let rows = fetchedRows || [];
 
-    if ((!rows || rows.length === 0) && legacy.length > 0) {
+    if (rows.length === 0 && legacy.length > 0) {
       const shouldImport = window.confirm(
         "This browser contains learning data from before CorCon accounts were added. Would you like to import that existing browser data into this account? Choose Cancel to start with an empty account."
       );
@@ -196,6 +197,7 @@
           onConflict: "user_id,storage_key"
         });
         if (importError) throw new Error("The existing browser data could not be imported: " + importError.message);
+        rows = legacy.map(item => ({ storage_key: item.storage_key, data: item.data }));
       }
     }
 
@@ -207,9 +209,6 @@
       }
     });
 
-    if ((!rows || rows.length === 0) && legacy.length > 0 && window.confirm === undefined) {
-      throw new Error("Browser data import could not be confirmed.");
-    }
   }
 
   function scheduleCloudSave(key, rawValue) {
