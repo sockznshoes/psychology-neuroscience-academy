@@ -1652,6 +1652,175 @@
             "minimumLength": 35
         }
     ]
+,
+"xOLcZMw0hd4": [
+        {
+            "id": "bio2-01",
+            "time": 145,
+            "type": "multiple-choice",
+            "title": "The Scientific Method",
+            "question": "Which sequence best reflects how a scientific investigation develops?",
+            "answers": [
+                "A question leads to a testable idea, evidence collection, and evaluation of the results",
+                "A conclusion is chosen first and evidence is collected only to support it",
+                "A theory is accepted without testing",
+                "A hypothesis is the same thing as a final result"
+            ],
+            "correct": 0,
+            "explanation": "Scientific investigations connect questions, hypotheses, methods, evidence, and revision of explanations."
+        },
+        {
+            "id": "bio2-02",
+            "time": 318,
+            "type": "multiple-choice",
+            "title": "Science as a Team Effort",
+            "question": "Why is scientific progress often described as a collaborative process?",
+            "answers": [
+                "Researchers evaluate, replicate, and build on one another's findings",
+                "Collaboration removes the need for evidence",
+                "Only one researcher can contribute to a reliable theory",
+                "Peer review guarantees that an idea is always correct"
+            ],
+            "correct": 0,
+            "explanation": "Scientific knowledge develops through a community that shares methods, critiques evidence, and tests findings."
+        },
+        {
+            "id": "bio2-03",
+            "time": 590,
+            "type": "written-response",
+            "title": "Peer Review",
+            "question": "Explain how peer review can improve scientific work and identify one limitation of the process.",
+            "instruction": "Discuss evaluation by other researchers and why it cannot guarantee that every claim is correct.",
+            "explanation": "Peer review can identify weaknesses and improve clarity, but it does not replace replication or later evaluation of evidence.",
+            "minimumLength": 35
+        }
+    ],
+    "CBezq1fFUEA": [
+        {
+            "id": "bio9-01",
+            "time": 43,
+            "type": "multiple-choice",
+            "title": "Heredity",
+            "question": "What is heredity?",
+            "answers": [
+                "The passing of genetic information and traits from parents to offspring",
+                "The process by which organisms learn through observation",
+                "The change in behavior caused by reinforcement",
+                "The movement of a population from one habitat to another"
+            ],
+            "correct": 0,
+            "explanation": "Heredity describes how genetic information is passed between generations."
+        },
+        {
+            "id": "bio9-02",
+            "time": 153,
+            "type": "multiple-choice",
+            "title": "Mendelian Inheritance",
+            "question": "What was an important contribution of Gregor Mendel's experiments?",
+            "answers": [
+                "They helped establish patterns by which inherited traits can be passed between generations",
+                "They showed that all traits are determined by the environment alone",
+                "They proved that genes blend permanently in every offspring",
+                "They demonstrated that chromosomes do not contain genetic information"
+            ],
+            "correct": 0,
+            "explanation": "Mendel's work helped establish principles of inheritance and the transmission of discrete hereditary factors."
+        },
+        {
+            "id": "bio9-03",
+            "time": 222,
+            "type": "written-response",
+            "title": "Polygenic Traits",
+            "question": "Explain why a trait influenced by many genes may show a wider range of variation than a trait mainly influenced by one gene.",
+            "instruction": "Use the idea that multiple genetic contributions can combine.",
+            "explanation": "Polygenic traits reflect the combined contributions of multiple genes, which can produce many possible combinations and a broad range of outcomes.",
+            "minimumLength": 35
+        }
+    ],
+    "WhFKPaRnTdQ": [
+        {
+            "id": "bio18-01",
+            "time": 65,
+            "type": "multiple-choice",
+            "title": "Population Genetics",
+            "question": "What does population genetics study?",
+            "answers": [
+                "How genetic variation and allele frequencies change within populations over time",
+                "How one individual learns a new behavior",
+                "How cells produce energy from glucose",
+                "How organisms are classified only by physical size"
+            ],
+            "correct": 0,
+            "explanation": "Population genetics examines genetic variation and changes in allele frequencies within populations."
+        },
+        {
+            "id": "bio18-02",
+            "time": 101,
+            "type": "multiple-choice",
+            "title": "Allele Frequency",
+            "question": "What is allele frequency?",
+            "answers": [
+                "How common a particular allele is within a population",
+                "The number of species in an ecosystem",
+                "The number of chromosomes in a single cell",
+                "The rate at which an individual learns a skill"
+            ],
+            "correct": 0,
+            "explanation": "Allele frequency describes the proportion of copies of a particular allele within a population."
+        },
+        {
+            "id": "bio18-03",
+            "time": 285,
+            "type": "written-response",
+            "title": "Hardy-Weinberg Equilibrium",
+            "question": "Explain what it means for a population to be in Hardy-Weinberg equilibrium and name one condition that can disrupt it.",
+            "instruction": "You may refer to mutation, migration, selection, genetic drift, or nonrandom mating.",
+            "explanation": "Hardy-Weinberg equilibrium describes stable allele frequencies under specific assumptions; evolutionary forces can shift those frequencies.",
+            "minimumLength": 35
+        }
+    ],
+    "8kK2zwjRV0M": [
+        {
+            "id": "bio10-01",
+            "time": 90,
+            "type": "multiple-choice",
+            "title": "Nucleic Acids",
+            "question": "Which two molecules are classified as nucleic acids?",
+            "answers": [
+                "DNA and RNA",
+                "Carbohydrates and lipids",
+                "Proteins and fats",
+                "Glucose and glycogen"
+            ],
+            "correct": 0,
+            "explanation": "DNA and RNA are nucleic acids that store, transmit, or help express genetic information."
+        },
+        {
+            "id": "bio10-02",
+            "time": 225,
+            "type": "multiple-choice",
+            "title": "DNA Base Pairing",
+            "question": "Which bases pair together in DNA?",
+            "answers": [
+                "Adenine with thymine, and cytosine with guanine",
+                "Adenine with cytosine, and thymine with guanine",
+                "Adenine with guanine, and cytosine with thymine",
+                "All four bases pair equally with one another"
+            ],
+            "correct": 0,
+            "explanation": "Complementary base pairing in DNA links adenine with thymine and cytosine with guanine."
+        },
+        {
+            "id": "bio10-03",
+            "time": 529,
+            "type": "written-response",
+            "title": "DNA Replication",
+            "question": "Explain why complementary base pairing allows DNA to be copied with a high degree of accuracy.",
+            "instruction": "Describe how each original strand can serve as a template for a new strand.",
+            "explanation": "Each DNA strand provides a template for a complementary strand, helping preserve genetic information during replication.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
