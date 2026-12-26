@@ -3008,6 +3008,49 @@
             "minimumLength": 35
         }
     ]
+,
+"jttAlg60TXw": [
+        {
+            "id": "mit901-04-01",
+            "time": 94,
+            "type": "multiple-choice",
+            "title": "Reflex Models of Speech",
+            "question": "How does the lecture use the Wernicke model to illustrate a stimulus-response account of speech?",
+            "answers": [
+                "It traces information from hearing or seeing a word through language-related regions toward speech output",
+                "It explains speech as a reflex that does not involve the brain",
+                "It proposes that language is stored entirely in the spinal cord",
+                "It treats speech as a process unrelated to sensory input"
+            ],
+            "correct": 0,
+            "explanation": "The model traces sensory information through association and language regions toward motor systems involved in speech production."
+        },
+        {
+            "id": "mit901-04-02",
+            "time": 388,
+            "type": "multiple-choice",
+            "title": "Golgi Staining",
+            "question": "Why was the Golgi method useful for studying neurons?",
+            "answers": [
+                "It stained a small subset of neurons, making their structures and processes easier to see",
+                "It stained every neuron uniformly so the whole tissue appeared identical",
+                "It measured the speed of action potentials directly",
+                "It identified every synapse in a living brain without preparation"
+            ],
+            "correct": 0,
+            "explanation": "The Golgi method labels a relatively small subset of cells, allowing researchers to observe their shapes and processes."
+        },
+        {
+            "id": "mit901-04-03",
+            "time": 748,
+            "type": "written-response",
+            "title": "Gating and Attention",
+            "question": "Explain how a gating mechanism could influence attention or motivation in a neural pathway.",
+            "instruction": "Describe how a mechanism can increase or reduce the likelihood that information passes through a circuit.",
+            "explanation": "A gating mechanism can alter the responsiveness or threshold of a pathway, enhancing some information while reducing other signals.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
