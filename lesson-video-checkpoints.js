@@ -478,8 +478,81 @@
         "Summarize one explanation researchers have proposed for why people dream, and identify one limitation of treating that explanation as settled fact.",
         "Distinguish a scientific hypothesis from a proven universal explanation.",
         "Dream research includes competing explanations, and evidence does not establish one simple explanation for every dream.")
-    ]
+    ],
+    "qG2SwE_6uVM": [
+      mc("psych11-01", 167, "Classical Conditioning",
+        "What is the central learning process involved in classical conditioning?",
+        ["Learning an association between two stimuli", "Learning a behavior only through punishment", "Learning by watching another person without consequences", "Learning to solve a problem through trial and error"],
+        0, "Classical conditioning involves learning an association between stimuli."),
+      mc("psych11-02", 342, "Reinforcement",
+        "What is the effect of reinforcement on a behavior?",
+        ["It increases the likelihood that the behavior will occur again", "It always decreases the behavior", "It changes a behavior into an involuntary reflex", "It removes the need for learning"],
+        0, "Reinforcement increases the future likelihood of a behavior."),
+      wr("psych11-03", 534, "Reinforcement Schedules",
+        "Explain how a reinforcement schedule could influence the pattern or persistence of a learned behavior.",
+        "Use a concept such as fixed-ratio, variable-ratio, fixed-interval, or variable-interval reinforcement.",
+        "Different schedules arrange reinforcement in different ways and can produce different response patterns.")
+    ],
 
+    "128Ts5r9NRE": [
+      mc("psych12-01", 65, "Social Cognitive Learning",
+        "What does social cognitive theory emphasize about learning?",
+        ["People can learn by observing others and considering consequences", "Learning occurs only through direct reinforcement", "Learning is independent of memory and attention", "All behavior is present at birth"],
+        0, "Social cognitive approaches emphasize observational learning and the role of cognitive processes."),
+      mc("psych12-02", 336, "Observational Learning",
+        "Which process occurs when a person learns a behavior by watching someone else?",
+        ["Observational learning", "Classical extinction", "Sensory adaptation", "Random assignment"],
+        0, "Observational learning occurs when people acquire information or behaviors by observing models."),
+      wr("psych12-03", 478, "Modeling and Behavior",
+        "Describe one factor that could influence whether a person imitates a behavior they have observed.",
+        "Consider attention, memory, perceived consequences, or characteristics of the model.",
+        "Imitation can depend on attention, retention, ability to reproduce the behavior, and motivation.")
+    ],
+
+    "bSycdIx-C48": [
+      mc("psych13-01", 264, "Working Memory",
+        "What is a central function of working memory?",
+        ["Keeping information active while it is being used", "Storing every experience permanently", "Detecting changes in light intensity", "Controlling hormone release"],
+        0, "Working memory temporarily maintains and manipulates information during ongoing cognitive tasks."),
+      mc("psych13-02", 319, "Explicit and Implicit Memory",
+        "Which example best illustrates implicit memory?",
+        ["Improving at a familiar motor skill without deliberately recalling when it was learned", "Recalling the date of a historical event", "Remembering a vocabulary definition", "Describing the details of yesterday's lecture"],
+        0, "Implicit memory can influence performance without deliberate conscious recollection."),
+      wr("psych13-03", 448, "Memory Systems",
+        "Explain one difference between episodic and semantic memory.",
+        "Give one example of each type of memory.",
+        "Episodic memory involves personally experienced events, while semantic memory involves general knowledge and facts.")
+    ],
+
+    "HVWbrNls-Kw": [
+      mc("psych14-01", 118, "Retrieval Cues",
+        "What is a retrieval cue?",
+        ["Information that helps a person access a stored memory", "A signal that permanently removes a memory", "A type of sensory receptor", "A schedule used to reinforce behavior"],
+        0, "Retrieval cues can make stored information more accessible by providing a useful prompt."),
+      mc("psych14-02", 283, "Forgetting",
+        "Which explanation proposes that newly learned information can interfere with recall of older information?",
+        ["Retroactive interference", "Sensory adaptation", "Perceptual constancy", "Spontaneous recovery"],
+        0, "Retroactive interference occurs when newer learning disrupts access to previously learned information."),
+      wr("psych14-03", 381, "Misinformation",
+        "Explain how information encountered after an event could influence a person's later memory of that event.",
+        "Refer to reconstructive memory or the misinformation effect.",
+        "Memory is reconstructive, so post-event information can alter later reports or confidence about an experience.")
+    ],
+
+    "R-sVnmmw6WY": [
+      mc("psych15-01", 209, "Algorithms and Heuristics",
+        "What is one difference between an algorithm and a heuristic?",
+        ["An algorithm is a step-by-step procedure; a heuristic is a mental shortcut", "A heuristic always guarantees a correct answer", "An algorithm is an emotion, while a heuristic is a memory", "They are two names for random guessing"],
+        0, "Algorithms use systematic steps, while heuristics simplify decisions but do not guarantee correct outcomes."),
+      mc("psych15-02", 346, "Confirmation Bias",
+        "What is confirmation bias?",
+        ["Favoring information that supports existing beliefs", "Changing a belief whenever new information appears", "Remembering only the last item in a list", "Learning a response through reinforcement"],
+        0, "Confirmation bias is a tendency to seek or interpret information in ways that support existing beliefs."),
+      wr("psych15-03", 541, "Framing Effects",
+        "Explain how the wording or presentation of the same choice could influence a person's decision.",
+        "Use the concept of framing and give a simple everyday example.",
+        "Framing can alter judgments by changing which aspects of the same information are emphasized.")
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
