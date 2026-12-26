@@ -7,6 +7,8 @@ const catalog=read("lesson-video-catalog.js");
 const quizzes=read("lesson-quizzes.js");
 const library=read("learning-library.js");
 const exam=read("examination-center.js");
+const applications=read("lesson-application.js");
+const experience=read("lesson-experience.js");
 const videoIds=[...catalog.matchAll(/"videoId"\s*:\s*"([^"]+)"/g)].map(x=>x[1]);
 if(videoIds.length<200)errors.push("Expected at least 200 catalogue video records; found "+videoIds.length);
 if(new Set(videoIds).size!==videoIds.length)errors.push("Duplicate video IDs detected in source catalogue.");
@@ -15,6 +17,11 @@ if(!html.includes('src="learning-library.js"')||!html.includes('id="learning-lib
 if(!html.includes('src="examination-center.js"')||!html.includes('id="examination-center-app"'))errors.push("Examination Center is not connected in index.html.");
 if(!library.includes("window.AcademyLearningLibrary")||!exam.includes("window.AcademyExaminationCenter"))errors.push("A department public API is missing.");
 if(!library.includes("getWatchlist")||!library.includes("pnra_library_watchlist_v1"))errors.push("Learning Library watchlist is missing.");
+if(!html.includes('src="lesson-application.js"'))errors.push("Lesson Application Studio is not loaded.");
+if(!applications.includes("window.AcademyLessonApplications")||!applications.includes("pnra_lesson_applications_v1"))errors.push("Lesson Application Studio API or persistent storage is missing.");
+if(!experience.includes("AcademyLessonApplications.render(lessonId)"))errors.push("Lesson Apply tab is not connected to lesson-specific activities.");
+if(experience.includes('"Applied learning activities",\n        "This area will contain'))errors.push("Generic Apply placeholder remains.");
 if(errors.length){errors.forEach(x=>console.error("[learning-modules-audit]",x));process.exit(1);}
 console.log("[learning-modules-audit] "+videoIds.length+" unique video records found.");
 console.log("[learning-modules-audit] Learning Library and Examination Center are connected.");
+console.log("[learning-modules-audit] Lesson Application Studio is connected and backed up.");
