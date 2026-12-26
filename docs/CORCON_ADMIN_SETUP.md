@@ -1,0 +1,48 @@
+# CorCon secure account administration setup
+
+This feature is intentionally split between the public website and Supabase's protected server-side environment.
+
+## Files in this change
+
+- `supabase/migrations/202612260001_corcon_role_security_and_teacher_applications.sql`: role-table row-level security, the teacher application table, and the restricted review transaction.
+- `supabase/functions/corcon-admin/index.ts`: authenticated server-side actions for listing accounts, changing roles/status, submitting teacher applications, and reviewing them.
+- `supabase/config.toml`: requires JWT verification for the Edge Function.
+
+## Required Supabase setup
+
+1. Open the CorCon Supabase project.
+2. Open **SQL Editor** and run the migration file above. The migration deliberately stops if the existing `public.user_roles(user_id, role)` table is not present in the expected shape.
+3. Deploy the `corcon-admin` Edge Function from `supabase/functions/corcon-admin/index.ts`.
+4. Confirm the function has these server-side secrets configured:
+   - `SUPABASE_URL`
+   - `SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+
+Supabase normally provides the project URL and anon key to Edge Functions; verify the names shown in the project's function settings. The service-role key must be stored only as an Edge Function secret. Never paste it into `index.html`, browser JavaScript, GitHub files, or a public environment variable.
+
+## What the migration protects
+
+- Signed-in users may read only their own role row.
+- Only a Developer may create, edit, or delete role rows.
+- Old permissive role-table policies are capped by restrictive policies.
+- Teacher applications are private to the applicant and Developers.
+- Applicants may only insert pending applications for their own user ID.
+- The teacher approval transaction rechecks the acting Developer in the database and grants the teacher role in the same transaction as approval.
+
+## Admin actions
+
+The Edge Function validates the signed-in user, then independently checks the Developer role in the database before any admin action. Its service-role client never leaves the Edge Function.
+
+Supported actions:
+- `list_users`
+- `set_user_role`
+- `set_user_status`
+- `list_teacher_applications`
+- `review_teacher_application`
+- `submit_teacher_application` (self-service only)
+
+Role choices are restricted to `student`, `teacher`, and `developer`. The function prevents an administrator from demoting their own Developer role and prevents removal of the final Developer account.
+
+## Deployment note
+
+Cloudflare Pages deploys the website files, not Supabase Edge Functions or database migrations. The website-side admin panel must remain unavailable until the SQL migration and Edge Function have both been deployed and verified in Supabase.
