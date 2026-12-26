@@ -14,12 +14,9 @@ This feature is intentionally split between the public website and Supabase's pr
 2. Open **SQL Editor** and run the migration file above. The migration deliberately stops if the existing `public.user_roles(user_id, role)` table is not present in the expected shape.
 3. Deploy the `corcon-admin` Edge Function from `supabase/functions/corcon-admin/index.ts`.
 4. The student-facing application form is added to Settings. Developers can review applications in the Developer Dashboard once the function is deployed.
-5. Confirm the function has these server-side secrets configured:
-   - `SUPABASE_URL`
-   - `SUPABASE_ANON_KEY` or `SUPABASE_PUBLISHABLE_KEY`
-   - `SUPABASE_SERVICE_ROLE_KEY`
+5. In the Edge Functions secrets/environment view, verify that Supabase has supplied `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEYS`, and `SUPABASE_SECRET_KEYS` to the runtime. Legacy projects may instead expose `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`; the function supports both naming schemes.
 
-Supabase normally provides the project URL and anon key to Edge Functions; verify the names shown in the project's function settings. The service-role key must be stored only as an Edge Function secret. Never paste it into `index.html`, browser JavaScript, GitHub files, or a public environment variable.
+These are Supabase-provided environment variables. Do not try to create custom secrets whose names begin with `SUPABASE_`; Supabase reserves that prefix. The function reads the default publishable and secret keys from the built-in key maps when the legacy variables are unavailable. Never paste a secret key into `index.html`, browser JavaScript, GitHub files, or a public environment variable.
 
 ## What the migration protects
 
