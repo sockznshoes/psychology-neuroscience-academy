@@ -283,7 +283,7 @@ const Router = {
 
     if (route === "developer-dashboard" && !window.CorConAccount?.isDeveloper?.()) {
       console.warn("Developer Dashboard access denied.");
-      return false;
+      return this.navigate(APP_CONFIG.defaultRoute);
     }
 
     AppState.currentRoute = route;
