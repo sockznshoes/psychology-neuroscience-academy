@@ -86,6 +86,7 @@
   const layerNames={cortex:"Cortex",white_matter:"White matter",deep_grey:"Deep nuclei",diencephalon:"Diencephalon",brainstem:"Brainstem",cerebellum:"Cerebellum",ventricles:"Ventricles",arteries:"Arteries",veins_sinuses:"Veins",cranial_nerves:"Cranial nerves",meninges_dura:"Meninges",tracts:"White-matter tracts"};
   const layerState={...DEFAULT_LAYERS};
   let hemisphere="left",cortexOpacity=.18;
+  let activePreset="cutaway";
   let meshes=[],manifest=[],manifestById=new Map(),drag=false,lastX=0,lastY=0,downX=0,downY=0,loaded=false,hovered=null,selected=null;
   const shell=root.querySelector(".pnra3d-shell"),stage=root.querySelector(".pnra3d-stage");
   const layerBar=document.createElement("div");layerBar.className="pnra3d-layer-controls";layerBar.setAttribute("aria-label","Brain anatomy layers");
@@ -148,7 +149,7 @@
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&shell.classList.contains("is-expanded"))setExpanded(false);});
   stage.append(viewControls,layerBar);
   setPreset("cutaway");
-  if(!window.THREE){loading.textContent="The 3D library could not load. Use the full-screen source atlas.";return;}
+  if(!window.THREE){loading.textContent="The 3D renderer could not load. Please refresh and try again.";return;}
   const T=THREE,scene=new T.Scene();scene.background=new T.Color(0x0c1018);const camera=new T.PerspectiveCamera(38,1,.01,200);
   const renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.LinearToneMapping;renderer.toneMappingExposure=.95;
   scene.add(new T.HemisphereLight(0xc6d2ff,0x14171f,.5));const key=new T.DirectionalLight(0xffffff,1.05);key.position.set(4,6.5,7);scene.add(key);const fill=new T.DirectionalLight(0xaebfff,.34);fill.position.set(-6,1,3);scene.add(fill);const rim=new T.DirectionalLight(0x8ee0ff,.8);rim.position.set(-3,3,-8);scene.add(rim);const rim2=new T.DirectionalLight(0xff9bb6,.3);rim2.position.set(5,-2,-6);scene.add(rim2);
