@@ -31,14 +31,15 @@
  "Nucleus accumbens":["Motivation and reward learning","The nucleus accumbens is part of the ventral striatum and contributes to motivation, reinforcement learning, and reward-guided behaviour.","I help connect motivation, learning, and choices."],
  "Substantia nigra":["Dopamine and movement circuits","The substantia nigra is a midbrain structure with important roles in basal-ganglia circuits. Dopamine-producing neurons in its pars compacta contribute to movement and learning.","I contribute dopamine signals to circuits that regulate movement and learning."]
  };
- const HIP_ASSET_VERSION="?v=hip6-20261226";
+ const HIP_ASSET_VERSION="?v=hip-assets-20261226c";
+ const HIP_ASSET_BASE=new URL("assets/hip/",document.baseURI).href;
  const HIP_SPRITES=Object.freeze({
-  neutral:"/assets/hip/hip-neutral.webp"+HIP_ASSET_VERSION,
-  explaining:"/assets/hip/hip-explaining.webp"+HIP_ASSET_VERSION,
-  thinking:"/assets/hip/hip-thinking.webp"+HIP_ASSET_VERSION,
-  curious:"/assets/hip/hip-curious.webp"+HIP_ASSET_VERSION,
-  pleased:"/assets/hip/hip-pleased.webp"+HIP_ASSET_VERSION,
-  serious:"/assets/hip/hip-serious.webp"+HIP_ASSET_VERSION
+  neutral:HIP_ASSET_BASE+"hip-neutral.webp"+HIP_ASSET_VERSION,
+  explaining:HIP_ASSET_BASE+"hip-explaining.webp"+HIP_ASSET_VERSION,
+  thinking:HIP_ASSET_BASE+"hip-thinking.webp"+HIP_ASSET_VERSION,
+  curious:HIP_ASSET_BASE+"hip-curious.webp"+HIP_ASSET_VERSION,
+  pleased:HIP_ASSET_BASE+"hip-pleased.webp"+HIP_ASSET_VERSION,
+  serious:HIP_ASSET_BASE+"hip-serious.webp"+HIP_ASSET_VERSION
  });
  const HIP_STRUCTURE_EXPRESSIONS=Object.freeze({
   "hippocampus":"thinking",
@@ -64,7 +65,7 @@
  const HIP_WELCOME="Welcome to the Interactive Brain Atlas. Select a structure on the 3D model and I will guide you through what it does and why it matters.";
  function mount(root){
   if(!root||root.dataset.pnra3dMounted)return;root.dataset.pnra3dMounted="1";
-  root.innerHTML='<div class="pnra3d-shell"><div class="pnra3d-stage"><div class="pnra3d-loading" role="status">Preparing the 3D brain model…</div><canvas aria-label="Interactive color-coded brain cutaway. Drag to rotate, scroll to zoom, choose a hemisphere, and click a structure to learn about it."></canvas><div class="pnra3d-hint">Drag to rotate · Scroll to zoom · Choose left, right, or both hemispheres · Click a structure</div><div class="pnra3d-hover-label" aria-live="polite"></div><button type="button" class="pnra3d-expand" aria-expanded="false">Expand atlas</button></div><aside class="pnra3d-info pnra3d-novel" aria-label="Hip O. Campus learning companion"><header class="pnra3d-novel-header"><img class="pnra3d-novel-logo" src="corcon-cognitive-prism.webp" alt="Official CorCon Cortex Context logo"><div><p class="pnra3d-novel-brand">CORTEX / CONTEXT · CORCON ACADEMY</p><h3>Hip O. Campus</h3><p class="pnra3d-novel-tagline">Your guide to the mind, and beyond.</p></div></header><div class="pnra3d-character-stage"><img class="pnra3d-character-sprite" src="/assets/hip/hip-neutral.webp?v=hip6-20261226" alt="Hip O. Campus, CorCon Academy neuroscience guide." decoding="async" fetchpriority="high"></div><section class="pnra3d-dialogue-box" aria-live="polite" aria-atomic="true"><div class="pnra3d-dialogue-name">HIP O. CAMPUS</div><p class="pnra3d-dialogue-text">Welcome to the Interactive Brain Atlas. Select a structure on the 3D model and I will guide you through what it does and why it matters.</p><div class="pnra3d-dialogue-controls"><button type="button" class="pnra3d-dialogue-button secondary" data-dialogue-more disabled>Tell me more</button><button type="button" class="pnra3d-dialogue-button" data-dialogue-next disabled>Next →</button></div></section><section class="pnra3d-more-panel" hidden><span class="pnra3d-more-kicker">ANATOMICAL DETAIL</span><h4 class="pnra3d-more-name"></h4><p class="pnra3d-more-side"></p><h5 class="pnra3d-more-function"></h5><p class="pnra3d-more-description"></p><p class="pnra3d-more-path"></p></section><button type="button" class="pnra3d-reset">Reset view</button><p class="pnra3d-credit">3D anatomy by Brain Project (Itay Inbar), using Z-Anatomy / BodyParts3D assets. Educational use only. <a href="https://github.com/itayinbarr/brainproject#attribution--licence" target="_blank" rel="noopener">Credits & licensing</a>.</p></aside></div>';
+  root.innerHTML='<div class="pnra3d-shell"><div class="pnra3d-stage"><div class="pnra3d-loading" role="status">Preparing the 3D brain model…</div><canvas aria-label="Interactive color-coded brain cutaway. Drag to rotate, scroll to zoom, choose a hemisphere, and click a structure to learn about it."></canvas><div class="pnra3d-hint">Drag to rotate · Scroll to zoom · Choose left, right, or both hemispheres · Click a structure</div><div class="pnra3d-hover-label" aria-live="polite"></div><button type="button" class="pnra3d-expand" aria-expanded="false">Expand atlas</button></div><aside class="pnra3d-info pnra3d-novel" aria-label="Hip O. Campus learning companion"><header class="pnra3d-novel-header"><img class="pnra3d-novel-logo" src="corcon-cognitive-prism.webp" alt="Official CorCon Cortex Context logo"><div><p class="pnra3d-novel-brand">CORTEX / CONTEXT · CORCON ACADEMY</p><h3>Hip O. Campus</h3><p class="pnra3d-novel-tagline">Your guide to the mind, and beyond.</p></div></header><div class="pnra3d-character-stage"><img class="pnra3d-character-sprite" src="assets/hip/hip-neutral.webp?v=hip-assets-20261226c" alt="Hip O. Campus, CorCon Academy neuroscience guide." decoding="async" fetchpriority="high"></div><section class="pnra3d-dialogue-box" aria-live="polite" aria-atomic="true"><div class="pnra3d-dialogue-name">HIP O. CAMPUS</div><p class="pnra3d-dialogue-text">Welcome to the Interactive Brain Atlas. Select a structure on the 3D model and I will guide you through what it does and why it matters.</p><div class="pnra3d-dialogue-controls"><button type="button" class="pnra3d-dialogue-button secondary" data-dialogue-more disabled>Tell me more</button><button type="button" class="pnra3d-dialogue-button" data-dialogue-next disabled>Next →</button></div></section><section class="pnra3d-more-panel" hidden><span class="pnra3d-more-kicker">ANATOMICAL DETAIL</span><h4 class="pnra3d-more-name"></h4><p class="pnra3d-more-side"></p><h5 class="pnra3d-more-function"></h5><p class="pnra3d-more-description"></p><p class="pnra3d-more-path"></p></section><button type="button" class="pnra3d-reset">Reset view</button><p class="pnra3d-credit">3D anatomy by Brain Project (Itay Inbar), using Z-Anatomy / BodyParts3D assets. Educational use only. <a href="https://github.com/itayinbarr/brainproject#attribution--licence" target="_blank" rel="noopener">Credits & licensing</a>.</p></aside></div>';
   const css=String.raw`.pnra3d-shell{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:14px;position:relative}
 .pnra3d-stage{height:min(76vh,760px);min-height:500px;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 42%,#293a55,#0c1018 76%);border:1px solid #384356}
 .pnra3d-stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
@@ -182,10 +183,16 @@
       characterSprite.onerror=null;
       characterSprite.classList.remove("is-switching");
       if(next!=="neutral"){
-        characterSprite.dataset.expression="neutral";
-        characterSprite.alt="Hip O. Campus, CorCon Academy neuroscience guide, neutral expression.";
-        characterSprite.src=HIP_SPRITES.neutral;
+        setHipExpression("neutral");
+        return;
       }
+      if(!characterSprite.dataset.legacyFallback){
+        characterSprite.dataset.legacyFallback="true";
+        characterSprite.alt="Hip O. Campus, CorCon Academy neuroscience guide.";
+        characterSprite.src=new URL("hippo-campus.webp",document.baseURI).href;
+        return;
+      }
+      characterSprite.alt="Hip O. Campus image could not be loaded.";
     };
     characterSprite.src=src;
     if(characterSprite.complete&&characterSprite.naturalWidth>0)reveal();
