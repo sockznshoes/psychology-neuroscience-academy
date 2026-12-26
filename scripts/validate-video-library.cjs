@@ -1,0 +1,251 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "..");
+const read = name => fs.readFileSync(path.join(root, name), "utf8");
+const errors = [];
+const warnings = [];
+const report = message => console.log("[video-audit] " + message);
+const fail = message => errors.push(message);
+
+const sandbox = {
+  window: {},
+  console: {
+    info() {},
+    warn() {},
+    error() {}
+  }
+};
+
+try {
+  vm.runInNewContext(read("lesson-video-catalog.js"), sandbox, {
+    filename: "lesson-video-catalog.js",
+    timeout: 5000
+  });
+  vm.runInNewContext(read("lesson-video-checkpoints.js"), sandbox, {
+    filename: "lesson-video-checkpoints.js",
+    timeout: 5000
+  });
+} catch (error) {
+  console.error("[video-audit] Could not load catalogue modules:", error);
+  process.exit(1);
+}
+
+const library = sandbox.window.PNRA_UNIQUE_VIDEO_LIBRARY;
+const banks = sandbox.window.PNRA_VIDEO_CHECKPOINT_BANKS;
+const checkpointSources = sandbox.window.PNRA_VIDEO_CHECKPOINT_SOURCES || {};
+
+if (!library || !banks) {
+  fail("The video catalogue or checkpoint-bank module did not expose its data.");
+} else {
+  const curriculumSource = read("curriculum.js");
+  const curriculumIds = [...curriculumSource.matchAll(/makeLesson\(\s*"([^"]+)"/g)]
+    .map(match => match[1]);
+  const catalogueLessonIds = Object.keys(library);
+  const curriculumSet = new Set(curriculumIds);
+
+  if (curriculumSet.size !== curriculumIds.length) {
+    fail("The curriculum contains duplicate lesson IDs.");
+  }
+
+  for (const lessonId of curriculumSet) {
+    if (!Object.prototype.hasOwnProperty.call(library, lessonId)) {
+      fail("A curriculum lesson has no video catalogue: " + lessonId);
+    }
+  }
+
+  for (const lessonId of catalogueLessonIds) {
+    if (!curriculumSet.has(lessonId)) {
+      fail("The video catalogue contains a lesson that is not in the curriculum: " + lessonId);
+    }
+  }
+
+  const allVideos = Object.entries(library).flatMap(([lessonId, videos]) =>
+    videos.map(video => ({ ...video, lessonId }))
+  );
+  const ids = allVideos.map(video => video.videoId);
+  const uniqueIds = new Set(ids);
+  const duplicateIds = [...uniqueIds].filter(id =>
+    ids.filter(candidate => candidate === id).length > 1
+  );
+
+  if (curriculumSet.size !== 40) {
+    fail("Expected 40 curriculum lessons; found " + curriculumSet.size + ".");
+  }
+
+  for (const [lessonId, videos] of Object.entries(library)) {
+    if (!Array.isArray(videos) || videos.length < 5) {
+      fail("Lesson has fewer than five individual videos: " + lessonId);
+      continue;
+    }
+
+    const localIds = new Set();
+    for (const video of videos) {
+      if (!video || typeof video.videoId !== "string" ||
+          !/^[A-Za-z0-9_-]{11}$/.test(video.videoId)) {
+        fail("Invalid individual YouTube video ID in lesson: " + lessonId);
+        continue;
+      }
+
+      if (video.id !== video.videoId) {
+        fail("Video record ID must equal its unique YouTube ID: " + video.videoId);
+      }
+
+      if (localIds.has(video.videoId)) {
+        fail("A recording is repeated within lesson: " + lessonId + " / " + video.videoId);
+      }
+      localIds.add(video.videoId);
+
+      if (!video.title || !video.source || !video.sourceUrl || !video.description) {
+        fail("Incomplete catalogue metadata: " + video.videoId);
+      }
+    }
+  }
+
+  if (duplicateIds.length) {
+    fail("Duplicate recordings found: " + duplicateIds.join(", "));
+  }
+
+  const catalogIdSet = new Set(ids);
+  const bankIds = Object.keys(banks);
+  const danglingBanks = bankIds.filter(id => !catalogIdSet.has(id));
+
+  if (danglingBanks.length) {
+    fail("Checkpoint banks are not connected to catalogue videos: " + danglingBanks.join(", "));
+  }
+
+  let multipleChoiceCount = 0;
+  let writtenResponseCount = 0;
+  let questionCount = 0;
+  const allQuestionIds = new Set();
+
+  for (const [videoId, questions] of Object.entries(banks)) {
+    if (!Array.isArray(questions) || questions.length < 2) {
+      fail("Checkpoint bank needs at least two questions: " + videoId);
+      continue;
+    }
+
+    let previousTime = -1;
+    for (const question of questions) {
+      questionCount += 1;
+
+      if (!question || typeof question.id !== "string" ||
+          !question.id.trim() || allQuestionIds.has(question.id)) {
+        fail("Missing or duplicate checkpoint question ID: " + videoId);
+      } else {
+        allQuestionIds.add(question.id);
+      }
+
+      if (!Number.isFinite(question.time) || question.time < 0 ||
+          question.time <= previousTime) {
+        fail("Checkpoint times must be nonnegative and strictly increasing: " + videoId);
+      }
+      previousTime = question.time;
+
+      if (!question.question || !question.title || !question.explanation) {
+        fail("Checkpoint is missing its question, title, or explanation: " + videoId);
+      }
+
+      if (question.type === "multiple-choice") {
+        multipleChoiceCount += 1;
+        if (!Array.isArray(question.answers) || question.answers.length < 4 ||
+            !Number.isInteger(question.correct) || question.correct < 0 ||
+            question.correct >= question.answers.length) {
+          fail("Malformed multiple-choice checkpoint: " + videoId + " / " + question.id);
+        }
+      } else if (question.type === "written-response") {
+        writtenResponseCount += 1;
+        if (!Number.isFinite(question.minimumLength) || question.minimumLength < 1) {
+          fail("Malformed written-response checkpoint: " + videoId + " / " + question.id);
+        }
+      } else {
+        fail("Unknown checkpoint type: " + videoId + " / " + question.id);
+      }
+    }
+  }
+
+  const engineSource = read("lesson-videos.js");
+  const legacyBanksStart = engineSource.indexOf("  const CHECKPOINTS = {");
+  const legacyBanksEnd = engineSource.indexOf("  if (window.PNRA_VIDEO_CHECKPOINT_BANKS)", legacyBanksStart);
+  const legacyMapStart = engineSource.indexOf("  const CHECKPOINT_YOUTUBE_IDS = {");
+  const legacyMapEnd = engineSource.indexOf("  };", legacyMapStart);
+  const legacyBankSource = legacyBanksStart >= 0 && legacyBanksEnd > legacyBanksStart
+    ? engineSource.slice(legacyBanksStart, legacyBanksEnd)
+    : "";
+  const legacyMapSource = legacyMapStart >= 0 && legacyMapEnd > legacyMapStart
+    ? engineSource.slice(legacyMapStart, legacyMapEnd)
+    : "";
+  const legacyMatches = [...legacyMapSource.matchAll(/"([^"]+)"\s*:\s*"([^"]+)"/g)];
+  const legacyVideoIds = [];
+
+  for (const [, legacyId, youtubeId] of legacyMatches) {
+    if (legacyBankSource.includes('"' + legacyId + '": [')) {
+      if (!catalogIdSet.has(youtubeId)) {
+        fail("A legacy checkpoint mapping points to a missing video: " + youtubeId);
+      } else if (banks[youtubeId]) {
+        fail("A video has two competing checkpoint banks: " + youtubeId);
+      } else {
+        legacyVideoIds.push(youtubeId);
+      }
+    } else {
+      fail("A legacy checkpoint mapping has no question bank: " + legacyId);
+    }
+  }
+
+  const bankedVideoIds = new Set([...bankIds, ...legacyVideoIds]);
+  const missingVideos = allVideos.filter(video => !bankedVideoIds.has(video.videoId));
+  const coverage = allVideos.length
+    ? Math.round((bankedVideoIds.size / allVideos.length) * 100)
+    : 0;
+
+  if (multipleChoiceCount <= writtenResponseCount) {
+    fail("Multiple-choice questions should be the majority of checkpoint questions.");
+  }
+
+  if (Object.keys(checkpointSources).some(id => !banks[id])) {
+    fail("A transcript source is recorded for a video with no checkpoint bank.");
+  }
+
+  if (!allVideos.length || uniqueIds.size !== allVideos.length) {
+    fail("The catalogue does not contain globally unique video IDs.");
+  }
+
+  if (missingVideos.length) {
+    warnings.push(
+      missingVideos.length + " videos still need their own checkpoint bank."
+    );
+  }
+
+  report("Curriculum lessons: " + curriculumSet.size);
+  report("Individual video placements: " + allVideos.length);
+  report("Globally unique recordings: " + uniqueIds.size);
+  report("Repeated recordings: " + duplicateIds.length);
+  report("Minimum videos in any lesson: " +
+    Math.min(...Object.values(library).map(videos => videos.length)));
+  report("Checkpoint banks in separate module: " + bankIds.length);
+  report("Legacy checkpoint banks connected: " + legacyVideoIds.length);
+  report("Videos with checkpoints: " + bankedVideoIds.size + " / " + allVideos.length +
+    " (" + coverage + "%)");
+  report("Checkpoint questions in separate module: " + questionCount);
+  report("Multiple-choice questions: " + multipleChoiceCount);
+  report("Written-response questions: " + writtenResponseCount);
+  report("Videos still missing checkpoints: " + missingVideos.length);
+
+  if (missingVideos.length) {
+    console.warn("[video-audit] Videos missing checkpoint banks:");
+    missingVideos.forEach(video =>
+      console.warn("  - " + video.lessonId + " | " + video.videoId + " | " + video.title)
+    );
+  }
+}
+
+warnings.forEach(message => console.warn("[video-audit] WARNING: " + message));
+if (errors.length) {
+  errors.forEach(message => console.error("[video-audit] ERROR: " + message));
+  process.exit(1);
+}
+
+report("Structural validation passed. Missing checkpoint banks are reported separately.");
