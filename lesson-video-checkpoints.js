@@ -4472,6 +4472,38 @@
         35)
     ],
 
+
+    "WhFKPaRnTdQ": [
+      mc("bio18-01", 65, "Population Genetics",
+        "What does population genetics study?",
+        ["How genetic variation and allele frequencies are distributed and change within populations", "How one individual's learned behavior changes during a day", "How cells produce ATP in mitochondria", "How fossils are dated without genetic evidence"],
+        0, "Population genetics examines genetic variation within populations and how evolutionary processes change that variation."),
+      mc("bio18-02", 101, "Allele Frequencies",
+        "What does an allele frequency describe?",
+        ["The proportion of copies of a particular allele in a population's gene pool", "The number of different species in an ecosystem", "The total number of chromosomes in one cell", "The probability that an individual will learn a new behavior"],
+        0, "An allele frequency describes how common a particular allele is among all copies of that gene in a population."),
+      wr("bio18-03", 285, "Hardy-Weinberg Equilibrium",
+        "Explain what the Hardy-Weinberg model predicts about allele frequencies when its assumptions are met.",
+        "Refer to the idea of genetic equilibrium and at least two assumptions of the model.",
+        "Under assumptions such as random mating, a very large population, and no mutation, migration, or natural selection, allele and genotype frequencies remain stable across generations.",
+        40)
+    ],
+    "8kK2zwjRV0M": [
+      mc("bio10dna-01", 90, "Nucleic Acids",
+        "What are the basic building blocks of nucleic acids such as DNA?",
+        ["Nucleotides", "Amino acids", "Fatty acids", "Monosaccharides"],
+        0, "Nucleic acids are polymers made from nucleotide building blocks."),
+      mc("bio10dna-02", 225, "Complementary Base Pairing",
+        "Which DNA base-pairing pattern is correct?",
+        ["Adenine pairs with thymine, and cytosine pairs with guanine", "Adenine pairs with cytosine, and thymine pairs with guanine", "All four bases pair equally with one another", "Uracil pairs with thymine in DNA"],
+        0, "In DNA, adenine pairs with thymine and cytosine pairs with guanine through complementary base pairing."),
+      wr("bio10dna-03", 529, "DNA Replication",
+        "Explain why DNA replication is described as semiconservative.",
+        "Describe the composition of each resulting DNA molecule after replication.",
+        "Semiconservative replication produces DNA molecules that each contain one original parental strand and one newly synthesized strand.",
+        35)
+    ],
+
   };
 
   window.PNRA_VIDEO_CHECKPOINT_SOURCES = {
@@ -4487,7 +4519,9 @@
     "p15KSbNxb28": "https://nerdfighteria.info/v/p15KSbNxb28/",
     "HeO3yagexTw": "https://nerdfighteria.info/v/HeO3yagexTw/",
     "9sjwlxQ_6LI": "https://nerdfighteria.info/v/9sjwlxQ_6LI/",
-    "y7raEBOvLwU": "https://nerdfighteria.info/v/y7raEBOvLwU/"
+    "y7raEBOvLwU": "https://nerdfighteria.info/v/y7raEBOvLwU/",
+    "WhFKPaRnTdQ": "https://nerdfighteria.info/v/WhFKPaRnTdQ/",
+    "8kK2zwjRV0M": "https://nerdfighteria.info/v/8kK2zwjRV0M/"
   };
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
   window.PNRA_VIDEO_CHECKPOINT_AUDIT = {
