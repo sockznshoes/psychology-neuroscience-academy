@@ -28,3 +28,6 @@ jobs:
         run: node scripts/validate-video-library.cjs
       - name: Audit academic vocabulary database
         run: node scripts/validate-vocabulary.cjs
+
+      - name: Audit Learning Library and Examination Center
+        run: node scripts/validate-learning-modules.cjs
