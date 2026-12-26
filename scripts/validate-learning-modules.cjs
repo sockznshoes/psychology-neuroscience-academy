@@ -16,7 +16,7 @@ const dashboard=html;
 const videoIds=[...catalog.matchAll(/"videoId"\s*:\s*"([^"]+)"/g)].map(x=>x[1]);
 if(videoIds.length<200)errors.push("Expected at least 200 catalogue video records; found "+videoIds.length);
 if(new Set(videoIds).size!==videoIds.length)errors.push("Duplicate video IDs detected in source catalogue.");
-if(!quizzes.includes("getQuestionBanks: () => questionBanks"))errors.push("Lesson quiz question-bank API is unavailable.");
+if(!quizzes.includes("function buildSupplementalQuestionBank")||!quizzes.includes("getQuestionBanks: getAllQuestionBanks"))errors.push("Lesson quiz generation does not cover the full curriculum.");
 if(!html.includes('src="learning-library.js"')||!html.includes('id="learning-library-app"'))errors.push("Learning Library is not connected in index.html.");
 if(!html.includes('src="examination-center.js"')||!html.includes('id="examination-center-app"'))errors.push("Examination Center is not connected in index.html.");
 if(!library.includes("window.AcademyLearningLibrary")||!exam.includes("window.AcademyExaminationCenter"))errors.push("A department public API is missing.");
@@ -28,6 +28,7 @@ if(experience.includes('"Applied learning activities",\n        "This area will 
 const lessonIds=[...new Set([...curriculum.matchAll(/makeLesson\\(\\s*"([^"]+)"/g)].map(x=>x[1]))];
 if(lessonIds.length<40)errors.push("Expected at least 40 curriculum lessons; found "+lessonIds.length);
 if(!flashcards.includes("function buildSupplementalCards")||!flashcards.includes("vocabulary?.getDefinition?.(term)"))errors.push("Lesson-specific flashcard generation from curriculum vocabulary is unavailable.");
+if(!quizzes.includes("const questions = getQuestionBank(lessonId)"))errors.push("Lesson quiz panels do not use generated question banks for uncatalogued lessons.");
 if(flashcards.includes("Flashcards for this lesson are being developed"))errors.push("Lesson flashcard development placeholder remains.");
 if(experience.includes("makePlaceholder")||experience.includes("lesson-tab-placeholder"))errors.push("Temporary lesson tab placeholders remain.");
 if(lessonVideos.includes("The video library for this lesson is being developed"))errors.push("Video development placeholder remains.");
