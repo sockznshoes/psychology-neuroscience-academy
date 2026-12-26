@@ -1,11 +1,12 @@
 "use strict";
 const fs=require("node:fs");
 const html=fs.readFileSync("index.html","utf8");
+const authenticatedLoader=fs.readFileSync("supabase-auth.js","utf8");
 const source=fs.readFileSync("academy-departments.js","utf8");
 const ids=["encyclopedia","neuroscience","brain-atlas","research","statistics","academic-library","researchers","case-studies","concept-maps","knowledge-base","notebook","planner","analytics","settings"];
 const errors=[];
 for(const id of ids)if(!html.includes('id="'+id+'-app"'))errors.push("Missing application mount: "+id);
-if(!html.includes('src="academy-departments.js"'))errors.push("Department suite script is not loaded.");
+if(!html.includes('src="academy-departments.js"')&&!authenticatedLoader.includes('"academy-departments.js"'))errors.push("Department suite script is not loaded by the authenticated module loader.");
 for(const marker of ["renderCatalogue","renderAtlas","renderStatistics","renderResearch","renderMaps","renderPlanner","renderAnalytics","renderSettings","renderWorkspace","renderCitationBuilder"])
  if(!source.includes(marker))errors.push("Missing department feature: "+marker);
 if(!source.includes("localStorage")||!source.includes("Export Academy workspace"))errors.push("Workspace persistence/export is missing.");
