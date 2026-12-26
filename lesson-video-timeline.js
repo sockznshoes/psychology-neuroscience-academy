@@ -4,7 +4,7 @@
 /*
  * Psychology & Neuroscience Research Academy
  * Dynamic Interactive Video Timeline
- * Version: 1.2.0
+ * Version: 1.3.0
  *
  * Supports dynamically discovered curriculum lessons.
  * Preserves checkpoint navigation, saved-answer review,
@@ -153,6 +153,17 @@
   }
 
   function getDuration(context, api) {
+    // Prefer the active YouTube player's true duration. Some course
+    // records use descriptive labels such as "49 minutes", which are
+    // not reliable enough for timeline positioning.
+    const liveDuration = Number(
+      api.getCurrentDuration?.(context.videoId) || 0
+    );
+
+    if (Number.isFinite(liveDuration) && liveDuration > 0) {
+      return liveDuration;
+    }
+
     const progress = api.getProgress?.() || {};
     const saved = progress[context.videoId];
 
@@ -179,6 +190,16 @@
 
       if (parts.length === 3 && parts.every(Number.isFinite)) {
         return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      }
+
+      const hours = videoDuration.match(/(\d+)\s*(?:hours?|hrs?)/i);
+      const minutes = videoDuration.match(/(\d+)\s*(?:minutes?|mins?)/i);
+      const seconds = videoDuration.match(/(\d+)\s*(?:seconds?|secs?)/i);
+
+      if (hours || minutes || seconds) {
+        return (Number(hours?.[1] || 0) * 3600) +
+          (Number(minutes?.[1] || 0) * 60) +
+          Number(seconds?.[1] || 0);
       }
     }
 
@@ -270,6 +291,10 @@
         background: #416b50;
       }
 
+      .pnra-dynamic-timeline-marker.is-incomplete {
+        background: #9a5d28;
+      }
+
       .pnra-dynamic-timeline-marker.is-written {
         border-radius: 5px;
         transform: translate(-50%, -50%) rotate(45deg);
@@ -309,6 +334,10 @@
         background: #416b50;
       }
 
+      .pnra-dynamic-timeline-dot.incomplete {
+        background: #9a5d28;
+      }
+
       .pnra-dynamic-timeline-review {
         margin-top: 14px;
         padding: 14px;
@@ -337,7 +366,7 @@
     document.head.appendChild(style);
   }
 
-  function renderReview(workspace, checkpoint, answer, videoId) {
+  function renderReview(workspace, checkpoint, answer, context) {
     const timeline = workspace.querySelector(
       ".pnra-dynamic-timeline"
     );
@@ -385,6 +414,18 @@
       review.appendChild(explanationText);
     }
 
+    const jump = document.createElement("button");
+    jump.textContent = `Jump to ${formatTime(checkpoint.time)}`;
+    jump.addEventListener("click", () => {
+      review.remove();
+      sendPlayerCommand(workspace, "pauseVideo");
+      sendPlayerCommand(workspace, "seekTo", [checkpoint.time, true]);
+
+      window.setTimeout(() => {
+        sendPlayerCommand(workspace, "playVideo");
+      }, 350);
+    });
+
     const resume = document.createElement("button");
     resume.textContent = "Resume video";
     resume.addEventListener("click", () => {
@@ -396,7 +437,7 @@
     close.textContent = "Close review";
     close.addEventListener("click", () => review.remove());
 
-    review.append(resume, close);
+    review.append(jump, resume, close);
   }
 
   function handleMarkerClick(workspace, checkpoint, context, api) {
@@ -408,7 +449,7 @@
         workspace,
         checkpoint,
         answer,
-        context.videoId
+        context
       );
       return;
     }
@@ -509,10 +550,7 @@
 
       marker.type = "button";
       marker.className = "pnra-dynamic-timeline-marker";
-
-      if (answer) {
-        marker.classList.add("is-complete");
-      }
+      marker.classList.add(answer ? "is-complete" : "is-incomplete");
 
       if (isWritten) {
         marker.classList.add("is-written");
@@ -526,7 +564,7 @@
 
       marker.setAttribute(
         "aria-label",
-        `Checkpoint at ${formatTime(checkpoint.time)}${answer ? ", completed" : ""}`
+        `Checkpoint at ${formatTime(checkpoint.time)}, ${answer ? "completed" : "incomplete"}`
       );
 
       marker.addEventListener("click", () => {
@@ -558,13 +596,14 @@
     legend.innerHTML = `
       <span><i class="pnra-dynamic-timeline-dot"></i> Upcoming checkpoint</span>
       <span><i class="pnra-dynamic-timeline-dot complete"></i> Completed checkpoint</span>
+      <span><i class="pnra-dynamic-timeline-dot incomplete"></i> Incomplete checkpoint</span>
       <span>◆ Written response</span>
     `;
 
     const message = document.createElement("div");
     message.className = "pnra-dynamic-timeline-message";
     message.textContent =
-      "Select a marker to jump to that checkpoint or review a saved response.";
+      "Completed markers open your saved response and a jump option. Incomplete markers jump to the question in the video.";
 
     timeline.append(title, track, labels, legend, message);
   }
