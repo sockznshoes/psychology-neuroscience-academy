@@ -4355,6 +4355,83 @@
         35)
     ],
 
+
+    "V66WBvI7Ufw": [
+      mc("bio22-01", 210, "Types of Microscopes",
+        "What is a major difference between a light microscope and an electron microscope?",
+        ["A light microscope uses visible light, while an electron microscope uses beams of electrons", "A light microscope can only examine dead tissue, while an electron microscope can only examine living tissue", "Both use the same wavelength of visible light", "An electron microscope works by magnifying sound waves"],
+        0, "Light microscopes use visible light and lenses. Electron microscopes use electrons and can reveal much smaller structural details."),
+      mc("bio22-02", 474, "Cryo-Electron Microscopy",
+        "What is a central advantage of cryo-electron microscopy?",
+        ["It can preserve biological samples in a frozen, hydrated state for structural imaging", "It allows researchers to observe organisms without any imaging equipment", "It uses only visible light to magnify whole organisms", "It measures the electrical activity of neurons"],
+        0, "Cryo-electron microscopy can preserve biological material in a near-native frozen state, helping researchers study molecular structure."),
+      wr("bio22-03", 518, "Light Microscope Operation",
+        "Explain how lenses in a light microscope help produce a magnified image of a specimen.",
+        "Refer to the path of light and the role of the ocular or objective lenses.",
+        "A light microscope directs light from or through a specimen and uses lenses to bend that light so the image appears larger to the observer.",
+        35)
+    ],
+    "jsDxw63QqK0": [
+      mc("bio23-01", 132, "Classical Cell Theory",
+        "Which statement is part of classical cell theory?",
+        ["All organisms are made of cells, cells are the basic unit of life, and cells arise from pre-existing cells", "All cells contain a nucleus and chloroplasts", "Cells form spontaneously from nonliving matter", "Only animals are made of cells"],
+        0, "Classical cell theory identifies cells as the basic unit of life, states that organisms are made of cells, and recognizes that cells come from pre-existing cells."),
+      mc("bio23-02", 337, "Cellular Organization",
+        "Which feature distinguishes a typical eukaryotic cell from a prokaryotic cell?",
+        ["A membrane-bound nucleus that contains most of its genetic material", "The ability to reproduce only through meiosis", "The absence of cytoplasm", "The absence of genetic material"],
+        0, "Eukaryotic cells have a membrane-bound nucleus and membrane-bound organelles; prokaryotic cells do not have a nucleus."),
+      wr("bio23-03", 551, "Endosymbiosis",
+        "Explain the endosymbiotic theory for the origin of mitochondria and chloroplasts.",
+        "Describe the proposed relationship between an ancestral host cell and smaller bacteria.",
+        "The endosymbiotic theory proposes that some organelles originated when ancestral cells incorporated bacteria that formed a mutually beneficial, lasting relationship.",
+        35)
+    ],
+    "9Ia8zH-qMZw": [
+      mc("bio24-01", 130, "Membrane Structure",
+        "What is the basic structural arrangement of a cell membrane?",
+        ["A phospholipid bilayer with hydrophilic heads facing watery environments and hydrophobic tails oriented inward", "A single layer of proteins with no lipids", "A rigid wall made only of carbohydrates", "A double layer of DNA strands"],
+        0, "Phospholipids form a bilayer. Their hydrophilic heads interact with water, while their hydrophobic tails face inward away from water."),
+      mc("bio24-02", 293, "Membrane Proteins",
+        "What is one important role of proteins embedded in cell membranes?",
+        ["They help transport substances and receive or relay signals", "They replace all phospholipids in the membrane", "They prevent every substance from crossing the membrane", "They store the cell's entire genome"],
+        0, "Membrane proteins support transport, cell recognition, and communication, among other functions."),
+      wr("bio24-03", 427, "Membrane Transport",
+        "Compare one way a substance can cross a cell membrane without direct energy input with one way a cell can move material using energy.",
+        "Use accurate terms such as diffusion, facilitated diffusion, active transport, endocytosis, or exocytosis.",
+        "Passive transport moves substances down their concentration or electrochemical gradients without direct cellular energy input. Active transport or vesicle-mediated transport requires cellular energy.",
+        40)
+    ],
+    "p15KSbNxb28": [
+      mc("bio25-01", 120, "Cell Communication",
+        "Why do cells need to communicate with one another?",
+        ["Signals coordinate cellular activities and help tissues and organs function together", "Communication allows cells to avoid responding to their environment", "It removes the need for regulation within organisms", "Only nerve cells exchange information"],
+        0, "Cell communication helps coordinate processes across cells, tissues, and organs."),
+      mc("bio25-02", 259, "Cellular Responses to Signals",
+        "What usually happens when a signaling molecule binds to its matching receptor?",
+        ["The receptor initiates a specific cellular response or signaling pathway", "The cell immediately copies its entire genome", "The membrane dissolves", "All cellular processes stop"],
+        0, "Receptor binding can initiate a signaling pathway that changes the activity of proteins, genes, or other cellular processes."),
+      wr("bio25-03", 412, "Types of Signaling",
+        "Explain one difference between signaling that acts on nearby cells and signaling that can affect distant target cells.",
+        "Use terms such as paracrine or endocrine signaling and identify how the signal reaches its target.",
+        "Paracrine signals act locally on nearby cells, whereas endocrine signals travel through circulation to reach more distant target cells.",
+        35)
+    ],
+    "HeO3yagexTw": [
+      mc("bio27-01", 149, "Cellular Respiration",
+        "What is the central purpose of cellular respiration?",
+        ["To transfer energy from fuel molecules into ATP that cells can use", "To convert ATP directly into sunlight", "To store all cellular energy as DNA", "To create glucose from carbon dioxide in mitochondria"],
+        0, "Cellular respiration extracts energy from fuel molecules and captures much of it in ATP."),
+      mc("bio27-02", 258, "Glycolysis",
+        "What is a major outcome of glycolysis?",
+        ["Glucose is broken down into pyruvate, producing a small amount of ATP and NADH", "Oxygen is split into carbon and hydrogen", "The citric acid cycle takes place inside the nucleus", "ATP synthase directly makes glucose"],
+        0, "Glycolysis begins cellular respiration by breaking glucose into pyruvate and generating a small amount of ATP and NADH."),
+      wr("bio27-03", 497, "Electron Transport and ATP",
+        "Explain how the electron transport chain and ATP synthase contribute to ATP production.",
+        "Include the role of electron transfers, proton pumping, and the proton gradient.",
+        "Electron transfers release energy that powers proton pumping across the inner mitochondrial membrane. The resulting gradient drives protons through ATP synthase, which produces ATP.",
+        40)
+    ],
+
   };
 
   window.PNRA_VIDEO_CHECKPOINT_SOURCES = {
@@ -4363,7 +4440,12 @@
     "yGYnwMSflBU": "https://nerdfighteria.info/v/yGYnwMSflBU/",
     "Y1mPWVzaGQY": "https://nerdfighteria.info/v/Y1mPWVzaGQY/",
     "HsAUGbUgx6Y": "https://nerdfighteria.info/v/HsAUGbUgx6Y/",
-    "IALw687nswo": "https://nerdfighteria.info/v/IALw687nswo/"
+    "IALw687nswo": "https://nerdfighteria.info/v/IALw687nswo/",
+    "V66WBvI7Ufw": "https://nerdfighteria.info/v/V66WBvI7Ufw/",
+    "jsDxw63QqK0": "https://nerdfighteria.info/v/jsDxw63QqK0/",
+    "9Ia8zH-qMZw": "https://nerdfighteria.info/v/9Ia8zH-qMZw/",
+    "p15KSbNxb28": "https://nerdfighteria.info/v/p15KSbNxb28/",
+    "HeO3yagexTw": "https://nerdfighteria.info/v/HeO3yagexTw/"
   };
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
   window.PNRA_VIDEO_CHECKPOINT_AUDIT = {
