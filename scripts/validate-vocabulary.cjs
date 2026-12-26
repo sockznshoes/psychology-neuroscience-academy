@@ -129,6 +129,15 @@ if (database) {
     fail("The database did not safely reject a duplicate vocabulary entry.");
   }
 
+  const explorerSource = read("vocabulary-explorer.js");
+  if (!explorerSource.includes('pageSize: 24') ||
+      !explorerSource.includes('id="ve-pagination"') ||
+      !explorerSource.includes('data-page-action="previous"') ||
+      !explorerSource.includes('data-page-action="next"') ||
+      !explorerSource.includes('a.term.localeCompare(b.term)')) {
+    fail("Vocabulary Explorer is missing alphabetical pagination or navigation controls.");
+  }
+
   const index = read("index.html");
   const scriptNames = [
     "vocabulary.js",
