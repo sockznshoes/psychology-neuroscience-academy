@@ -553,8 +553,10 @@
     const maps=load("concept_maps",[]);const grid=document.createElement("div");grid.className="pnra-suite-grid";
     maps.slice().reverse().forEach(map=>{
       const box=document.createElement("article");box.className="pnra-suite-card";const h=document.createElement("h3");h.textContent=map.title;const p=document.createElement("p");p.textContent=map.relationship;const nodes=document.createElement("div");nodes.className="pnra-suite-atlas-buttons";
-      map.concepts.split(",").map(x=>x.trim()).filter(Boolean).forEach(term=>{const chip=document.createElement("span");chip.className="pnra-suite-tag";chip.textContent=term;nodes.append(chip);});
-      box.append(h,p,nodes);grid.append(box);
+      const terms=map.concepts.split(",").map(x=>x.trim()).filter(Boolean);
+      terms.forEach((term,index)=>{const chip=document.createElement("span");chip.className="pnra-suite-tag";chip.textContent=term;nodes.append(chip);if(index<terms.length-1){const arrow=document.createElement("span");arrow.textContent="→";arrow.setAttribute("aria-hidden","true");nodes.append(arrow);}});
+      const remove=document.createElement("button");remove.type="button";remove.className="pnra-suite-button secondary";remove.textContent="Delete map";remove.addEventListener("click",()=>{save("concept_maps",load("concept_maps",[]).filter(x=>x.id!==map.id));renderMaps();});
+      box.append(h,p,nodes,remove);grid.append(box);
     });
     if(!maps.length){const p=document.createElement("p");p.className="pnra-suite-empty";p.textContent="Create your first concept map above.";grid.append(p);}
     root.append(grid);
