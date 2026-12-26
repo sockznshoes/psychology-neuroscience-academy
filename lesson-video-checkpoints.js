@@ -25,7 +25,7 @@
         "Which subfield focuses on how people grow and change across development?",
         ["Social psychology", "Developmental psychology", "Clinical psychology", "Cognitive neuroscience"],
         1, "Developmental psychology examines change and continuity across the lifespan."),
-      wr("yale1-03", 787, "Connecting Subfields",
+      wr("yale1-03", 788, "Connecting Subfields",
         "Choose two branches of psychology introduced in the lecture. Explain how their research questions differ and where they might overlap.",
         "Name both branches and give one distinct question each could investigate.",
         "Psychological subfields focus on different levels or topics but can combine evidence to explain the same behavior.")
@@ -276,11 +276,11 @@
         "What does treatment efficacy refer to?",
         ["Whether an intervention produces beneficial outcomes under studied conditions", "Whether a treatment is popular", "Whether a treatment has an impressive name", "Whether a treatment is identical for every person"],
         0, "Efficacy is evaluated by studying outcomes under defined conditions."),
-      mc("yale20-02", 1139, "Positive Psychology",
+      mc("yale20-02", 676, "Positive Psychology",
         "What is a central question in positive psychology?",
         ["Which factors contribute to well-being and meaningful functioning", "How to eliminate all negative emotions", "How to measure only intelligence", "How to classify neurons"],
         0, "Positive psychology investigates well-being, strengths, and factors associated with a fulfilling life."),
-      wr("yale20-03", 2561, "Predicting Well-Being",
+      wr("yale20-03", 1139, "Predicting Well-Being",
         "Why might people's predictions about what will make them happy differ from what they later experience?",
         "Use a concept such as adaptation, changing circumstances, or inaccurate forecasting.",
         "Predictions can be influenced by current feelings and incomplete expectations, while experiences and priorities can change over time.")
