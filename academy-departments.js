@@ -658,6 +658,7 @@
     const curriculum=window.CurriculumModule?.getProgress?.()||{completedLessons:0,totalLessons:0,percent:0};
     const flashcards=window.AcademyVocabularyPractice?.getProgress?.()||{mastered:[],review:[],reviewed:0};
     const videoProgress=window.AcademyLessonVideos?.getProgress?.()||{};
+    const applicationProgress=window.AcademyLessonApplications?.getProgress?.()||{lessonsWithWork:0,savedResponses:0};
     const videoEntries=Object.values(videoProgress);
     const videosCompleted=videoEntries.filter(x=>x.completed).length;
     const checkpointAnswers=window.AcademyLessonVideos?.getAnswers?.()||{};
@@ -670,6 +671,8 @@
       ["Videos saved to watchlist",watchlist],
       ["Videos completed",videosCompleted],
       ["Checkpoint responses",checkpointCount],
+      ["Lessons with application work",applicationProgress.lessonsWithWork],
+      ["Application responses saved",applicationProgress.savedResponses],
       ["Flashcards mastered",flashcards.mastered.length],
       ["Flashcards for review",flashcards.review.length],
       ["Practice exams",exams],
