@@ -1,254 +1,426 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+"use strict";
 
-  <meta name="description" content="Psychology and Neuroscience Research Academy: an integrated academic learning and research environment.">
-  <meta name="theme-color" content="#4e0000">
-  <meta name="application-name" content="Psychology & Neuroscience Research Academy">
+/*
+ * Psychology & Neuroscience Research Academy
+ * Vocabulary Explorer Module
+ * Version: 1.0.0
+ *
+ * Features:
+ * - Searchable academic vocabulary catalogue
+ * - Subject category filtering
+ * - Academic level filtering
+ * - Definition and example display
+ * - Related concept display
+ * - Live result counts
+ * - Integration with AcademyVocabulary
+ */
 
-  <title>Psychology & Neuroscience Research Academy</title>
+(() => {
+  const MODULE_ID = "pnra-vocabulary-explorer";
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  const state = {
+    search: "",
+    category: "",
+    level: ""
+  };
 
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  const escapeHTML = (value) => {
+    return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[character]);
+  };
 
-  <link rel="stylesheet" href="style.css">
+  function addStyles() {
+    if (document.getElementById(`${MODULE_ID}-styles`)) return;
 
-  <!-- APPLICATION CORE -->
-  <script src="script.js" defer></script>
+    const style = document.createElement("style");
+    style.id = `${MODULE_ID}-styles`;
 
-  <!-- ACADEMY MODULES -->
-  <script src="dashboard.js" defer></script>
-  <script src="curriculum.js" defer></script>
-  <script src="vocabulary.js" defer></script>
-  <script src="vocabulary-practice.js" defer></script>
-</head>
+    style.textContent = `
+      #vocabulary-explorer {
+        margin: 34px 0;
+        padding: 28px;
+        background: var(--surface, #fffdf8);
+        border: 1px solid var(--border, #ded3c5);
+        border-radius: 12px;
+      }
 
-<body>
-  <div id="app">
+      #vocabulary-explorer .ve-heading {
+        margin-bottom: 8px;
+        color: var(--text, #29231f);
+        font-family: "Libre Baskerville", Georgia, serif;
+        font-size: 1.65rem;
+      }
 
-    <header class="app-header">
-      <a class="brand" href="#dashboard">
-        <span class="brand-mark">Ψ</span>
-        <span class="brand-text">
-          <strong>Psychology & Neuroscience</strong>
-          <small>RESEARCH ACADEMY</small>
-        </span>
-      </a>
+      #vocabulary-explorer .ve-description {
+        max-width: 760px;
+        margin-bottom: 22px;
+        color: var(--muted, #766c63);
+        line-height: 1.7;
+      }
 
-      <div class="header-status">
-        <span class="status-indicator"></span>
-        ACADEMIC WORKSPACE
+      #vocabulary-explorer .ve-statistics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 20px 0 24px;
+      }
+
+      #vocabulary-explorer .ve-stat {
+        min-width: 125px;
+        padding: 13px 16px;
+        background: var(--secondary, #eee6d9);
+        border-radius: 8px;
+      }
+
+      #vocabulary-explorer .ve-stat strong {
+        display: block;
+        color: var(--accent, #4e0000);
+        font-family: "Libre Baskerville", Georgia, serif;
+        font-size: 1.5rem;
+      }
+
+      #vocabulary-explorer .ve-stat span {
+        color: var(--muted, #766c63);
+        font-size: 0.76rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      #vocabulary-explorer .ve-controls {
+        display: grid;
+        grid-template-columns: minmax(180px, 2fr) repeat(2, minmax(150px, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      #vocabulary-explorer .ve-controls input,
+      #vocabulary-explorer .ve-controls select {
+        width: 100%;
+        min-width: 0;
+        padding: 12px 13px;
+        color: var(--text, #29231f);
+        background: var(--surface, #fffdf8);
+        border: 1px solid var(--border, #ded3c5);
+        border-radius: 7px;
+        font: inherit;
+      }
+
+      #vocabulary-explorer .ve-controls input:focus,
+      #vocabulary-explorer .ve-controls select:focus {
+        outline: 2px solid var(--accent, #4e0000);
+        outline-offset: 2px;
+      }
+
+      #vocabulary-explorer .ve-results-heading {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 20px 0 14px;
+        color: var(--muted, #766c63);
+        font-size: 0.88rem;
+      }
+
+      #vocabulary-explorer .ve-results {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        gap: 15px;
+      }
+
+      #vocabulary-explorer .ve-term-card {
+        padding: 19px;
+        background: var(--background, #f5f0e6);
+        border: 1px solid var(--border, #ded3c5);
+        border-radius: 9px;
+      }
+
+      #vocabulary-explorer .ve-term-name {
+        margin: 0 0 10px;
+        color: var(--accent, #4e0000);
+        font-family: "Libre Baskerville", Georgia, serif;
+        font-size: 1.08rem;
+        line-height: 1.45;
+      }
+
+      #vocabulary-explorer .ve-metadata {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 13px;
+      }
+
+      #vocabulary-explorer .ve-tag {
+        padding: 5px 8px;
+        color: var(--muted, #766c63);
+        background: var(--surface, #fffdf8);
+        border: 1px solid var(--border, #ded3c5);
+        border-radius: 20px;
+        font-size: 0.7rem;
+      }
+
+      #vocabulary-explorer .ve-field-label {
+        display: block;
+        margin: 13px 0 5px;
+        color: var(--accent, #4e0000);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      #vocabulary-explorer .ve-definition,
+      #vocabulary-explorer .ve-example,
+      #vocabulary-explorer .ve-related {
+        margin: 0;
+        color: var(--text, #29231f);
+        font-size: 0.9rem;
+        line-height: 1.65;
+      }
+
+      #vocabulary-explorer .ve-empty {
+        grid-column: 1 / -1;
+        padding: 30px 20px;
+        color: var(--muted, #766c63);
+        background: var(--background, #f5f0e6);
+        border: 1px dashed var(--border, #ded3c5);
+        border-radius: 9px;
+        text-align: center;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 700px) {
+        #vocabulary-explorer {
+          padding: 19px;
+        }
+
+        #vocabulary-explorer .ve-controls {
+          grid-template-columns: 1fr;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  function getDatabase() {
+    if (!window.AcademyVocabulary) {
+      throw new Error("AcademyVocabulary is not available.");
+    }
+
+    return window.AcademyVocabulary;
+  }
+
+  function createInterface() {
+    if (document.getElementById("vocabulary-explorer")) return;
+
+    const curriculum = document.getElementById("curriculum");
+    if (!curriculum) return;
+
+    const explorer = document.createElement("section");
+    explorer.id = "vocabulary-explorer";
+    explorer.setAttribute("aria-labelledby", "ve-title");
+
+    explorer.innerHTML = `
+      <p class="eyebrow">ACADEMIC TERMINOLOGY DATABASE</p>
+      <h2 class="ve-heading" id="ve-title">Vocabulary Explorer</h2>
+      <p class="ve-description">
+        Explore psychological science, neuroscience, research methodology,
+        statistics, and related academic terminology. Search definitions,
+        examples, and connected concepts across the Academy vocabulary database.
+      </p>
+
+      <div class="ve-statistics" aria-live="polite">
+        <div class="ve-stat">
+          <strong id="ve-total">0</strong>
+          <span>Database terms</span>
+        </div>
+        <div class="ve-stat">
+          <strong id="ve-matches">0</strong>
+          <span>Matching results</span>
+        </div>
+        <div class="ve-stat">
+          <strong id="ve-categories">0</strong>
+          <span>Subject categories</span>
+        </div>
       </div>
-    </header>
 
-    <div class="application-layout">
+      <div class="ve-controls">
+        <input
+          id="ve-search"
+          type="search"
+          placeholder="Search terms, definitions, examples..."
+          aria-label="Search academic vocabulary"
+        >
 
-      <aside class="sidebar">
-        <div class="sidebar-heading">ACADEMY</div>
+        <select id="ve-category" aria-label="Filter by subject category">
+          <option value="">All subject categories</option>
+        </select>
 
-        <nav class="sidebar-navigation" aria-label="Academy navigation">
+        <select id="ve-level" aria-label="Filter by academic level">
+          <option value="">All academic levels</option>
+        </select>
+      </div>
 
-          <a href="#dashboard" class="nav-link active"><span>01</span> Dashboard</a>
-          <a href="#curriculum" class="nav-link"><span>02</span> Curriculum</a>
-          <a href="#library" class="nav-link"><span>03</span> Learning Library</a>
-          <a href="#encyclopedia" class="nav-link"><span>04</span> Psychology Encyclopedia</a>
-          <a href="#neuroscience" class="nav-link"><span>05</span> Neuroscience Center</a>
-          <a href="#brain-atlas" class="nav-link"><span>06</span> Interactive Brain Atlas</a>
+      <div class="ve-results-heading">
+        <strong>Vocabulary catalogue</strong>
+        <span id="ve-result-label" aria-live="polite">Loading terms...</span>
+      </div>
 
-          <div class="sidebar-heading">LEARNING & ASSESSMENT</div>
+      <div class="ve-results" id="ve-results" aria-live="polite"></div>
+    `;
 
-          <a href="#flashcards" class="nav-link"><span>07</span> Flashcard Studio</a>
-          <a href="#examinations" class="nav-link"><span>08</span> Examination Center</a>
+    const practicePanel = document.getElementById("vocabulary-practice");
 
-          <div class="sidebar-heading">SCIENTIFIC RESEARCH</div>
+    if (practicePanel && practicePanel.parentElement === curriculum) {
+      curriculum.insertBefore(explorer, practicePanel);
+    } else {
+      curriculum.appendChild(explorer);
+    }
 
-          <a href="#research" class="nav-link"><span>09</span> Research Laboratory</a>
-          <a href="#statistics" class="nav-link"><span>10</span> Statistics Laboratory</a>
-          <a href="#academic-library" class="nav-link"><span>11</span> Academic Library</a>
-          <a href="#researchers" class="nav-link"><span>12</span> Researcher Database</a>
-          <a href="#case-studies" class="nav-link"><span>13</span> Case Study Library</a>
+    populateFilters();
+    attachEvents();
+    render();
+  }
 
-          <div class="sidebar-heading">KNOWLEDGE & ORGANIZATION</div>
+  function populateFilters() {
+    const database = getDatabase();
 
-          <a href="#concept-maps" class="nav-link"><span>14</span> Concept Maps</a>
-          <a href="#knowledge-base" class="nav-link"><span>15</span> Knowledge Base</a>
-          <a href="#notebook" class="nav-link"><span>16</span> Academic Notebook</a>
-          <a href="#planner" class="nav-link"><span>17</span> Study Planner</a>
-          <a href="#analytics" class="nav-link"><span>18</span> Progress Analytics</a>
-          <a href="#settings" class="nav-link"><span>19</span> Settings</a>
+    const categorySelect = document.getElementById("ve-category");
+    const levelSelect = document.getElementById("ve-level");
 
-        </nav>
-      </aside>
+    database.getCategories().forEach((category) => {
+      const option = document.createElement("option");
+      option.value = category;
+      option.textContent = category;
+      categorySelect.appendChild(option);
+    });
 
-      <main id="main-content" class="main-content">
+    database.getLevels().forEach((level) => {
+      const option = document.createElement("option");
+      option.value = level;
+      option.textContent = level;
+      levelSelect.appendChild(option);
+    });
+  }
 
-        <section id="dashboard" class="page-section">
-          <p class="eyebrow">INDEPENDENT ACADEMIC STUDY</p>
+  function attachEvents() {
+    document.getElementById("ve-search").addEventListener("input", (event) => {
+      state.search = event.target.value.trim().toLowerCase();
+      render();
+    });
 
-          <h1>
-            Psychology & Neuroscience
-            <em>Research Academy</em>
-          </h1>
+    document.getElementById("ve-category").addEventListener("change", (event) => {
+      state.category = event.target.value;
+      render();
+    });
 
-          <p class="welcome-description">
-            A structured academic environment for the study of
-            psychological science, neuroscience, research methodology,
-            statistics, and prevention science.
-          </p>
+    document.getElementById("ve-level").addEventListener("change", (event) => {
+      state.level = event.target.value;
+      render();
+    });
+  }
 
-          <div class="dashboard-grid">
-            <article class="dashboard-card">
-              <p class="eyebrow">ACADEMIC PROGRAM</p>
-              <h2>19 Departments</h2>
-              <p>Integrated learning, research, assessment, and organization.</p>
-            </article>
+  function getFilteredTerms() {
+    const database = getDatabase();
 
-            <article class="dashboard-card">
-              <p class="eyebrow">LEARNING SYSTEM</p>
-              <h2>Structured Curriculum</h2>
-              <p>Progressive study from foundational concepts to advanced research.</p>
-            </article>
+    return database.getTerms({
+      category: state.category,
+      level: state.level
+    }).filter((term) => {
+      if (!state.search) return true;
 
-            <article class="dashboard-card">
-              <p class="eyebrow">RESEARCH SYSTEM</p>
-              <h2>Scientific Workspace</h2>
-              <p>Literature reviews, research projects, statistics, and academic notes.</p>
-            </article>
-          </div>
+      const searchableText = [
+        term.term,
+        term.category,
+        term.level,
+        term.definition,
+        term.example,
+        ...(Array.isArray(term.related) ? term.related : [term.related])
+      ].join(" ").toLowerCase();
 
-          <div class="section-introduction">
-            <p class="eyebrow">YOUR ACADEMIC ENVIRONMENT</p>
-            <h2>Welcome to the Academy</h2>
-            <p>
-              Each department will become an interconnected workspace.
-              Learning activities, academic resources, assessments,
-              and research projects will contribute to a unified
-              progress system.
-            </p>
-          </div>
-        </section>
+      return searchableText.includes(state.search);
+    });
+  }
 
-        <section id="curriculum" class="page-section" hidden>
-          <p class="eyebrow">02 / ACADEMIC DEPARTMENTS</p>
-          <h1>Curriculum</h1>
-          <p>Structured psychology and neuroscience courses, learning objectives, and academic progression.</p>
-        </section>
+  function renderTerm(term) {
+    const related = Array.isArray(term.related)
+      ? term.related.join(", ")
+      : (term.related || "No related concepts listed.");
 
-        <section id="library" class="page-section" hidden>
-          <p class="eyebrow">03 / LEARNING RESOURCES</p>
-          <h1>Learning Library</h1>
-          <p>Curated lectures, educational videos, textbooks, and guided learning materials.</p>
-        </section>
+    return `
+      <article class="ve-term-card">
+        <h3 class="ve-term-name">${escapeHTML(term.term)}</h3>
 
-        <section id="encyclopedia" class="page-section" hidden>
-          <p class="eyebrow">04 / PSYCHOLOGICAL SCIENCE</p>
-          <h1>Psychology Encyclopedia</h1>
-          <p>Psychological theories, concepts, conditions, mechanisms, and scientific terminology.</p>
-        </section>
+        <div class="ve-metadata">
+          <span class="ve-tag">${escapeHTML(term.category)}</span>
+          <span class="ve-tag">${escapeHTML(term.level)}</span>
+        </div>
 
-        <section id="neuroscience" class="page-section" hidden>
-          <p class="eyebrow">05 / BIOLOGICAL FOUNDATIONS</p>
-          <h1>Neuroscience Center</h1>
-          <p>Neuroanatomy, neurophysiology, neurotransmitters, neural systems, and brain function.</p>
-        </section>
+        <span class="ve-field-label">Academic definition</span>
+        <p class="ve-definition">${escapeHTML(term.definition)}</p>
 
-        <section id="brain-atlas" class="page-section" hidden>
-          <p class="eyebrow">06 / INTERACTIVE ANATOMY</p>
-          <h1>Interactive Brain Atlas</h1>
-          <p>A scientific 3D anatomy environment with labeled structures and guided exploration.</p>
-        </section>
+        <span class="ve-field-label">Applied example</span>
+        <p class="ve-example">${escapeHTML(term.example || "No example currently available.")}</p>
 
-        <section id="flashcards" class="page-section" hidden>
-          <p class="eyebrow">07 / ACTIVE RECALL</p>
-          <h1>Flashcard Studio</h1>
-          <p>Organized flashcard decks, spaced repetition, review history, and knowledge retention.</p>
-        </section>
+        <span class="ve-field-label">Related concepts</span>
+        <p class="ve-related">${escapeHTML(related)}</p>
+      </article>
+    `;
+  }
 
-        <section id="examinations" class="page-section" hidden>
-          <p class="eyebrow">08 / ACADEMIC ASSESSMENT</p>
-          <h1>Examination Center</h1>
-          <p>Practice examinations, quizzes, question banks, and performance analysis.</p>
-        </section>
+  function render() {
+    const database = getDatabase();
+    const statistics = database.getStatistics();
+    const terms = getFilteredTerms();
 
-        <section id="research" class="page-section" hidden>
-          <p class="eyebrow">09 / SCIENTIFIC INQUIRY</p>
-          <h1>Research Laboratory</h1>
-          <p>Research design, literature reviews, hypotheses, methodology, and project management.</p>
-        </section>
+    document.getElementById("ve-total").textContent = statistics.totalTerms;
+    document.getElementById("ve-matches").textContent = terms.length;
+    document.getElementById("ve-categories").textContent = statistics.totalCategories;
 
-        <section id="statistics" class="page-section" hidden>
-          <p class="eyebrow">10 / QUANTITATIVE METHODS</p>
-          <h1>Statistics Laboratory</h1>
-          <p>Statistical reasoning, data analysis, research interpretation, and methodology.</p>
-        </section>
+    document.getElementById("ve-result-label").textContent =
+      `Showing ${terms.length} of ${statistics.totalTerms} terms`;
 
-        <section id="academic-library" class="page-section" hidden>
-          <p class="eyebrow">11 / SCHOLARLY RESOURCES</p>
-          <h1>Academic Library</h1>
-          <p>Research papers, academic publications, textbooks, and citation management.</p>
-        </section>
+    const results = document.getElementById("ve-results");
 
-        <section id="researchers" class="page-section" hidden>
-          <p class="eyebrow">12 / PEOPLE IN SCIENCE</p>
-          <h1>Researcher Database</h1>
-          <p>Psychologists, neuroscientists, research institutions, and scholarly contributions.</p>
-        </section>
+    if (terms.length === 0) {
+      results.innerHTML = `
+        <div class="ve-empty">
+          <strong>No matching vocabulary terms.</strong>
+          <p>Try a different search phrase or adjust the category and academic-level filters.</p>
+        </div>
+      `;
+      return;
+    }
 
-        <section id="case-studies" class="page-section" hidden>
-          <p class="eyebrow">13 / APPLIED SCIENCE</p>
-          <h1>Case Study Library</h1>
-          <p>Ethical, educational case studies for examining psychological and neurological concepts.</p>
-        </section>
+    results.innerHTML = terms.map(renderTerm).join("");
+  }
 
-        <section id="concept-maps" class="page-section" hidden>
-          <p class="eyebrow">14 / VISUAL KNOWLEDGE</p>
-          <h1>Concept Maps</h1>
-          <p>Connected concepts, theoretical frameworks, and visual representations of knowledge.</p>
-        </section>
+  function initialize() {
+    try {
+      addStyles();
+      createInterface();
 
-        <section id="knowledge-base" class="page-section" hidden>
-          <p class="eyebrow">15 / KNOWLEDGE MANAGEMENT</p>
-          <h1>Knowledge Base</h1>
-          <p>A searchable collection of definitions, explanations, references, and connected concepts.</p>
-        </section>
+      console.info("Vocabulary Explorer initialized successfully.");
+    } catch (error) {
+      console.error("Vocabulary Explorer initialization failed:", error);
+    }
+  }
 
-        <section id="notebook" class="page-section" hidden>
-          <p class="eyebrow">16 / PERSONAL ACADEMIC WORKSPACE</p>
-          <h1>Academic Notebook</h1>
-          <p>Organized notes, annotations, study summaries, and research observations.</p>
-        </section>
+  window.AcademyVocabularyExplorer = {
+    initialize,
+    refresh: render,
+    getState: () => ({ ...state })
+  };
 
-        <section id="planner" class="page-section" hidden>
-          <p class="eyebrow">17 / ACADEMIC ORGANIZATION</p>
-          <h1>Study Planner</h1>
-          <p>Study schedules, academic goals, tasks, deadlines, and learning sessions.</p>
-        </section>
-
-        <section id="analytics" class="page-section" hidden>
-          <p class="eyebrow">18 / LEARNING ANALYTICS</p>
-          <h1>Progress Analytics</h1>
-          <p>Learning progress, assessment performance, study activity, and knowledge retention.</p>
-        </section>
-
-        <section id="settings" class="page-section" hidden>
-          <p class="eyebrow">19 / APPLICATION CONFIGURATION</p>
-          <h1>Settings</h1>
-          <p>Personal preferences, accessibility, data management, and application configuration.</p>
-        </section>
-
-      </main>
-    </div>
-
-    <footer class="app-footer">
-      <span>PSYCHOLOGY & NEUROSCIENCE RESEARCH ACADEMY</span>
-      <span>INDEPENDENT ACADEMIC STUDY · 2026</span>
-    </footer>
-
-  </div>
-</body>
-</html>
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize);
+  } else {
+    initialize();
+  }
+})();
