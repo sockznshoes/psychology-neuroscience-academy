@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1320" role="img" aria-labelledby="title desc">
+<title id="title">CorCon alternate logo directions</title>
+<desc id="desc">Twelve original vector identity directions for Cortex Context, exploring research, cognition, neural systems, books, architecture, and typography.</desc>
+<defs>
+  <style>
+    .bg{fill:#eee8dc}.tile{fill:#faf8f2;stroke:#d7cdbd;stroke-width:2}.ink{fill:#321b22}.red{fill:#8d2937}.gold{fill:#b38a4b}.sage{fill:#667568}.blue{fill:#526b78}.line{fill:none;stroke:#321b22;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.thin{fill:none;stroke:#321b22;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.accent{fill:none;stroke:#8d2937;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.goldline{fill:none;stroke:#b38a4b;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.name{font:700 24px Georgia,serif;letter-spacing:2px;fill:#321b22}.sub{font:13px Arial,sans-serif;letter-spacing:1.5px;fill:#776c61}.brand{font:700 19px Arial,sans-serif;letter-spacing:4px;fill:#321b22}.brand2{font:700 19px Arial,sans-serif;letter-spacing:4px;fill:#8d2937}.short{font:italic 18px Georgia,serif;fill:#776c61}
+  </style>
+  <g id="brandstack"><text class="brand" text-anchor="middle" y="0">CORTEX</text><text class="brand2" text-anchor="middle" y="24">CONTEXT</text><text class="short" text-anchor="middle" y="52">CorCon</text></g>
+</defs>
+<rect class="bg" width="1600" height="1320"/>
+<text x="64" y="68" font-family="Georgia,serif" font-size="34" fill="#321b22">CORCON / ALTERNATE IDENTITY DIRECTIONS</text>
+<text x="66" y="100" font-family="Arial,sans-serif" font-size="14" letter-spacing="3" fill="#776c61">A NEW VISUAL TERRITORY · 12 VECTOR CONCEPTS</text>
+<g transform="translate(55 135)">
+<!-- 01 -->
+<g transform="translate(0 0)">
+<rect class="tile" width="355" height="350" rx="10"/>
+<text class="name" x="22" y="36">01 / ORBITAL MIND</text><text class="sub" x="22" y="58">SYSTEMS · CONNECTION</text>
+<g transform="translate(177 166)">
+<circle r="65" fill="none" stroke="#321b22" stroke-width="9"/>
+<ellipse rx="95" ry="34" transform="rotate(-35)" fill="none" stroke="#8d2937" stroke-width="8"/>
+<ellipse rx="95" ry="34" transform="rotate(35)" fill="none" stroke="#b38a4b" stroke-width="6"/>
+<circle cx="-58" cy="-40" r="10" fill="#8d2937"/><circle cx="62" cy="-35" r="10" fill="#b38a4b"/><circle cx="0" cy="0" r="17" fill="#321b22"/>
+</g><use href="#brandstack" transform="translate(177 275)"/>
+</g>
+<!-- 02 -->
+<g transform="translate(380 0)">
+<rect class="tile" width="355" height="350" rx="10"/>
+<text class="name" x="22" y="36">02 / THE OPEN MIND</text><text class="sub" x="22" y="58">LEARNING · DISCOVERY</text>
+<g transform="translate(177 160)">
+<path d="M-78 -50 Q-30 -76 0 -43 Q30 -76 78 -50 L78 48 Q30 24 0 57 Q-30 24 -78 48Z" fill="none" stroke="#321b22" stroke-width="9" stroke-linejoin="round"/>
+<path d="M0 -43 V57 M-55 -28 Q-27 -35 -13 -18 M-55 0 Q-28 -8 -13 8 M55 -28 Q27 -35 13 -18 M55 0 Q28 -8 13 8" class="goldline"/>
+<path d="M-18 -62 Q0 -88 18 -62" class="accent"/>
+</g><use href="#brandstack" transform="translate(177 275)"/>
+</g>
+<!-- 03 -->
+<g transform="translate(760 0)">
+<rect class="tile" width="355" height="350" rx="10"/>
+<text class="name" x="22" y="36">03 / CORTICAL LAYERS</text><text class="sub" x="22" y="58">DEPTH · COMPLEXITY</text>
+<g transform="translate(177 160)">
+<path d="M0 -78 C66 -78 89 -27 74 20 C60 68 17 79 0 62 C-17 79 -60 68 -74 20 C-89 -27 -66 -78 0 -78Z" fill="none" stroke="#321b22" stroke-width="9"/>
+<path d="M0 -57 C43 -57 65 -23 53 16 C43 48 14 58 0 42 C-14 58 -43 48 -53 16 C-65 -23 -43 -57 0 -57Z" fill="none" stroke="#8d2937" stroke-width="8"/>
+<path d="M0 -34 C24 -34 38 -12 30 12 C24 30 8 37 0 25 C-8 37 -24 30 -30 12 C-38 -12 -24 -34 0 -34Z" fill="#b38a4b"/>
+</g><use href="#brandstack" transform="translate(177 275)"/>
+</g>
+<!-- 04 -->
+<g transform="translate(1140 0)">
+<rect class="tile" width="355" height="350" rx="10"/>
+<text class="name" x="22" y="36">04 / SYNAPSE FIELD</text><text class="sub" x="22" y="58">NETWORKS · INSIGHT</text>
+<g transform="translate(177 160)" stroke="#321b22" stroke-width="5" fill="none">
+<path d="M-70 35 L-40 -35 L0 -58 L42 -25 L70 36 L20 58 L-30 50Z"/>
+<path d="M-40 -35 L20 58 M0 -58 L-30 50 M42 -25 L-70 35 M-40 -35 L70 36"/>
+<g fill="#8d2937" stroke="none"><circle cx="-70" cy="35" r="12"/><circle cx="-40" cy="-35" r="12"/><circle cx="0" cy="-58" r="12"/><circle cx="42" cy="-25" r="12"/><circle cx="70" cy="36" r="12"/><circle cx="20" cy="58" r="12"/><circle cx="-30" cy="50" r="12"/></g>
+</g><use href="#brandstack" transform="translate(177 275)"/>
+</g>
+<!-- 05 -->
+<g transform="translate(0 380)">
+<rect class="tile" width="355" height="350" rx="10"/>
+<text class="name" x="22" y="36">05 / THE PORTAL</text><text class="sub" x="22" y="58">CURIOSITY · POSSIBILITY</text>
+<g transform="translate(177 160)">
+<path d="M-65 58 V-12 A65 65 0 0 1 65 -12 V58" fill="none" stroke="#321b22" stroke-width="12" stroke-linecap="square"/>
+<path d="M-38 58 V-10 A38 38 0 0 1 38 -10 V58" fill="none" stroke="#8d2937" stroke-width="9"/>
+<path d="M0 -34 V35 M-17 15 L0 35 L17 15" class="goldline"/>
+</g><use href="#brandstack" transform="translate(177 275)"/>
+</g>
+<!-- 06 -->
+<g transform="translate(380 380)">
+<rect class="tile" width="355" height="350" rx="10"/>
+<text class="name" x="22" y="36">06 / CC LIGATURE</text><text class="sub" x="22" y="58">TYPOGRAPHY · IDENTITY</text>
+<g transform="translate(177 160)">
+<path d="M18 -60 A62 62 0 1 0 18 60 M-18 -60 A62 62 0 1 0 -18 60" fill="none" stroke="#321b22" stroke-width="16" stroke-linecap="round"/>
+<path d="M-4 -46 A47 47 0 0 1 28 -34" class="accent"/>
+<path d="M-4 46 A47 47 0 0 0 28 34" class="goldline"/>
+</g><use href="#brandstack" transform="translate(177 275)"/>
+</g>
+<!-- 07 -->
+<g transform="translate(760 380)">
+<rect class="tile" width="355" height="350" rx="10"/>
+<text class="name" x="22" y="36">07 / DENDRITIC</text><text class="sub" x="22" y="58">NEUROSCIENCE · GROWTH</text>
+<g transform="translate(177 160)">
+<path d="M0 62 V5 M0 5 L-53 -42 M0 5 L52 -48 M-53 -42 L-76 -67 M-53 -42 L-48 -75 M52 -48 L75 -70 M52 -48 L47 -78 M0 5 L-22 -24 M0 5 L27 -24" class="line"/>
+<g fill="#8d2937"><circle cx="0" cy="5" r="13"/><circle cx="-53" cy="-42" r="10"/><circle cx="52" cy="-48" r="10"/><circle cx="-76" cy="-67" r="7"/><circle cx="-48" cy="-75" r="7"/><circle cx="75" cy="-70" r="7"/><circle cx="47" cy="-78" r="7"/></g>
+</g><use href="#brandstack" transform="translate(177 275)"/>
+</g>
+<!-- 08 -->
+<g transform="translate(1140 380)">
+<rect class="tile" width="355" height="350" rx="10"/>
+<text class="name" x="22" y="36">08 / OBSERVATORY</text><text class="sub" x="22" y="58">PERCEPTION · RESEARCH</text>
+<g transform="translate(177 160)">
+<path d="M-88 0 Q0 -83 88 0 Q0 83 -88 0Z" fill="none" stroke="#321b22" stroke-width="9"/>
+<circle r="37" fill="none" stroke="#8d2937" stroke-width="9"/><circle r="14" fill="#b38a4b"/>
+<path d="M-88 0 H-57 M57 0 H88" class="goldline"/>
+</g><use href="#brandstack" transform="translate(177 275)"/>
+</g>
+<!-- 09 -->
+<g transform="translate(0 760)">
+<rect class="tile" width="355" height="350" rx="10"/>
+<text class="name" x="22" y="36">09 / THE INSTITUTE</text><text class="sub" x="22" y="58">AUTHORITY · SCHOLARSHIP</text>
+<g transform="translate(177 160)">
+<path d="M-75 -44 L0 -78 L75 -44 M-62 -32 V48 M-21 -32 V48 M21 -32 V48 M62 -32 V48 M-82 58 H82" class="line"/>
+<path d="M-85 -48 H85" class="goldline"/>
+<circle cx="0" cy="-48" r="13" fill="#8d2937"/>
+</g><use href="#brandstack" transform="translate(177 275)"/>
+</g>
+<!-- 10 -->
+<g transform="translate(380 760)">
+<rect class="tile" width="355" height="350" rx="10"/>
+<text class="name" x="22" y="36">10 / INTERSECTION</text><text class="sub" x="22" y="58">MIND · ENVIRONMENT</text>
+<g transform="translate(177 160)">
+<circle cx="-28" cy="0" r="61" fill="#8d2937" fill-opacity=".88"/>
+<circle cx="28" cy="0" r="61" fill="#526b78" fill-opacity=".82"/>
+<path d="M0 -45 C-22 -22 -22 22 0 45 C22 22 22 -22 0 -45Z" fill="#b38a4b"/>
+</g><use href="#brandstack" transform="translate(177 275)"/>
+</g>
+<!-- 11 -->
+<g transform="translate(760 760)">
+<rect class="tile" width="355" height="350" rx="10"/>
+<text class="name" x="22" y="36">11 / NEGATIVE SPACE</text><text class="sub" x="22" y="58">INTELLIGENCE · FORM</text>
+<g transform="translate(177 160)">
+<path d="M-76 -68 H76 V68 H-76Z" fill="#321b22"/>
+<path d="M-42 0 C-42 -42 -4 -59 0 -26 C4 -59 42 -42 42 0 C42 39 8 54 0 27 C-8 54 -42 39 -42 0Z" fill="#faf8f2"/>
+<path d="M0 -26 V27" stroke="#8d2937" stroke-width="8"/>
+</g><use href="#brandstack" transform="translate(177 275)"/>
+</g>
+<!-- 12 -->
+<g transform="translate(1140 760)">
+<rect class="tile" width="355" height="350" rx="10"/>
+<text class="name" x="22" y="36">12 / EDITORIAL WORDMARK</text><text class="sub" x="22" y="58">CONFIDENT · DISTINCTIVE</text>
+<g transform="translate(177 155)">
+<text x="0" y="-8" text-anchor="middle" font-family="Georgia,serif" font-size="54" font-weight="bold" letter-spacing="2" fill="#321b22">C/C</text>
+<path d="M-78 14 H78" stroke="#8d2937" stroke-width="5"/>
+<text x="0" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" letter-spacing="7" fill="#321b22">RESEARCH</text>
+</g><use href="#brandstack" transform="translate(177 275)"/>
+</g>
+</g>
+<text x="64" y="1280" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" fill="#776c61">EXPLORATION ONLY · FORM, SYMBOL, AND TYPOGRAPHY CAN BE MIXED ACROSS DIRECTIONS</text>
+</svg>
