@@ -4504,9 +4504,31 @@
         35)
     ],
 
+
+    "1r8hj72bfGo": [
+      mc("harvard-resilience-01", 6, "Resilience as a Process",
+        "According to the opening explanation, what contributes to resilience?",
+        ["An interaction between individual characteristics and the environment", "A fixed trait that is unrelated to experience", "The complete absence of stressful experiences", "A single behavior that is learned in adulthood"],
+        0, "The video describes resilience as a dynamic process shaped by both individual characteristics and the environment."),
+      mc("harvard-resilience-02", 31, "The Fulcrum Analogy",
+        "In the video's scale analogy, what does the fulcrum help represent?",
+        ["How individual and environmental factors can influence the balance of risk and protective experiences", "The number of genes in a chromosome", "The amount of time a child spends sleeping", "The speed at which neurons conduct action potentials"],
+        0, "The fulcrum analogy illustrates how personal characteristics and experiences can shift the balance of developmental outcomes."),
+      mc("harvard-resilience-03", 75, "Experience and Development",
+        "What point does the video make about the influence of experiences over time?",
+        ["Experiences can move the balance toward more positive or more negative outcomes", "Experiences have no effect once genes are inherited", "Only negative experiences can shape development", "The environment changes every gene's DNA sequence"],
+        0, "The video emphasizes that experiences can shift the balance in either direction and that genes and environments interact."),
+      wr("harvard-resilience-04", 110, "Protective Experiences",
+        "Explain how positive experiences and learned coping skills can support resilience.",
+        "Refer to supportive relationships, family or community resources, and the ability to manage stress.",
+        "Positive experiences and supportive relationships can help children build coping skills and strengthen their ability to manage stress, shifting the balance toward more positive outcomes.",
+        40)
+    ],
+
   };
 
   window.PNRA_VIDEO_CHECKPOINT_SOURCES = {
+    "1r8hj72bfGo": "https://www.studocu.com/en-us/document/tufts-university/child-study-human-development/inbrief-understanding-resilience-science-its-growth-impact/143431885?origin=related-document",
     "tZE_fQFK8EY": "https://nerdfighteria.info/v/tZE_fQFK8EY/",
     "aO3Yp45zmw8": "https://nerdfighteria.info/v/aO3Yp45zmw8/",
     "yGYnwMSflBU": "https://nerdfighteria.info/v/yGYnwMSflBU/",
