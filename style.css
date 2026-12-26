@@ -1182,3 +1182,63 @@ body[data-theme="violet-dark"] {
 @media(max-width:720px){.brand-text .brand-line{font-size:10px}.brand-text .brand-line-secondary{font-size:8px}.corecon-wordmark span:first-child,.corecon-wordmark span:last-child{font-size:36px}}
 @media(max-width:560px){.pnra-theme-grid{grid-template-columns:1fr}}
 
+
+
+/* ============================================================
+   CORCON COGNITIVE PRISM BRAND IDENTITY
+   ============================================================ */
+:root {
+  --color-primary: #581b24;
+  --color-primary-hover: #3f1119;
+  --color-primary-light: #7b3a43;
+  --color-heading: #581b24;
+  --color-border-dark: #bda47e;
+  --corcon-burgundy: #581b24;
+  --corcon-gold: #a9824c;
+  --corcon-ivory: #f3ebdd;
+}
+.brand {
+  gap: 11px;
+}
+.brand-logo {
+  display: block;
+  width: 47px;
+  height: 57px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+.brand-text {
+  gap: 2px;
+}
+.brand-text .brand-line {
+  color: var(--color-primary);
+  font-size: 11px;
+  letter-spacing: 1.35px;
+}
+.brand-text .brand-line-secondary {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+.brand-text small {
+  color: var(--corcon-gold);
+  font-size: 7px;
+  letter-spacing: 1.2px;
+}
+.corecon-display em {
+  color: var(--corcon-burgundy);
+}
+.app-footer {
+  border-top-color: var(--corcon-gold);
+}
+@media (max-width: 560px) {
+  .brand-logo {
+    width: 39px;
+    height: 48px;
+  }
+  .brand-text .brand-line {
+    font-size: 10px;
+  }
+  .brand-text .brand-line-secondary {
+    font-size: 8px;
+  }
+}
