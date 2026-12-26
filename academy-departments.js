@@ -307,7 +307,7 @@
   function renderAnalytics(){
     const root=$("#analytics-app");if(!root)return;root.replaceChildren();
     const videos=window.AcademyLearningLibrary?.getCount?.()||Object.values(window.PNRA_UNIQUE_VIDEO_LIBRARY||{}).reduce((n,a)=>n+a.length,0);
-    const exams=load("examination_center_history",[]).length;
+    const exams=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history")||"[]").length;}catch(_){return 0;}})();
     const tasks=load("planner_tasks",[]),done=tasks.filter(x=>x.done).length;
     const notes=load("notebook_entries",[]).length,projects=load("research_projects",[]).length;
     const stats=[["Catalogue videos",videos],["Practice exams completed",exams],["Planner tasks completed",done+" / "+tasks.length],["Notebook entries",notes],["Research projects",projects]];
