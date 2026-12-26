@@ -230,6 +230,18 @@
     pendingWrites.set(key, timer);
   }
 
+  async function flushAccountData() {
+    if (!activeUser) return;
+    const records = getLegacyData();
+    if (!records.length) return;
+    const { error } = await client.from("user_app_data").upsert(records, {
+      onConflict: "user_id,storage_key"
+    });
+    if (error) throw new Error("Your latest learning changes could not be synced. Please try signing out again in a moment. " + error.message);
+    pendingWrites.forEach(timer => clearTimeout(timer));
+    pendingWrites.clear();
+  }
+
   function installPrivateStorageBridge() {
     Storage.prototype.setItem = function(key, value) {
       nativeSet.call(this, key, value);
@@ -265,6 +277,15 @@
     document.getElementById("corcon-signout").addEventListener("click", async () => {
       const button = document.getElementById("corcon-signout");
       button.disabled = true;
+      button.textContent = "Syncing…";
+      try {
+        await flushAccountData();
+      } catch (syncError) {
+        button.disabled = false;
+        button.textContent = "Sign out";
+        alert(syncError.message);
+        return;
+      }
       button.textContent = "Signing out…";
       signingOut = true;
       const { error } = await client.auth.signOut();
