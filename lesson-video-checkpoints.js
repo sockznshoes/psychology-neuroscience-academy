@@ -2286,6 +2286,91 @@
             "minimumLength": 35
         }
     ]
+,
+"i5tR3csCWYo": [
+        {
+            "id": "ap2-01",
+            "time": 83,
+            "type": "multiple-choice",
+            "title": "Four Major Tissue Types",
+            "question": "Which set lists the four major tissue types found in the human body?",
+            "answers": [
+                "Nervous, muscle, epithelial, and connective",
+                "Skeletal, cardiac, smooth, and nervous",
+                "Bone, cartilage, blood, and skin",
+                "Axial, appendicular, central, and peripheral"
+            ],
+            "correct": 0,
+            "explanation": "The four major tissue types are epithelial, connective, muscle, and nervous tissue."
+        },
+        {
+            "id": "ap2-02",
+            "time": 127,
+            "type": "multiple-choice",
+            "title": "Histology",
+            "question": "What does histology study?",
+            "answers": [
+                "The microscopic structure of tissues",
+                "The movement of bones at joints",
+                "The chemical structure of hormones only",
+                "The behavior of whole populations"
+            ],
+            "correct": 0,
+            "explanation": "Histology examines tissues at the microscopic level, including their organization and function."
+        },
+        {
+            "id": "ap2-03",
+            "time": 317,
+            "type": "written-response",
+            "title": "Tissue Structure and Function",
+            "question": "Explain how the structure of nervous tissue supports its role in communication within the body.",
+            "instruction": "Refer to neurons and the role of supporting cells.",
+            "explanation": "Nervous tissue contains neurons that transmit information and supporting cells that help maintain the conditions needed for neural function.",
+            "minimumLength": 35
+        }
+    ],
+    "Orumw-PyNjw": [
+        {
+            "id": "ap6-01",
+            "time": 90,
+            "type": "multiple-choice",
+            "title": "Skin Layers",
+            "question": "Which sequence lists the major layers of the skin from superficial to deeper?",
+            "answers": [
+                "Epidermis, dermis, hypodermis",
+                "Dermis, epidermis, hypodermis",
+                "Hypodermis, epidermis, dermis",
+                "Epidermis, hypodermis, dermis"
+            ],
+            "correct": 0,
+            "explanation": "The epidermis is the outer layer, the dermis lies beneath it, and the hypodermis is deeper."
+        },
+        {
+            "id": "ap6-02",
+            "time": 135,
+            "type": "multiple-choice",
+            "title": "Epidermal Cells",
+            "question": "Which epidermal cell type produces keratin, a protein important for the skin barrier?",
+            "answers": [
+                "Keratinocytes",
+                "Melanocytes",
+                "Merkel cells",
+                "Langerhans cells"
+            ],
+            "correct": 0,
+            "explanation": "Keratinocytes are the main cells of the epidermis and produce keratin."
+        },
+        {
+            "id": "ap6-03",
+            "time": 419,
+            "type": "written-response",
+            "title": "Epidermal Organization",
+            "question": "Explain how the organization of epidermal layers contributes to the protective function of the skin.",
+            "instruction": "Describe how cells change as they move toward the skin surface.",
+            "explanation": "As keratinocytes move toward the surface, they mature and contribute to a protective outer barrier that helps limit water loss and environmental damage.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
