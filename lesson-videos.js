@@ -3,7 +3,7 @@
 /*
  * Psychology & Neuroscience Research Academy
  * Interactive Video Learning Engine
- * Version: 4.5.0
+ * Version: 4.6.0
  *
  * Nearpod-inspired interactive video learning.
  *
@@ -1646,6 +1646,10 @@
       }
     ]
   };
+
+  if (window.PNRA_VIDEO_CHECKPOINT_BANKS) {
+    Object.assign(CHECKPOINTS, window.PNRA_VIDEO_CHECKPOINT_BANKS);
+  }
 
   const CHANNEL_LIBRARY = [
     {
