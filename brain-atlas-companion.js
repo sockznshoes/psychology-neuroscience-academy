@@ -80,7 +80,7 @@
 .pnra3d-shell.is-expanded .pnra3d-info{height:calc(100vh - 42px);min-height:0;overflow:auto}
 @media(max-width:850px){.pnra3d-shell{grid-template-columns:1fr}.pnra3d-stage{height:64vh;min-height:430px}.pnra3d-info{min-height:0}.pnra3d-mascot{width:140px}.pnra3d-view-controls{width:190px;max-width:calc(100% - 218px)}.pnra3d-layer-controls{width:178px}.pnra3d-hover-label{left:210px;max-width:calc(100% - 410px)}.pnra3d-hint{right:195px}}
 @media(max-width:600px){.pnra3d-stage{height:67vh;min-height:470px}.pnra3d-view-controls{width:158px;max-width:calc(100% - 172px);padding:7px}.pnra3d-layer-controls{width:148px;top:12px;right:8px;max-height:calc(100% - 100px)}.pnra3d-layer-controls button{padding:5px 6px;font-size:9px}.pnra3d-hover-label{left:8px;top:184px;max-width:calc(100% - 16px)}.pnra3d-hint{left:8px;right:8px;bottom:44px;font-size:10px}.pnra3d-expand{right:8px;bottom:8px}.pnra3d-shell.is-expanded{inset:0;border-radius:0;grid-template-columns:1fr;padding:6px}.pnra3d-shell.is-expanded .pnra3d-stage{height:62vh;min-height:400px}.pnra3d-shell.is-expanded .pnra3d-info{height:auto;overflow:visible}}
-
+`;
   const st=document.createElement("style");st.textContent=css;root.append(st);
   const canvas=root.querySelector("canvas"),loading=root.querySelector(".pnra3d-loading"),detail=root.querySelector(".pnra3d-detail"),hoverLabel=root.querySelector(".pnra3d-hover-label");
   const layerNames={cortex:"Cortex",white_matter:"White matter",deep_grey:"Deep nuclei",diencephalon:"Diencephalon",brainstem:"Brainstem",cerebellum:"Cerebellum",ventricles:"Ventricles",arteries:"Arteries",veins_sinuses:"Veins",cranial_nerves:"Cranial nerves",meninges_dura:"Meninges",tracts:"White-matter tracts"};
@@ -221,7 +221,7 @@
     gltf.scene.position.sub(center);gltf.scene.rotation.y=Math.PI;group.scale.setScalar(1.7/radius);
     reset();loaded=true;applyVisibility();loading.remove();
    },xhr=>{if(xhr.total)loading.textContent="Loading 3D anatomy · "+Math.round(xhr.loaded/xhr.total*100)+"%";},err=>{console.error(err);loading.textContent="The 3D model could not load. Please refresh and try again.";});
-  }catch(err){console.error(err);loading.textContent="The anatomy index could not load. Please try the full-screen atlas.";}}
+  }catch(err){console.error(err);loading.textContent="The anatomy index could not load. Please refresh and try again.";}}
   function animate(){requestAnimationFrame(animate);renderer.render(scene,camera);}animate();start();
  }
  window.PNRA3DBrain={mount:mount};
