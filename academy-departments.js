@@ -359,7 +359,7 @@
     const output=document.createElement("p");output.className="pnra-stat-result";output.setAttribute("aria-live","polite");
     function setMode(){const corr=mode.value==="correlation";b.hidden=!corr;a.placeholder=corr?"Dataset X: 2, 4, 5, 7, 9":"Group 1: 12, 14, 15, 16";help.textContent=corr?"Enter paired observations in matching order. Pearson r describes the strength and direction of a linear association.":"Enter two independent groups. Cohen's d expresses the difference between group means in pooled standard-deviation units.";output.textContent=""; }
     mode.addEventListener("change",setMode);
-    const parse=field=>field.value.split(/[,;\\s]+/).filter(Boolean).map(Number);
+    const parse=field=>field.value.split(/[,;\s]+/).filter(Boolean).map(Number);
     calculate.addEventListener("click",()=>{
       const x=parse(a),y=parse(b);
       if(x.length<2||x.some(v=>!Number.isFinite(v))){output.textContent="Enter at least two valid numbers in the first dataset.";return;}
