@@ -197,10 +197,13 @@ if (!library || !banks) {
   if (!engineSource.includes("function jumpToCheckpoint(videoRecordId, checkpointId)")) {
     fail("The video engine is missing direct checkpoint navigation.");
   }
-  if (!engineSource.includes("      jumpToCheckpoint,")) {
-    fail("The video engine does not expose direct checkpoint navigation.");
+  if (!engineSource.includes("      jumpToCheckpoint,") ||
+      !engineSource.includes("function jumpToTimestamp(videoRecordId, time)") ||
+      !engineSource.includes("      jumpToTimestamp,")) {
+    fail("The video engine does not expose both direct checkpoint and timestamp navigation.");
   }
-  if (!timelineSource.includes("api.jumpToCheckpoint(context.videoId, checkpoint.id)")) {
+  if (!timelineSource.includes("api.jumpToCheckpoint(context.videoId, checkpoint.id)") ||
+      !timelineSource.includes("api.jumpToTimestamp?.(context.videoId, checkpoint.time)")) {
     fail("The timeline is not opening the exact selected unanswered checkpoint.");
   }
   if (!engineSource.includes("Video · checkpoints pending") ||
