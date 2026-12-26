@@ -1859,9 +1859,10 @@
 
     const uniqueRecordings = occurrences.size;
     const checkpointedUniqueRecordings = [...occurrences.entries()]
-      .filter(([youtubeId, locations]) =>
-        locations.length === 1 &&
-        getCheckpoints(locations[0].recordId).length > 0
+      .filter(([, locations]) =>
+        locations.some(location =>
+          getCheckpoints(location.recordId).length > 0
+        )
       ).length;
 
     return {
