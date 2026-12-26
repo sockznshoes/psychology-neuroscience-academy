@@ -3248,6 +3248,205 @@
             "minimumLength": 35
         }
     ]
+,
+"2fbrl6WoIyo": [
+        {
+            "id": "mit900-01-01",
+            "time": 293,
+            "type": "multiple-choice",
+            "title": "Perception and Attention",
+            "question": "What do visual illusions demonstrate about perception?",
+            "answers": [
+                "Perception involves interpretation by the brain, not just passive recording of sensory input",
+                "The eyes always provide a complete and perfectly accurate representation",
+                "Attention has no influence on what people notice",
+                "Visual information is stored permanently in the retina"
+            ],
+            "correct": 0,
+            "explanation": "Visual illusions demonstrate that perception is an active process shaped by how the brain organizes and interprets sensory information."
+        },
+        {
+            "id": "mit900-01-02",
+            "time": 1209,
+            "type": "multiple-choice",
+            "title": "Hearing and Memory",
+            "question": "Why can a listener miss information even when the sound is physically present?",
+            "answers": [
+                "Attention is selective, so some information receives less processing than other information",
+                "The auditory system records every sound with equal priority",
+                "Memory is unrelated to attention",
+                "Sound cannot be processed without visual input"
+            ],
+            "correct": 0,
+            "explanation": "Selective attention prioritizes some information and can leave other information outside conscious awareness."
+        },
+        {
+            "id": "mit900-01-03",
+            "time": 2229,
+            "type": "written-response",
+            "title": "Automaticity",
+            "question": "Explain how an automatic mental process can make behavior more efficient while also creating a risk of error.",
+            "instruction": "Use an example of a process that can run with little deliberate attention.",
+            "explanation": "Automatic processes can reduce the effort needed for familiar tasks, but they can also operate without sufficient checking when the context changes.",
+            "minimumLength": 35
+        }
+    ],
+    "syXplPKQb_o": [
+        {
+            "id": "mit900-02-01",
+            "time": 821,
+            "type": "multiple-choice",
+            "title": "Scientific and Folk Psychology",
+            "question": "What distinguishes scientific psychology from explanations based only on common sense?",
+            "answers": [
+                "Scientific psychology uses systematic evidence and testable methods to evaluate explanations",
+                "Scientific psychology accepts an explanation when it sounds familiar",
+                "Common-sense explanations are always more accurate than research",
+                "Scientific psychology avoids testing ideas"
+            ],
+            "correct": 0,
+            "explanation": "Scientific psychology evaluates explanations with systematic observation, evidence, and methods that can be examined by others."
+        },
+        {
+            "id": "mit900-02-02",
+            "time": 1608,
+            "type": "multiple-choice",
+            "title": "Experimental Research",
+            "question": "Which feature allows a well-designed experiment to support a causal conclusion?",
+            "answers": [
+                "The researcher manipulates an independent variable and uses appropriate controls and assignment procedures",
+                "The researcher only observes two naturally occurring variables",
+                "The study uses the largest possible number of survey questions",
+                "The result agrees with an existing belief"
+            ],
+            "correct": 0,
+            "explanation": "Manipulation and control, including appropriate assignment procedures, help isolate the effect of the independent variable."
+        },
+        {
+            "id": "mit900-02-03",
+            "time": 2596,
+            "type": "multiple-choice",
+            "title": "Researcher and Participant Bias",
+            "question": "Why can small procedural details influence the results of a behavioral study?",
+            "answers": [
+                "Participants or researchers may respond to expectations and subtle cues",
+                "Small details always eliminate measurement error",
+                "Procedures cannot affect human behavior",
+                "Bias only occurs when a study has too few participants"
+            ],
+            "correct": 0,
+            "explanation": "Expectations and subtle cues can influence behavior or measurement, so researchers use procedures that limit bias."
+        },
+        {
+            "id": "mit900-02-04",
+            "time": 3554,
+            "type": "written-response",
+            "title": "Scientific Evidence",
+            "question": "Explain why a popular explanation of behavior should be tested rather than accepted because it is repeated often.",
+            "instruction": "Mention testability, evidence, and the possibility of alternative explanations.",
+            "explanation": "Repeated claims can feel familiar without being accurate; scientific evaluation tests predictions against evidence and considers alternative explanations.",
+            "minimumLength": 35
+        }
+    ],
+    "SjjGiqf96rI": [
+        {
+            "id": "mit900-03-01",
+            "time": 387,
+            "type": "multiple-choice",
+            "title": "Brain Structure and Function",
+            "question": "What is the central question in studying the relationship between brain and mind?",
+            "answers": [
+                "How physical brain systems support mental processes and behavior",
+                "Whether the brain operates independently of the body",
+                "How personality can be read from skull shape",
+                "Why every mental function must occur in one isolated location"
+            ],
+            "correct": 0,
+            "explanation": "The lecture examines how the brain's physical organization supports mental activity and behavior."
+        },
+        {
+            "id": "mit900-03-02",
+            "time": 1183,
+            "type": "multiple-choice",
+            "title": "Localization of Function",
+            "question": "What does localization of function mean?",
+            "answers": [
+                "Some brain regions make specialized contributions to particular functions",
+                "Every region of the brain performs exactly the same task",
+                "A complex behavior is always controlled by one region alone",
+                "Brain function cannot be investigated scientifically"
+            ],
+            "correct": 0,
+            "explanation": "Localization describes specialized contributions of brain regions, although complex functions usually depend on networks."
+        },
+        {
+            "id": "mit900-03-03",
+            "time": 2187,
+            "type": "written-response",
+            "title": "Hemispheric Specialization",
+            "question": "Explain what hemispheric specialization means and why it does not imply that the two hemispheres work independently in everyday behavior.",
+            "instruction": "Use the idea of specialized contributions and communication between hemispheres.",
+            "explanation": "The hemispheres can make specialized contributions, but communication between them supports integrated perception, thought, and action.",
+            "minimumLength": 35
+        }
+    ],
+    "-cK1og4ElKE": [
+        {
+            "id": "mit900-04-01",
+            "time": 198,
+            "type": "multiple-choice",
+            "title": "Methods for Studying the Brain",
+            "question": "Why do neuroscientists use multiple methods to study brain function?",
+            "answers": [
+                "Different methods reveal different aspects of structure, activity, and the relationship between brain systems and behavior",
+                "One method can answer every possible question about the brain",
+                "Brain research does not require behavioral evidence",
+                "All methods measure the same biological signal"
+            ],
+            "correct": 0,
+            "explanation": "Methods differ in what they measure, so combining evidence can provide a more complete account."
+        },
+        {
+            "id": "mit900-04-02",
+            "time": 764,
+            "type": "multiple-choice",
+            "title": "Lesion and Stimulation Studies",
+            "question": "What can a lesion study help researchers investigate?",
+            "answers": [
+                "Whether damage to a brain area is associated with changes in a particular ability or behavior",
+                "The exact thoughts of a person without asking or observing them",
+                "The number of neurons in every brain region",
+                "The chemical composition of every neurotransmitter"
+            ],
+            "correct": 0,
+            "explanation": "Lesion studies can help link brain areas with functions by examining behavioral changes associated with damage."
+        },
+        {
+            "id": "mit900-04-03",
+            "time": 1705,
+            "type": "multiple-choice",
+            "title": "Structural Imaging",
+            "question": "Which method is primarily used to examine detailed structural information about the brain?",
+            "answers": [
+                "Structural magnetic resonance imaging (MRI)",
+                "Electroencephalography (EEG)",
+                "A behavioral questionnaire",
+                "A reaction-time task alone"
+            ],
+            "correct": 0,
+            "explanation": "Structural MRI provides images of brain anatomy; other methods are designed to measure electrical or functional signals."
+        },
+        {
+            "id": "mit900-04-04",
+            "time": 3394,
+            "type": "written-response",
+            "title": "Functional Imaging",
+            "question": "Compare one advantage and one limitation of using functional brain imaging to investigate cognition.",
+            "instruction": "You may refer to measures of activity, spatial or temporal resolution, or the limits of causal inference.",
+            "explanation": "Functional imaging can reveal patterns associated with a task, but activity correlations alone do not prove that a region causes the behavior.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
