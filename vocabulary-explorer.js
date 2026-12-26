@@ -255,8 +255,8 @@
   function createInterface() {
     if (document.getElementById("vocabulary-explorer")) return;
 
-    const curriculum = document.getElementById("curriculum");
-    if (!curriculum) return;
+    const vocabularyPage = document.getElementById("vocabulary");
+    if (!vocabularyPage) return;
 
     const explorer = document.createElement("section");
     explorer.id = "vocabulary-explorer";
@@ -264,12 +264,28 @@
 
     explorer.innerHTML = `
       <p class="eyebrow">ACADEMIC TERMINOLOGY DATABASE</p>
-      <h2 class="ve-heading" id="ve-title">Vocabulary Explorer</h2>
+      <h2 class="ve-heading" id="ve-title">Explore the Glossary</h2>
       <p class="ve-description">
-        Explore psychological science, neuroscience, research methodology,
-        statistics, and related academic terminology. Search definitions,
-        examples, and connected concepts across the Academy vocabulary database.
+        Search definitions, applied examples, and related concepts across
+        psychology, neuroscience, clinical science, research methods, and statistics.
       </p>
+
+      <div class="ve-controls">
+        <input
+          id="ve-search"
+          type="search"
+          placeholder="Search a term, definition, or concept..."
+          aria-label="Search academic vocabulary"
+        >
+
+        <select id="ve-category" aria-label="Filter by subject category">
+          <option value="">All subject categories</option>
+        </select>
+
+        <select id="ve-level" aria-label="Filter by academic level">
+          <option value="">All academic levels</option>
+        </select>
+      </div>
 
       <div class="ve-statistics" aria-live="polite">
         <div class="ve-stat">
@@ -286,23 +302,6 @@
         </div>
       </div>
 
-      <div class="ve-controls">
-        <input
-          id="ve-search"
-          type="search"
-          placeholder="Search terms, definitions, examples..."
-          aria-label="Search academic vocabulary"
-        >
-
-        <select id="ve-category" aria-label="Filter by subject category">
-          <option value="">All subject categories</option>
-        </select>
-
-        <select id="ve-level" aria-label="Filter by academic level">
-          <option value="">All academic levels</option>
-        </select>
-      </div>
-
       <div class="ve-results-heading">
         <strong>Vocabulary catalogue</strong>
         <span id="ve-result-label" aria-live="polite">Loading terms...</span>
@@ -314,10 +313,10 @@
 
     const practicePanel = document.getElementById("vocabulary-practice");
 
-    if (practicePanel && practicePanel.parentElement === curriculum) {
-      curriculum.insertBefore(explorer, practicePanel);
+    if (practicePanel && practicePanel.parentElement === vocabularyPage) {
+      vocabularyPage.insertBefore(explorer, practicePanel);
     } else {
-      curriculum.appendChild(explorer);
+      vocabularyPage.appendChild(explorer);
     }
 
     populateFilters();
