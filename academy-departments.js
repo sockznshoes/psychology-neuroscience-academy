@@ -264,6 +264,41 @@
       result.textContent="n = "+values.length+" | Mean = "+mean.toFixed(3)+" | Median = "+median+" | Mode = "+(maxFreq===1?"No repeated mode":modes.join(", "))+" | Sample SD = "+Math.sqrt(variance).toFixed(3)+" | Min = "+sorted[0]+" | Max = "+sorted[sorted.length-1];
     });
     panel.append(p,input,button,result);root.append(panel);
+
+    const advanced=document.createElement("section");advanced.className="pnra-suite-panel";advanced.style.marginTop="16px";
+    const ah=document.createElement("h2");ah.textContent="Additional statistical tools";advanced.append(ah);
+    const mode=document.createElement("select");mode.setAttribute("aria-label","Choose statistical tool");
+    [["correlation","Pearson correlation"],["effect","Cohen's d effect size"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;mode.append(o);});
+    const help=document.createElement("p");help.className="pnra-suite-count";
+    const a=document.createElement("textarea"),b=document.createElement("textarea");
+    a.placeholder="Dataset A: 2, 4, 5, 7, 9";b.placeholder="Dataset B: 3, 5, 6, 8, 10";
+    const calculate=document.createElement("button");calculate.className="pnra-suite-button";calculate.textContent="Calculate";
+    const output=document.createElement("p");output.className="pnra-stat-result";output.setAttribute("aria-live","polite");
+    function setMode(){const corr=mode.value==="correlation";b.hidden=!corr;a.placeholder=corr?"Dataset X: 2, 4, 5, 7, 9":"Group 1: 12, 14, 15, 16";help.textContent=corr?"Enter paired observations in matching order. Pearson r describes the strength and direction of a linear association.":"Enter two independent groups. Cohen's d expresses the difference between group means in pooled standard-deviation units.";output.textContent=""; }
+    mode.addEventListener("change",setMode);
+    const parse=field=>field.value.split(/[ ,;\\n\\t]+/).filter(Boolean).map(Number);
+    calculate.addEventListener("click",()=>{
+      const x=parse(a),y=parse(b);
+      if(x.length<2||x.some(v=>!Number.isFinite(v))){output.textContent="Enter at least two valid numbers in the first dataset.";return;}
+      if(mode.value==="correlation"){
+        if(y.length!==x.length||y.length<3||y.some(v=>!Number.isFinite(v))){output.textContent="Enter two valid datasets with the same number of at least three paired observations.";return;}
+        const mx=x.reduce((s,v)=>s+v,0)/x.length,my=y.reduce((s,v)=>s+v,0)/y.length;
+        const numerator=x.reduce((s,v,i)=>s+(v-mx)*(y[i]-my),0);
+        const dx=Math.sqrt(x.reduce((s,v)=>s+(v-mx)**2,0)),dy=Math.sqrt(y.reduce((s,v)=>s+(v-my)**2,0));
+        if(!dx||!dy){output.textContent="Correlation is undefined when either dataset has no variation.";return;}
+        const r=numerator/(dx*dy);output.textContent="Pearson r = "+r.toFixed(4)+" · n = "+x.length+" · "+(r>0?"Positive":r<0?"Negative":"No")+" linear association";
+      }else{
+        if(y.length<2||y.some(v=>!Number.isFinite(v))){output.textContent="Enter at least two valid numbers in the second group.";return;}
+        const mean=arr=>arr.reduce((s,v)=>s+v,0)/arr.length;
+        const variance=arr=>arr.reduce((s,v)=>s+(v-mean(arr))**2,0)/(arr.length-1);
+        const pooled=Math.sqrt(((x.length-1)*variance(x)+(y.length-1)*variance(y))/(x.length+y.length-2));
+        if(!pooled){output.textContent="Cohen's d is undefined when both groups have zero pooled variation.";return;}
+        const d=(mean(x)-mean(y))/pooled;output.textContent="Cohen's d = "+d.toFixed(4)+" · Group 1 mean = "+mean(x).toFixed(3)+" · Group 2 mean = "+mean(y).toFixed(3);
+      }
+    });
+    advanced.append(mode,help,a,b,calculate,output);
+    const caveat=document.createElement("p");caveat.className="pnra-suite-count";caveat.textContent="These are exploratory calculations, not hypothesis tests. Interpret results in context, inspect assumptions and data quality, and do not infer causation from correlation.";
+    advanced.append(caveat);root.append(advanced);setMode();
   }
 
   function renderResearch(){
@@ -273,6 +308,37 @@
       {name:"hypothesis",label:"Hypothesis",placeholder:"Your testable prediction"},
       {name:"method",label:"Design and methods",type:"textarea",placeholder:"Participants, variables, measures, procedure, and analysis"}
     ]);
+    const root=$("#research-app");if(!root)return;
+    const toolkit=document.createElement("section");toolkit.className="pnra-suite-panel";toolkit.style.marginTop="16px";
+    const h=document.createElement("h2");h.textContent="Research design builder";
+    const intro=document.createElement("p");intro.textContent="Turn an early idea into a structured study outline. This is a planning aid, not ethics approval or a substitute for supervision.";
+    const designForm=makeForm([
+      {name:"title",label:"Study idea",required:true,placeholder:"A concise working title"},
+      {name:"question",label:"Research question",required:true,placeholder:"What do you want to find out?"},
+      {name:"population",label:"Population of interest",placeholder:"Who or what is being studied?"},
+      {name:"predictor",label:"Predictor or independent variable",placeholder:"What factor or condition is being examined?"},
+      {name:"outcome",label:"Outcome or dependent variable",placeholder:"What will be measured?"},
+      {name:"design",label:"Proposed design",placeholder:"Experimental, correlational, longitudinal, qualitative, etc."},
+      {name:"ethics",label:"Ethical considerations",type:"textarea",placeholder:"Consent, privacy, risk minimization, inclusion, data security, and review"}
+    ],"Save study outline",data=>{
+      const items=load("research_designs",[]);items.push({id:Date.now(),...data});save("research_designs",items);renderResearch();
+    });
+    const designList=document.createElement("div");designList.className="pnra-suite-panel";
+    const lh=document.createElement("h3");lh.textContent="Saved study outlines";designList.append(lh);
+    const designs=load("research_designs",[]);
+    if(!designs.length){const empty=document.createElement("p");empty.className="pnra-suite-empty";empty.textContent="Your saved study outlines will appear here.";designList.append(empty);}
+    designs.slice().reverse().forEach(item=>{
+      const article=document.createElement("article");article.className="pnra-suite-row";
+      const body=document.createElement("div");const title=document.createElement("strong");title.textContent=item.title;
+      const summary=document.createElement("p");summary.textContent=[item.design,item.population,item.question].filter(Boolean).join(" · ");
+      const details=document.createElement("details");const summaryLabel=document.createElement("summary");summaryLabel.textContent="View full design";
+      const detail=document.createElement("p");detail.textContent=["Hypothesis variables: "+[item.predictor,item.outcome].filter(Boolean).join(" → "),"Ethics: "+(item.ethics||"Not yet specified")].join(" | ");
+      details.append(summaryLabel,detail);body.append(title,summary,details);
+      const del=document.createElement("button");del.type="button";del.className="pnra-suite-button secondary";del.textContent="Delete";
+      del.addEventListener("click",()=>{save("research_designs",load("research_designs",[]).filter(x=>x.id!==item.id));renderResearch();});
+      article.append(body,del);designList.append(article);
+    });
+    toolkit.append(h,intro,designForm,designList);root.append(toolkit);
   }
 
   function renderMaps(){
