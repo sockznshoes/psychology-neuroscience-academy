@@ -31,10 +31,12 @@
  "Nucleus accumbens":["Motivation and reward learning","The nucleus accumbens is part of the ventral striatum and contributes to motivation, reinforcement learning, and reward-guided behaviour.","I help connect motivation, learning, and choices."],
  "Substantia nigra":["Dopamine and movement circuits","The substantia nigra is a midbrain structure with important roles in basal-ganglia circuits. Dopamine-producing neurons in its pars compacta contribute to movement and learning.","I contribute dopamine signals to circuits that regulate movement and learning."]
  };
- const mascot='<img src="hippo-campus.webp" alt="Hip, also known as Hip O. Campus, CorCon Academy\'s illustrated neuroscience guide" loading="eager" decoding="async">';
+ const HIP_SPRITE_FILE="assets/hip/hip-expressions.b64";
+ const HIP_WELCOME="Welcome to the Interactive Brain Atlas. Select a structure on the 3D model and I will guide you through what it does and why it matters.";
+ const HIP_SPRITE_POSITIONS={neutral:"0% 0%",explaining:"100% 0%",thinking:"0% 100%",serious:"100% 100%"};
  function mount(root){
   if(!root||root.dataset.pnra3dMounted)return;root.dataset.pnra3dMounted="1";
-  root.innerHTML='<div class="pnra3d-shell"><div class="pnra3d-stage"><div class="pnra3d-loading" role="status">Preparing the 3D brain model…</div><canvas aria-label="Interactive color-coded brain cutaway. Drag to rotate, scroll to zoom, choose a hemisphere, and click a structure to learn about it."></canvas><div class="pnra3d-hint">Drag to rotate · Scroll to zoom · Choose left, right, or both hemispheres · Click a structure</div><div class="pnra3d-hover-label" aria-live="polite"></div><button type="button" class="pnra3d-expand" aria-expanded="false">Expand atlas</button></div><aside class="pnra3d-info"><div class="pnra3d-mascot">'+mascot+'</div><div class="pnra3d-brand">CORCON\'S NEUROSCIENCE GUIDE</div><h3>Meet Hip</h3><p class="pnra3d-full-name">HIP O. CAMPUS</p><p class="pnra3d-welcome">I\'m Hip, your brain-study companion. Select a brain structure and I\'ll explain what it is, what it does, and why psychologists study it.</p><div class="pnra3d-detail" hidden><span class="pnra3d-kicker">STRUCTURE SELECTED</span><h3 class="pnra3d-name"></h3><p class="pnra3d-side"></p><h4 class="pnra3d-function"></h4><p class="pnra3d-description"></p><div class="pnra3d-hippo-note"><strong>Hip explains</strong><p></p></div><p class="pnra3d-path"></p></div><button type="button" class="pnra3d-reset">Reset view</button><p class="pnra3d-credit">3D anatomy by Brain Project (Itay Inbar), using Z-Anatomy / BodyParts3D assets. Educational use only. <a href="https://github.com/itayinbarr/brainproject#attribution--licence" target="_blank" rel="noopener">Credits & licensing</a>.</p></aside></div>';
+  root.innerHTML='<div class="pnra3d-shell"><div class="pnra3d-stage"><div class="pnra3d-loading" role="status">Preparing the 3D brain model…</div><canvas aria-label="Interactive color-coded brain cutaway. Drag to rotate, scroll to zoom, choose a hemisphere, and click a structure to learn about it."></canvas><div class="pnra3d-hint">Drag to rotate · Scroll to zoom · Choose left, right, or both hemispheres · Click a structure</div><div class="pnra3d-hover-label" aria-live="polite"></div><button type="button" class="pnra3d-expand" aria-expanded="false">Expand atlas</button></div><aside class="pnra3d-info pnra3d-novel" aria-label="Hip O. Campus learning companion"><header class="pnra3d-novel-header"><img class="pnra3d-novel-logo" src="corcon-cognitive-prism.webp" alt="Official CorCon Cortex Context logo"><div><p class="pnra3d-novel-brand">CORTEX / CONTEXT · CORCON ACADEMY</p><h3>Hip O. Campus</h3><p class="pnra3d-novel-tagline">Your guide to the mind, and beyond.</p></div></header><div class="pnra3d-character-stage"><div class="pnra3d-character-sprite" role="img" aria-label="Hip, the scholarly hippopotamus guide."></div><img class="pnra3d-character-crest" src="corcon-cognitive-prism.webp" alt="Official CorCon logo on Hip&#39;s jacket"></div><section class="pnra3d-dialogue-box" aria-live="polite" aria-atomic="true"><div class="pnra3d-dialogue-name">HIP O. CAMPUS</div><p class="pnra3d-dialogue-text">Welcome to the Interactive Brain Atlas. Select a structure on the 3D model and I will guide you through what it does and why it matters.</p><div class="pnra3d-dialogue-controls"><button type="button" class="pnra3d-dialogue-button secondary" data-dialogue-more disabled>Tell me more</button><button type="button" class="pnra3d-dialogue-button" data-dialogue-next disabled>Next →</button></div></section><section class="pnra3d-more-panel" hidden><span class="pnra3d-more-kicker">ANATOMICAL DETAIL</span><h4 class="pnra3d-more-name"></h4><p class="pnra3d-more-side"></p><h5 class="pnra3d-more-function"></h5><p class="pnra3d-more-description"></p><p class="pnra3d-more-path"></p></section><button type="button" class="pnra3d-reset">Reset view</button><p class="pnra3d-credit">3D anatomy by Brain Project (Itay Inbar), using Z-Anatomy / BodyParts3D assets. Educational use only. <a href="https://github.com/itayinbarr/brainproject#attribution--licence" target="_blank" rel="noopener">Credits & licensing</a>.</p></aside></div>';
   const css=String.raw`.pnra3d-shell{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:14px;position:relative}
 .pnra3d-stage{height:min(76vh,760px);min-height:500px;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 42%,#293a55,#0c1018 76%);border:1px solid #384356}
 .pnra3d-stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
@@ -81,9 +83,90 @@
 .pnra3d-shell.is-expanded .pnra3d-info{height:calc(100vh - 42px);min-height:0;overflow:auto}
 @media(max-width:850px){.pnra3d-shell{grid-template-columns:1fr}.pnra3d-stage{height:64vh;min-height:430px}.pnra3d-info{min-height:0}.pnra3d-mascot{width:140px}.pnra3d-view-controls{width:190px;max-width:calc(100% - 218px)}.pnra3d-layer-controls{width:178px}.pnra3d-hover-label{left:210px;max-width:calc(100% - 410px)}.pnra3d-hint{right:195px}}
 @media(max-width:600px){.pnra3d-stage{height:67vh;min-height:470px}.pnra3d-view-controls{width:158px;max-width:calc(100% - 172px);padding:7px}.pnra3d-layer-controls{width:148px;top:12px;right:8px;max-height:calc(100% - 100px)}.pnra3d-layer-controls button{padding:5px 6px;font-size:9px}.pnra3d-hover-label{left:8px;top:184px;max-width:calc(100% - 16px)}.pnra3d-hint{left:8px;right:8px;bottom:44px;font-size:10px}.pnra3d-expand{right:8px;bottom:8px}.pnra3d-shell.is-expanded{inset:0;border-radius:0;grid-template-columns:1fr;padding:6px}.pnra3d-shell.is-expanded .pnra3d-stage{height:62vh;min-height:400px}.pnra3d-shell.is-expanded .pnra3d-info{height:auto;overflow:visible}}
+
+.pnra3d-info.pnra3d-novel{display:flex;flex-direction:column;gap:0;min-height:0;padding:0;background:linear-gradient(155deg,#f5ead8 0%,#e6d4bb 100%);border:1px solid #b58b4d;color:#2b1718;overflow:hidden;box-shadow:0 10px 30px rgba(33,15,18,.16)}
+.pnra3d-novel-header{display:flex;align-items:center;gap:10px;padding:12px;background:linear-gradient(120deg,#351018,#641c2a);color:#f5e7ce;border-bottom:2px solid #bd965a}
+.pnra3d-novel-logo{width:54px;height:64px;flex:0 0 54px;object-fit:contain;background:#f2e6d3;border:1px solid #c49b5b;border-radius:4px;padding:2px}
+.pnra3d-novel-brand{margin:0;color:#d9b878!important;font:700 8px/1.4 system-ui!important;letter-spacing:.13em;text-align:left!important}
+.pnra3d-novel-header h3{margin:2px 0!important;color:#fff0d7;font:700 21px/1.15 Georgia,serif!important;text-align:left!important}
+.pnra3d-novel-tagline{margin:4px 0 0!important;color:#e4cda9!important;font:italic 11px/1.35 Georgia,serif!important}
+.pnra3d-character-stage{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;display:flex;align-items:stretch;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#70505a 0%,#34232b 58%,#1d171c 100%);border-bottom:1px solid #b58b4d}
+.pnra3d-character-sprite{width:100%;height:100%;background-image:none;background-size:200% 200%;background-repeat:no-repeat;background-position:0% 0%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3))}
+.pnra3d-character-crest{position:absolute;left:63%;top:67%;width:12%;height:15%;object-fit:contain;z-index:2;background:#f4e8d6;border:1px solid #c49a59;border-radius:3px;padding:1px;box-shadow:0 2px 5px #170c0d80;pointer-events:none}
+.pnra3d-dialogue-box{position:relative;margin:12px;padding:17px 13px 12px;background:linear-gradient(180deg,#fff5e4,#f0dfc7);border:2px solid #aa7b40;border-radius:12px;box-shadow:inset 0 0 0 2px #fffaf0,0 4px 12px #3d202016}
+.pnra3d-dialogue-name{display:inline-block;margin:-30px 0 9px;padding:5px 12px;background:#4a1622;border:1px solid #c69a58;border-radius:7px;color:#f6e4c4;font:700 10px system-ui;letter-spacing:.11em}
+.pnra3d-dialogue-text{min-height:92px;margin:0 0 13px;color:#2c1b1b;font:15px/1.55 Georgia,serif}
+.pnra3d-dialogue-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pnra3d-dialogue-button{border:1px solid #875c37;border-radius:7px;padding:8px 11px;background:linear-gradient(180deg,#6b2430,#43151e);color:#fff0d9;font:600 11px system-ui;cursor:pointer;transition:transform .15s ease,filter .15s ease}
+.pnra3d-dialogue-button.secondary{background:transparent;color:#55232a}
+.pnra3d-dialogue-button:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}
+.pnra3d-dialogue-button:focus-visible{outline:3px solid #d0a55f;outline-offset:2px}
+.pnra3d-dialogue-button:disabled{opacity:.42;cursor:not-allowed}
+.pnra3d-more-panel{margin:0 12px 12px;padding:12px;background:#f7eddd;border:1px solid #b58b4d;border-left:4px solid #7a3340;border-radius:8px}
+.pnra3d-more-kicker{display:block;color:#87543d;font:700 9px system-ui;letter-spacing:.13em}
+.pnra3d-more-name{margin:4px 0;color:#45202a;font:700 18px Georgia,serif}
+.pnra3d-more-side{margin:0 0 7px!important;color:#765d50!important;font:11px system-ui!important}
+.pnra3d-more-function{margin:8px 0 4px;color:#6f2633;font:700 12px system-ui}
+.pnra3d-more-description{margin:0;color:#3c302c;font:12px/1.55 system-ui}
+.pnra3d-more-path{margin:9px 0 0!important;padding-top:8px;border-top:1px solid #d9c5a9;color:#725a4d!important;font:10px/1.5 system-ui!important}
+.pnra3d-info.pnra3d-novel .pnra3d-reset{align-self:center;margin:0 12px 9px;border:1px solid #9e7948;background:transparent;color:#52232b}
+.pnra3d-info.pnra3d-novel .pnra3d-credit{margin:0;padding:0 13px 12px;color:#68574d;font-size:9px!important}
+.pnra3d-shell.is-expanded .pnra3d-info.pnra3d-novel{height:calc(100vh - 42px);min-height:0;overflow:auto}
+@media(max-width:850px){.pnra3d-character-stage{max-width:380px;margin:0 auto}.pnra3d-info.pnra3d-novel{width:100%}}
+@media(max-width:600px){.pnra3d-character-stage{max-width:320px}.pnra3d-dialogue-text{min-height:74px;font-size:14px}.pnra3d-novel-header{padding:10px}.pnra3d-novel-logo{width:46px;height:56px;flex-basis:46px}.pnra3d-novel-header h3{font-size:19px!important}.pnra3d-dialogue-controls{gap:6px}.pnra3d-dialogue-button{padding:8px 9px}.pnra3d-shell.is-expanded .pnra3d-info.pnra3d-novel{height:auto;overflow:visible}}
+
 `;
   const st=document.createElement("style");st.textContent=css;root.append(st);
-  const canvas=root.querySelector("canvas"),loading=root.querySelector(".pnra3d-loading"),detail=root.querySelector(".pnra3d-detail"),hoverLabel=root.querySelector(".pnra3d-hover-label");
+  const canvas=root.querySelector("canvas"),loading=root.querySelector(".pnra3d-loading"),hoverLabel=root.querySelector(".pnra3d-hover-label");
+  const characterSprite=root.querySelector(".pnra3d-character-sprite"),dialogueText=root.querySelector(".pnra3d-dialogue-text"),nextDialogueButton=root.querySelector("[data-dialogue-next]"),moreDialogueButton=root.querySelector("[data-dialogue-more]"),morePanel=root.querySelector(".pnra3d-more-panel");
+  const moreName=root.querySelector(".pnra3d-more-name"),moreSide=root.querySelector(".pnra3d-more-side"),moreFunction=root.querySelector(".pnra3d-more-function"),moreDescription=root.querySelector(".pnra3d-more-description"),morePath=root.querySelector(".pnra3d-more-path");
+  let activeLabel="",activeInfo=null,dialoguePages=[],dialoguePage=0,moreOpen=false;
+  function loadHipSpriteSheet(){
+    fetch(HIP_SPRITE_FILE,{cache:"force-cache"}).then(response=>{if(!response.ok)throw new Error("Hip sprite sheet unavailable");return response.text();}).then(encoded=>{
+      const data=encoded.trim();
+      if(!/^[A-Za-z0-9+/]+={0,2}$/.test(data))throw new Error("Hip sprite sheet was not valid base64");
+      characterSprite.style.backgroundImage='url("data:image/webp;base64,'+data+'")';
+    }).catch(()=>{
+      characterSprite.style.backgroundImage='url("hippo-campus.webp")';
+      characterSprite.style.backgroundSize="contain";
+      characterSprite.style.backgroundPosition="center";
+      characterSprite.style.backgroundRepeat="no-repeat";
+    });
+  }
+  function setHipExpression(expression){
+    characterSprite.style.backgroundPosition=HIP_SPRITE_POSITIONS[expression]||HIP_SPRITE_POSITIONS.neutral;
+    characterSprite.dataset.expression=expression;
+    characterSprite.setAttribute("aria-label","Hip O. Campus, scholarly hippopotamus guide, expression: "+expression+".");
+  }
+  function expressionFor(label,page){
+    if(page>0)return "serious";
+    const key=String(label||"").toLowerCase();
+    if(/hippocampus|memory|thalamus|corpus callosum|temporal lobe/.test(key))return "thinking";
+    if(/amygd|insula|hypothalamus|precentral|postcentral/.test(key))return "curious";
+    return "explaining";
+  }
+  function renderDialogue(){
+    const hasSelection=!!activeLabel&&dialoguePages.length>0;
+    dialogueText.textContent=hasSelection?dialoguePages[dialoguePage]:HIP_WELCOME;
+    nextDialogueButton.disabled=!hasSelection;
+    moreDialogueButton.disabled=!hasSelection;
+    nextDialogueButton.textContent=dialoguePage===0?"Next →":"Back to overview";
+    moreDialogueButton.textContent=moreOpen?"Hide details":"Tell me more";
+    setHipExpression(hasSelection?expressionFor(activeLabel,dialoguePage):"neutral");
+  }
+  nextDialogueButton.addEventListener("click",()=>{
+    if(!dialoguePages.length)return;
+    dialoguePage=dialoguePage===0?1:0;
+    renderDialogue();
+  });
+  moreDialogueButton.addEventListener("click",()=>{
+    if(!activeInfo)return;
+    moreOpen=!moreOpen;
+    morePanel.hidden=!moreOpen;
+    renderDialogue();
+  });
+  loadHipSpriteSheet();
+  setHipExpression("neutral");
   const layerNames={cortex:"Cortex",white_matter:"White matter",deep_grey:"Deep nuclei",diencephalon:"Diencephalon",brainstem:"Brainstem",cerebellum:"Cerebellum",ventricles:"Ventricles",arteries:"Arteries",veins_sinuses:"Veins",cranial_nerves:"Cranial nerves",meninges_dura:"Meninges",tracts:"White-matter tracts"};
   const layerState={...DEFAULT_LAYERS};
   let hemisphere="left",cortexOpacity=.18;
@@ -113,8 +196,10 @@
   }
   function clearSelected(){
     if(selected)paintMatches(selected,"none");
-    selected=null;detail.hidden=true;root.querySelector(".pnra3d-welcome").hidden=false;
-    root.querySelector(".pnra3d-brand").textContent="YOUR NEUROSCIENCE GUIDE";
+    selected=null;
+    activeLabel="";activeInfo=null;dialoguePages=[];dialoguePage=0;moreOpen=false;
+    morePanel.hidden=true;
+    renderDialogue();
   }
   function setHemisphere(side){
     hemisphere=side;refreshControlStates();applyVisibility();
@@ -158,10 +243,15 @@
   const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(canvas);resize();
   const reset=()=>{setPreset("cutaway");group.rotation.set(0,-.25,0);camera.position.set(3.58,6.67,.63);camera.lookAt(0,-.05,0);};root.querySelector(".pnra3d-reset").addEventListener("click",reset);
   function show(node,mesh){
-   const label=node?.label||mesh?.name||"Selected structure",side=node?.side||"median",info=INFO[label]||[String(node?.category||"Anatomical structure").replace(/_/g," "),"This is "+label+", an individually identified anatomical structure in the 3D brain atlas. Its precise role depends on its connections and the wider neural systems in which it participates.",label+" is one part of a much larger network. Study its connections as well as its location."];
-   root.querySelector(".pnra3d-name").textContent=label;root.querySelector(".pnra3d-side").textContent=side==="median"?"Midline structure":side.charAt(0).toUpperCase()+side.slice(1)+" hemisphere";root.querySelector(".pnra3d-function").textContent=info[0];root.querySelector(".pnra3d-description").textContent=info[1];root.querySelector(".pnra3d-hippo-note p").textContent=info[2];
-   root.querySelector(".pnra3d-path").textContent=node?.ta2?.length?"Anatomical pathway: "+node.ta2.filter(x=>!["Brain","Head","Nervous system","Scene Collection","Regions of human body","Main divisions"].includes(x)).join(" › "):"Category: "+(node?.category||"Anatomy");detail.hidden=false;root.querySelector(".pnra3d-welcome").hidden=true;root.querySelector(".pnra3d-brand").textContent="HIP EXPLAINS";
-  }
+    const label=node?.label||mesh?.name||"Selected structure",side=node?.side||"median",info=INFO[label]||[String(node?.category||"Anatomical structure").replace(/_/g," "),"This is "+label+", an individually identified anatomical structure in the 3D brain atlas. Its precise role depends on its connections and the wider neural systems in which it participates.",label+" is one part of a much larger network. Study its connections as well as its location."];
+    activeLabel=label;activeInfo=info;dialoguePages=[info[2],info[1]];dialoguePage=0;moreOpen=false;morePanel.hidden=true;
+    moreName.textContent=label;
+    moreSide.textContent=side==="median"?"Midline structure":side.charAt(0).toUpperCase()+side.slice(1)+" hemisphere";
+    moreFunction.textContent=info[0];
+    moreDescription.textContent=info[1];
+    morePath.textContent=node?.ta2?.length?"Anatomical pathway: "+node.ta2.filter(x=>!["Brain","Head","Nervous system","Scene Collection","Regions of human body","Main divisions"].includes(x)).join(" › "):"Category: "+(node?.category||"Anatomy");
+    renderDialogue();
+   }
   function resolveHit(e){
    const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;ray.setFromCamera(pointer,camera);
    const candidates=meshes.filter(m=>m.visible&&(m.userData.bx_cat!=="cortex"||m.material.opacity>.35));
