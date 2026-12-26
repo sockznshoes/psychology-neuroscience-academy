@@ -4432,6 +4432,46 @@
         40)
     ],
 
+
+    "9sjwlxQ_6LI": [
+      mc("bio17-01", 51, "Evolutionary Developmental Biology",
+        "What does evolutionary developmental biology, or evo-devo, investigate?",
+        ["How changes in development can contribute to evolutionary differences among organisms", "How individual organisms learn new behaviors during adulthood", "How fossils are dated using radioactive decay alone", "How every mutation immediately creates a new species"],
+        0, "Evo-devo compares developmental processes and examines how changes in developmental regulation can shape evolutionary patterns."),
+      mc("bio17-02", 120, "Developmental Regulatory Genes",
+        "What is a major role of developmental regulatory genes?",
+        ["They help control when and where other genes are activated during development", "They directly provide all the materials needed to build an organ", "They prevent embryos from changing as they develop", "They replace the need for inherited genetic information"],
+        0, "Developmental regulatory genes coordinate the timing and location of gene activity during development."),
+      wr("bio17-03", 376, "Hox Gene Experiment",
+        "Why did activating a mouse eye-related Hox gene in a fruit fly not produce a mouse eye?",
+        "Explain the difference between a regulatory instruction and the downstream developmental machinery of an organism.",
+        "The regulatory gene triggered the fruit fly's own developmental program. The fly's downstream genes and cellular machinery built a fly eye rather than a mouse eye.",
+        40),
+      mc("bio17-04", 494, "Regulation and Evolution",
+        "How can a relatively small change in a developmental regulatory gene have a large effect on body form?",
+        ["It can change when or where many downstream developmental genes are activated", "It automatically replaces every gene in the organism", "It changes the number of chromosomes in every cell", "It prevents natural selection from acting"],
+        0, "Changes high in a gene-regulatory hierarchy can alter the activity of many downstream genes and therefore affect larger developmental patterns.")
+    ],
+    "y7raEBOvLwU": [
+      mc("bio20-01", 158, "Chemical Bonds and Carbon",
+        "Why is carbon especially useful as a building block for biological molecules?",
+        ["It can form multiple stable covalent bonds, allowing complex molecular structures", "It can form only one bond and therefore creates simple structures", "It is found only in proteins", "It cannot bond with hydrogen or oxygen"],
+        0, "Carbon can form four covalent bonds, supporting a wide variety of stable molecular frameworks."),
+      mc("bio20-02", 372, "Major Biological Molecules",
+        "Which list contains the four major classes of biological molecules discussed in the video?",
+        ["Carbohydrates, lipids, proteins, and nucleic acids", "Vitamins, minerals, water, and oxygen", "Cells, tissues, organs, and organ systems", "Glucose, ATP, DNA, and carbon dioxide"],
+        0, "The four major biological molecule classes are carbohydrates, lipids, proteins, and nucleic acids."),
+      mc("bio20-03", 567, "Polymerization",
+        "What happens during a dehydration reaction that joins biological building blocks?",
+        ["A water molecule is removed as a new bond forms between building blocks", "Water is added to break a bond between building blocks", "A chromosome is divided into two cells", "An enzyme is converted into a lipid"],
+        0, "Dehydration reactions remove water as monomers are joined into larger molecules."),
+      wr("bio20-04", 654, "Hydrolysis",
+        "Explain how hydrolysis differs from a dehydration reaction when molecules are being built up or broken down.",
+        "Describe the role of water in both reactions.",
+        "Dehydration reactions remove water to form bonds between building blocks. Hydrolysis uses water to break bonds and separate larger molecules into smaller units.",
+        35)
+    ],
+
   };
 
   window.PNRA_VIDEO_CHECKPOINT_SOURCES = {
@@ -4445,7 +4485,9 @@
     "jsDxw63QqK0": "https://nerdfighteria.info/v/jsDxw63QqK0/",
     "9Ia8zH-qMZw": "https://nerdfighteria.info/v/9Ia8zH-qMZw/",
     "p15KSbNxb28": "https://nerdfighteria.info/v/p15KSbNxb28/",
-    "HeO3yagexTw": "https://nerdfighteria.info/v/HeO3yagexTw/"
+    "HeO3yagexTw": "https://nerdfighteria.info/v/HeO3yagexTw/",
+    "9sjwlxQ_6LI": "https://nerdfighteria.info/v/9sjwlxQ_6LI/",
+    "y7raEBOvLwU": "https://nerdfighteria.info/v/y7raEBOvLwU/"
   };
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
   window.PNRA_VIDEO_CHECKPOINT_AUDIT = {
