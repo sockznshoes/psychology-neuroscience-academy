@@ -2541,6 +2541,259 @@
             "minimumLength": 35
         }
     ]
+,
+"X9ZZ6tcxArI": [
+        {
+            "id": "ap25-01",
+            "time": 101,
+            "type": "multiple-choice",
+            "title": "Heart Structure",
+            "question": "Which chambers of the heart receive blood returning to the heart?",
+            "answers": [
+                "The atria",
+                "The ventricles",
+                "The aorta and vena cava",
+                "The pulmonary arteries"
+            ],
+            "correct": 0,
+            "explanation": "The right and left atria receive blood returning to the heart before it moves into the ventricles."
+        },
+        {
+            "id": "ap25-02",
+            "time": 205,
+            "type": "multiple-choice",
+            "title": "Heart Valves",
+            "question": "What is an important function of the heart valves?",
+            "answers": [
+                "They help keep blood moving in the correct direction through the heart",
+                "They produce the electrical impulse for every heartbeat",
+                "They oxygenate the blood in the lungs",
+                "They regulate the amount of glucose in the blood"
+            ],
+            "correct": 0,
+            "explanation": "Heart valves open and close in response to pressure differences, helping prevent backward flow."
+        },
+        {
+            "id": "ap25-03",
+            "time": 478,
+            "type": "written-response",
+            "title": "Pulmonary and Systemic Circulation",
+            "question": "Compare pulmonary circulation with systemic circulation.",
+            "instruction": "Identify where blood travels in each loop and the broad purpose of each route.",
+            "explanation": "Pulmonary circulation carries blood between the heart and lungs for gas exchange, while systemic circulation carries blood between the heart and the rest of the body.",
+            "minimumLength": 35
+        }
+    ],
+    "FLBMwcvOaEo": [
+        {
+            "id": "ap26-01",
+            "time": 84,
+            "type": "multiple-choice",
+            "title": "Cardiac Muscle",
+            "question": "Which feature distinguishes cardiac muscle tissue?",
+            "answers": [
+                "It is specialized muscle tissue in the heart that contracts rhythmically",
+                "It is found only in the walls of the intestines",
+                "It is controlled exclusively by conscious voluntary commands",
+                "It does not contain specialized cell connections"
+            ],
+            "correct": 0,
+            "explanation": "Cardiac muscle is specialized for coordinated, rhythmic contractions that support circulation."
+        },
+        {
+            "id": "ap26-02",
+            "time": 169,
+            "type": "multiple-choice",
+            "title": "Pacemaker Cells",
+            "question": "What is a key role of pacemaker cells in the heart?",
+            "answers": [
+                "They generate rhythmic electrical activity that helps initiate each heartbeat",
+                "They pump blood directly through the valves",
+                "They carry oxygen from the lungs to the tissues",
+                "They prevent the heart from responding to neural signals"
+            ],
+            "correct": 0,
+            "explanation": "Pacemaker cells can generate spontaneous electrical activity that helps set the rhythm of the heart."
+        },
+        {
+            "id": "ap26-03",
+            "time": 236,
+            "type": "written-response",
+            "title": "Cardiac Conduction",
+            "question": "Explain why coordinated electrical conduction is important for effective pumping by the heart.",
+            "instruction": "Describe how the timing of atrial and ventricular contractions contributes to blood flow.",
+            "explanation": "Coordinated conduction helps the atria contract before the ventricles, supporting efficient movement of blood through the chambers.",
+            "minimumLength": 35
+        }
+    ],
+    "v43ej5lCeBo": [
+        {
+            "id": "ap27-01",
+            "time": 130,
+            "type": "multiple-choice",
+            "title": "Blood Vessel Structure",
+            "question": "Which three layers are commonly described in the walls of many blood vessels?",
+            "answers": [
+                "Tunica intima, tunica media, and tunica externa",
+                "Epidermis, dermis, and hypodermis",
+                "Endocardium, myocardium, and pericardium",
+                "Axon, myelin, and dendrite"
+            ],
+            "correct": 0,
+            "explanation": "Many blood vessels have an inner tunica intima, a middle tunica media, and an outer tunica externa."
+        },
+        {
+            "id": "ap27-02",
+            "time": 224,
+            "type": "multiple-choice",
+            "title": "Types of Blood Vessels",
+            "question": "Which type of blood vessel is specialized for exchange between blood and surrounding tissues?",
+            "answers": [
+                "Capillaries",
+                "Large arteries",
+                "Large veins",
+                "The aorta"
+            ],
+            "correct": 0,
+            "explanation": "Capillaries have thin walls that allow gases, nutrients, and waste products to move between blood and tissues."
+        },
+        {
+            "id": "ap27-03",
+            "time": 421,
+            "type": "written-response",
+            "title": "Circulatory Pathways",
+            "question": "Describe the general route blood follows from the heart through arteries, capillaries, and veins before returning to the heart.",
+            "instruction": "Explain the broad direction of flow through these vessel types.",
+            "explanation": "Arteries carry blood away from the heart, capillaries support exchange with tissues, and veins return blood toward the heart.",
+            "minimumLength": 35
+        }
+    ],
+    "ZVklPwGALpI": [
+        {
+            "id": "ap28-01",
+            "time": 96,
+            "type": "multiple-choice",
+            "title": "Cardiac Output",
+            "question": "What does cardiac output describe?",
+            "answers": [
+                "The volume of blood the heart pumps in a given amount of time",
+                "The amount of oxygen stored in a red blood cell",
+                "The number of valves in the heart",
+                "The volume of air remaining in the lungs"
+            ],
+            "correct": 0,
+            "explanation": "Cardiac output is the volume of blood pumped by the heart per unit of time."
+        },
+        {
+            "id": "ap28-02",
+            "time": 234,
+            "type": "multiple-choice",
+            "title": "Short-Term Blood Pressure Regulation",
+            "question": "Which type of system helps the body make rapid adjustments to blood pressure?",
+            "answers": [
+                "Neural reflexes that alter heart activity and blood vessel diameter",
+                "The slow replacement of all red blood cells",
+                "The digestion of carbohydrates",
+                "The growth of new bone tissue"
+            ],
+            "correct": 0,
+            "explanation": "Rapid regulation can involve neural reflexes that influence heart rate, cardiac output, and vessel diameter."
+        },
+        {
+            "id": "ap28-03",
+            "time": 344,
+            "type": "written-response",
+            "title": "Long-Term Blood Pressure Regulation",
+            "question": "Explain how the kidneys contribute to longer-term regulation of blood pressure.",
+            "instruction": "Refer to their role in regulating fluid volume and the balance of water and salts.",
+            "explanation": "The kidneys influence blood volume by regulating water and electrolyte balance, which can affect blood pressure over time.",
+            "minimumLength": 35
+        }
+    ],
+    "yIoTRGfcMqM": [
+        {
+            "id": "ap33-01",
+            "time": 138,
+            "type": "multiple-choice",
+            "title": "Digestive System Organization",
+            "question": "What is the primary function of the digestive system?",
+            "answers": [
+                "To break food into absorbable molecules and make nutrients available to the body",
+                "To transmit electrical signals between brain regions",
+                "To filter blood and produce urine",
+                "To coordinate voluntary movement"
+            ],
+            "correct": 0,
+            "explanation": "The digestive system processes food mechanically and chemically so nutrients can be absorbed."
+        },
+        {
+            "id": "ap33-02",
+            "time": 258,
+            "type": "multiple-choice",
+            "title": "Alimentary Canal",
+            "question": "Which statement best describes the alimentary canal?",
+            "answers": [
+                "A continuous passage through which food travels as it is processed",
+                "A group of glands that release hormones into the blood",
+                "A network of vessels that carries blood to the heart",
+                "A collection of nerves that controls skeletal muscles"
+            ],
+            "correct": 0,
+            "explanation": "The alimentary canal is the continuous pathway through which food moves during digestion."
+        },
+        {
+            "id": "ap33-03",
+            "time": 510,
+            "type": "written-response",
+            "title": "Absorption",
+            "question": "Explain why digestion must be followed by absorption for nutrients to be used by the body.",
+            "instruction": "Describe how smaller molecules move from the digestive tract into circulation or other transport pathways.",
+            "explanation": "Digestion breaks food into smaller molecules, while absorption transfers those molecules across the digestive lining so they can be transported and used by cells.",
+            "minimumLength": 35
+        }
+    ],
+    "pqgcEIaXGME": [
+        {
+            "id": "ap34-01",
+            "time": 165,
+            "type": "multiple-choice",
+            "title": "Digestion in the Mouth",
+            "question": "Which two processes begin digestion in the mouth?",
+            "answers": [
+                "Mechanical breakdown by chewing and chemical digestion by saliva",
+                "Absorption by the large intestine and filtration by the kidneys",
+                "Hormone release by the pancreas and bile storage",
+                "Gas exchange and blood circulation"
+            ],
+            "correct": 0,
+            "explanation": "Chewing breaks food into smaller pieces, while saliva begins chemical digestion."
+        },
+        {
+            "id": "ap34-02",
+            "time": 277,
+            "type": "multiple-choice",
+            "title": "Stomach Function",
+            "question": "What is one major function of the stomach during digestion?",
+            "answers": [
+                "It mechanically mixes food and combines it with gastric secretions",
+                "It absorbs nearly all nutrients into the blood",
+                "It produces bile for fat emulsification",
+                "It stores urine before elimination"
+            ],
+            "correct": 0,
+            "explanation": "The stomach mixes food and gastric secretions, helping prepare material for further digestion."
+        },
+        {
+            "id": "ap34-03",
+            "time": 437,
+            "type": "written-response",
+            "title": "Digestive Regulation",
+            "question": "Explain how the cephalic, gastric, and intestinal phases help coordinate digestive activity.",
+            "instruction": "Describe how signals associated with anticipation, food in the stomach, and material entering the intestine can influence digestive secretions.",
+            "explanation": "The phases coordinate digestive responses to anticipated food, stomach contents, and the arrival of material in the intestine.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
