@@ -1821,6 +1821,133 @@
             "minimumLength": 35
         }
     ]
+,
+"fBOrzQP423A": [
+        {
+            "id": "bio12-01",
+            "time": 97,
+            "type": "multiple-choice",
+            "title": "Genes and Alleles",
+            "question": "What is an allele?",
+            "answers": [
+                "One of the different versions of a gene",
+                "A complete chromosome pair",
+                "A type of cell membrane",
+                "A behavior learned from the environment"
+            ],
+            "correct": 0,
+            "explanation": "Alleles are alternative versions of a gene that can contribute to variation in inherited characteristics."
+        },
+        {
+            "id": "bio12-02",
+            "time": 213,
+            "type": "multiple-choice",
+            "title": "Natural Selection and Populations",
+            "question": "How can natural selection change a population over generations?",
+            "answers": [
+                "Alleles associated with differences in reproductive success can become more or less common",
+                "Every individual changes its genes because it needs to adapt",
+                "All genetic variation disappears in one generation",
+                "The environment changes an individual's inherited DNA on demand"
+            ],
+            "correct": 0,
+            "explanation": "Natural selection changes allele frequencies across generations when heritable variation is associated with differences in reproductive success."
+        },
+        {
+            "id": "bio12-03",
+            "time": 602,
+            "type": "written-response",
+            "title": "Hardy-Weinberg Model",
+            "question": "Explain what the Hardy-Weinberg model helps biologists examine in a population.",
+            "instruction": "Describe how expected allele or genotype frequencies can be compared with observed patterns.",
+            "explanation": "The Hardy-Weinberg model provides a baseline for examining whether allele and genotype frequencies remain stable under specified assumptions.",
+            "minimumLength": 35
+        }
+    ],
+    "i-VeKZeyHZs": [
+        {
+            "id": "bio13-01",
+            "time": 110,
+            "type": "multiple-choice",
+            "title": "Natural Selection",
+            "question": "Which statement best describes natural selection?",
+            "answers": [
+                "Heritable traits that improve reproductive success can become more common over generations",
+                "Individuals change inherited traits because they consciously choose to adapt",
+                "Every trait in a population is equally likely to become more common",
+                "Natural selection always produces the most complex organism"
+            ],
+            "correct": 0,
+            "explanation": "Natural selection acts on heritable variation and can change trait frequencies when some variants contribute to greater reproductive success."
+        },
+        {
+            "id": "bio13-02",
+            "time": 221,
+            "type": "multiple-choice",
+            "title": "Requirements for Natural Selection",
+            "question": "Which combination is necessary for natural selection to produce evolutionary change?",
+            "answers": [
+                "Heritable variation and differences in reproductive success",
+                "Identical traits and identical reproductive outcomes",
+                "Only environmental change, without inherited variation",
+                "A deliberate goal shared by all individuals"
+            ],
+            "correct": 0,
+            "explanation": "Natural selection requires variation that can be inherited and differences in reproductive success linked to that variation."
+        },
+        {
+            "id": "bio13-03",
+            "time": 340,
+            "type": "written-response",
+            "title": "Environmental Effects",
+            "question": "Explain how a change in environmental conditions can alter which heritable traits are more common in a population over generations.",
+            "instruction": "Use a general example involving an environmental pressure and variation within a species.",
+            "explanation": "Environmental conditions can change which inherited variants confer a reproductive advantage, shifting trait and allele frequencies over generations.",
+            "minimumLength": 35
+        }
+    ],
+    "WAUX8dXu6aw": [
+        {
+            "id": "bio15-01",
+            "time": 136,
+            "type": "multiple-choice",
+            "title": "Species Concepts",
+            "question": "Why can defining a species sometimes be difficult?",
+            "answers": [
+                "Different species concepts rely on different kinds of evidence and do not fit every organism equally well",
+                "Every species can be identified using one universal visible feature",
+                "Species never change over evolutionary time",
+                "All organisms reproduce in exactly the same way"
+            ],
+            "correct": 0,
+            "explanation": "Species definitions may rely on reproductive, morphological, genetic, or evolutionary evidence, and no single criterion works in every case."
+        },
+        {
+            "id": "bio15-02",
+            "time": 340,
+            "type": "multiple-choice",
+            "title": "Reproductive Isolation",
+            "question": "What is the role of reproductive isolation in speciation?",
+            "answers": [
+                "It reduces gene flow between populations and can allow them to diverge",
+                "It makes two populations genetically identical",
+                "It prevents all variation from occurring",
+                "It guarantees that a new species appears immediately"
+            ],
+            "correct": 0,
+            "explanation": "Reduced gene flow can allow populations to accumulate differences over generations."
+        },
+        {
+            "id": "bio15-03",
+            "time": 518,
+            "type": "written-response",
+            "title": "Allopatric and Sympatric Speciation",
+            "question": "Compare allopatric and sympatric speciation.",
+            "instruction": "Explain how geographic separation differs from divergence without geographic separation.",
+            "explanation": "Allopatric speciation involves geographic separation, while sympatric speciation occurs without geographic separation, through mechanisms that reduce gene flow.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
