@@ -3826,6 +3826,217 @@
             "minimumLength": 35
         }
     ]
+,
+"v4ur5mna060": [
+        {
+            "id": "mit900-05-01",
+            "time": 560,
+            "type": "multiple-choice",
+            "title": "Vision as Interpretation",
+            "question": "Why is vision described as an interpretive process rather than a simple recording of light?",
+            "answers": [
+                "The brain organizes and interprets signals from the visual system",
+                "The eye stores a complete picture without neural processing",
+                "Visual perception occurs only after language is learned",
+                "The retina independently recognizes every object"
+            ],
+            "correct": 0,
+            "explanation": "Visual perception depends on neural processing that organizes sensory input into meaningful information."
+        },
+        {
+            "id": "mit900-05-02",
+            "time": 1387,
+            "type": "multiple-choice",
+            "title": "Visual Pathways",
+            "question": "What is one role of the primary visual cortex?",
+            "answers": [
+                "It processes visual information received through pathways from the retina",
+                "It controls the release of hormones from the pituitary gland",
+                "It stores all autobiographical memories",
+                "It directly controls every eye movement"
+            ],
+            "correct": 0,
+            "explanation": "The primary visual cortex is an important early cortical stage in processing visual information."
+        },
+        {
+            "id": "mit900-05-03",
+            "time": 2208,
+            "type": "written-response",
+            "title": "What and Where Systems",
+            "question": "Explain the broad difference between the visual systems often called the 'what' and 'where' pathways.",
+            "instruction": "Describe how identifying an object differs from processing its location or movement.",
+            "explanation": "The ventral pathway contributes to identifying what an object is, while the dorsal pathway helps process spatial location and guide action.",
+            "minimumLength": 35
+        }
+    ],
+    "QvK6YdFKMY8": [
+        {
+            "id": "mit900-08-01",
+            "time": 434,
+            "type": "multiple-choice",
+            "title": "Blindsight",
+            "question": "What is blindsight?",
+            "answers": [
+                "A condition in which a person can respond to some visual information without consciously reporting seeing it",
+                "A complete absence of all visual processing",
+                "A condition in which visual memory is always stronger than normal",
+                "A loss of color vision with no other visual changes"
+            ],
+            "correct": 0,
+            "explanation": "Blindsight shows that some visual information can guide behavior even when conscious visual awareness is impaired."
+        },
+        {
+            "id": "mit900-08-02",
+            "time": 1273,
+            "type": "multiple-choice",
+            "title": "Spatial Neglect",
+            "question": "What is a central feature of hemispatial neglect?",
+            "answers": [
+                "A person may fail to attend to or respond to information on one side of space",
+                "A person loses the ability to recognize every familiar face",
+                "A person cannot form any new memories",
+                "A person becomes unable to distinguish colors"
+            ],
+            "correct": 0,
+            "explanation": "Hemispatial neglect is an attentional disorder in which information from one side of space is underrepresented."
+        },
+        {
+            "id": "mit900-08-03",
+            "time": 2286,
+            "type": "written-response",
+            "title": "Attention and Extinction",
+            "question": "Explain how the phenomenon of extinction can reveal limits in spatial attention.",
+            "instruction": "Describe how a stimulus may be detected alone but missed when another stimulus competes for attention.",
+            "explanation": "Extinction can occur when a person detects a stimulus on the affected side alone but misses it when a competing stimulus is presented elsewhere.",
+            "minimumLength": 35
+        }
+    ],
+    "SBrCPDC21f4": [
+        {
+            "id": "mit900-09-01",
+            "time": 678,
+            "type": "multiple-choice",
+            "title": "Classical Conditioning",
+            "question": "What is the central learning process in classical conditioning?",
+            "answers": [
+                "Learning an association between two stimuli",
+                "Learning a behavior only through its consequences",
+                "Learning by memorizing a list of facts",
+                "Learning by comparing two visual objects"
+            ],
+            "correct": 0,
+            "explanation": "Classical conditioning involves learning that one stimulus predicts another."
+        },
+        {
+            "id": "mit900-09-02",
+            "time": 1602,
+            "type": "multiple-choice",
+            "title": "Reinforcement",
+            "question": "What is the effect of reinforcement on an operant behavior?",
+            "answers": [
+                "It increases the future likelihood of the behavior",
+                "It always makes the behavior less frequent",
+                "It prevents the behavior from being learned",
+                "It changes the behavior into a reflex"
+            ],
+            "correct": 0,
+            "explanation": "Reinforcement increases the probability that a behavior will occur again."
+        },
+        {
+            "id": "mit900-09-03",
+            "time": 2439,
+            "type": "written-response",
+            "title": "Delayed Gratification",
+            "question": "Explain why a person's ability to delay a smaller immediate reward for a larger later reward may depend on context and perceived reliability.",
+            "instruction": "Consider how expectations about the future can influence a decision.",
+            "explanation": "Delayed-gratification decisions depend partly on how people value outcomes and whether they expect a later reward to be available.",
+            "minimumLength": 35
+        }
+    ],
+    "kD3CswjYb2E": [
+        {
+            "id": "mit900-11-01",
+            "time": 457,
+            "type": "multiple-choice",
+            "title": "Anterograde Amnesia",
+            "question": "What does anterograde amnesia generally involve?",
+            "answers": [
+                "Difficulty forming certain kinds of new long-term memories after the onset of the condition",
+                "Loss of all memories from before an event",
+                "A temporary loss of attention during a difficult task",
+                "An inability to recognize visual colors"
+            ],
+            "correct": 0,
+            "explanation": "Anterograde amnesia involves difficulty forming new long-term memories, although some forms of learning can remain possible."
+        },
+        {
+            "id": "mit900-11-02",
+            "time": 1280,
+            "type": "multiple-choice",
+            "title": "The Hippocampus",
+            "question": "What has research on patient H.M. contributed to understanding?",
+            "answers": [
+                "The hippocampus is important for forming many kinds of new declarative memories",
+                "The hippocampus controls every form of motor coordination",
+                "All memory is stored in one small brain region",
+                "Memory does not depend on biological systems"
+            ],
+            "correct": 0,
+            "explanation": "Research on H.M. helped demonstrate the role of medial temporal structures, including the hippocampus, in forming new declarative memories."
+        },
+        {
+            "id": "mit900-11-03",
+            "time": 2601,
+            "type": "written-response",
+            "title": "Multiple Memory Systems",
+            "question": "Explain why the distinction between declarative and procedural memory is important for understanding memory impairment.",
+            "instruction": "Describe how someone might have difficulty remembering facts or events while retaining some learned skills.",
+            "explanation": "Declarative and procedural memory rely on partly distinct systems, so impairment can affect one kind of memory more strongly than another.",
+            "minimumLength": 35
+        }
+    ],
+    "gRe7dy2HSTg": [
+        {
+            "id": "mit900-12-01",
+            "time": 1036,
+            "type": "multiple-choice",
+            "title": "Phonology",
+            "question": "What does phonology study?",
+            "answers": [
+                "The sound patterns and organization of sounds in a language",
+                "The meaning of a sentence in a social context only",
+                "The structure of the visual system",
+                "The timing of muscle contractions"
+            ],
+            "correct": 0,
+            "explanation": "Phonology concerns the sound patterns and organization of speech sounds in a language."
+        },
+        {
+            "id": "mit900-12-02",
+            "time": 1552,
+            "type": "multiple-choice",
+            "title": "Syntax and Semantics",
+            "question": "Which statement correctly distinguishes syntax from semantics?",
+            "answers": [
+                "Syntax concerns rules for combining words; semantics concerns meaning",
+                "Syntax concerns sound waves; semantics concerns motor output",
+                "Syntax concerns memory duration; semantics concerns attention",
+                "The terms describe the same language process"
+            ],
+            "correct": 0,
+            "explanation": "Syntax involves the structure of phrases and sentences, while semantics concerns their meaning."
+        },
+        {
+            "id": "mit900-12-03",
+            "time": 2468,
+            "type": "written-response",
+            "title": "Aphasia and Language",
+            "question": "Explain why damage to different language-related neural systems can affect language production and comprehension in different ways.",
+            "instruction": "Describe the broad distinction between producing language and understanding it.",
+            "explanation": "Language production and comprehension depend on interacting but partly distinct neural systems, so disruption can affect these abilities differently.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
