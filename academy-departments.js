@@ -277,7 +277,7 @@
     if(!list.length){const p=document.createElement("p");p.className="pnra-suite-empty";p.textContent="Nothing saved yet. Use the form above to create your first item.";listWrap.append(p);}
     list.slice().reverse().forEach(item=>{
       const row=document.createElement("div");row.className="pnra-suite-row";
-      const body=document.createElement("div");const h=document.createElement("strong");h.textContent=item.title||item.name||item.goal||"Untitled";const p=document.createElement("p");p.textContent=[item.category,item.date,item.description,item.notes,item.question].filter(Boolean).join(" · ");body.append(h,p);
+      const body=document.createElement("div");const h=document.createElement("strong");h.textContent=item.title||item.name||item.goal||"Untitled";const p=document.createElement("p");p.textContent=[item.category,item.date,item.description,item.notes,item.question,item.hypothesis,item.method].filter(Boolean).join(" · ");body.append(h,p);
       const actions=document.createElement("div");actions.className="pnra-suite-atlas-buttons";
       const edit=document.createElement("button");edit.className="pnra-suite-button secondary";edit.type="button";edit.textContent="Edit";
       const remove=document.createElement("button");remove.className="pnra-suite-button secondary";remove.type="button";remove.textContent="Delete";
@@ -307,7 +307,17 @@
       ["Temporal lobe","Auditory processing, language comprehension, and memory-related functions."],
       ["Occipital lobe","Visual processing, including primary visual cortex."],
       ["Cerebellum","Movement coordination, timing, motor learning, and other cognitive contributions."],
-      ["Brainstem","Core pathways and nuclei involved in arousal, breathing, cardiovascular regulation, and reflexes."]
+      ["Brainstem","Core pathways and nuclei involved in arousal, breathing, cardiovascular regulation, and reflexes."],
+      ["Hippocampus","Supports formation and organization of many new declarative memories and contributes to spatial mapping."],
+      ["Amygdala","Contributes to learning about emotional significance, salience, and relevant environmental cues."],
+      ["Thalamus","Relays and processes many sensory and motor signals and participates in attention and arousal."],
+      ["Hypothalamus","Coordinates homeostasis, endocrine regulation, hunger, temperature, and aspects of stress response."],
+      ["Basal ganglia","Interconnected nuclei involved in action selection, movement, habit learning, and reward-related processes."],
+      ["Corpus callosum","Major white-matter pathway connecting the cerebral hemispheres."],
+      ["Insula","Contributes to interoception, taste, salience processing, and integration of bodily information."],
+      ["Midbrain","Brainstem region containing structures involved in movement, orienting, reward, and sensory processing."],
+      ["Pons","Brainstem region involved in communication between brain regions, sleep, arousal, and aspects of breathing."],
+      ["Medulla oblongata","Lower brainstem region containing vital autonomic and reflex pathways."]
     ];
     root.replaceChildren();
     const layout=document.createElement("div");layout.className="pnra-atlas-layout";
