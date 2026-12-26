@@ -592,6 +592,7 @@
   function renderAnalytics(){
     const root=$("#analytics-app");if(!root)return;root.replaceChildren();
     const videos=window.AcademyLearningLibrary?.getCount?.()||Object.values(window.PNRA_UNIQUE_VIDEO_LIBRARY||{}).reduce((n,a)=>n+a.length,0);
+    const watchlist=window.AcademyLearningLibrary?.getWatchlist?.().length||0;
     const exams=window.AcademyExaminationCenter?.getHistory?.().length||0;
     const tasks=load("planner_tasks",[]),done=tasks.filter(x=>x.done).length;
     const notes=load("notebook_entries",[]).length,projects=load("research_projects",[]).length;
@@ -609,6 +610,7 @@
       ["Structured lessons",curriculum.completedLessons+" / "+curriculum.totalLessons],
       ["Curriculum progress",curriculum.percent+"%"],
       ["Video catalogue",videos+" unique videos"],
+      ["Videos saved to watchlist",watchlist],
       ["Videos completed",videosCompleted],
       ["Checkpoint responses",checkpointCount],
       ["Flashcards mastered",flashcards.mastered.length],
@@ -667,7 +669,7 @@
       const keys=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"];
       const data=Object.fromEntries(keys.map(k=>[k,load(k,[])]));
       data.examination_center_history=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history_v1")||"[]");}catch(_){return [];}})();
-      const progressKeys=["pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data"];
+      const progressKeys=["pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data","pnra_library_watchlist_v1"];
       data.academy_progress=Object.fromEntries(progressKeys.map(key=>[key,localStorage.getItem(key)]));
       data.case_analyses=Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).map(k=>({key:k,value:localStorage.getItem(k)}));
       const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});
