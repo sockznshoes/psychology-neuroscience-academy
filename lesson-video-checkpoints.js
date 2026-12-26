@@ -2117,6 +2117,175 @@
             "minimumLength": 35
         }
     ]
+,
+"rDGqkMHPDqE": [
+        {
+            "id": "ap19-01",
+            "time": 153,
+            "type": "multiple-choice",
+            "title": "Axial and Appendicular Skeleton",
+            "question": "Which structures belong to the axial skeleton?",
+            "answers": [
+                "The skull, vertebral column, and thoracic cage",
+                "The arms, legs, and pelvic girdle only",
+                "The muscles and tendons of the limbs",
+                "The shoulder and hip joints only"
+            ],
+            "correct": 0,
+            "explanation": "The axial skeleton includes the skull, vertebral column, and thoracic cage."
+        },
+        {
+            "id": "ap19-02",
+            "time": 227,
+            "type": "multiple-choice",
+            "title": "Bone Structure",
+            "question": "What is one important function of compact bone?",
+            "answers": [
+                "It provides dense structural support and resistance to mechanical stress",
+                "It produces all hormones in the body",
+                "It transmits sensory information to the brain",
+                "It contracts to move joints"
+            ],
+            "correct": 0,
+            "explanation": "Compact bone is a dense tissue that contributes to the strength and support of the skeleton."
+        },
+        {
+            "id": "ap19-03",
+            "time": 354,
+            "type": "written-response",
+            "title": "Bone Remodeling",
+            "question": "Explain how osteoblasts and osteoclasts contribute differently to bone remodeling.",
+            "instruction": "Describe the contrasting roles of bone formation and bone resorption.",
+            "explanation": "Osteoblasts contribute to bone formation, while osteoclasts break down bone tissue during remodeling.",
+            "minimumLength": 35
+        }
+    ],
+    "DLxYDoN634c": [
+        {
+            "id": "ap20-01",
+            "time": 122,
+            "type": "multiple-choice",
+            "title": "Functional Joint Classification",
+            "question": "Which functional category describes a joint that permits little or no movement?",
+            "answers": [
+                "Synarthrosis",
+                "Diarthrosis",
+                "Amphiarthrosis",
+                "Synovial articulation"
+            ],
+            "correct": 0,
+            "explanation": "Synarthroses are functionally classified as joints with little or no movement."
+        },
+        {
+            "id": "ap20-02",
+            "time": 272,
+            "type": "multiple-choice",
+            "title": "Structural Joint Classification",
+            "question": "Which structural joint category contains a fluid-filled joint cavity?",
+            "answers": [
+                "Synovial",
+                "Fibrous",
+                "Cartilaginous",
+                "Suture"
+            ],
+            "correct": 0,
+            "explanation": "Synovial joints contain a joint cavity with synovial fluid that helps reduce friction."
+        },
+        {
+            "id": "ap20-03",
+            "time": 380,
+            "type": "written-response",
+            "title": "Types of Joint Movement",
+            "question": "Explain how the structure of a hinge joint supports movements such as flexion and extension.",
+            "instruction": "Describe how the joint surfaces constrain movement.",
+            "explanation": "The structure of a hinge joint primarily permits movement in one plane, allowing flexion and extension.",
+            "minimumLength": 35
+        }
+    ],
+    "Ktv-CaOt6UQ": [
+        {
+            "id": "ap21-01",
+            "time": 78,
+            "type": "multiple-choice",
+            "title": "Types of Muscle Tissue",
+            "question": "Which three major types of muscle tissue are found in the human body?",
+            "answers": [
+                "Smooth, cardiac, and skeletal",
+                "Compact, spongy, and connective",
+                "Axial, appendicular, and autonomic",
+                "Actin, myosin, and collagen"
+            ],
+            "correct": 0,
+            "explanation": "The three major muscle tissue types are smooth, cardiac, and skeletal."
+        },
+        {
+            "id": "ap21-02",
+            "time": 160,
+            "type": "multiple-choice",
+            "title": "Skeletal Muscle Organization",
+            "question": "Which sequence best describes the organization of skeletal muscle from smaller structures to larger structures?",
+            "answers": [
+                "Myofilaments form sarcomeres, which are organized into myofibrils and muscle fibers",
+                "Muscle fibers form bones, which form tendons",
+                "Sarcomeres form neurons, which form motor pathways",
+                "Myofilaments form organs directly without intermediate structures"
+            ],
+            "correct": 0,
+            "explanation": "Skeletal muscle is organized hierarchically, with myofilaments within sarcomeres and larger contractile structures."
+        },
+        {
+            "id": "ap21-03",
+            "time": 278,
+            "type": "written-response",
+            "title": "Sliding Filament Model",
+            "question": "Explain how the interaction between actin and myosin contributes to muscle contraction.",
+            "instruction": "Include the roles of calcium and ATP in regulating the interaction.",
+            "explanation": "Calcium helps expose binding sites on actin, while ATP supports the myosin cross-bridge cycle that allows filaments to slide and sarcomeres to shorten.",
+            "minimumLength": 35
+        }
+    ],
+    "I80Xx7pA9hQ": [
+        {
+            "id": "ap22-01",
+            "time": 73,
+            "type": "multiple-choice",
+            "title": "Muscle Groups",
+            "question": "What is the role of an antagonist muscle in a coordinated movement?",
+            "answers": [
+                "It produces an action that opposes or reverses the action of the agonist",
+                "It prevents all movement at a joint",
+                "It stores calcium for muscle contraction",
+                "It transmits sensory information from the skin"
+            ],
+            "correct": 0,
+            "explanation": "Antagonist muscles oppose the action of agonist muscles and help coordinate controlled movement."
+        },
+        {
+            "id": "ap22-02",
+            "time": 229,
+            "type": "multiple-choice",
+            "title": "Motor Units",
+            "question": "What is a motor unit?",
+            "answers": [
+                "A motor neuron and all the muscle fibers it innervates",
+                "A single muscle fiber and its sarcomeres",
+                "A group of bones forming one joint",
+                "A sensory receptor and its afferent neuron"
+            ],
+            "correct": 0,
+            "explanation": "A motor unit consists of one motor neuron and the muscle fibers it activates."
+        },
+        {
+            "id": "ap22-03",
+            "time": 530,
+            "type": "written-response",
+            "title": "Isotonic and Isometric Contractions",
+            "question": "Describe the difference between isotonic and isometric muscle contractions.",
+            "instruction": "Explain whether the muscle changes length and whether movement occurs.",
+            "explanation": "In isotonic contractions the muscle changes length while producing movement, whereas isometric contractions generate tension without an overall change in muscle length.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
