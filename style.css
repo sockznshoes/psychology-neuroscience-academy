@@ -25,6 +25,11 @@
 
   --color-border: #ded3c5;
   --color-border-dark: #c8b9a6;
+  --color-form-bg: #fffdf8;
+  --color-atlas-surface: #f4eee5;
+  --color-atlas-region: #d8c4aa;
+  --color-atlas-region-stroke: #6d5144;
+  --color-atlas-region-hover: #b98c73;
 
   --color-success: #526b51;
   --color-warning: #a17b42;
@@ -944,3 +949,236 @@ p {
 /* ============================================================
    END OF MASTER DESIGN SYSTEM
    ============================================================ */
+
+
+
+/* ============================================================
+   CORECON THEME GALLERY
+   ============================================================ */
+body[data-theme="academia-light"] {
+  --color-primary: #4e0000;
+  --color-primary-hover: #390000;
+  --color-primary-light: #6d2525;
+  --color-background: #f5f0e6;
+  --color-surface: #fffdf8;
+  --color-surface-secondary: #eee6d9;
+  --color-sidebar: #eee7da;
+  --color-text: #29231f;
+  --color-text-secondary: #766c63;
+  --color-heading: #4e0000;
+  --color-border: #ded3c5;
+  --color-border-dark: #c8b9a6;
+  --color-form-bg: #fffdf8;
+  --color-atlas-surface: #f4eee5;
+  --color-atlas-region: #d8c4aa;
+  --color-atlas-region-stroke: #6d5144;
+  --color-atlas-region-hover: #b98c73;
+}
+
+body[data-theme="academia-dark"] {
+  --color-primary: #b98c73;
+  --color-primary-hover: #a47761;
+  --color-primary-light: #d0a58b;
+  --color-background: #211d1a;
+  --color-surface: #2c2520;
+  --color-surface-secondary: #382f28;
+  --color-sidebar: #2b241f;
+  --color-text: #eee5d8;
+  --color-text-secondary: #c1b3a2;
+  --color-heading: #e4c9a0;
+  --color-border: #514338;
+  --color-border-dark: #665646;
+  --color-form-bg: #352d26;
+  --color-atlas-surface: #352d26;
+  --color-atlas-region: #9b7966;
+  --color-atlas-region-stroke: #d0a58b;
+  --color-atlas-region-hover: #c39a7f;
+}
+
+body[data-theme="botanical-light"] {
+  --color-primary: #48634d;
+  --color-primary-hover: #344a39;
+  --color-primary-light: #718a73;
+  --color-background: #f0f1e9;
+  --color-surface: #fafbf5;
+  --color-surface-secondary: #e5e8dc;
+  --color-sidebar: #e1e6d8;
+  --color-text: #29352e;
+  --color-text-secondary: #647266;
+  --color-heading: #354d3d;
+  --color-border: #d1d9ca;
+  --color-border-dark: #b8c5b5;
+  --color-form-bg: #fafbf5;
+  --color-atlas-surface: #e7eadf;
+  --color-atlas-region: #bdc9b2;
+  --color-atlas-region-stroke: #526b57;
+  --color-atlas-region-hover: #93a88e;
+}
+
+body[data-theme="botanical-dark"] {
+  --color-primary: #96b08e;
+  --color-primary-hover: #aac49f;
+  --color-primary-light: #c3d4bb;
+  --color-background: #1d2923;
+  --color-surface: #26352d;
+  --color-surface-secondary: #314238;
+  --color-sidebar: #233129;
+  --color-text: #e8eee5;
+  --color-text-secondary: #b0c1ae;
+  --color-heading: #d1dfc8;
+  --color-border: #44584b;
+  --color-border-dark: #5b705f;
+  --color-form-bg: #304238;
+  --color-atlas-surface: #304238;
+  --color-atlas-region: #607b66;
+  --color-atlas-region-stroke: #b4c9ad;
+  --color-atlas-region-hover: #819d83;
+}
+
+body[data-theme="oxblood-light"] {
+  --color-primary: #743747;
+  --color-primary-hover: #5d2938;
+  --color-primary-light: #a66c78;
+  --color-background: #f4ece7;
+  --color-surface: #fffaf7;
+  --color-surface-secondary: #ede0dc;
+  --color-sidebar: #eee2de;
+  --color-text: #38272a;
+  --color-text-secondary: #79666a;
+  --color-heading: #642f3b;
+  --color-border: #dfcecb;
+  --color-border-dark: #cdb9b7;
+  --color-form-bg: #fffaf7;
+  --color-atlas-surface: #eee1dc;
+  --color-atlas-region: #d5b7ad;
+  --color-atlas-region-stroke: #794956;
+  --color-atlas-region-hover: #b47c80;
+}
+
+body[data-theme="oxblood-dark"] {
+  --color-primary: #cc8c96;
+  --color-primary-hover: #dd9da7;
+  --color-primary-light: #e7b8bd;
+  --color-background: #24191d;
+  --color-surface: #302126;
+  --color-surface-secondary: #3b292f;
+  --color-sidebar: #2e2025;
+  --color-text: #f1e5e2;
+  --color-text-secondary: #c6b0b2;
+  --color-heading: #e3bec2;
+  --color-border: #584047;
+  --color-border-dark: #73535b;
+  --color-form-bg: #3b292f;
+  --color-atlas-surface: #3b292f;
+  --color-atlas-region: #80515b;
+  --color-atlas-region-stroke: #e7b8bd;
+  --color-atlas-region-hover: #a96d79;
+}
+
+body[data-theme="slate-light"] {
+  --color-primary: #526b78;
+  --color-primary-hover: #405966;
+  --color-primary-light: #839ba5;
+  --color-background: #edf0f2;
+  --color-surface: #fafbfc;
+  --color-surface-secondary: #e0e6e9;
+  --color-sidebar: #e5e9eb;
+  --color-text: #28343b;
+  --color-text-secondary: #64737b;
+  --color-heading: #344b58;
+  --color-border: #cfd9de;
+  --color-border-dark: #b2c1c8;
+  --color-form-bg: #fafbfc;
+  --color-atlas-surface: #e2e8eb;
+  --color-atlas-region: #b7c6cc;
+  --color-atlas-region-stroke: #526b78;
+  --color-atlas-region-hover: #8ea6af;
+}
+
+body[data-theme="slate-dark"] {
+  --color-primary: #91abb6;
+  --color-primary-hover: #a6c0ca;
+  --color-primary-light: #bfd1d8;
+  --color-background: #1d252b;
+  --color-surface: #27323a;
+  --color-surface-secondary: #303e47;
+  --color-sidebar: #243039;
+  --color-text: #e6edf0;
+  --color-text-secondary: #b0bdc3;
+  --color-heading: #d2e0e5;
+  --color-border: #43545e;
+  --color-border-dark: #5a6f7b;
+  --color-form-bg: #303e47;
+  --color-atlas-surface: #303e47;
+  --color-atlas-region: #5e7783;
+  --color-atlas-region-stroke: #bfd1d8;
+  --color-atlas-region-hover: #819eaa;
+}
+
+body[data-theme="violet-light"] {
+  --color-primary: #74688d;
+  --color-primary-hover: #5c5272;
+  --color-primary-light: #a399bd;
+  --color-background: #efedf4;
+  --color-surface: #fbfaff;
+  --color-surface-secondary: #e6e1ef;
+  --color-sidebar: #e4e0eb;
+  --color-text: #302d3a;
+  --color-text-secondary: #706a80;
+  --color-heading: #4c4563;
+  --color-border: #d6d0e1;
+  --color-border-dark: #bcb4ce;
+  --color-form-bg: #fbfaff;
+  --color-atlas-surface: #e8e4ef;
+  --color-atlas-region: #c7bdd9;
+  --color-atlas-region-stroke: #625978;
+  --color-atlas-region-hover: #a89bbb;
+}
+
+body[data-theme="violet-dark"] {
+  --color-primary: #a79ac9;
+  --color-primary-hover: #b9add9;
+  --color-primary-light: #cbc2e4;
+  --color-background: #20202b;
+  --color-surface: #2b2b3a;
+  --color-surface-secondary: #363548;
+  --color-sidebar: #292938;
+  --color-text: #eceaf2;
+  --color-text-secondary: #bcb8cd;
+  --color-heading: #d7d1e9;
+  --color-border: #4c4a60;
+  --color-border-dark: #626078;
+  --color-form-bg: #363548;
+  --color-atlas-surface: #363548;
+  --color-atlas-region: #6e678b;
+  --color-atlas-region-stroke: #cbc2e4;
+  --color-atlas-region-hover: #9289b0;
+}
+
+.pnra-theme-heading{margin:22px 0 10px;font-size:16px}
+.pnra-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 8px}
+.pnra-theme-choice{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;padding:12px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-surface);color:var(--color-text);text-align:left;box-shadow:var(--shadow-subtle);transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}
+.pnra-theme-choice:hover{border-color:var(--color-primary);transform:translateY(-1px);box-shadow:var(--shadow-card)}
+.pnra-theme-choice.is-active{border:2px solid var(--color-primary);padding:11px;box-shadow:0 0 0 2px color-mix(in srgb,var(--color-primary) 13%,transparent)}
+.pnra-theme-choice:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}
+.pnra-theme-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:31px;overflow:hidden;border-radius:5px}
+.pnra-theme-swatches i{display:block;min-width:0}
+.pnra-theme-name{font-family:var(--font-heading);font-size:14px;line-height:1.35}
+.pnra-theme-description{min-height:32px;color:var(--color-text-secondary);font:10px/1.55 var(--font-interface)}
+.pnra-theme-state{color:var(--color-primary);font:700 9px/1.4 var(--font-interface);letter-spacing:.5px;text-transform:uppercase}
+.pnra-theme-status{margin:8px 0 18px}
+
+/* CORECON working wordmark. The final emblem is intentionally still open. */
+.brand-text{gap:1px}
+.brand-text .brand-line{font-size:11px;letter-spacing:1.15px;line-height:1.05}
+.brand-text .brand-line-secondary{font-size:9px;letter-spacing:2.1px}
+.brand-text small{margin-top:2px;font-size:7px;letter-spacing:1.7px}
+.brand-mark{font-size:16px;font-weight:700;letter-spacing:-2px}
+.corecon-display{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.corecon-wordmark{display:flex;flex-direction:column;gap:0;line-height:.88;letter-spacing:.075em}
+.corecon-wordmark span:first-child{font-size:clamp(35px,4.2vw,48px)}
+.corecon-wordmark span:last-child{font-size:clamp(35px,4.2vw,48px);font-weight:400;letter-spacing:.105em}
+.corecon-display em{font-size:clamp(17px,2vw,22px);letter-spacing:0}
+@media(max-width:720px){.brand-text .brand-line{font-size:10px}.brand-text .brand-line-secondary{font-size:8px}.corecon-wordmark span:first-child,.corecon-wordmark span:last-child{font-size:36px}}
+@media(max-width:560px){.pnra-theme-grid{grid-template-columns:1fr}}
+
