@@ -24,3 +24,5 @@ jobs:
             echo "Checking $file"
             node --check "$file"
           done < <(find . -type f -name '*.js' -not -path './.git/*' -print0)
+      - name: Audit curriculum video catalogue and checkpoint banks
+        run: node scripts/validate-video-library.cjs
