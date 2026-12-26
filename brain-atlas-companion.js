@@ -31,10 +31,10 @@
  "Nucleus accumbens":["Motivation and reward learning","The nucleus accumbens is part of the ventral striatum and contributes to motivation, reinforcement learning, and reward-guided behaviour.","I help connect motivation, learning, and choices."],
  "Substantia nigra":["Dopamine and movement circuits","The substantia nigra is a midbrain structure with important roles in basal-ganglia circuits. Dopamine-producing neurons in its pars compacta contribute to movement and learning.","I contribute dopamine signals to circuits that regulate movement and learning."]
  };
- const mascot='<img src="/psychology-neuroscience-academy/hippo-campus.webp" alt="Hippo(Campus), the academy\'s illustrated neuroscience guide" loading="eager" decoding="async">';
+ const mascot='<img src="hippo-campus.webp" alt="Hip, also known as Hip O. Campus, CorCon Academy\'s illustrated neuroscience guide" loading="eager" decoding="async">';
  function mount(root){
   if(!root||root.dataset.pnra3dMounted)return;root.dataset.pnra3dMounted="1";
-  root.innerHTML='<div class="pnra3d-shell"><div class="pnra3d-stage"><div class="pnra3d-loading" role="status">Preparing the 3D brain model…</div><canvas aria-label="Interactive color-coded brain cutaway. Drag to rotate, scroll to zoom, choose a hemisphere, and click a structure to learn about it."></canvas><div class="pnra3d-hint">Drag to rotate · Scroll to zoom · Choose left, right, or both hemispheres · Click a structure</div><div class="pnra3d-hover-label" aria-live="polite"></div><button type="button" class="pnra3d-expand" aria-expanded="false">Expand atlas</button></div><aside class="pnra3d-info"><div class="pnra3d-mascot">'+mascot+'</div><div class="pnra3d-brand">YOUR NEUROSCIENCE GUIDE</div><h3>Meet Hippo(Campus)</h3><p class="pnra3d-welcome">I am Hippo(Campus), your brain-study companion! Click a visible brain structure and I will explain what it is, what it does, and why psychologists study it.</p><div class="pnra3d-detail" hidden><span class="pnra3d-kicker">STRUCTURE SELECTED</span><h3 class="pnra3d-name"></h3><p class="pnra3d-side"></p><h4 class="pnra3d-function"></h4><p class="pnra3d-description"></p><div class="pnra3d-hippo-note"><strong>Hippo(Campus) explains</strong><p></p></div><p class="pnra3d-path"></p></div><button type="button" class="pnra3d-reset">Reset view</button><p class="pnra3d-credit">3D anatomy by Brain Project (Itay Inbar), using Z-Anatomy / BodyParts3D assets. Educational use only. <a href="https://github.com/itayinbarr/brainproject#attribution--licence" target="_blank" rel="noopener">Credits & licensing</a>.</p></aside></div>';
+  root.innerHTML='<div class="pnra3d-shell"><div class="pnra3d-stage"><div class="pnra3d-loading" role="status">Preparing the 3D brain model…</div><canvas aria-label="Interactive color-coded brain cutaway. Drag to rotate, scroll to zoom, choose a hemisphere, and click a structure to learn about it."></canvas><div class="pnra3d-hint">Drag to rotate · Scroll to zoom · Choose left, right, or both hemispheres · Click a structure</div><div class="pnra3d-hover-label" aria-live="polite"></div><button type="button" class="pnra3d-expand" aria-expanded="false">Expand atlas</button></div><aside class="pnra3d-info"><div class="pnra3d-mascot">'+mascot+'</div><div class="pnra3d-brand">CORCON\'S NEUROSCIENCE GUIDE</div><h3>Meet Hip</h3><p class="pnra3d-full-name">HIP O. CAMPUS</p><p class="pnra3d-welcome">I\'m Hip, your brain-study companion. Select a brain structure and I\'ll explain what it is, what it does, and why psychologists study it.</p><div class="pnra3d-detail" hidden><span class="pnra3d-kicker">STRUCTURE SELECTED</span><h3 class="pnra3d-name"></h3><p class="pnra3d-side"></p><h4 class="pnra3d-function"></h4><p class="pnra3d-description"></p><div class="pnra3d-hippo-note"><strong>Hip explains</strong><p></p></div><p class="pnra3d-path"></p></div><button type="button" class="pnra3d-reset">Reset view</button><p class="pnra3d-credit">3D anatomy by Brain Project (Itay Inbar), using Z-Anatomy / BodyParts3D assets. Educational use only. <a href="https://github.com/itayinbarr/brainproject#attribution--licence" target="_blank" rel="noopener">Credits & licensing</a>.</p></aside></div>';
   const css=String.raw`.pnra3d-shell{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:14px;position:relative}
 .pnra3d-stage{height:min(76vh,760px);min-height:500px;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 42%,#293a55,#0c1018 76%);border:1px solid #384356}
 .pnra3d-stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
@@ -60,7 +60,8 @@
 .pnra3d-mascot{width:220px;max-width:88%;min-height:220px;margin:0 auto 8px;display:flex;justify-content:center;align-items:flex-end;overflow:visible}
 .pnra3d-mascot img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 10px rgba(35,25,42,.18))}
 .pnra3d-brand,.pnra3d-kicker{font:700 10px system-ui;letter-spacing:.14em;color:#8b5364;text-align:center}
-.pnra3d-info h3{font:700 22px Georgia,serif;text-align:center;margin:6px 0 10px}
+.pnra3d-info h3{font:700 22px Georgia,serif;text-align:center;margin:6px 0 2px}
+.pnra3d-full-name{font:700 10px system-ui;letter-spacing:.2em;text-align:center;color:#9a7650;margin:0 0 10px!important}
 .pnra3d-info p{font:14px/1.55 system-ui;color:var(--muted,#625c58)}
 .pnra3d-detail{border-top:1px solid var(--border,#d4c6b3);margin-top:12px;padding-top:12px}
 .pnra3d-detail .pnra3d-kicker{display:block}
@@ -68,7 +69,7 @@
 .pnra3d-side{font-size:12px!important;margin-top:-7px}
 .pnra3d-function{font:700 13px system-ui;color:#8b5364;margin:12px 0 2px}
 .pnra3d-description{margin:0}
-.pnra3d-hippo-note{background:#f0e8ef;border-left:4px solid #8b789e;border-radius:8px;padding:10px 12px;margin-top:12px}
+.pnra3d-hip-note{background:#f0e8ef;border-left:4px solid #8b789e;border-radius:8px;padding:10px 12px;margin-top:12px}
 .pnra3d-hippo-note strong{font:700 12px system-ui;color:#58445f}
 .pnra3d-hippo-note p{margin:4px 0 0;color:#4d405a}
 .pnra3d-path{font:11px/1.5 system-ui!important;margin-top:12px!important}
@@ -159,7 +160,7 @@
   function show(node,mesh){
    const label=node?.label||mesh?.name||"Selected structure",side=node?.side||"median",info=INFO[label]||[String(node?.category||"Anatomical structure").replace(/_/g," "),"This is "+label+", an individually identified anatomical structure in the 3D brain atlas. Its precise role depends on its connections and the wider neural systems in which it participates.",label+" is one part of a much larger network. Study its connections as well as its location."];
    root.querySelector(".pnra3d-name").textContent=label;root.querySelector(".pnra3d-side").textContent=side==="median"?"Midline structure":side.charAt(0).toUpperCase()+side.slice(1)+" hemisphere";root.querySelector(".pnra3d-function").textContent=info[0];root.querySelector(".pnra3d-description").textContent=info[1];root.querySelector(".pnra3d-hippo-note p").textContent=info[2];
-   root.querySelector(".pnra3d-path").textContent=node?.ta2?.length?"Anatomical pathway: "+node.ta2.filter(x=>!["Brain","Head","Nervous system","Scene Collection","Regions of human body","Main divisions"].includes(x)).join(" › "):"Category: "+(node?.category||"Anatomy");detail.hidden=false;root.querySelector(".pnra3d-welcome").hidden=true;root.querySelector(".pnra3d-brand").textContent="HIPPO(CAMPUS) EXPLAINS";
+   root.querySelector(".pnra3d-path").textContent=node?.ta2?.length?"Anatomical pathway: "+node.ta2.filter(x=>!["Brain","Head","Nervous system","Scene Collection","Regions of human body","Main divisions"].includes(x)).join(" › "):"Category: "+(node?.category||"Anatomy");detail.hidden=false;root.querySelector(".pnra3d-welcome").hidden=true;root.querySelector(".pnra3d-brand").textContent="HIP EXPLAINS";
   }
   function resolveHit(e){
    const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;ray.setFromCamera(pointer,camera);
