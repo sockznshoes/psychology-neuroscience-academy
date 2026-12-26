@@ -35,7 +35,19 @@
       ["Attachment-informed intervention","Intervention","An intervention approach that considers relationship patterns, caregiver responsiveness, and the development of felt security.","Caregiver sensitivity; prevention; relational support"],
       ["Ecological systems theory","Development","A framework describing development through interacting environmental systems, from close relationships to broader social structures.","Microsystem; mesosystem; macrosystem"],
       ["Theory of mind","Cognition","The ability to reason about other people's beliefs, knowledge, intentions, and perspectives.","Perspective-taking; social cognition"],
-      ["General adaptation syndrome","Health psychology","A historical model describing patterned physiological responses to prolonged stress; contemporary stress science uses more differentiated models.","Stress; HPA axis; allostasis"]
+      ["General adaptation syndrome","Health psychology","A historical model describing patterned physiological responses to prolonged stress; contemporary stress science uses more differentiated models.","Stress; HPA axis; allostasis"],
+      ["Self-efficacy","Social cognitive psychology","A person's belief about their capability to organize and carry out actions needed for a particular task or goal.","Bandura; motivation; persistence"],
+      ["Observational learning","Learning","Learning that occurs by watching the actions of others and the consequences those actions receive.","Modelling; social cognitive theory"],
+      ["Cognitive reappraisal","Emotion","Changing how a situation is interpreted in order to influence its emotional impact.","Emotion regulation; appraisal"],
+      ["Confirmation bias","Cognition","A tendency to seek, interpret, or remember information in ways that favour existing expectations.","Reasoning; decision-making"],
+      ["Fundamental attribution error","Social psychology","A tendency to overemphasize personal dispositions and underweight situational influences when explaining other people's behaviour.","Attribution; social cognition"],
+      ["Implicit memory","Memory","Memory expressed through performance or influence without requiring conscious recollection of the learning episode.","Procedural memory; priming"],
+      ["Episodic memory","Memory","Memory for personally experienced events situated in a particular time and place.","Autobiographical memory; hippocampus"],
+      ["Semantic memory","Memory","General knowledge of facts, meanings, and concepts that is not tied to a specific personal episode.","Declarative memory; concepts"],
+      ["Extinction","Learning","A reduction in a learned response when the predictive relationship or reinforcement that maintained it changes; it does not necessarily erase the original learning.","Conditioning; inhibitory learning"],
+      ["Metacognition","Cognition","Monitoring and regulating one's own thinking, knowledge, and learning strategies.","Self-regulated learning; monitoring"],
+      ["Placebo effect","Health psychology","A change in an outcome associated with the context and expectations surrounding an intervention rather than its specific active component alone.","Expectancy; control condition"],
+      ["Measurement validity","Research methods","The degree to which evidence supports the intended interpretation and use of a measure.","Construct validity; reliability"]
     ],
     neuroscience: [
       ["Prefrontal cortex","Frontal lobe","Supports aspects of planning, working memory, flexible control, decision-making, and goal-directed behaviour.","Executive function; frontal lobe"],
@@ -56,7 +68,19 @@
       ["Glutamate","Neurotransmitter","The principal excitatory neurotransmitter in much of the brain and central to many forms of synaptic plasticity.","Excitation; NMDA receptor"],
       ["Action potential","Cellular neuroscience","A brief regenerative change in membrane voltage that propagates along an excitable cell.","Axon; ion channels"],
       ["Synapse","Cellular neuroscience","A specialized junction through which neurons communicate chemically or electrically.","Neurotransmission; plasticity"],
-      ["Myelin","Cellular neuroscience","An insulating sheath around many axons that supports rapid and efficient electrical conduction.","Oligodendrocyte; Schwann cell"]
+      ["Myelin","Cellular neuroscience","An insulating sheath around many axons that supports rapid and efficient electrical conduction.","Oligodendrocyte; Schwann cell"],
+      ["Nucleus accumbens","Basal forebrain","A ventral striatal region involved in reward-related learning, motivation, and action selection.","Ventral striatum; dopamine"],
+      ["Substantia nigra","Midbrain","A midbrain structure containing dopamine-producing neurons important to movement and other functions.","Basal ganglia; dopamine"],
+      ["Locus coeruleus","Brainstem","A brainstem nucleus that provides much of the brain's noradrenaline and contributes to arousal and attention.","Noradrenaline; vigilance"],
+      ["Reticular formation","Brainstem","A distributed network of brainstem nuclei involved in arousal, sleep-wake regulation, and other functions.","Arousal; brainstem"],
+      ["Primary motor cortex","Frontal lobe","A cortical region contributing to the execution of voluntary movements through descending motor pathways.","Motor system; corticospinal tract"],
+      ["Primary somatosensory cortex","Parietal lobe","A cortical region that processes aspects of bodily touch, proprioception, and related somatic signals.","Somatosensation; parietal lobe"],
+      ["Broca's area","Frontal language network","A region in the dominant frontal language network associated with speech production and aspects of language processing.","Language; inferior frontal gyrus"],
+      ["Wernicke's area","Temporal language network","A historically named region associated with language comprehension; modern language science describes a distributed network.","Language; auditory processing"],
+      ["Default mode network","Large-scale brain network","A set of interacting regions often more active during internally directed thought, autobiographical memory, and spontaneous cognition.","Resting-state networks; medial prefrontal cortex"],
+      ["Salience network","Large-scale brain network","A network involving the anterior insula and dorsal anterior cingulate that helps detect and prioritize behaviourally relevant information.","Insula; attention"],
+      ["HPA axis","Neuroendocrine system","The hypothalamic-pituitary-adrenal system coordinates hormonal aspects of the stress response.","Cortisol; hypothalamus; pituitary"],
+      ["Blood-brain barrier","Neurobiology","A selective interface formed largely by brain endothelial cells that regulates exchange between blood and central nervous system tissue.","Endothelium; neurovascular unit"]
     ],
     researchers: [
       ["Mary Ainsworth","Developmental psychology","Developed influential observational research on infant-caregiver attachment, including the Strange Situation procedure.","Attachment; observational research"],
@@ -70,7 +94,18 @@
       ["B. F. Skinner","Behaviour analysis","Developed experimental analyses of operant behaviour and the role of consequences in learning.","Operant conditioning; reinforcement"],
       ["Anna Freud","Psychoanalytic and developmental work","Contributed to child psychoanalysis and the study of psychological development and defensive processes.","Child development; defense mechanisms"],
       ["Michael Seto","Clinical and forensic psychology","Researches sexual interests, risk assessment, treatment, and prevention related to sexual offending and child sexual abuse.","Forensic psychology; prevention science"],
-      ["Eleanor Gibson","Developmental psychology","Conducted influential research on perceptual development and learning, including visual cliff studies.","Perception; development"]
+      ["Eleanor Gibson","Developmental psychology","Conducted influential research on perceptual development and learning, including visual cliff studies.","Perception; development"],
+      ["Ivan Pavlov","Physiology and learning","His work on conditioned reflexes became foundational to experimental research on classical conditioning.","Conditioning; associative learning"],
+      ["Edward Thorndike","Learning and educational psychology","Developed the law of effect from experimental work on learning and consequences.","Law of effect; operant learning"],
+      ["Hermann Ebbinghaus","Memory research","Pioneered experimental studies of memory, including forgetting and savings in relearning.","Forgetting curve; memory"],
+      ["Jean Piaget","Developmental psychology","Developed an influential theory of cognitive development based on observations of children's reasoning.","Schemas; cognitive development"],
+      ["Mary Whiton Calkins","Psychology","Conducted research on memory and self-psychology and became an early woman president of the American Psychological Association.","Memory; history of psychology"],
+      ["Mamie Phipps Clark","Developmental and social psychology","Conducted influential research on children's racial identity and the psychological effects of segregation with Kenneth Clark.","Social development; identity"],
+      ["Kenneth Clark","Social psychology","Conducted influential research on the psychological effects of racial segregation with Mamie Phipps Clark.","Social development; segregation research"],
+      ["Roger Sperry","Neuropsychology","Conducted split-brain research that advanced understanding of hemispheric specialization and interhemispheric communication.","Corpus callosum; lateralization"],
+      ["Endel Tulving","Cognitive psychology","Advanced influential distinctions among episodic, semantic, and other memory systems.","Episodic memory; semantic memory"],
+      ["Ulric Neisser","Cognitive psychology","Helped establish cognitive psychology and emphasized the study of cognition in everyday contexts.","Cognition; ecological validity"],
+      ["Elizabeth Gould","Neuroscience","Conducted influential research on adult hippocampal neurogenesis and experience-related neural plasticity.","Hippocampus; neurogenesis"]
     ],
     cases: [
       ["Memory and the misinformation effect","Cognitive psychology","A classroom research vignette: participants see a brief event and later receive differently worded descriptions. Discuss how post-event information may influence recall.","Identify independent and dependent variables; consider demand characteristics; distinguish confidence from accuracy.","Do not infer that every memory is unreliable. Explain limits and alternative explanations."],
@@ -78,7 +113,14 @@
       ["Stress, sleep, and learning","Health psychology","A fictional student reports difficulty concentrating during a demanding academic period with irregular sleep.","Map possible bidirectional relationships; identify confounds; propose ethical observational measures.","Do not diagnose from a vignette or assume one cause."],
       ["Neuropsychological memory profile","Neuropsychology","A fictional adult shows a selective difficulty learning new episodic information after a neurological event, while other abilities vary.","Discuss memory systems; consider assessment validity; distinguish localization from simplistic one-region explanations.","Real clinical interpretation requires qualified assessment and full history."],
       ["Group influence and decision-making","Social psychology","A fictional research team changes its public answer after hearing a confident majority opinion.","Distinguish conformity from informational influence; design an ethical replication.","Protect participants from coercion and debrief deception where applicable."],
-      ["Intervention evaluation","Prevention science","A school evaluates a voluntary skills programme using baseline and follow-up measures, with a comparison group where feasible.","Specify outcomes; consider selection effects; plan transparent reporting.","Do not make causal claims beyond the design's evidence."]
+      ["Intervention evaluation","Prevention science","A school evaluates a voluntary skills programme using baseline and follow-up measures, with a comparison group where feasible.","Specify outcomes; consider selection effects; plan transparent reporting.","Do not make causal claims beyond the design's evidence."],
+      ["Longitudinal development","Developmental psychology","A research team follows a fictional cohort over several years to study changes in attention and learning.","Distinguish age, cohort, and period effects; plan retention and missing-data procedures.","Protect privacy over time and obtain appropriate consent or assent."],
+      ["Cross-cultural measurement","Psychometrics","Researchers want to compare survey scores across language groups using a translated instrument.","Discuss translation, measurement invariance, sampling, and cultural context.","Avoid assuming a measure has identical meaning across groups without evidence."],
+      ["Sleep and memory consolidation","Cognitive neuroscience","A fictional study compares memory performance after different sleep opportunities using a carefully controlled learning task.","Identify confounds; define delayed recall; distinguish association from mechanism.","Do not impose sleep deprivation or unsafe procedures on participants."],
+      ["Researcher degrees of freedom","Research integrity","A team makes many analytic choices and reports only the analysis that supports its preferred prediction.","Discuss preregistration, transparent reporting, exploratory versus confirmatory analyses.","Report all relevant analyses and do not conceal inconvenient findings."],
+      ["Selection bias in programme evaluation","Research methods","Participants who volunteer for an academic support programme differ at baseline from students who do not volunteer.","Identify selection effects; consider matching or adjusted analyses; state causal limits.","Do not deny access to support merely to create a control group."],
+      ["Neurotransmission and medication claims","Neuroscience literacy","A media article claims that one neurotransmitter alone explains a complex behaviour.","Evaluate reductionism, circuit-level interactions, receptor diversity, and evidence quality.","Avoid translating a simplified model into individual diagnosis or treatment advice."],
+      ["Publication bias and evidence synthesis","Research methods","A review finds many small studies with positive findings and few null results.","Discuss publication bias, preregistration, heterogeneity, and certainty of evidence.","Represent uncertainty and avoid overstating pooled conclusions."]
     ],
     library: [
       ["APA Style","Writing and citation guide","Official guidance for formatting academic papers, citations, references, and research reporting.","https://apastyle.apa.org/"],
