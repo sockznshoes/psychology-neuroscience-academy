@@ -734,11 +734,7 @@ const Academy = {
    13. START APPLICATION
    ------------------------------------------------------------ */
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", () => Academy.initialize(), { once: true });
-} else {
-  Academy.initialize();
-}
+document.addEventListener("corcon:academy-ready", () => Academy.initialize(), { once: true });
 
 
 /* ============================================================
