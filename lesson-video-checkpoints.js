@@ -2879,6 +2879,49 @@
             "minimumLength": 35
         }
     ]
+,
+"ka0HFtUAxZg": [
+        {
+            "id": "mit901-08-01",
+            "time": 177,
+            "type": "multiple-choice",
+            "title": "Endogenous Neural Activity",
+            "question": "In the lecture, what does endogenous activity refer to in neural systems?",
+            "answers": [
+                "Activity generated within a cell or neural system rather than requiring a new external trigger each time",
+                "A signal that can only occur when a muscle is voluntarily moved",
+                "A chemical message released exclusively by endocrine glands",
+                "A sensory response that occurs only after conscious recognition"
+            ],
+            "correct": 0,
+            "explanation": "Endogenous activity is generated within neural cells or circuits and can contribute to rhythmic or patterned activity."
+        },
+        {
+            "id": "mit901-08-02",
+            "time": 772,
+            "type": "multiple-choice",
+            "title": "Central Nervous System",
+            "question": "Which structures form the central nervous system?",
+            "answers": [
+                "The brain and spinal cord",
+                "The cranial and spinal nerves only",
+                "The sensory receptors and muscles",
+                "The endocrine glands and blood vessels"
+            ],
+            "correct": 0,
+            "explanation": "The central nervous system consists of the brain and spinal cord; peripheral nerves connect it with the rest of the body."
+        },
+        {
+            "id": "mit901-08-03",
+            "time": 1550,
+            "type": "written-response",
+            "title": "Neural Systems and Behavior",
+            "question": "Explain how sensory analysis, motor coordination, and higher-level cognitive functions can work together to support goal-directed behavior.",
+            "instruction": "Describe how information from the environment can be processed and used to plan or coordinate an action.",
+            "explanation": "Neural systems analyze sensory information, coordinate motor output, and use integrated representations to guide planning and goal-directed behavior.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
