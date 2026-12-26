@@ -22,7 +22,9 @@
   const state = {
     search: "",
     category: "",
-    level: ""
+    level: "",
+    page: 1,
+    pageSize: 24
   };
 
   const escapeHTML = (value) => {
@@ -131,6 +133,40 @@
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
         gap: 15px;
+      }
+
+      #vocabulary-explorer .ve-pagination {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      #vocabulary-explorer .ve-page-button {
+        padding: 9px 14px;
+        border: 1px solid var(--accent, #4e0000);
+        border-radius: 6px;
+        color: var(--accent, #4e0000);
+        background: var(--surface, #fffdf8);
+        font: inherit;
+        cursor: pointer;
+      }
+
+      #vocabulary-explorer .ve-page-button:disabled {
+        opacity: .45;
+        cursor: not-allowed;
+      }
+
+      #vocabulary-explorer .ve-page-button:focus-visible {
+        outline: 3px solid #9c7777;
+        outline-offset: 3px;
+      }
+
+      #vocabulary-explorer .ve-page-label {
+        color: var(--muted, #766c63);
+        font-size: .86rem;
       }
 
       #vocabulary-explorer .ve-term-card {
@@ -273,6 +309,7 @@
       </div>
 
       <div class="ve-results" id="ve-results" aria-live="polite"></div>
+      <nav class="ve-pagination" id="ve-pagination" aria-label="Vocabulary result pages"></nav>
     `;
 
     const practicePanel = document.getElementById("vocabulary-practice");
@@ -312,16 +349,19 @@
   function attachEvents() {
     document.getElementById("ve-search").addEventListener("input", (event) => {
       state.search = event.target.value.trim().toLowerCase();
+      state.page = 1;
       render();
     });
 
     document.getElementById("ve-category").addEventListener("change", (event) => {
       state.category = event.target.value;
+      state.page = 1;
       render();
     });
 
     document.getElementById("ve-level").addEventListener("change", (event) => {
       state.level = event.target.value;
+      state.page = 1;
       render();
     });
   }
@@ -345,7 +385,7 @@
       ].join(" ").toLowerCase();
 
       return searchableText.includes(state.search);
-    });
+    }).sort((a, b) => a.term.localeCompare(b.term));
   }
 
   function renderTerm(term) {
@@ -383,10 +423,21 @@
     document.getElementById("ve-matches").textContent = terms.length;
     document.getElementById("ve-categories").textContent = statistics.totalCategories;
 
+    const totalPages = Math.max(1, Math.ceil(terms.length / state.pageSize));
+    state.page = Math.min(Math.max(1, state.page), totalPages);
+
+    const start = (state.page - 1) * state.pageSize;
+    const visibleTerms = terms.slice(start, start + state.pageSize);
+    const firstVisible = terms.length ? start + 1 : 0;
+    const lastVisible = Math.min(start + state.pageSize, terms.length);
+
     document.getElementById("ve-result-label").textContent =
-      `Showing ${terms.length} of ${statistics.totalTerms} terms`;
+      terms.length
+        ? `Showing ${firstVisible}-${lastVisible} of ${terms.length} matching terms`
+        : `Showing 0 of 0 matching terms`;
 
     const results = document.getElementById("ve-results");
+    const pagination = document.getElementById("ve-pagination");
 
     if (terms.length === 0) {
       results.innerHTML = `
@@ -395,10 +446,36 @@
           <p>Try a different search phrase or adjust the category and academic-level filters.</p>
         </div>
       `;
+      pagination.replaceChildren();
       return;
     }
 
-    results.innerHTML = terms.map(renderTerm).join("");
+    results.innerHTML = visibleTerms.map(renderTerm).join("");
+
+    if (totalPages <= 1) {
+      pagination.replaceChildren();
+      return;
+    }
+
+    pagination.innerHTML = `
+      <button class="ve-page-button" type="button" data-page-action="previous"
+        ${state.page === 1 ? "disabled" : ""}>Previous</button>
+      <span class="ve-page-label" aria-live="polite">Page ${state.page} of ${totalPages}</span>
+      <button class="ve-page-button" type="button" data-page-action="next"
+        ${state.page === totalPages ? "disabled" : ""}>Next</button>
+    `;
+
+    pagination.querySelector('[data-page-action="previous"]')
+      ?.addEventListener("click", () => {
+        state.page = Math.max(1, state.page - 1);
+        render();
+      });
+
+    pagination.querySelector('[data-page-action="next"]')
+      ?.addEventListener("click", () => {
+        state.page = Math.min(totalPages, state.page + 1);
+        render();
+      });
   }
 
   function initialize() {
