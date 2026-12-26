@@ -3,12 +3,13 @@
 /*
  * Psychology & Neuroscience Research Academy
  * Comprehensive Curriculum Module
- * Version: 3.0.0
+ * Version: 3.1.0
  *
  * EXPANSION
  * - Preserves the original ten Foundations of Psychology lesson IDs.
  * - Adds 24 structured lessons across four additional courses.
- * - 34 total lessons in this curriculum release.
+ * - Adds six lessons across three Biological Psychology modules.
+ * - 40 total lessons across six courses in this curriculum release.
  * - Structured departments, courses, modules, and lessons.
  * - Individual learning objectives and vocabulary.
  * - Instructional content, applied examples, and key takeaways.
@@ -2034,8 +2035,363 @@
     "Biological Psychology",
     "Psychology",
     "Intermediate",
-    "Study the relationships between nervous-system function, biological processes, cognition, emotion, and behavior.",
-    []
+    "Study how neural, genetic, endocrine, autonomic, circadian, and other biological processes contribute to cognition, emotion, motivation, and behavior.",
+    [
+      makeModule(
+        "biological-foundations",
+        "Module 1: Biological Foundations of Behavior",
+        "Develop an integrative account of how biological systems and environmental experience contribute to behavior.",
+        [
+          "Explain the biopsychological approach to behavior.",
+          "Distinguish genetic influence from genetic determination.",
+          "Evaluate how biological and environmental factors interact."
+        ],
+        [
+          makeLesson(
+            "biological-bases-of-behavior",
+            "The Biological Bases of Behavior",
+            "Examine how nervous, endocrine, immune, and bodily systems contribute to psychological processes and behavior.",
+            [
+              "Define biological psychology and describe its central questions.",
+              "Explain how neural and bodily systems contribute to behavior.",
+              "Distinguish levels of explanation in biopsychological research."
+            ],
+            ["Biological psychology", "Central nervous system", "Peripheral nervous system", "Endocrine system", "Biopsychosocial approach"],
+            "Biological psychology investigates how biological processes contribute to behavior and mental activity. It asks how the brain and body support perception, learning, emotion, motivation, sleep, social behavior, and individual differences. Rather than treating biology as a complete explanation on its own, contemporary biopsychology examines interactions among biological systems, behavior, and the environments in which people develop.",
+            [
+              {
+                title: "A multilevel science of behavior",
+                paragraphs: [
+                  "Behavior can be studied at several connected levels. Researchers may examine genes and gene expression, cellular activity, neural circuits, whole-brain systems, bodily physiology, observable behavior, and social context. Each level answers different questions, and no single level automatically replaces the others.",
+                  "For example, understanding stress may involve studying neural systems that detect threat, hormonal responses, attention and memory, learned expectations, and the conditions surrounding a stressful event."
+                ]
+              },
+              {
+                title: "The nervous and endocrine systems",
+                paragraphs: [
+                  "The nervous system uses electrical and chemical signaling to coordinate rapid information processing and responses. The endocrine system releases hormones into circulation, influencing processes such as energy regulation, development, reproduction, and responses to changing conditions. These systems communicate and influence one another.",
+                  "The central nervous system consists of the brain and spinal cord. The peripheral nervous system connects the central nervous system with the rest of the body and includes pathways involved in sensory information and motor control, as well as autonomic regulation."
+                ]
+              },
+              {
+                title: "Biological explanations and context",
+                paragraphs: [
+                  "A biological contribution is not necessarily a fixed or inevitable outcome. Biological processes develop over time and are influenced by experience, learning, health, and environmental conditions. Researchers therefore distinguish mechanisms that contribute to a behavior from claims that a behavior is biologically predetermined.",
+                  "The biopsychosocial approach organizes biological, psychological, and social influences into an interacting framework. It encourages researchers to test how factors at different levels combine rather than assuming that one factor explains every outcome."
+                ]
+              }
+            ],
+            "A study of sleep and academic attention might measure sleep duration, examine patterns of alertness across the day, assess stress and daily routines, and evaluate attention-task performance. Combining these measures gives a broader account than treating attention as either purely biological or purely environmental.",
+            [
+              "Biological psychology studies biological contributions to behavior and mental processes.",
+              "Nervous and endocrine systems coordinate through distinct but interacting forms of communication.",
+              "Biological, psychological, and social levels of explanation can inform one another.",
+              "A biological influence does not mean that an outcome is fixed or inevitable."
+            ],
+            {
+              prompt: "Which approach best reflects contemporary biological psychology?",
+              options: [
+                "Explaining every behavior through genes alone.",
+                "Studying biological mechanisms while considering experience and environmental context.",
+                "Treating mental processes as unrelated to bodily systems.",
+                "Assuming that biological influences cannot change across development."
+              ],
+              answer: 1,
+              explanation: "Contemporary biological psychology studies biological mechanisms in interaction with experience, behavior, and environmental conditions."
+            }
+          ),
+          makeLesson(
+            "genes-environment-behavior",
+            "Genes, Environment, and Behavior",
+            "Explore gene expression, heritability, gene-environment interplay, and the limits of genetic explanations.",
+            [
+              "Distinguish genotype from phenotype.",
+              "Explain heritability as a population-level statistic.",
+              "Describe gene-environment interaction and correlation."
+            ],
+            ["Genotype", "Phenotype", "Heritability", "Gene-environment interaction", "Epigenetics"],
+            "Genes contribute to the development of biological characteristics, but behavior does not emerge from genes in isolation. Development reflects ongoing interactions among genetic variation, gene expression, experience, and environmental conditions. Biological psychology uses this framework to investigate individual differences without treating complex behaviors as genetically predetermined.",
+            [
+              {
+                title: "From genotype to phenotype",
+                paragraphs: [
+                  "A genotype refers to an organism's genetic makeup, while a phenotype refers to observable characteristics that develop through genetic and environmental influences. Phenotypes can include physical characteristics, physiological patterns, and aspects of behavior.",
+                  "Genes contribute to the production and regulation of proteins, but their effects depend on cellular processes and developmental context. The same genetic variation may have different consequences under different environmental conditions."
+                ]
+              },
+              {
+                title: "Understanding heritability",
+                paragraphs: [
+                  "Heritability is a statistical estimate of how much variation in a measured trait within a particular population and environment is associated with genetic differences. It does not describe the percentage of an individual's trait caused by genes, and it does not establish that a trait cannot change.",
+                  "Heritability estimates can differ across populations and environments. When environmental conditions change, the relative sources of variation may also change. Researchers must therefore interpret these estimates within the population and conditions in which they were calculated."
+                ]
+              },
+              {
+                title: "Gene-environment interplay",
+                paragraphs: [
+                  "A gene-environment interaction occurs when the relationship between an environmental condition and an outcome differs depending on genetic variation, or when genetic differences have different effects across environments. Gene-environment correlation describes situations in which genetic differences are associated with exposure to particular environments.",
+                  "Epigenetic processes can influence how genes are regulated without changing the underlying DNA sequence. These processes are one route through which developmental experiences and biological conditions can become linked to patterns of gene expression. Epigenetic findings require careful interpretation and do not mean that every experience produces a permanent biological change."
+                ]
+              }
+            ],
+            "Researchers studying learning might examine how educational opportunity, sleep, stress, and genetic variation relate to measured outcomes. A responsible interpretation would avoid attributing an individual's performance to a single gene or treating a population-level estimate as a prediction about one person.",
+            [
+              "Genotype and phenotype are related but not interchangeable concepts.",
+              "Heritability describes variation in a population, not the cause of an individual's trait.",
+              "Gene-environment interaction and correlation describe different forms of interplay.",
+              "Gene expression is regulated through biological processes that can respond to context."
+            ],
+            {
+              prompt: "What does a heritability estimate describe?",
+              options: [
+                "The percentage of one person's behavior that is caused by genes.",
+                "The probability that a trait cannot change.",
+                "The proportion of variation in a trait within a specified population associated with genetic differences.",
+                "The number of genes responsible for a complex behavior."
+              ],
+              answer: 2,
+              explanation: "Heritability is a population-level statistic about sources of variation under particular environmental conditions. It is not an individual-level percentage or a measure of immutability."
+            }
+          )
+        ]
+      ),
+      makeModule(
+        "brain-body-regulation",
+        "Module 2: Brain, Hormones, and Behavioral Regulation",
+        "Investigate neural systems, autonomic regulation, hormones, and stress-related behavior.",
+        [
+          "Describe how distributed brain systems contribute to behavior.",
+          "Explain basic functions of the autonomic nervous system.",
+          "Describe hormonal communication and the physiology of stress."
+        ],
+        [
+          makeLesson(
+            "brain-systems-behavior",
+            "Brain Systems and Behavioral Regulation",
+            "Study how interacting brain networks contribute to emotion, motivation, attention, and action.",
+            [
+              "Explain why complex behavior depends on distributed neural systems.",
+              "Describe broad functions of selected brain regions and networks.",
+              "Distinguish localization from network-based explanations."
+            ],
+            ["Neural circuit", "Prefrontal cortex", "Limbic system", "Basal ganglia", "Distributed network"],
+            "The brain supports behavior through interacting populations of neurons and large-scale networks. Some regions make specialized contributions, but most complex psychological functions depend on communication among multiple systems. Biological psychology examines how these systems coordinate perception, memory, emotion, motivation, decision-making, and movement.",
+            [
+              {
+                title: "Specialized contributions and distributed function",
+                paragraphs: [
+                  "Different brain structures have distinguishable patterns of connectivity and function. The cerebral cortex contributes to complex sensory processing, planning, language, and other cognitive activities. Subcortical structures contribute to movement, motivation, memory, and regulation. These broad descriptions are starting points, not claims that a single structure performs a complex behavior by itself.",
+                  "Neural circuits are connected groups of neurons that communicate to support particular operations. Circuits interact with other circuits, and their activity changes with task demands, development, and experience."
+                ]
+              },
+              {
+                title: "Examples of interacting systems",
+                paragraphs: [
+                  "Prefrontal regions contribute to planning, working memory, and flexible control of behavior. Basal ganglia circuits contribute to action selection, movement, and learning from outcomes. The hippocampal formation is important for forming and organizing many kinds of new declarative memories.",
+                  "Emotion and motivation involve networks that include cortical and subcortical regions. The phrase limbic system is sometimes used as a broad historical label, but emotional processes are not confined to one compact system. Current research emphasizes distributed networks and the functions of their connections."
+                ]
+              },
+              {
+                title: "How researchers study brain-behavior relationships",
+                paragraphs: [
+                  "Researchers combine behavioral tasks with methods such as functional neuroimaging, electrophysiology, lesion studies, and clinical observation. Each method has limitations. For example, observing activity in a brain region while a person performs a task does not, by itself, prove that the region is necessary for the task.",
+                  "Strong explanations consider timing, connectivity, alternative interpretations, and converging evidence from different methods. This helps avoid simplistic claims that one brain area is the sole location of a complex ability or personality characteristic."
+                ]
+              }
+            ],
+            "A decision-making study might examine how participants use feedback while completing a task. Researchers could analyze behavior and brain activity across repeated trials, then investigate how control, learning, and valuation networks contribute to changing choices.",
+            [
+              "Complex behavior depends on communication among distributed neural systems.",
+              "Brain regions can make specialized contributions without acting in isolation.",
+              "Functional brain activity does not automatically establish causation.",
+              "Converging methods strengthen explanations of brain-behavior relationships."
+            ],
+            {
+              prompt: "Why is it usually inaccurate to explain a complex behavior by naming one brain region?",
+              options: [
+                "Brain regions never have specialized functions.",
+                "Complex behavior typically depends on interacting circuits and networks.",
+                "All brain regions perform exactly the same function.",
+                "Behavior cannot be measured scientifically."
+              ],
+              answer: 1,
+              explanation: "Specialized regions contribute to behavior, but complex functions generally depend on interactions among multiple neural circuits and networks."
+            }
+          ),
+          makeLesson(
+            "hormones-stress-behavior",
+            "Hormones, Stress, and Behavior",
+            "Examine endocrine communication, the stress response, and relationships between physiology and psychological experience.",
+            [
+              "Explain how hormones communicate with target tissues.",
+              "Describe the roles of the sympathetic nervous system and HPA axis in stress.",
+              "Distinguish acute stress responses from effects of prolonged stress."
+            ],
+            ["Hormone", "Hypothalamus", "Pituitary gland", "Adrenal glands", "HPA axis", "Cortisol"],
+            "Hormones are chemical messengers released by endocrine tissues and carried through the bloodstream to cells with appropriate receptors. Hormonal systems help coordinate development, metabolism, sleep, reproduction, and responses to challenge. Biological psychology studies how endocrine activity interacts with neural processes, psychological experience, and behavior.",
+            [
+              {
+                title: "Endocrine signaling",
+                paragraphs: [
+                  "Endocrine glands and other tissues release hormones that influence target cells. A hormone's effects depend on its chemical properties, the receptors available in target tissues, and the physiological context. Hormonal effects can begin and end on different timescales depending on the system involved.",
+                  "The hypothalamus helps coordinate nervous-system and endocrine activity. It communicates with the pituitary gland and participates in regulating several bodily systems."
+                ]
+              },
+              {
+                title: "The stress response",
+                paragraphs: [
+                  "A challenge can engage the sympathetic branch of the autonomic nervous system, which contributes to rapid changes in bodily readiness. The hypothalamic-pituitary-adrenal axis, commonly called the HPA axis, provides a hormonal pathway involving the hypothalamus, pituitary gland, and adrenal cortex.",
+                  "Cortisol is one hormone involved in the HPA-axis response. Its effects depend on timing, concentration, receptor activity, and context. Stress responses are adaptive in many situations, helping coordinate energy use and attention during demands."
+                ]
+              },
+              {
+                title: "Stress, recovery, and individual differences",
+                paragraphs: [
+                  "Acute stress and prolonged or repeated stress are not interchangeable. A short-term response may help an organism respond to a temporary challenge, while sustained activation without adequate recovery can be associated with changes in sleep, mood, cognition, and physical health.",
+                  "Stress responses vary with prior experience, current circumstances, health, predictability, perceived control, and available support. Researchers therefore avoid assuming that the same event produces the same physiological or psychological response in every person."
+                ]
+              }
+            ],
+            "A researcher studying examination stress might collect repeated self-report measures and noninvasive physiological measures before, during, and after an academic challenge. Repeated measurements help distinguish a short-lived response from a pattern that persists across time.",
+            [
+              "Hormones communicate with target cells through receptor-based signaling.",
+              "The autonomic nervous system and HPA axis contribute to different aspects of stress physiology.",
+              "Stress responses can be adaptive, and their effects depend on duration and context.",
+              "Individual differences and recovery conditions matter when interpreting stress research."
+            ],
+            {
+              prompt: "Which sequence best represents the core pathway of the HPA axis?",
+              options: [
+                "Hypothalamus, pituitary gland, adrenal cortex.",
+                "Cerebellum, spinal cord, skeletal muscle.",
+                "Hippocampus, retina, thyroid gland.",
+                "Adrenal cortex, visual cortex, hypothalamus."
+              ],
+              answer: 0,
+              explanation: "The HPA axis involves signaling from the hypothalamus to the pituitary gland and then to the adrenal cortex."
+            }
+          )
+        ]
+      ),
+      makeModule(
+        "biological-methods-rhythms",
+        "Module 3: Biological Methods, Rhythms, and Sleep",
+        "Understand how biological processes are measured and how rhythms and sleep relate to cognition and behavior.",
+        [
+          "Compare common methods for measuring brain structure and function.",
+          "Explain circadian rhythms and biological timing.",
+          "Describe sleep architecture and relationships between sleep and cognition."
+        ],
+        [
+          makeLesson(
+            "studying-the-living-brain",
+            "Methods for Studying the Living Brain",
+            "Compare neuroimaging, electrophysiology, psychophysiology, and behavioral methods.",
+            [
+              "Distinguish structural from functional neuroimaging.",
+              "Explain the basic strengths and limitations of EEG and fMRI.",
+              "Evaluate why method selection must match the research question."
+            ],
+            ["MRI", "fMRI", "EEG", "PET", "Electrophysiology", "Psychophysiology"],
+            "Biological psychologists use multiple methods to investigate the living brain and body. Some methods measure structure, others estimate changes in activity, and others record electrical or physiological signals. No method provides a complete picture of brain function, so researchers select measures based on the question, timescale, and type of evidence needed.",
+            [
+              {
+                title: "Structural and functional imaging",
+                paragraphs: [
+                  "Structural magnetic resonance imaging, or MRI, produces detailed images of brain anatomy. Functional MRI, or fMRI, estimates changes associated with blood oxygenation that are related to neural activity. The fMRI signal is an indirect measure and should not be described as a direct recording of individual neurons firing.",
+                  "Positron emission tomography, or PET, uses radiotracers to investigate selected physiological and molecular processes. The method can answer questions that differ from those addressed by MRI, but it involves exposure to a radioactive tracer and requires specialized protocols."
+                ]
+              },
+              {
+                title: "Electrical and physiological recording",
+                paragraphs: [
+                  "Electroencephalography, or EEG, records electrical potential differences at the scalp. It provides excellent temporal resolution for studying when patterns of brain activity occur, although identifying the precise location of their sources can be difficult.",
+                  "Electrophysiology includes methods for recording electrical activity from neural tissue. Psychophysiological measures may include heart rate, skin conductance, and other bodily signals. These measures can help investigate arousal and regulation, but they are not unique indicators of a particular emotion or thought."
+                ]
+              },
+              {
+                title: "Inference, design, and ethics",
+                paragraphs: [
+                  "Every method has tradeoffs in spatial resolution, temporal resolution, invasiveness, cost, and the kind of inference it supports. A method that measures activity during a task may reveal an association, but causal conclusions require an appropriate design and additional evidence.",
+                  "Human neuroscience research requires informed consent, privacy protections, risk minimization, and appropriate review. Researchers should explain measurement limitations clearly and avoid presenting colorful brain images as if they directly reveal a person's thoughts or character."
+                ]
+              }
+            ],
+            "A study of attention might use EEG to examine the timing of neural responses and a behavioral task to measure accuracy. A separate MRI session could describe relevant anatomy. The measures answer related but different questions and should not be treated as interchangeable.",
+            [
+              "MRI primarily describes anatomy, while fMRI estimates activity-related changes in blood oxygenation.",
+              "EEG provides strong temporal information but has limitations for precise source localization.",
+              "Physiological measures are indirect and require careful interpretation.",
+              "Method choice should follow the research question and the limits of the evidence."
+            ],
+            {
+              prompt: "Which statement about fMRI is most accurate?",
+              options: [
+                "It directly records the firing of every neuron.",
+                "It estimates activity-related changes in blood oxygenation.",
+                "It measures only the electrical activity of the scalp.",
+                "It provides a complete and direct reading of a person's thoughts."
+              ],
+              answer: 1,
+              explanation: "fMRI measures blood-oxygenation-related changes that serve as an indirect indicator associated with neural activity."
+            }
+          ),
+          makeLesson(
+            "biological-rhythms-sleep-behavior",
+            "Biological Rhythms, Sleep, and Behavior",
+            "Investigate circadian timing, sleep stages, sleep regulation, and relationships between sleep and cognition.",
+            [
+              "Define circadian rhythm and identify the role of the suprachiasmatic nucleus.",
+              "Describe broad features of non-REM and REM sleep.",
+              "Explain how sleep timing and quality relate to cognition and behavior."
+            ],
+            ["Circadian rhythm", "Suprachiasmatic nucleus", "Melatonin", "Non-REM sleep", "REM sleep", "Sleep homeostasis"],
+            "Biological rhythms organize recurring changes in physiology and behavior. Circadian rhythms operate on an approximately 24-hour cycle and help coordinate sleep-wake timing, hormone release, body temperature, and other functions. Sleep itself is an active biological process involving changing patterns of neural activity and bodily regulation.",
+            [
+              {
+                title: "Circadian timing",
+                paragraphs: [
+                  "The suprachiasmatic nucleus, located in the hypothalamus, is a major coordinating structure for circadian rhythms in mammals. Light information reaching the brain helps synchronize internal timing with the external day-night cycle. Other cues, including regular schedules and activity patterns, can also influence timing.",
+                  "Melatonin is a hormone involved in signaling biological night. Its timing is influenced by the circadian system and environmental light. Melatonin should not be treated as a simple on-off switch for sleep; sleep timing reflects multiple interacting processes."
+                ]
+              },
+              {
+                title: "Sleep architecture",
+                paragraphs: [
+                  "Sleep is commonly organized into non-rapid eye movement sleep and rapid eye movement sleep. Non-REM sleep includes stages with differing patterns of brain activity and arousal thresholds. REM sleep is associated with rapid eye movements, distinctive brain activity, and changes in muscle tone.",
+                  "Sleep architecture changes across the night and across development. The proportions and timing of sleep stages can be influenced by age, prior sleep, health, medications, and other conditions. A single night's recording is not necessarily representative of a person's long-term pattern."
+                ]
+              },
+              {
+                title: "Sleep, learning, and health",
+                paragraphs: [
+                  "Sleep interacts with attention, memory, emotional regulation, and physical functioning. Different sleep processes may contribute to different aspects of memory consolidation, and the relationship between sleep and learning depends on the task and the timing of sleep.",
+                  "Sleep is regulated by both circadian timing and sleep homeostasis, which reflects the increasing pressure for sleep during wakefulness. Researchers study sleep using sleep diaries, actigraphy, polysomnography, and cognitive measures, each of which captures different aspects of the sleep-wake system."
+                ]
+              }
+            ],
+            "A researcher examining learning might compare memory performance after different sleep schedules while controlling for study time and testing conditions. Sleep diaries and actigraphy could help describe sleep timing, while a laboratory sleep study could provide more detailed information about sleep stages.",
+            [
+              "Circadian rhythms coordinate recurring biological processes over approximately 24 hours.",
+              "The suprachiasmatic nucleus is a major circadian coordinating structure.",
+              "Non-REM and REM sleep have distinguishable features and patterns.",
+              "Sleep and cognition are connected through interacting circadian and homeostatic processes."
+            ],
+            {
+              prompt: "What is a central role of the suprachiasmatic nucleus?",
+              options: [
+                "Coordinating circadian timing in response to time cues such as light.",
+                "Producing all hormones in the endocrine system.",
+                "Storing every long-term memory.",
+                "Controlling only voluntary skeletal-muscle movement."
+              ],
+              answer: 0,
+              explanation: "The suprachiasmatic nucleus is a major circadian clock that helps synchronize biological rhythms with environmental time cues, especially light."
+            }
+          )
+        ]
+      )
+    ]
   );
 
   const courses = [
