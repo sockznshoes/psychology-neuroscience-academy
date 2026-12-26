@@ -600,23 +600,23 @@
   }
 
   function mountPanel() {
-    const curriculum = document.getElementById("curriculum");
+    const vocabularyPage = document.getElementById("vocabulary");
 
-    if (!curriculum) return;
+    if (!vocabularyPage) return;
 
     const existingPanel = document.getElementById(PANEL_ID);
 
     if (existingPanel) return;
 
     const panel = createPanel();
-    curriculum.append(panel);
+    vocabularyPage.append(panel);
   }
 
-  function watchForCurriculumChanges() {
+  function watchForVocabularyChanges() {
     if (panelObserver) return;
 
-    const curriculum = document.getElementById("curriculum");
-    if (!curriculum) return;
+    const vocabularyPage = document.getElementById("vocabulary");
+    if (!vocabularyPage) return;
 
     panelObserver = new MutationObserver(() => {
       if (!document.getElementById(PANEL_ID)) {
@@ -624,7 +624,7 @@
       }
     });
 
-    panelObserver.observe(curriculum, {
+    panelObserver.observe(vocabularyPage, {
       childList: true
     });
   }
@@ -647,7 +647,7 @@
 
     addStyles();
     mountPanel();
-    watchForCurriculumChanges();
+    watchForVocabularyChanges();
 
     console.info(
       "Vocabulary Practice Lab initialized successfully:",
