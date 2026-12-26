@@ -60,7 +60,8 @@
         } else if (application.status === "approved") {
           showStatus("Your teacher application was approved. Sign out and sign back in to refresh your account permissions.", "success");
         } else {
-          showStatus("Your previous application was not approved. Contact the Academy Developer if you need clarification.", "error");
+          showStatus("Your previous application was not approved. You may revise your details and submit a new application.", "error");
+          form.hidden = false;
         }
       } catch (error) {
         showStatus(error.message + " Teacher applications become available after the Supabase account migration and Edge Function are deployed.", "error");
