@@ -686,7 +686,7 @@
         allowed.forEach(key=>{if(data[key]!==undefined&&(Array.isArray(data[key])||key==="preferences"))save(key,data[key]);});
         if(Array.isArray(data.examination_center_history))localStorage.setItem("pnra_examination_center_history_v1",JSON.stringify(data.examination_center_history));
         if(data.academy_progress&&typeof data.academy_progress==="object"){
-          const allowedProgress=["pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data"];
+          const allowedProgress=["pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data","pnra_library_watchlist_v1"];
           allowedProgress.forEach(key=>{if(typeof data.academy_progress[key]==="string"){try{JSON.parse(data.academy_progress[key]);localStorage.setItem(key,data.academy_progress[key]);}catch(_){}}});
         }
         if(Array.isArray(data.case_analyses))data.case_analyses.forEach(item=>{if(item&&typeof item.key==="string"&&item.key.startsWith("pnra_suite_case_response_")&&typeof item.value==="string")localStorage.setItem(item.key,item.value);});
@@ -699,7 +699,7 @@
       if(!confirm("Delete all locally saved Academy work and learning progress from this browser, including notes, projects, maps, planner tasks, references, video checkpoints, curriculum progress, flashcard progress, and exam history? This cannot be undone."))return;
       ["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"].forEach(k=>localStorage.removeItem("pnra_suite_"+k));
       Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).forEach(k=>localStorage.removeItem(k));
-      ["pnra_examination_center_history_v1","pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data"].forEach(key=>localStorage.removeItem(key));
+      ["pnra_examination_center_history_v1","pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data","pnra_library_watchlist_v1"].forEach(key=>localStorage.removeItem(key));
       applyPreferences({theme:"light",largeText:false,reducedMotion:false});
       status.textContent="Local workspace data cleared.";
     });
