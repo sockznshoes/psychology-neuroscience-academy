@@ -315,7 +315,7 @@
     control.className = "corcon-account-control";
     control.innerHTML = `
       <span class="corcon-account-identity">
-        <strong>${activeRole === "developer" ? "DEVELOPER" : "STUDENT"}</strong>
+        <strong>${escapeHtml(activeRole.toUpperCase())}</strong>
         <small>${escapeHtml(activeUser.email || "Signed in")}</small>
       </span>
       <button type="button" id="corcon-signout" class="corcon-signout">Sign out</button>`;
@@ -391,14 +391,31 @@
       activeUser = null;
       throw new Error("Your account role could not be verified. Please contact the CorCon developer.");
     }
-    activeRole = roleRecord.role === "developer" ? "developer" : "student";
+    const storedRole = String(roleRecord.role || "student").toLowerCase();
+    activeRole = ["student", "teacher", "developer"].includes(storedRole) ? storedRole : "student";
     window.CorConAccount = Object.freeze({
       getRole: () => activeUser ? activeRole : "unauthenticated",
       isDeveloper: () => Boolean(activeUser) && activeRole === "developer",
       getUser: () => activeUser ? {
         id: activeUser.id,
         email: activeUser.email || ""
-      } : null
+      } : null,
+      adminRequest: async (action, payload = {}) => {
+        if (!activeUser) throw new Error("Please sign in before requesting an account action.");
+        const { data, error } = await client.functions.invoke("corcon-admin", {
+          body: { action, ...payload }
+        });
+        if (error) {
+          let message = error.message || "The secure administration service is unavailable.";
+          try {
+            const details = await error.context.json();
+            if (details?.error) message = details.error;
+          } catch (_) {}
+          throw new Error(message);
+        }
+        if (data?.error) throw new Error(data.error);
+        return data || {};
+      }
     });
 
     try {
