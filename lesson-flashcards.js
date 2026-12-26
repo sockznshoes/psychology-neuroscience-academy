@@ -319,8 +319,127 @@
     ]
   };
 
+  const generatedCardCache = Object.create(null);
+
+  function compactCardText(value, limit = 520) {
+    const text = String(value || "").replace(/\\s+/g, " ").trim();
+    if (text.length <= limit) return text;
+    const shortened = text.slice(0, limit - 1);
+    const lastSpace = shortened.lastIndexOf(" ");
+    return shortened.slice(0, lastSpace > limit * 0.72 ? lastSpace : shortened.length) + "…";
+  }
+
+  function getCurriculumLesson(lessonId) {
+    try {
+      const lessons = window.CurriculumModule?.getAllLessons?.();
+      return Array.isArray(lessons)
+        ? lessons.find(lesson => lesson.id === lessonId) || null
+        : null;
+    } catch (error) {
+      console.warn("Could not retrieve curriculum content for flashcards.", error);
+      return null;
+    }
+  }
+
+  function buildSupplementalCards(lessonId) {
+    const lesson = getCurriculumLesson(lessonId);
+    if (!lesson) return [];
+
+    const content = lesson.content || {};
+    const sections = Array.isArray(content.sections) ? content.sections : [];
+    const cards = [];
+    const seen = new Set();
+
+    function add(front, back, category) {
+      const question = compactCardText(front, 180);
+      const answer = compactCardText(back, 560);
+      if (!question || !answer) return;
+
+      const signature = (question + "|" + answer).toLowerCase();
+      if (seen.has(signature)) return;
+
+      seen.add(signature);
+      cards.push(createCard(question, answer, category || "Lesson review"));
+    }
+
+    const vocabulary = window.AcademyVocabulary;
+    const terms = Array.isArray(lesson.vocabulary) ? lesson.vocabulary : [];
+
+    terms.forEach(term => {
+      const entry = vocabulary?.getDefinition?.(term);
+
+      if (entry?.definition) {
+        const answer = [
+          entry.definition,
+          entry.example ? "Example: " + entry.example : ""
+        ].filter(Boolean).join(" ");
+        add("What is " + (entry.term || term) + "?", answer,
+          entry.category || "Lesson vocabulary");
+        return;
+      }
+
+      const normalizedTerm = String(term).toLowerCase();
+      const contextualParagraph = sections
+        .flatMap(section => Array.isArray(section.paragraphs) ? section.paragraphs : [])
+        .find(paragraph => String(paragraph).toLowerCase().includes(normalizedTerm));
+
+      if (contextualParagraph) {
+        add("How is " + term + " used in this lesson?", contextualParagraph,
+          "Vocabulary in context");
+      }
+    });
+
+    sections.slice(0, 5).forEach(section => {
+      const explanation = compactCardText(
+        (Array.isArray(section.paragraphs) ? section.paragraphs : []).join(" "),
+        520
+      );
+      if (section.title && explanation) {
+        add("Explain the central idea of " + section.title + ".", explanation,
+          "Lesson comprehension");
+      }
+    });
+
+    const knowledgeCheck = content.question;
+    if (knowledgeCheck?.prompt && Array.isArray(knowledgeCheck.options)) {
+      const correctIndex = Number(knowledgeCheck.answer);
+      const correctAnswer = knowledgeCheck.options[correctIndex];
+      if (correctAnswer) {
+        add(knowledgeCheck.prompt,
+          [correctAnswer, knowledgeCheck.explanation || ""].filter(Boolean).join(" "),
+          "Knowledge check review");
+      }
+    }
+
+    if (cards.length < 5 && Array.isArray(content.keyTakeaways)) {
+      content.keyTakeaways.forEach((takeaway, index) => {
+        if (cards.length >= 8) return;
+        add("Recall a key takeaway from " + lesson.title + " · " + (index + 1),
+          takeaway, "Key takeaways");
+      });
+    }
+
+    if (cards.length < 5 && content.introduction) {
+      add("What is the overall focus of this lesson?",
+        content.introduction, "Lesson overview");
+    }
+
+    if (cards.length < 5 && lesson.description) {
+      add("What does this lesson examine?",
+        lesson.description, "Lesson overview");
+    }
+
+    return cards.slice(0, 18);
+  }
+
   function getCards(lessonId) {
-    return lessonCards[lessonId] || [];
+    const curated = lessonCards[lessonId] || [];
+
+    if (!Object.prototype.hasOwnProperty.call(generatedCardCache, lessonId)) {
+      generatedCardCache[lessonId] = buildSupplementalCards(lessonId);
+    }
+
+    return curated.concat(generatedCardCache[lessonId]);
   }
 
   function getLessonProgress(lessonId) {
@@ -509,7 +628,7 @@
       area.appendChild(createElement(
         "div",
         "lesson-flashcard-empty",
-        "Flashcards for this lesson are being developed. Additional lesson collections will be added as the curriculum expands."
+        "This lesson's study content could not be loaded. Return to the Curriculum, reopen the lesson, and refresh the page if the study set remains unavailable."
       ));
 
       return area;
