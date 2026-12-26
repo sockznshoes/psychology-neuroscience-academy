@@ -2883,7 +2883,7 @@
 "ka0HFtUAxZg": [
         {
             "id": "mit901-08-01",
-            "time": 177,
+            "time": 25,
             "type": "multiple-choice",
             "title": "Endogenous Neural Activity",
             "question": "In the lecture, what does endogenous activity refer to in neural systems?",
@@ -2915,10 +2915,10 @@
             "id": "mit901-08-03",
             "time": 1550,
             "type": "written-response",
-            "title": "Neural Systems and Behavior",
-            "question": "Explain how sensory analysis, motor coordination, and higher-level cognitive functions can work together to support goal-directed behavior.",
-            "instruction": "Describe how information from the environment can be processed and used to plan or coordinate an action.",
-            "explanation": "Neural systems analyze sensory information, coordinate motor output, and use integrated representations to guide planning and goal-directed behavior.",
+            "title": "Goal Hierarchies",
+            "question": "Explain what a goal hierarchy is and why an animal or person may prioritize one goal over another.",
+            "instruction": "Use the lecture\u0027s distinction between immediate behavioral demands and broader planning or cognitive control.",
+            "explanation": "A goal hierarchy organizes competing priorities so that more urgent or important needs can take precedence while still allowing flexible planning.",
             "minimumLength": 35
         }
     ]
@@ -2956,7 +2956,7 @@
         },
         {
             "id": "mit901-01-03",
-            "time": 2197,
+            "time": 1850,
             "type": "written-response",
             "title": "Neurons in a Reflex Pathway",
             "question": "Explain how a sensory neuron and a motor neuron contribute different roles to a simple spinal reflex.",
