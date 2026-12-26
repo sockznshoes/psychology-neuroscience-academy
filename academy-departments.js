@@ -420,7 +420,21 @@
     });
     advanced.append(mode,help,a,b,calculate,output);
     const caveat=document.createElement("p");caveat.className="pnra-suite-count";caveat.textContent="These are exploratory calculations, not hypothesis tests. Interpret results in context, inspect assumptions and data quality, and do not infer causation from correlation.";
-    advanced.append(caveat);root.append(advanced);setMode();
+    advanced.append(caveat);root.append(advanced);
+    const guide=document.createElement("section");guide.className="pnra-suite-panel";guide.style.marginTop="16px";
+    const gh=document.createElement("h2");gh.textContent="Statistical interpretation guide";
+    const concepts=[
+      ["Mean","The arithmetic average. It can be influenced by extreme values."],
+      ["Median","The middle ordered value. It is often more robust than the mean for skewed distributions."],
+      ["Standard deviation","Describes spread around the mean in the original measurement units."],
+      ["Standard error","Describes the estimated variability of a sample statistic across repeated samples under a model."],
+      ["Pearson correlation","Describes the direction and strength of a linear association. It is sensitive to outliers and does not establish causation."],
+      ["Cohen's d","A standardized mean difference. Its interpretation depends on context, measurement quality, and study design."],
+      ["Confidence interval","A range produced by a method that, under its assumptions, has a stated long-run coverage rate. It is not a probability statement about a fixed parameter after observing the data."]
+    ];
+    const guideGrid=document.createElement("div");guideGrid.className="pnra-suite-grid";
+    concepts.forEach(([name,desc])=>{const item=document.createElement("article");item.className="pnra-suite-card";const title=document.createElement("h3");title.textContent=name;const textNode=document.createElement("p");textNode.textContent=desc;item.append(title,textNode);guideGrid.append(item);});
+    guide.append(gh,guideGrid);root.append(guide);setMode();
   }
 
   function renderCitationBuilder(){
@@ -487,6 +501,21 @@
     const toolkit=document.createElement("section");toolkit.className="pnra-suite-panel";toolkit.style.marginTop="16px";
     const h=document.createElement("h2");h.textContent="Research design builder";
     const intro=document.createElement("p");intro.textContent="Turn an early idea into a structured study outline. This is a planning aid, not ethics approval or a substitute for supervision.";
+    const guide=document.createElement("div");guide.className="pnra-suite-grid";
+    const guides=[
+      ["Experimental","The researcher manipulates an independent variable and measures an outcome, with random assignment where feasible. Strong designs can support causal inference when well controlled."],
+      ["Quasi-experimental","Compares conditions without full random assignment. Selection effects and pre-existing group differences must be considered."],
+      ["Correlational","Measures variables as they naturally occur. Estimates association, not whether one variable causes another."],
+      ["Cross-sectional","Collects data at one time point. Useful for describing a population or associations, but limited for studying change over time."],
+      ["Longitudinal","Follows the same participants or units across multiple time points. Can study trajectories but must plan for attrition and repeated-measure effects."],
+      ["Qualitative","Uses interviews, observations, documents, or other non-numeric material to examine meaning and context through systematic analysis."],
+      ["Mixed methods","Integrates quantitative and qualitative evidence. The rationale for combining methods should be explicit."]
+    ];
+    guides.forEach(([name,desc])=>{const item=document.createElement("article");item.className="pnra-suite-card";const title=document.createElement("h3");title.textContent=name;const textNode=document.createElement("p");textNode.textContent=desc;item.append(title,textNode);guide.append(item);});
+    const ethics=document.createElement("details");ethics.className="pnra-suite-panel";ethics.style.margin="14px 0";
+    const ethicsTitle=document.createElement("summary");ethicsTitle.textContent="Research ethics and participant protection checklist";
+    const ethicsText=document.createElement("p");ethicsText.textContent="Before collecting data, consider voluntary informed consent; age-appropriate assent and required guardian permission for minors; privacy and secure data handling; minimizing foreseeable risks; fair recruitment; the right to withdraw; careful use of deception and debriefing; accessibility; and independent ethics review when required. Do not recruit or collect sensitive information from people without appropriate oversight and approval.";
+    ethics.append(ethicsTitle,ethicsText);
     const designForm=makeForm([
       {name:"title",label:"Study idea",required:true,placeholder:"A concise working title"},
       {name:"question",label:"Research question",required:true,placeholder:"What do you want to find out?"},
@@ -513,7 +542,7 @@
       del.addEventListener("click",()=>{save("research_designs",load("research_designs",[]).filter(x=>x.id!==item.id));renderResearch();});
       article.append(body,del);designList.append(article);
     });
-    toolkit.append(h,intro,designForm,designList);root.append(toolkit);
+    toolkit.append(h,intro,guide,ethics,designForm,designList);root.append(toolkit);
   }
 
   function renderMaps(){
