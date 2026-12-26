@@ -141,8 +141,7 @@
   function expressionFor(label,page){
     if(page>0)return "serious";
     const key=String(label||"").toLowerCase();
-    if(/hippocampus|memory|thalamus|corpus callosum|temporal lobe/.test(key))return "thinking";
-    if(/amygd|insula|hypothalamus|precentral|postcentral/.test(key))return "curious";
+    if(/hippocampus|memory|thalamus|corpus callosum|temporal lobe|amygd|insula|hypothalamus/.test(key))return "thinking";
     return "explaining";
   }
   function renderDialogue(){
