@@ -3011,6 +3011,7 @@
       <div class="pnra-checkpoint-counter">
         QUESTION ${checkpointIndex + 1} OF ${checkpoints.length}
         · ${formatTime(checkpoint.time)}
+        ${checkpoint.timingBasis === "estimated" ? " · APPROXIMATE TRANSCRIPT-ALIGNED POSITION" : ""}
       </div>
 
       <h4>${escapeHTML(checkpoint.title || "Knowledge Check")}</h4>
