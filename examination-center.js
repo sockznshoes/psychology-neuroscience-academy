@@ -336,7 +336,5 @@
     console.info("[Examination Center]", questions.length, "lesson questions available.");
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialize, { once: true });
-  } else initialize();
+  document.addEventListener("corcon:academy-ready", initialize, { once: true });
 })();
