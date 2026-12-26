@@ -4248,6 +4248,91 @@
             "minimumLength": 35
         }
     ]
+,
+"tN9Xl1AcSv8": [
+        {
+            "id": "stats2-01",
+            "time": 120,
+            "type": "multiple-choice",
+            "title": "Numeracy and Scale",
+            "question": "Why is it important to translate a very large or very small number into a meaningful context?",
+            "answers": [
+                "A numerical scale can be difficult to interpret without a comparison or reference point",
+                "A number becomes more accurate when it is written as a sentence",
+                "Context removes all uncertainty from a measurement",
+                "Large numbers cannot be represented scientifically"
+            ],
+            "correct": 0,
+            "explanation": "Reference points and context help people interpret the magnitude of numbers rather than relying on intuition alone."
+        },
+        {
+            "id": "stats2-02",
+            "time": 362,
+            "type": "multiple-choice",
+            "title": "Law of Truly Large Numbers",
+            "question": "What does the law of truly large numbers help explain?",
+            "answers": [
+                "Unusual coincidences can occur when there are enough opportunities for events to happen",
+                "Every rare event must have a single identifiable cause",
+                "A very large sample always contains no unusual observations",
+                "The probability of an event changes whenever it is observed"
+            ],
+            "correct": 0,
+            "explanation": "With a sufficiently large number of opportunities, events that are individually unlikely may occur somewhere."
+        },
+        {
+            "id": "stats2-03",
+            "time": 535,
+            "type": "written-response",
+            "title": "Survivorship Bias",
+            "question": "Explain why analyzing only the observations that remain available can produce a misleading conclusion.",
+            "instruction": "Describe how missing or unobserved cases may differ from the cases included in the analysis.",
+            "explanation": "Survivorship bias occurs when excluded or missing cases differ systematically from the observed cases, so conclusions based only on survivors may be distorted.",
+            "minimumLength": 35
+        }
+    ],
+    "R4yfNi_8Kqw": [
+        {
+            "id": "stats4-01",
+            "time": 16,
+            "type": "multiple-choice",
+            "title": "Range",
+            "question": "How is the range of a dataset calculated?",
+            "answers": [
+                "Subtract the smallest value from the largest value",
+                "Subtract the median from the mean",
+                "Add the first and third quartiles",
+                "Divide the largest value by the number of observations"
+            ],
+            "correct": 0,
+            "explanation": "The range is the difference between the maximum and minimum values and describes the full span of the observations."
+        },
+        {
+            "id": "stats4-02",
+            "time": 354,
+            "type": "multiple-choice",
+            "title": "Interquartile Range",
+            "question": "What portion of an ordered dataset is represented by the interquartile range?",
+            "answers": [
+                "The middle 50 percent of the observations",
+                "The lowest 25 percent only",
+                "The highest 25 percent only",
+                "All values outside the median"
+            ],
+            "correct": 0,
+            "explanation": "The IQR is Q3 minus Q1 and represents the spread of the middle half of the data."
+        },
+        {
+            "id": "stats4-03",
+            "time": 480,
+            "type": "written-response",
+            "title": "Variance and Standard Deviation",
+            "question": "Explain how variance and standard deviation describe spread, and why standard deviation is often easier to interpret.",
+            "instruction": "Mention squared deviations and the units used by each measure.",
+            "explanation": "Variance summarizes squared deviations from the mean, while standard deviation is its square root and returns the measure to the original units.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
