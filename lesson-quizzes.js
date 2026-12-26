@@ -1,0 +1,1097 @@
+
+"use strict";
+
+/*
+ * Psychology & Neuroscience Research Academy
+ * Lesson Quiz Engine
+ * Version: 1.0.1
+ *
+ * Features:
+ * - Lesson-specific question banks
+ * - Multiple-choice assessments
+ * - Immediate answer feedback
+ * - Explanations for every question
+ * - Progress tracking
+ * - Assessment results
+ * - Retake functionality
+ * - Persistent local quiz history
+ *
+ * Integration:
+ * - Adds quizzes ONLY to the existing Practice tab.
+ * - Does not create, replace, or reorganize lesson tabs.
+ * - Preserves the existing Knowledge Check.
+ */
+
+(() => {
+  const MODULE_ID = "pnra-lesson-quizzes";
+  const STORAGE_KEY = "pnra_lesson_quiz_results_v1";
+
+  if (window.AcademyLessonQuizzes) return;
+
+  const questionBanks = {
+    origins: [
+      {
+        question: "What is the central goal of psychological science?",
+        answers: [
+          "To describe, explain, predict, and influence behavior and mental processes",
+          "To study only observable behavior",
+          "To explain every behavior through biology",
+          "To replace philosophy with medical treatment"
+        ],
+        correct: 0,
+        explanation: "Psychology investigates behavior and mental processes through systematic scientific inquiry."
+      },
+      {
+        question: "Which ancient Greek philosopher is associated with extensive writing about the mind and soul?",
+        answers: [
+          "Aristotle",
+          "Ivan Pavlov",
+          "B. F. Skinner",
+          "Wilhelm Wundt"
+        ],
+        correct: 0,
+        explanation: "Aristotle wrote about memory, perception, emotion, and the nature of the soul."
+      },
+      {
+        question: "What distinguishes a scientific explanation from an unsupported opinion?",
+        answers: [
+          "It is based on systematic evidence and can be evaluated",
+          "It is accepted by the largest number of people",
+          "It cannot be challenged",
+          "It depends entirely on personal experience"
+        ],
+        correct: 0,
+        explanation: "Scientific explanations are evaluated using observable evidence, logical reasoning, and methods that permit scrutiny."
+      },
+      {
+        question: "What is empiricism?",
+        answers: [
+          "The view that knowledge is developed through experience and observation",
+          "The belief that all behavior is inherited",
+          "The study of unconscious conflict",
+          "The rejection of systematic observation"
+        ],
+        correct: 0,
+        explanation: "Empiricism emphasizes knowledge gained through experience and observation."
+      },
+      {
+        question: "Why is the history of psychology important?",
+        answers: [
+          "It explains how theories and scientific methods developed",
+          "It proves that older theories are always correct",
+          "It eliminates the need for modern research",
+          "It shows that psychology has never changed"
+        ],
+        correct: 0,
+        explanation: "Historical study helps explain how psychological questions, theories, methods, and debates evolved."
+      }
+    ],
+
+    physiology: [
+      {
+        question: "What is the primary role of neurons?",
+        answers: [
+          "To receive, process, and transmit information",
+          "To produce all hormones in the body",
+          "To transport oxygen through the bloodstream",
+          "To form the body's skeletal structure"
+        ],
+        correct: 0,
+        explanation: "Neurons are specialized cells that communicate through electrical and chemical signaling."
+      },
+      {
+        question: "What is the function of the central nervous system?",
+        answers: [
+          "To process information and coordinate responses",
+          "To digest nutrients",
+          "To regulate bone growth exclusively",
+          "To transport blood throughout the body"
+        ],
+        correct: 0,
+        explanation: "The brain and spinal cord form the central nervous system and coordinate information processing."
+      },
+      {
+        question: "What is a neurotransmitter?",
+        answers: [
+          "A chemical messenger involved in neural communication",
+          "A type of brain structure",
+          "An electrical organ",
+          "A specialized blood cell"
+        ],
+        correct: 0,
+        explanation: "Neurotransmitters transmit signals between neurons and other target cells, often across synapses."
+      },
+      {
+        question: "What is the role of the myelin sheath?",
+        answers: [
+          "To insulate axons and support faster signal conduction",
+          "To produce neurotransmitters",
+          "To store memories permanently",
+          "To connect the brain directly to muscles"
+        ],
+        correct: 0,
+        explanation: "Myelin insulates many axons and enables rapid conduction through saltatory conduction."
+      },
+      {
+        question: "What is an action potential?",
+        answers: [
+          "A rapid electrical change that propagates along a neuron's membrane",
+          "A permanent change in personality",
+          "A hormone released by the adrenal glands",
+          "A structural change in the skull"
+        ],
+        correct: 0,
+        explanation: "An action potential is a brief, regenerative change in membrane voltage that carries signals along an axon."
+      }
+    ],
+
+    "scientific-method": [
+      {
+        question: "What is an operational definition?",
+        answers: [
+          "A precise description of how a variable is measured or manipulated",
+          "A broad philosophical explanation",
+          "A list of research participants",
+          "A conclusion written before data collection"
+        ],
+        correct: 0,
+        explanation: "Operational definitions specify exactly how researchers observe, measure, or manipulate variables."
+      },
+      {
+        question: "What is a hypothesis?",
+        answers: [
+          "A testable prediction or proposed explanation",
+          "A guaranteed research conclusion",
+          "A list of references",
+          "A measurement instrument"
+        ],
+        correct: 0,
+        explanation: "A hypothesis is a testable statement that guides investigation."
+      },
+      {
+        question: "What is the independent variable in an experiment?",
+        answers: [
+          "The variable manipulated by the researcher",
+          "The outcome being measured",
+          "A variable that is never recorded",
+          "The final research conclusion"
+        ],
+        correct: 0,
+        explanation: "Researchers manipulate the independent variable to examine its effects on an outcome."
+      },
+      {
+        question: "What is the dependent variable?",
+        answers: [
+          "The outcome measured in a study",
+          "The variable deliberately manipulated",
+          "The researcher's personal opinion",
+          "A variable that cannot change"
+        ],
+        correct: 0,
+        explanation: "The dependent variable is the measured outcome that researchers analyze."
+      },
+      {
+        question: "Why is replication important?",
+        answers: [
+          "It helps evaluate the reliability and generalizability of findings",
+          "It guarantees that a hypothesis is true",
+          "It removes the need for peer review",
+          "It ensures every study produces identical results"
+        ],
+        correct: 0,
+        explanation: "Replication tests whether findings can be observed again under the same or similar conditions."
+      }
+    ],
+
+    "structuralism-functionalism": [
+      {
+        question: "What was the central focus of structuralism?",
+        answers: [
+          "Analyzing the basic components of conscious experience",
+          "Studying only reinforcement",
+          "Explaining behavior through social learning",
+          "Measuring brain activity with modern imaging"
+        ],
+        correct: 0,
+        explanation: "Structuralism attempted to identify the basic elements of conscious experience."
+      },
+      {
+        question: "Who is most closely associated with structuralism?",
+        answers: [
+          "Edward Titchener",
+          "William James",
+          "Albert Bandura",
+          "Carl Rogers"
+        ],
+        correct: 0,
+        explanation: "Edward Titchener developed structuralism in the United States after studying under Wilhelm Wundt."
+      },
+      {
+        question: "What question was central to functionalism?",
+        answers: [
+          "How do mental processes help organisms adapt?",
+          "What are the smallest elements of consciousness?",
+          "How can all behavior be explained by reinforcement?",
+          "How can unconscious dreams be measured?"
+        ],
+        correct: 0,
+        explanation: "Functionalism examined how mental processes and behavior contribute to adaptation."
+      },
+      {
+        question: "Which psychologist is strongly associated with functionalism?",
+        answers: [
+          "William James",
+          "Edward Titchener",
+          "Ivan Pavlov",
+          "John B. Watson"
+        ],
+        correct: 0,
+        explanation: "William James emphasized the functions of consciousness and the adaptive significance of mental processes."
+      }
+    ],
+
+    behaviorism: [
+      {
+        question: "What is the primary focus of classical behaviorism?",
+        answers: [
+          "Observable behavior and its relationship to the environment",
+          "Dream interpretation",
+          "Unconscious conflicts",
+          "Introspection as the only scientific method"
+        ],
+        correct: 0,
+        explanation: "Behaviorism emphasized observable behavior and environmental influences."
+      },
+      {
+        question: "Who is associated with classical conditioning?",
+        answers: [
+          "Ivan Pavlov",
+          "Carl Rogers",
+          "Jean Piaget",
+          "Abraham Maslow"
+        ],
+        correct: 0,
+        explanation: "Ivan Pavlov demonstrated classical conditioning through research on associative learning."
+      },
+      {
+        question: "What is operant conditioning?",
+        answers: [
+          "Learning through consequences that influence behavior",
+          "Learning exclusively through observation",
+          "Learning through genetic inheritance",
+          "Learning through unconscious symbolism"
+        ],
+        correct: 0,
+        explanation: "Operant conditioning examines how consequences influence the future probability of behavior."
+      },
+      {
+        question: "What is positive reinforcement?",
+        answers: [
+          "Adding a consequence that increases a behavior",
+          "Removing a consequence that increases a behavior",
+          "Adding a consequence that decreases a behavior",
+          "Removing every consequence from a situation"
+        ],
+        correct: 0,
+        explanation: "Positive reinforcement involves presenting a stimulus after a behavior, increasing the likelihood of that behavior."
+      },
+      {
+        question: "Which psychologist is closely associated with operant conditioning?",
+        answers: [
+          "B. F. Skinner",
+          "Wilhelm Wundt",
+          "Sigmund Freud",
+          "William James"
+        ],
+        correct: 0,
+        explanation: "B. F. Skinner conducted influential research on operant conditioning and reinforcement schedules."
+      }
+    ],
+
+    "gestalt-psychoanalytic-humanistic": [
+      {
+        question: "What is a central principle of Gestalt psychology?",
+        answers: [
+          "Experience is organized into meaningful wholes",
+          "All behavior is caused by reinforcement",
+          "Consciousness is irrelevant to perception",
+          "Personality is determined only by genetics"
+        ],
+        correct: 0,
+        explanation: "Gestalt psychology emphasizes how people organize sensory information into meaningful patterns and wholes."
+      },
+      {
+        question: "Which psychologist is associated with psychoanalysis?",
+        answers: [
+          "Sigmund Freud",
+          "B. F. Skinner",
+          "Edward Thorndike",
+          "William James"
+        ],
+        correct: 0,
+        explanation: "Sigmund Freud developed psychoanalysis, emphasizing unconscious processes and psychological conflict."
+      },
+      {
+        question: "What does humanistic psychology emphasize?",
+        answers: [
+          "Personal growth, agency, and subjective experience",
+          "Only measurable reflexes",
+          "Only unconscious drives",
+          "The elimination of individual experience"
+        ],
+        correct: 0,
+        explanation: "Humanistic psychology emphasizes personal meaning, human potential, and the capacity for growth."
+      },
+      {
+        question: "Who developed person-centered therapy?",
+        answers: [
+          "Carl Rogers",
+          "Ivan Pavlov",
+          "Edward Titchener",
+          "John B. Watson"
+        ],
+        correct: 0,
+        explanation: "Carl Rogers developed person-centered therapy, emphasizing empathy, genuineness, and unconditional positive regard."
+      }
+    ],
+
+    "cognitive-revolution": [
+      {
+        question: "What did the cognitive revolution bring to psychology?",
+        answers: [
+          "Renewed scientific study of mental processes",
+          "The complete rejection of experimental research",
+          "A return to studying only physical reflexes",
+          "The removal of memory from psychological science"
+        ],
+        correct: 0,
+        explanation: "The cognitive revolution renewed systematic investigation of memory, attention, language, and other mental processes."
+      },
+      {
+        question: "Which topic is central to cognitive psychology?",
+        answers: [
+          "Information processing",
+          "Bone development",
+          "Muscle contraction",
+          "Blood circulation"
+        ],
+        correct: 0,
+        explanation: "Cognitive psychology studies processes such as perception, attention, memory, language, and reasoning."
+      },
+      {
+        question: "What is working memory?",
+        answers: [
+          "A system for temporarily maintaining and manipulating information",
+          "A permanent storage system for every life event",
+          "A type of long-term procedural memory",
+          "A reflex controlled exclusively by the spinal cord"
+        ],
+        correct: 0,
+        explanation: "Working memory supports the temporary maintenance and manipulation of information during ongoing tasks."
+      },
+      {
+        question: "Why are computational models useful in cognitive psychology?",
+        answers: [
+          "They help formalize and test theories about mental processes",
+          "They directly reveal every person's thoughts",
+          "They eliminate the need for experiments",
+          "They prove that cognition is identical in every person"
+        ],
+        correct: 0,
+        explanation: "Computational models make theoretical assumptions explicit and generate predictions that can be tested."
+      }
+    ],
+
+    "modern-perspectives": [
+      {
+        question: "What does the biopsychosocial perspective emphasize?",
+        answers: [
+          "Interactions among biological, psychological, and social factors",
+          "Biology as the only cause of behavior",
+          "Social influences as the only cause of behavior",
+          "The rejection of psychological explanations"
+        ],
+        correct: 0,
+        explanation: "The biopsychosocial perspective examines interacting influences across biological, psychological, and social levels."
+      },
+      {
+        question: "What is evolutionary psychology concerned with?",
+        answers: [
+          "How evolutionary processes may have shaped psychological mechanisms",
+          "How individual memories are stored in computers",
+          "How reinforcement schedules are calculated",
+          "How brain structures are named"
+        ],
+        correct: 0,
+        explanation: "Evolutionary psychology investigates possible evolutionary influences on psychological mechanisms and behavior."
+      },
+      {
+        question: "What does cultural psychology examine?",
+        answers: [
+          "How cultural contexts shape psychological processes",
+          "How behavior occurs independently of social context",
+          "How every culture has identical psychological practices",
+          "How genes determine all social behavior"
+        ],
+        correct: 0,
+        explanation: "Cultural psychology examines relationships between cultural contexts and psychological processes."
+      },
+      {
+        question: "What is neuroplasticity?",
+        answers: [
+          "The capacity of the nervous system to change with experience",
+          "The inability of the brain to change",
+          "The process of producing red blood cells",
+          "A theory that denies neural development"
+        ],
+        correct: 0,
+        explanation: "Neuroplasticity refers to changes in neural structure, function, or connections in response to experience and other influences."
+      }
+    ],
+
+    "levels-analysis": [
+      {
+        question: "What is a level of analysis in psychology?",
+        answers: [
+          "A perspective used to investigate a phenomenon",
+          "A score on a personality test",
+          "A stage of sleep",
+          "A method of assigning grades"
+        ],
+        correct: 0,
+        explanation: "Levels of analysis describe different perspectives from which researchers investigate psychological phenomena."
+      },
+      {
+        question: "Which is an example of a biological level of analysis?",
+        answers: [
+          "Investigating neural activity associated with memory",
+          "Studying classroom rules",
+          "Examining cultural expectations",
+          "Measuring friendship networks"
+        ],
+        correct: 0,
+        explanation: "A biological level of analysis investigates physiological and neural mechanisms."
+      },
+      {
+        question: "Which is an example of a social level of analysis?",
+        answers: [
+          "Investigating how group norms influence behavior",
+          "Measuring neurotransmitter release",
+          "Examining neuron membrane potentials",
+          "Studying individual gene expression"
+        ],
+        correct: 0,
+        explanation: "A social level of analysis examines interpersonal relationships, groups, and social environments."
+      },
+      {
+        question: "Why should researchers consider multiple levels of analysis?",
+        answers: [
+          "Complex behavior can involve interacting mechanisms",
+          "One level always provides every necessary explanation",
+          "Different levels cannot be studied scientifically",
+          "Multiple levels make evidence unnecessary"
+        ],
+        correct: 0,
+        explanation: "Integrating levels can produce a more complete explanation of complex psychological phenomena."
+      }
+    ],
+
+    ethics: [
+      {
+        question: "What is informed consent?",
+        answers: [
+          "A process of explaining a study so participants can make a voluntary decision",
+          "A guarantee that a study has no limitations",
+          "Permission obtained without explaining the research",
+          "A researcher's personal approval of a hypothesis"
+        ],
+        correct: 0,
+        explanation: "Informed consent involves providing relevant information about a study and allowing a voluntary participation decision."
+      },
+      {
+        question: "What is confidentiality in research?",
+        answers: [
+          "Protecting participants' identifiable information from unauthorized disclosure",
+          "Publishing all participant identities",
+          "Avoiding data security procedures",
+          "Allowing anyone to access private records"
+        ],
+        correct: 0,
+        explanation: "Confidentiality involves safeguarding participant information and controlling access to identifiable data."
+      },
+      {
+        question: "What is the purpose of an institutional review board?",
+        answers: [
+          "To review research involving human participants and protect their rights and welfare",
+          "To guarantee that every hypothesis is correct",
+          "To write the research results",
+          "To select participants based on personal preference"
+        ],
+        correct: 0,
+        explanation: "Institutional review boards review covered human-subjects research to help protect participant rights and welfare."
+      },
+      {
+        question: "What does the principle of beneficence require?",
+        answers: [
+          "Researchers should seek to maximize benefits and minimize possible harms",
+          "Researchers should ignore participant welfare",
+          "Researchers should publish results regardless of risk",
+          "Researchers should avoid explaining study procedures"
+        ],
+        correct: 0,
+        explanation: "Beneficence emphasizes protecting participants by considering potential benefits and minimizing risks."
+      },
+      {
+        question: "Why is voluntary participation important?",
+        answers: [
+          "Participants should be free to decide whether to take part without coercion",
+          "Researchers must require everyone to participate",
+          "Participants should not be allowed to withdraw",
+          "Consent is unnecessary in psychological research"
+        ],
+        correct: 0,
+        explanation: "Voluntary participation protects autonomy and helps prevent coercion."
+      }
+    ]
+  };
+
+  const lessonTitleMap = {
+    "The Origins of Psychological Inquiry": "origins",
+    "The Biological Foundations of Behavior": "physiology",
+    "The Scientific Method in Psychology": "scientific-method",
+    "Structuralism and Functionalism": "structuralism-functionalism",
+    "The Development of Behaviorism": "behaviorism",
+    "Gestalt, Psychoanalytic, and Humanistic Psychology": "gestalt-psychoanalytic-humanistic",
+    "The Cognitive Revolution": "cognitive-revolution",
+    "Modern Psychological Perspectives": "modern-perspectives",
+    "Levels of Analysis in Psychology": "levels-analysis",
+    "Ethics in Psychological Research": "ethics"
+  };
+
+  function readHistory() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      return saved && typeof saved === "object" ? saved : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveHistory(history) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    } catch (error) {
+      console.warn("Lesson quiz history could not be saved.", error);
+    }
+  }
+
+  function getLessonTitle(workspace) {
+    const heading = workspace.querySelector(".lesson-header h2");
+    return heading ? heading.textContent.trim() : "";
+  }
+
+  function getLessonId(workspace) {
+    if (workspace.dataset.lessonId) {
+      return workspace.dataset.lessonId;
+    }
+
+    const title = getLessonTitle(workspace);
+    return lessonTitleMap[title] || null;
+  }
+
+  function createElement(tag, className, textContent) {
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+    if (textContent !== undefined) element.textContent = textContent;
+
+    return element;
+  }
+
+  function shuffleAnswers(question) {
+    const answers = question.answers.map((answer, index) => ({
+      text: answer,
+      correct: index === question.correct
+    }));
+
+    for (let i = answers.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [answers[i], answers[j]] = [answers[j], answers[i]];
+    }
+
+    return {
+      question: question.question,
+      answers: answers.map(answer => answer.text),
+      correct: answers.findIndex(answer => answer.correct),
+      explanation: question.explanation
+    };
+  }
+
+  function createQuizInterface(workspace, practicePanel, lessonId, questions) {
+    const container = createElement("section", "lesson-quiz-engine");
+    container.dataset.quizEngine = MODULE_ID;
+
+    const heading = createElement("h3", "lesson-quiz-heading", "Lesson Quiz");
+    const description = createElement(
+      "p",
+      "lesson-quiz-description",
+      "Test your understanding of this lesson. Each answer includes an explanation."
+    );
+
+    const progressTrack = createElement("div", "lesson-quiz-progress-track");
+    const progressBar = createElement("div", "lesson-quiz-progress-bar");
+    progressTrack.appendChild(progressBar);
+
+    const progressText = createElement("p", "lesson-quiz-progress-text");
+    const questionCounter = createElement("p", "lesson-quiz-counter");
+    const questionHeading = createElement("h4", "lesson-quiz-question");
+    const optionsContainer = createElement("div", "lesson-quiz-options");
+    const feedback = createElement("div", "lesson-quiz-feedback");
+    const actionRow = createElement("div", "lesson-quiz-actions");
+
+    const nextButton = createElement("button", "lesson-quiz-next", "Next question");
+    nextButton.type = "button";
+    nextButton.disabled = true;
+
+    const previousButton = createElement("button", "lesson-quiz-previous", "Previous");
+    previousButton.type = "button";
+    previousButton.disabled = true;
+
+    actionRow.append(previousButton, nextButton);
+
+    const resultsPanel = createElement("div", "lesson-quiz-results");
+    resultsPanel.hidden = true;
+
+    container.append(
+      heading,
+      description,
+      progressTrack,
+      progressText,
+      questionCounter,
+      questionHeading,
+      optionsContainer,
+      feedback,
+      actionRow,
+      resultsPanel
+    );
+
+    let quizQuestions = questions.map(shuffleAnswers);
+    let currentIndex = 0;
+    let selectedAnswers = new Array(quizQuestions.length).fill(null);
+    let finished = false;
+
+    function renderQuestion() {
+      const question = quizQuestions[currentIndex];
+      const selected = selectedAnswers[currentIndex];
+
+      questionCounter.textContent =
+        `Question ${currentIndex + 1} of ${quizQuestions.length}`;
+
+      questionHeading.textContent = question.question;
+
+      progressText.textContent =
+        `${Math.round((currentIndex / quizQuestions.length) * 100)}% completed`;
+
+      progressBar.style.width =
+        `${(currentIndex / quizQuestions.length) * 100}%`;
+
+      optionsContainer.replaceChildren();
+      feedback.replaceChildren();
+
+      question.answers.forEach((answer, index) => {
+        const button = createElement("button", "lesson-quiz-option", answer);
+        button.type = "button";
+
+        if (selected !== null) {
+          button.disabled = true;
+
+          if (index === question.correct) {
+            button.classList.add("correct");
+          }
+
+          if (index === selected && index !== question.correct) {
+            button.classList.add("incorrect");
+          }
+        }
+
+        button.addEventListener("click", () => {
+          if (selectedAnswers[currentIndex] !== null || finished) return;
+
+          selectedAnswers[currentIndex] = index;
+          renderQuestion();
+        });
+
+        optionsContainer.appendChild(button);
+      });
+
+      if (selected !== null) {
+        const correct = selected === question.correct;
+
+        feedback.className = correct
+          ? "lesson-quiz-feedback correct"
+          : "lesson-quiz-feedback incorrect";
+
+        const result = createElement(
+          "strong",
+          "",
+          correct ? "Correct!" : "Not quite."
+        );
+
+        const explanation = createElement(
+          "p",
+          "",
+          question.explanation
+        );
+
+        feedback.append(result, explanation);
+      }
+
+      previousButton.disabled = currentIndex === 0;
+      nextButton.disabled = selected === null;
+      nextButton.textContent =
+        currentIndex === quizQuestions.length - 1
+          ? "View results"
+          : "Next question";
+    }
+
+    function showResults() {
+      finished = true;
+
+      const correctCount = quizQuestions.reduce(
+        (total, question, index) =>
+          total + (selectedAnswers[index] === question.correct ? 1 : 0),
+        0
+      );
+
+      const percentage = Math.round(
+        (correctCount / quizQuestions.length) * 100
+      );
+
+      const history = readHistory();
+
+      if (!Array.isArray(history[lessonId])) {
+        history[lessonId] = [];
+      }
+
+      history[lessonId].push({
+        date: new Date().toISOString(),
+        score: correctCount,
+        total: quizQuestions.length,
+        percentage
+      });
+
+      saveHistory(history);
+
+      questionCounter.hidden = true;
+      questionHeading.hidden = true;
+      optionsContainer.hidden = true;
+      feedback.hidden = true;
+      actionRow.hidden = true;
+      progressText.hidden = true;
+      progressTrack.hidden = true;
+
+      resultsPanel.replaceChildren();
+      resultsPanel.hidden = false;
+
+      resultsPanel.appendChild(
+        createElement("h4", "", "Assessment complete")
+      );
+
+      resultsPanel.appendChild(
+        createElement(
+          "p",
+          "lesson-quiz-score",
+          `${correctCount} / ${quizQuestions.length}`
+        )
+      );
+
+      resultsPanel.appendChild(
+        createElement(
+          "p",
+          "lesson-quiz-percentage",
+          `${percentage}%`
+        )
+      );
+
+      let message = "Keep reviewing the lesson and try again.";
+
+      if (percentage === 100) {
+        message = "Excellent work. You answered every question correctly.";
+      } else if (percentage >= 80) {
+        message = "Strong understanding. Review the explanations to reinforce your knowledge.";
+      } else if (percentage >= 60) {
+        message = "Good progress. Revisit the concepts you found challenging.";
+      }
+
+      resultsPanel.appendChild(
+        createElement("p", "lesson-quiz-result-message", message)
+      );
+
+      const restartButton = createElement(
+        "button",
+        "lesson-quiz-restart",
+        "Retake quiz"
+      );
+
+      restartButton.type = "button";
+      restartButton.addEventListener("click", restartQuiz);
+
+      resultsPanel.appendChild(restartButton);
+
+      progressBar.style.width = "100%";
+      progressText.textContent = "100% completed";
+    }
+
+    function restartQuiz() {
+      quizQuestions = questions.map(shuffleAnswers);
+      currentIndex = 0;
+      selectedAnswers = new Array(quizQuestions.length).fill(null);
+      finished = false;
+
+      questionCounter.hidden = false;
+      questionHeading.hidden = false;
+      optionsContainer.hidden = false;
+      feedback.hidden = false;
+      actionRow.hidden = false;
+      progressText.hidden = false;
+      progressTrack.hidden = false;
+
+      resultsPanel.hidden = true;
+      resultsPanel.replaceChildren();
+
+      renderQuestion();
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (selectedAnswers[currentIndex] === null) return;
+
+      if (currentIndex === quizQuestions.length - 1) {
+        showResults();
+      } else {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    previousButton.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    renderQuestion();
+
+    return container;
+  }
+
+  function attachToLesson(workspace) {
+    if (!workspace || workspace.dataset.lessonQuizReady === "true") {
+      return;
+    }
+
+    const practicePanel = workspace.querySelector(
+      '[data-lesson-tab-panel="practice"]'
+    );
+
+    if (!practicePanel) return;
+
+    const lessonId = getLessonId(workspace);
+
+    if (!lessonId || !questionBanks[lessonId]) return;
+
+    if (practicePanel.querySelector('[data-quiz-engine="' + MODULE_ID + '"]')) {
+      workspace.dataset.lessonQuizReady = "true";
+      return;
+    }
+
+    const styles = document.getElementById("pnra-lesson-quiz-styles");
+
+    if (!styles) {
+      const style = document.createElement("style");
+      style.id = "pnra-lesson-quiz-styles";
+
+      style.textContent = `
+        .lesson-quiz-engine {
+          margin-top: 2rem;
+          padding: 1.5rem;
+          border: 1px solid rgba(78, 0, 0, 0.2);
+          border-radius: 10px;
+          background: rgba(255, 255, 255, 0.55);
+        }
+
+        .lesson-quiz-heading {
+          margin-top: 0;
+        }
+
+        .lesson-quiz-description,
+        .lesson-quiz-progress-text,
+        .lesson-quiz-counter {
+          line-height: 1.6;
+        }
+
+        .lesson-quiz-progress-track {
+          height: 8px;
+          overflow: hidden;
+          border-radius: 10px;
+          background: rgba(78, 0, 0, 0.12);
+          margin: 1rem 0;
+        }
+
+        .lesson-quiz-progress-bar {
+          height: 100%;
+          width: 0;
+          background: #4e0000;
+          transition: width 0.2s ease;
+        }
+
+        .lesson-quiz-options {
+          display: grid;
+          gap: 0.7rem;
+          margin: 1rem 0;
+        }
+
+        .lesson-quiz-option {
+          display: block;
+          width: 100%;
+          padding: 0.9rem 1rem;
+          border: 1px solid rgba(78, 0, 0, 0.25);
+          border-radius: 7px;
+          background: transparent;
+          color: inherit;
+          text-align: left;
+          cursor: pointer;
+          font: inherit;
+        }
+
+        .lesson-quiz-option:not(:disabled):hover {
+          border-color: #4e0000;
+          background: rgba(78, 0, 0, 0.06);
+        }
+
+        .lesson-quiz-option.correct {
+          border-color: #39734a;
+          background: rgba(57, 115, 74, 0.12);
+        }
+
+        .lesson-quiz-option.incorrect {
+          border-color: #a33a3a;
+          background: rgba(163, 58, 58, 0.1);
+        }
+
+        .lesson-quiz-option:disabled {
+          cursor: default;
+          opacity: 1;
+        }
+
+        .lesson-quiz-feedback {
+          margin: 1rem 0;
+          padding: 1rem;
+          border-radius: 7px;
+          line-height: 1.6;
+        }
+
+        .lesson-quiz-feedback.correct {
+          background: rgba(57, 115, 74, 0.1);
+        }
+
+        .lesson-quiz-feedback.incorrect {
+          background: rgba(163, 58, 58, 0.1);
+        }
+
+        .lesson-quiz-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.7rem;
+          margin-top: 1rem;
+        }
+
+        .lesson-quiz-actions button,
+        .lesson-quiz-restart {
+          padding: 0.7rem 1.1rem;
+          border: 1px solid #4e0000;
+          border-radius: 6px;
+          background: #4e0000;
+          color: white;
+          cursor: pointer;
+          font: inherit;
+        }
+
+        .lesson-quiz-actions button:disabled {
+          opacity: 0.45;
+          cursor: not-allowed;
+        }
+
+        .lesson-quiz-results {
+          padding-top: 1rem;
+          text-align: center;
+        }
+
+        .lesson-quiz-score {
+          margin: 1rem 0 0;
+          font-size: 2rem;
+          font-weight: bold;
+        }
+
+        .lesson-quiz-percentage {
+          font-size: 1.5rem;
+          color: #4e0000;
+        }
+      `;
+
+      document.head.appendChild(style);
+    }
+
+    const quiz = createQuizInterface(
+      workspace,
+      practicePanel,
+      lessonId,
+      questionBanks[lessonId]
+    );
+
+    practicePanel.appendChild(quiz);
+    workspace.dataset.lessonQuizReady = "true";
+  }
+
+  function scanLessons() {
+    document.querySelectorAll(".lesson-workspace").forEach(attachToLesson);
+  }
+
+  function observeLessons() {
+    scanLessons();
+
+    const observer = new MutationObserver(() => {
+      scanLessons();
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  function getHistory() {
+    return readHistory();
+  }
+
+  function getBestScore(lessonId) {
+    const attempts = readHistory()[lessonId] || [];
+
+    if (!attempts.length) return null;
+
+    return Math.max(...attempts.map(attempt => attempt.percentage));
+  }
+
+  window.AcademyLessonQuizzes = {
+    getQuestionBanks: () => questionBanks,
+    getHistory,
+    getBestScore,
+    refresh: scanLessons
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", observeLessons);
+  } else {
+    observeLessons();
+  }
+})();
