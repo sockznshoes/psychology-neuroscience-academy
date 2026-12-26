@@ -1,0 +1,164 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "..");
+const read = file => fs.readFileSync(path.join(root, file), "utf8");
+const errors = [];
+const report = message => console.log("[vocabulary-audit] " + message);
+const fail = message => errors.push(message);
+
+const window = {};
+const document = {
+  readyState: "loading",
+  addEventListener() {},
+  getElementById() { return null; },
+  createElement() { return { style: {}, appendChild() {} }; },
+  head: { appendChild() {} }
+};
+const sandbox = {
+  window,
+  document,
+  console: { info() {}, warn() {}, error() {} }
+};
+
+try {
+  vm.runInNewContext(read("vocabulary.js"), sandbox, {
+    filename: "vocabulary.js",
+    timeout: 5000
+  });
+  vm.runInNewContext(read("vocabulary-expanded.js"), sandbox, {
+    filename: "vocabulary-expanded.js",
+    timeout: 5000
+  });
+} catch (error) {
+  console.error("[vocabulary-audit] Could not load vocabulary modules:", error);
+  process.exit(1);
+}
+
+const database = window.AcademyVocabulary;
+if (!database) fail("The base vocabulary database did not initialize.");
+if (typeof database?.addTerms !== "function") {
+  fail("The vocabulary database is missing its controlled expansion API.");
+}
+
+if (database) {
+  const terms = database.getTerms();
+  const names = terms.map(item => String(item.term || "").trim().toLowerCase());
+  const duplicates = names.filter((name, index) => names.indexOf(name) !== index);
+  const allowedLevels = new Set(database.getLevels());
+  const validCategories = new Set(database.getCategories());
+
+  if (terms.length < 250) {
+    fail("Expected at least 250 vocabulary entries; found " + terms.length + ".");
+  }
+
+  if (new Set(names).size !== terms.length) {
+    fail("Vocabulary terms contain duplicate normalized names.");
+  }
+
+  for (const item of terms) {
+    const name = item.term || "(unnamed term)";
+    if (!item.term || !item.category || !item.definition || !item.example) {
+      fail("Vocabulary entry has an incomplete core field: " + name);
+    }
+    if (!allowedLevels.has(item.level)) {
+      fail("Vocabulary entry has an unrecognized academic level: " + name);
+    }
+    if (!validCategories.has(item.category)) {
+      fail("Vocabulary entry has an unrecognized category: " + name);
+    }
+    if (!Array.isArray(item.related) || item.related.length === 0 ||
+        item.related.some(value => typeof value !== "string" || !value.trim())) {
+      fail("Vocabulary entry has missing related concepts: " + name);
+    }
+  }
+
+  const stats = database.getStatistics();
+  const levels = Object.keys(stats.levelCounts);
+  for (const expected of ["Foundational", "Intermediate", "Advanced", "Research-level"]) {
+    if (!levels.includes(expected) || !stats.levelCounts[expected]) {
+      fail("The vocabulary library is missing terms at level: " + expected);
+    }
+  }
+
+  if (stats.totalCategories < 15) {
+    fail("Expected broad subject coverage across at least 15 categories.");
+  }
+
+  const neuroSearch = database.search("synaptic vesicle");
+  const methodSearch = database.search("preregistration");
+  const preventionSearch = database.search("implementation science");
+  if (!neuroSearch.some(item => item.term === "Synaptic vesicle")) {
+    fail("Search cannot locate a core neuroscience entry.");
+  }
+  if (!methodSearch.some(item => item.term === "Preregistration")) {
+    fail("Search cannot locate a research-methods entry.");
+  }
+  if (!preventionSearch.some(item => item.term === "Implementation science")) {
+    fail("Search cannot locate a prevention-science entry.");
+  }
+
+  const filtered = database.getTerms({ category: "Statistics" });
+  if (!filtered.length || filtered.some(item => item.category !== "Statistics")) {
+    fail("Category filtering returned incorrect vocabulary entries.");
+  }
+
+  const levelFiltered = database.getTerms({ level: "Research-level" });
+  if (!levelFiltered.length || levelFiltered.some(item => item.level !== "Research-level")) {
+    fail("Academic-level filtering returned incorrect vocabulary entries.");
+  }
+
+  const countBeforeDuplicateCheck = terms.length;
+  let duplicateRejected = false;
+  try {
+    database.addTerms([{
+      term: terms[0].term,
+      category: terms[0].category,
+      level: terms[0].level,
+      definition: terms[0].definition,
+      example: terms[0].example,
+      related: [...terms[0].related]
+    }]);
+  } catch {
+    duplicateRejected = true;
+  }
+  if (!duplicateRejected || database.getStatistics().totalTerms !== countBeforeDuplicateCheck) {
+    fail("The database did not safely reject a duplicate vocabulary entry.");
+  }
+
+  const index = read("index.html");
+  const scriptNames = [
+    "vocabulary.js",
+    "vocabulary-expanded.js",
+    "vocabulary-explorer.js",
+    "vocabulary-practice.js"
+  ];
+  const positions = scriptNames.map(file =>
+    index.indexOf('<script src="' + file + '"')
+  );
+  if (positions.some(position => position < 0)) {
+    fail("One or more vocabulary modules are not loaded by index.html.");
+  } else if (positions.some((position, index) =>
+    index > 0 && position <= positions[index - 1]
+  )) {
+    fail("Vocabulary scripts must load database, expansion, explorer, then practice.");
+  }
+
+  report("Vocabulary terms: " + stats.totalTerms);
+  report("Subject categories: " + stats.totalCategories);
+  report("Academic levels: " + JSON.stringify(stats.levelCounts));
+  report("Expanded terms added: " + (window.AcademyVocabularyExpansion?.added ?? 0));
+  report("Incomplete entries: " + terms.filter(item =>
+    !item.term || !item.definition || !item.example || !item.related?.length
+  ).length);
+  report("Duplicate terms: " + duplicates.length);
+}
+
+if (errors.length) {
+  errors.forEach(message => console.error("[vocabulary-audit] ERROR: " + message));
+  process.exit(1);
+}
+report("Vocabulary validation passed.");
