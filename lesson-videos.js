@@ -2539,6 +2539,10 @@
       video.videoId && getCheckpoints(video.id).length
     ).length;
     const totalResources = videos.length + moduleVideos.length;
+    const academyAudit = validateVideoLibrary();
+    const academyCheckpointedCount = academyAudit.videoRecordsWithCheckpoints;
+    const academyVideoCount = academyAudit.totalIndividualVideoPlacements;
+    const academyPendingCount = academyAudit.recordingsMissingCheckpoints;
 
     container.innerHTML = `
       <section>
@@ -2563,6 +2567,14 @@
           <div class="pnra-video-stat">
             <strong>${totalResources}</strong>
             <span>Lesson + module resources</span>
+          </div>
+          <div class="pnra-video-stat">
+            <strong>${academyCheckpointedCount} / ${academyVideoCount}</strong>
+            <span>Academy-wide videos with checkpoints</span>
+          </div>
+          <div class="pnra-video-stat">
+            <strong>${academyPendingCount}</strong>
+            <span>Videos still awaiting checkpoint questions</span>
           </div>
         </div>
       </section>
