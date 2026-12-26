@@ -2758,9 +2758,9 @@
                    Your checkpoints will appear here as you watch.
                  </div>`
               : `<div class="pnra-video-empty">
-                   This video is available for viewing. Content-aligned
-                   checkpoint questions will be added after its transcript
-                   and timestamps have been reviewed.
+                   This video does not have an in-video checkpoint bank.
+                   Use the lesson's Knowledge Check and Practice tab to
+                   review the concepts covered in this recording.
                  </div>`
           }
         </div>
