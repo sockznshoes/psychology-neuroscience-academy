@@ -13,7 +13,8 @@ This feature is intentionally split between the public website and Supabase's pr
 1. Open the CorCon Supabase project.
 2. Open **SQL Editor** and run the migration file above. The migration deliberately stops if the existing `public.user_roles(user_id, role)` table is not present in the expected shape.
 3. Deploy the `corcon-admin` Edge Function from `supabase/functions/corcon-admin/index.ts`.
-4. Confirm the function has these server-side secrets configured:
+4. The student-facing application form is added to Settings. Developers can review applications in the Developer Dashboard once the function is deployed.
+5. Confirm the function has these server-side secrets configured:
    - `SUPABASE_URL`
    - `SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
@@ -33,7 +34,10 @@ Supabase normally provides the project URL and anon key to Edge Functions; verif
 
 The Edge Function validates the signed-in user, then independently checks the Developer role in the database before any admin action. Its service-role client never leaves the Edge Function.
 
+Students can submit a teacher application and view its current status from **Settings → Apply for a Teacher Account**.
+
 Supported actions:
+- `get_my_teacher_application`
 - `list_users`
 - `set_user_role`
 - `set_user_status`
