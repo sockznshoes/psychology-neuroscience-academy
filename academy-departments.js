@@ -132,7 +132,17 @@
       ["National Institute of Mental Health","Research and public information","Research summaries and educational information about mental health and neuroscience.","https://www.nimh.nih.gov/"],
       ["National Institute of Neurological Disorders and Stroke","Neuroscience resource","Research and educational material on neurological conditions and nervous-system science.","https://www.ninds.nih.gov/"],
       ["Cochrane Library","Evidence synthesis","Systematic reviews and evidence resources for health interventions.","https://www.cochranelibrary.com/"],
-      ["APA","Professional association","Professional resources, research publications, ethical guidance, and psychology information.","https://www.apa.org/"]
+      ["APA","Professional association","Professional resources, research publications, ethical guidance, and psychology information.","https://www.apa.org/"],
+      ["APA Ethics Code","Research ethics and professional standards","The American Psychological Association's ethical principles and standards for psychologists. Use the current official version and relevant institutional policies.","https://www.apa.org/ethics/code"],
+      ["APA Journal Article Reporting Standards","Research reporting guidance","Guidance for transparent reporting of quantitative, qualitative, and mixed-methods psychological research.","https://apastyle.apa.org/jars"],
+      ["EQUATOR Network","Research reporting guidelines","A resource for reporting guidelines across health research designs, including CONSORT, STROBE, and PRISMA.","https://www.equator-network.org/"],
+      ["ERIC","Education research database","A searchable database of education research, reports, and related resources.","https://eric.ed.gov/"],
+      ["Directory of Open Access Journals","Open access journal directory","Discover open access scholarly journals. Evaluate each journal's scope, editorial practices, and quality.","https://doaj.org/"],
+      ["Crossref","Scholarly metadata and DOI search","Find publication metadata and DOI records to help verify bibliographic details.","https://search.crossref.org/"],
+      ["OpenStax Psychology","Open educational textbook","A free introductory psychology textbook for foundational learning and review.","https://openstax.org/details/books/psychology-2e"],
+      ["National Library of Medicine","Medical information resources","Access biomedical databases and research information from the U.S. National Library of Medicine.","https://www.nlm.nih.gov/"],
+      ["Center for Open Science","Open research practices","Resources supporting transparency, reproducibility, preregistration, and open research workflows.","https://www.cos.io/"],
+      ["APA PsycNet","Psychology literature platform","Search psychology books, journals, and scholarly resources. Some materials require institutional access.","https://psycnet.apa.org/"]
     ]
   };
 
@@ -374,6 +384,59 @@
     advanced.append(caveat);root.append(advanced);setMode();
   }
 
+  function renderCitationBuilder(){
+    const root=$("#academic-library-app");if(!root)return;
+    const panel=document.createElement("section");panel.className="pnra-suite-panel";panel.style.marginTop="18px";
+    const h=document.createElement("h2");h.textContent="APA 7 reference builder";
+    const intro=document.createElement("p");intro.textContent="Create a draft journal-article reference. Enter author names in APA order, separated by semicolons, for example: Smith, J. A.; Lee, R. B. Always verify the final reference against the source and current APA guidance.";
+    const form=document.createElement("form");form.className="pnra-suite-form";
+    const fields=[
+      ["authors","Authors","Last, F. M.; Last, F. M."],
+      ["year","Year","2025 or n.d."],
+      ["title","Article title","Title of the article"],
+      ["journal","Journal title","Name of Journal"],
+      ["volume","Volume","12"],
+      ["issue","Issue","3"],
+      ["pages","Page range","100-118"],
+      ["doi","DOI or URL","https://doi.org/..."]
+    ];
+    const inputs={};
+    fields.forEach(([name,labelText,placeholder])=>{const label=document.createElement("label");label.textContent=labelText;const input=document.createElement("input");input.name=name;input.placeholder=placeholder;input.required=["authors","title","journal"].includes(name);inputs[name]=input;label.append(input);form.append(label);});
+    const generate=document.createElement("button");generate.type="submit";generate.className="pnra-suite-button";generate.textContent="Generate reference";form.append(generate);
+    const output=document.createElement("textarea");output.readOnly=true;output.rows=4;output.placeholder="Your formatted reference will appear here.";
+    const copy=document.createElement("button");copy.type="button";copy.className="pnra-suite-button secondary";copy.textContent="Copy reference";copy.disabled=true;
+    const saveButton=document.createElement("button");saveButton.type="button";saveButton.className="pnra-suite-button secondary";saveButton.textContent="Save reference";saveButton.disabled=true;
+    const status=document.createElement("p");status.className="pnra-suite-count";status.setAttribute("aria-live","polite");
+    let current="";
+    form.addEventListener("submit",e=>{
+      e.preventDefault();
+      const authors=inputs.authors.value.split(";").map(x=>x.trim()).filter(Boolean);
+      const authorText=authors.length>20?authors.slice(0,19).join(", ")+", … "+authors[authors.length-1]:authors.join(", ");
+      const year=inputs.year.value.trim()||"n.d.";
+      const journal=inputs.journal.value.trim();
+      const volume=inputs.volume.value.trim(),issue=inputs.issue.value.trim(),pages=inputs.pages.value.trim();
+      const doi=inputs.doi.value.trim();
+      current=authorText+" ("+year+"). "+inputs.title.value.trim()+". "+journal+(volume?", "+volume:"")+(issue?"("+issue+")":"")+(pages?", "+pages:"")+"."+(doi?" "+(doi.startsWith("http")?doi:"https://doi.org/"+doi):"");
+      output.value=current;copy.disabled=false;saveButton.disabled=false;status.textContent="Draft generated. Verify capitalization, author formatting, italics, and DOI against APA 7.";
+    });
+    copy.addEventListener("click",async()=>{
+      try{await navigator.clipboard.writeText(current);status.textContent="Reference copied.";}
+      catch(_){output.focus();output.select();status.textContent="Select the reference above and copy it manually.";}
+    });
+    saveButton.addEventListener("click",()=>{
+      const saved=load("saved_citations",[]);if(!saved.some(x=>x.reference===current)){saved.push({id:Date.now(),reference:current,created:new Date().toISOString()});save("saved_citations",saved);}
+      status.textContent="Reference saved in this browser.";drawSaved();
+    });
+    const savedPanel=document.createElement("div");savedPanel.className="pnra-suite-panel";savedPanel.style.marginTop="14px";
+    function drawSaved(){
+      savedPanel.replaceChildren();const sh=document.createElement("h3");sh.textContent="Saved references";savedPanel.append(sh);
+      const saved=load("saved_citations",[]);
+      if(!saved.length){const empty=document.createElement("p");empty.className="pnra-suite-empty";empty.textContent="No references saved yet.";savedPanel.append(empty);}
+      saved.slice().reverse().forEach(item=>{const row=document.createElement("div");row.className="pnra-suite-row";const textNode=document.createElement("p");textNode.textContent=item.reference;const del=document.createElement("button");del.type="button";del.className="pnra-suite-button secondary";del.textContent="Delete";del.addEventListener("click",()=>{save("saved_citations",load("saved_citations",[]).filter(x=>x.id!==item.id));drawSaved();});row.append(textNode,del);savedPanel.append(row);});
+    }
+    panel.append(h,intro,form,output,copy,saveButton,status,savedPanel);root.append(panel);drawSaved();
+  }
+
   function renderResearch(){
     renderWorkspace("research","research project","Plan a research project","research_projects",[
       {name:"title",label:"Project title",required:true,placeholder:"Working title"},
@@ -514,6 +577,7 @@
   function initialize(){
     addStyles();
     Object.entries(configs).forEach(([id,config])=>renderCatalogue(id,config));
+    renderCitationBuilder();
     renderAtlas();renderStatistics();renderResearch();renderMaps();renderPlanner();renderAnalytics();renderSettings();
     renderWorkspace("notebook","notebook entry","Save a note","notebook_entries",[
       {name:"title",label:"Note title",required:true},{name:"category",label:"Course or topic"},{name:"notes",label:"Your notes",type:"textarea",required:true}
