@@ -24,8 +24,25 @@ Deno.serve(async request => {
   if (!authorization.startsWith("Bearer ")) return fail("A signed-in session is required.", 401);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const anonKey = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("SUPABASE_PUBLISHABLE_KEY");
-  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const readKey = (legacyName, keyMapName) => {
+    const legacy = Deno.env.get(legacyName);
+    if (legacy) return legacy;
+    const keyMapRaw = Deno.env.get(keyMapName);
+    if (!keyMapRaw) return null;
+    try {
+      const keyMap = JSON.parse(keyMapRaw);
+      if (keyMap && typeof keyMap === "object") {
+        if (typeof keyMap.default === "string" && keyMap.default) return keyMap.default;
+        const firstKey = Object.values(keyMap).find(value => typeof value === "string" && value);
+        return firstKey || null;
+      }
+    } catch (error) {
+      console.error("[corcon-admin] Could not parse Supabase key map:", keyMapName);
+    }
+    return null;
+  };
+  const anonKey = readKey("SUPABASE_ANON_KEY", "SUPABASE_PUBLISHABLE_KEYS");
+  const serviceRoleKey = readKey("SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEYS");
 
   if (!supabaseUrl || !anonKey || !serviceRoleKey) {
     console.error("[corcon-admin] Required Supabase function secrets are missing.");
