@@ -2922,6 +2922,49 @@
             "minimumLength": 35
         }
     ]
+,
+"XS1SEINTLy0": [
+        {
+            "id": "mit901-01-01",
+            "time": 607,
+            "type": "multiple-choice",
+            "title": "Reflexes and Neural Circuits",
+            "question": "What is a reflex arc?",
+            "answers": [
+                "A neural pathway that links sensory input to a response",
+                "A hormone pathway that regulates metabolism",
+                "A memory system for storing events",
+                "A muscle group that controls voluntary movement"
+            ],
+            "correct": 0,
+            "explanation": "A reflex arc connects sensory input with neural processing and motor output, allowing a relatively rapid response."
+        },
+        {
+            "id": "mit901-01-02",
+            "time": 1207,
+            "type": "multiple-choice",
+            "title": "Spinal Nerve Roots",
+            "question": "What is the general functional distinction between dorsal and ventral spinal nerve roots?",
+            "answers": [
+                "Dorsal roots carry sensory information toward the spinal cord; ventral roots carry motor output away",
+                "Dorsal roots carry motor output; ventral roots carry sensory information",
+                "Both roots carry only sensory information",
+                "Both roots carry only motor output"
+            ],
+            "correct": 0,
+            "explanation": "Dorsal roots carry afferent sensory information into the spinal cord, while ventral roots carry efferent motor output away."
+        },
+        {
+            "id": "mit901-01-03",
+            "time": 2197,
+            "type": "written-response",
+            "title": "Neurons in a Reflex Pathway",
+            "question": "Explain how a sensory neuron and a motor neuron contribute different roles to a simple spinal reflex.",
+            "instruction": "Describe the direction of information flow and the general role of the spinal cord in connecting input with output.",
+            "explanation": "A sensory neuron carries information from a receptor toward the central nervous system, while a motor neuron's axon carries output toward an effector such as a muscle.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
