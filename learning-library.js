@@ -8,6 +8,18 @@
   let selectedLevel = "all";
   let page = 1;
   let records = [];
+  let selectedCollection = "all";
+  let watchlist = readWatchlist();
+
+  function readWatchlist() {
+    try { const value=JSON.parse(localStorage.getItem("pnra_library_watchlist_v1")||"[]"); return Array.isArray(value)?value:[]; }
+    catch (_) { return []; }
+  }
+
+  function saveWatchlist() {
+    try { localStorage.setItem("pnra_library_watchlist_v1",JSON.stringify(watchlist)); }
+    catch (error) { console.error("[Learning Library] Watchlist could not be saved.",error); }
+  }
 
   const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -46,7 +58,8 @@
     return records.filter(item =>
       (!query || item.searchable.includes(query)) &&
       (selectedSubject === "all" || item.subject === selectedSubject) &&
-      (selectedLevel === "all" || item.level === selectedLevel)
+      (selectedLevel === "all" || item.level === selectedLevel) &&
+      (selectedCollection === "all" || watchlist.includes(item.videoId))
     );
   }
 
@@ -149,7 +162,9 @@
         selectedSubject, value => { selectedSubject = value; page = 1; renderResults(); }),
       makeSelect("Level", [{ value: "all", label: "All levels" }]
         .concat(levels.map(value => ({ value, label: value }))),
-        selectedLevel, value => { selectedLevel = value; page = 1; renderResults(); })
+        selectedLevel, value => { selectedLevel = value; page = 1; renderResults(); }),
+      makeSelect("Collection", [{value:"all",label:"All videos"},{value:"saved",label:"My watchlist ("+watchlist.length+")"}],
+        selectedCollection, value => { selectedCollection=value;page=1;renderResults(); })
     );
 
     const stats = el("div", "pnra-library-stats");
@@ -193,6 +208,14 @@
         el("p", "pnra-library-description", video.description || "Educational video selected for this lesson."),
         el("p", "pnra-library-lesson", "Lesson: " + video.lessonTitle)
       );
+      const bookmark=el("button","pnra-library-page-button",watchlist.includes(video.videoId)?"Remove from watchlist":"Save to watchlist");
+      bookmark.type="button";
+      bookmark.addEventListener("click",()=>{
+        if(watchlist.includes(video.videoId))watchlist=watchlist.filter(id=>id!==video.videoId);
+        else watchlist=[...watchlist,video.videoId];
+        saveWatchlist();renderResults();
+      });
+      body.append(bookmark);
       card.append(play, body);
       grid.appendChild(card);
     });
@@ -258,7 +281,8 @@
     window.AcademyLearningLibrary = {
       getCount: () => records.length,
       getVideos: () => records.map(({ searchable, ...video }) => ({ ...video })),
-      refresh: () => { records = buildRecords(); render(); }
+      getWatchlist: () => watchlist.slice(),
+      refresh: () => { records = buildRecords(); watchlist=readWatchlist(); render(); }
     };
     console.info("[Learning Library]", records.length, "distinct videos loaded.");
   }
