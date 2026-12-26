@@ -1186,6 +1186,133 @@
             "minimumLength": 35
         }
     ]
+,
+"s9shPouRWCs": [
+        {
+            "id": "psych16-01",
+            "time": 108,
+            "type": "multiple-choice",
+            "title": "Language Structure",
+            "question": "Which sequence correctly describes how basic language units can be organized?",
+            "answers": [
+                "Phonemes combine into morphemes, which are organized by grammatical rules",
+                "Morphemes combine to create phonemes, which are organized by reflexes",
+                "Sentences combine to create sensory receptors",
+                "Grammar is formed only after a person learns to read"
+            ],
+            "correct": 0,
+            "explanation": "Phonemes are sound units; morphemes are the smallest meaning-bearing units, and grammar organizes language structures."
+        },
+        {
+            "id": "psych16-02",
+            "time": 269,
+            "type": "multiple-choice",
+            "title": "Language Acquisition",
+            "question": "What is one characteristic of early language development?",
+            "answers": [
+                "Children progress through patterns such as babbling and early words as language develops",
+                "Children learn all grammar rules at once",
+                "Language development requires formal reading instruction first",
+                "Children cannot understand language before they can speak"
+            ],
+            "correct": 0,
+            "explanation": "Language development includes early receptive skills and gradual growth in expressive language."
+        },
+        {
+            "id": "psych16-03",
+            "time": 443,
+            "type": "written-response",
+            "title": "Language and the Brain",
+            "question": "Explain how damage to different language-related brain regions can affect language comprehension or production in different ways.",
+            "instruction": "Use the broad distinction between producing speech and understanding language.",
+            "explanation": "Different neural systems contribute to language production and comprehension, so disruptions can affect these abilities differently.",
+            "minimumLength": 35
+        }
+    ],
+    "6nEL44QkL9w": [
+        {
+            "id": "psych35-01",
+            "time": 73,
+            "type": "multiple-choice",
+            "title": "Psychodynamic Therapy",
+            "question": "Which broad idea is associated with psychodynamic approaches to therapy?",
+            "answers": [
+                "Exploring how earlier experiences and less conscious processes may influence current patterns",
+                "Measuring only observable reflexes",
+                "Focusing exclusively on sensory thresholds",
+                "Assuming behavior cannot change"
+            ],
+            "correct": 0,
+            "explanation": "Psychodynamic approaches consider how earlier experiences and less conscious processes may shape current patterns."
+        },
+        {
+            "id": "psych35-02",
+            "time": 226,
+            "type": "multiple-choice",
+            "title": "Humanistic Therapy",
+            "question": "Which principle is central to humanistic therapy?",
+            "answers": [
+                "Supporting personal growth, self-acceptance, and the client's capacity for choice",
+                "Explaining every difficulty through one biological mechanism",
+                "Using reinforcement schedules as the only intervention",
+                "Treating the therapist as the sole source of knowledge"
+            ],
+            "correct": 0,
+            "explanation": "Humanistic approaches emphasize personal growth, self-acceptance, and the individual's capacity for meaningful choice."
+        },
+        {
+            "id": "psych35-03",
+            "time": 482,
+            "type": "written-response",
+            "title": "Cognitive Therapy",
+            "question": "Explain how a cognitive approach to therapy connects thoughts with emotions and behavior.",
+            "instruction": "Use a general example of how re-evaluating an interpretation may change a response.",
+            "explanation": "Cognitive approaches examine how interpretations and beliefs can influence emotional and behavioral responses.",
+            "minimumLength": 35
+        }
+    ],
+    "w2efaHgJ93A": [
+        {
+            "id": "psych36-01",
+            "time": 139,
+            "type": "multiple-choice",
+            "title": "Treatment Outcome Research",
+            "question": "Why do researchers use controlled studies when evaluating psychological treatments?",
+            "answers": [
+                "To estimate whether an intervention contributes to observed outcomes while accounting for other factors",
+                "To guarantee that every participant has the same experience",
+                "To replace the need for follow-up research",
+                "To prove a treatment works after one case example"
+            ],
+            "correct": 0,
+            "explanation": "Controlled research designs help distinguish treatment effects from other influences and strengthen causal conclusions."
+        },
+        {
+            "id": "psych36-02",
+            "time": 190,
+            "type": "multiple-choice",
+            "title": "Efficacy and Effectiveness",
+            "question": "What is the broad difference between efficacy and effectiveness?",
+            "answers": [
+                "Efficacy concerns outcomes under controlled conditions; effectiveness concerns outcomes in real-world settings",
+                "Efficacy measures popularity; effectiveness measures cost",
+                "Efficacy applies only to surveys; effectiveness applies only to experiments",
+                "The terms mean exactly the same thing"
+            ],
+            "correct": 0,
+            "explanation": "Efficacy and effectiveness address outcomes under different conditions of evaluation."
+        },
+        {
+            "id": "psych36-03",
+            "time": 565,
+            "type": "written-response",
+            "title": "Evidence-Informed Care",
+            "question": "Why might researchers study how different forms of support work together rather than evaluating each in isolation?",
+            "instruction": "Consider individual differences, treatment outcomes, and the context in which support is provided.",
+            "explanation": "People and contexts differ, so research may examine combined approaches and identify which supports are useful under particular conditions.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
