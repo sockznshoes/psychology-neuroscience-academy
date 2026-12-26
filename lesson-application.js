@@ -239,6 +239,7 @@
       entry.updatedAt = new Date().toISOString();
       latest[lessonId] = entry;
       writeStore(latest);
+      updateProgress(entry);
     };
 
     const heading = make("div", "lesson-application-intro");
