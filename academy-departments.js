@@ -338,15 +338,12 @@
     const heading=document.createElement("h2");heading.textContent="Explore the human brain with Hippo(Campus)";
     const description=document.createElement("p");description.textContent="Rotate the detailed 3D brain and select an individual structure. Hippo(Campus), the Academy's book-loving hippocampus mascot, will introduce its function, anatomical context, and relevance to psychology.";
     intro.append(eyebrow,heading,description);
-    const controls=document.createElement("div");controls.className="pnra-suite-actions";controls.style.display="flex";controls.style.gap="10px";controls.style.flexWrap="wrap";controls.style.margin="12px 0";
-    const open=document.createElement("a");open.href="https://itayinbarr.github.io/brainproject/";open.target="_blank";open.rel="noopener noreferrer";open.className="pnra-suite-button";open.textContent="Open full-screen 3D atlas";open.style.textDecoration="none";
-    controls.append(open);
     const viewer=document.createElement("div");viewer.id="pnra-brain-3d-viewer";
     const guide=document.createElement("section");guide.className="pnra-suite-panel";guide.style.marginTop="14px";
     const gh=document.createElement("h3");gh.textContent="How to explore";const ul=document.createElement("ul");
     ["Drag on the brain to rotate it.","Scroll to zoom in and out.","Click a visible anatomical structure to open its Hippo(Campus) explanation.","Use Reset view to return to the starting orientation.","The model is for learning anatomy, not clinical diagnosis or surgical planning."].forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.append(li);});
     guide.append(gh,ul);
-    root.append(intro,controls,viewer,guide);
+    root.append(intro,viewer,guide);
     if(window.PNRA3DBrain)window.PNRA3DBrain.mount(viewer);
     else{const note=document.createElement("p");note.textContent="The interactive 3D viewer is still loading. Refresh the page if it does not appear.";viewer.append(note);}
   }
