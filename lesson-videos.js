@@ -3,7 +3,7 @@
 /*
  * Psychology & Neuroscience Research Academy
  * Interactive Video Learning Engine
- * Version: 4.0.0
+ * Version: 4.1.0
  *
  * Nearpod-inspired interactive video learning.
  *
@@ -43,7 +43,13 @@
     "cognitive-revolution": "The Cognitive Revolution",
     "modern-perspectives": "Contemporary Perspectives",
     "levels-analysis": "Levels of Analysis",
-    "ethics-replication": "Research Ethics and Replication"
+    "ethics-replication": "Research Ethics and Replication",
+    "biological-bases-of-behavior": "The Biological Bases of Behavior",
+    "genes-environment-behavior": "Genes, Environment, and Behavior",
+    "brain-systems-behavior": "Brain Systems and Behavioral Regulation",
+    "hormones-stress-behavior": "Hormones, Stress, and Behavior",
+    "studying-the-living-brain": "Methods for Studying the Living Brain",
+    "biological-rhythms-sleep-behavior": "Biological Rhythms, Sleep, and Behavior"
   };
 
   /*
@@ -366,6 +372,171 @@
           "Explore research methods and scientific inquiry through introductory psychology resources.",
         externalUrl:
           "https://thecrashcourse.com/topic/psychology/"
+      }
+    ],
+
+    "biological-bases-of-behavior": [
+      {
+        id: "bio-bases-chemical-mind",
+        title: "The Chemical Mind: Crash Course Psychology #3",
+        creator: "Hank Green",
+        source: "Crash Course",
+        level: "Introductory",
+        type: "Educational explainer",
+        duration: "10:14",
+        videoId: "W4N-7AlzK7s",
+        description: "An introduction to neurons, synapses, neurotransmitters, hormones, and communication between the nervous and endocrine systems.",
+        sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+      },
+      {
+        id: "bio-bases-brain-behavior-mit",
+        title: "Introduction to Brain-behavior Studies",
+        creator: "Professor Gerald E. Schneider",
+        source: "MIT OpenCourseWare",
+        level: "University",
+        type: "University lecture",
+        videoId: "XS1SEINTLy0",
+        description: "An undergraduate introduction to the scientific study of relationships between brain function and behavior.",
+        sourceUrl: "https://ocw.mit.edu/courses/9-01-neuroscience-and-behavior-fall-2003/"
+      }
+    ],
+
+    "genes-environment-behavior": [
+      {
+        id: "bio-genes-nature-nurture",
+        title: "Genetic Traits: Nature? Nurture? Not That Simple: Crash Course Biology #32",
+        creator: "Crash Course",
+        source: "Crash Course Biology",
+        level: "Introductory",
+        type: "Educational explainer",
+        duration: "12:34",
+        videoId: "9zwq8N4Ufd8",
+        description: "Explores polygenic traits, gene-environment interplay, epigenetics, heritability, and phenotypic plasticity.",
+        sourceUrl: "https://thecrashcourse.com/courses/nature-nurture-not-so-simple-genetic-traits-crash-course-biology-32/"
+      },
+      {
+        id: "bio-genes-mit-human-brain",
+        title: "The Human Brain: Development, Nature and Nurture",
+        creator: "MIT OpenCourseWare",
+        source: "MIT OpenCourseWare",
+        level: "University",
+        type: "University lecture collection",
+        description: "University lecture videos include a two-part unit on development, nature, and nurture, alongside methods and brain networks.",
+        externalUrl: "https://ocw.mit.edu/courses/9-13-the-human-brain-spring-2019/resources/lecture-videos/"
+      }
+    ],
+
+    "brain-systems-behavior": [
+      {
+        id: "bio-brain-crash-course",
+        title: "Meet Your Master: Getting to Know Your Brain: Crash Course Psychology #4",
+        creator: "Hank Green",
+        source: "Crash Course",
+        level: "Introductory",
+        type: "Educational explainer",
+        duration: "12:34",
+        videoId: "vHrmiy4W9C0",
+        description: "Introduces the central nervous system, major brain structures, cortical regions, and the relationship between brain systems and behavior.",
+        sourceUrl: "https://thecrashcourse.com/courses/meet-your-master-getting-to-know-your-brain-crash-course-psychology-4/"
+      },
+      {
+        id: "bio-brain-mit",
+        title: "Introduction to Brain-behavior Studies",
+        creator: "Professor Gerald E. Schneider",
+        source: "MIT OpenCourseWare",
+        level: "University",
+        type: "University lecture",
+        videoId: "XS1SEINTLy0",
+        description: "A university lecture introducing brain-behavior research and levels of neural organization.",
+        sourceUrl: "https://ocw.mit.edu/courses/9-01-neuroscience-and-behavior-fall-2003/"
+      },
+      {
+        id: "bio-brain-emotion",
+        title: "Feeling All the Feels: Crash Course Psychology #25",
+        creator: "Hank Green",
+        source: "Crash Course",
+        level: "Introductory",
+        type: "Educational explainer",
+        duration: "10:51",
+        videoId: "gAMbkJk6gnE",
+        description: "Explores emotion, theories of emotion, cognition, and the autonomic nervous system.",
+        sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+      }
+    ],
+
+    "hormones-stress-behavior": [
+      {
+        id: "bio-hormones-endocrine",
+        title: "Endocrine System, Part 1: Glands and Hormones: Crash Course A&P #23",
+        creator: "Hank Green",
+        source: "Crash Course",
+        level: "Introductory",
+        type: "Educational explainer",
+        duration: "10:25",
+        videoId: "eWHH9je2zG4",
+        description: "Explains endocrine glands, hormone signaling, hormone cascades, and the hypothalamic-pituitary-adrenal axis.",
+        sourceUrl: "https://www.youtube.com/watch?v=eWHH9je2zG4"
+      },
+      {
+        id: "bio-hormones-chemical-mind",
+        title: "The Chemical Mind: Crash Course Psychology #3",
+        creator: "Hank Green",
+        source: "Crash Course",
+        level: "Introductory",
+        type: "Educational explainer",
+        duration: "10:14",
+        videoId: "W4N-7AlzK7s",
+        description: "Reviews how neurotransmitters, hormones, and the nervous and endocrine systems communicate.",
+        sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+      }
+    ],
+
+    "studying-the-living-brain": [
+      {
+        id: "bio-methods-mit-brain",
+        title: "Introduction to Brain-behavior Studies",
+        creator: "Professor Gerald E. Schneider",
+        source: "MIT OpenCourseWare",
+        level: "University",
+        type: "University lecture",
+        videoId: "XS1SEINTLy0",
+        description: "An undergraduate introduction to research questions and methods in brain-behavior science.",
+        sourceUrl: "https://ocw.mit.edu/courses/9-01-neuroscience-and-behavior-fall-2003/"
+      },
+      {
+        id: "bio-methods-human-brain",
+        title: "The Human Brain: Lecture Videos",
+        creator: "MIT OpenCourseWare",
+        source: "MIT OpenCourseWare",
+        level: "University",
+        type: "University lecture collection",
+        description: "A university lecture collection covering neuroanatomy, cognitive neuroscience methods, experimental design, brain development, and neural networks.",
+        externalUrl: "https://ocw.mit.edu/courses/9-13-the-human-brain-spring-2019/resources/lecture-videos/"
+      }
+    ],
+
+    "biological-rhythms-sleep-behavior": [
+      {
+        id: "bio-sleep-crash-course",
+        title: "To Sleep, Perchance to Dream: Crash Course Psychology #9",
+        creator: "Hank Green",
+        source: "Crash Course",
+        level: "Introductory",
+        type: "Educational explainer",
+        duration: "10:41",
+        videoId: "rMHus-0wFSo",
+        description: "Explores sleep, REM sleep, sleep stages, and the relationship between sleep and brain function.",
+        sourceUrl: "https://thecrashcourse.com/topic/psychology/"
+      },
+      {
+        id: "bio-sleep-mit",
+        title: "Neuroscience and Behavior: MIT OpenCourseWare",
+        creator: "Professor Gerald E. Schneider",
+        source: "MIT OpenCourseWare",
+        level: "University",
+        type: "University course",
+        description: "A free undergraduate neuroscience course covering sleep and dreaming, motivation, sensory and motor systems, and neural processes in learning and memory.",
+        externalUrl: "https://ocw.mit.edu/courses/9-01-neuroscience-and-behavior-fall-2003/"
       }
     ]
   };
