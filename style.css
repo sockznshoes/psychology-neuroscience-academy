@@ -953,7 +953,7 @@ p {
 
 
 /* ============================================================
-   CORECON THEME GALLERY
+   CORCON THEME GALLERY
    ============================================================ */
 body[data-theme="academia-light"] {
   --color-primary: #4e0000;
@@ -1168,7 +1168,7 @@ body[data-theme="violet-dark"] {
 .pnra-theme-state{color:var(--color-primary);font:700 9px/1.4 var(--font-interface);letter-spacing:.5px;text-transform:uppercase}
 .pnra-theme-status{margin:8px 0 18px}
 
-/* CORECON working wordmark. The final emblem is intentionally still open. */
+/* CORCON working wordmark. The final emblem is intentionally still open. */
 .brand-text{gap:1px}
 .brand-text .brand-line{font-size:11px;letter-spacing:1.15px;line-height:1.05}
 .brand-text .brand-line-secondary{font-size:9px;letter-spacing:2.1px}
