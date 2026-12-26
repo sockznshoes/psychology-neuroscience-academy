@@ -599,7 +599,49 @@
       del.addEventListener("click",()=>{save("research_designs",load("research_designs",[]).filter(x=>x.id!==item.id));renderResearch();});
       article.append(body,del);designList.append(article);
     });
-    toolkit.append(h,intro,guide,ethics,designForm,designList);root.append(toolkit);
+    const evidencePanel=document.createElement("section");evidencePanel.className="pnra-suite-panel";evidencePanel.style.marginTop="16px";
+    const evidenceHeading=document.createElement("h2");evidenceHeading.textContent="Literature review evidence matrix";
+    const evidenceIntro=document.createElement("p");evidenceIntro.textContent="Record what a source actually reports before deciding how it informs your project. Separate the authors' findings from your interpretation, and never fill gaps by guessing.";
+    const evidenceForm=makeForm([
+      {name:"citation",label:"Author(s), year, and citation",required:true,placeholder:"Author, A. A. (Year). Article title. Journal..."},
+      {name:"title",label:"Source title",required:true,placeholder:"Full article or chapter title"},
+      {name:"question",label:"Research question or purpose",required:true,placeholder:"What did the researchers investigate?"},
+      {name:"design",label:"Design, sample, and measures",type:"textarea",placeholder:"Study design, participant/sample characteristics, measures, and context"},
+      {name:"findings",label:"Main findings",type:"textarea",required:true,placeholder:"Summarize only what the source reports. Include relevant statistics when appropriate."},
+      {name:"limitations",label:"Limitations and cautions",type:"textarea",placeholder:"Limitations acknowledged by the authors and any additional methodological cautions"},
+      {name:"relevance",label:"Relevance to your project",type:"textarea",placeholder:"How does this source support, challenge, or refine your question or hypothesis?"},
+      {name:"identifier",label:"DOI or source URL",placeholder:"https://doi.org/..."}
+    ],"Add source to evidence matrix",data=>{
+      const items=load("research_evidence",[]);
+      items.push({id:Date.now(),...data,addedAt:new Date().toISOString()});
+      save("research_evidence",items);
+      renderResearch();
+    });
+    const evidenceList=document.createElement("div");evidenceList.className="pnra-suite-grid";
+    const evidenceItems=load("research_evidence",[]);
+    if(!evidenceItems.length){
+      const empty=document.createElement("p");empty.className="pnra-suite-empty";empty.textContent="Your reviewed sources will appear here as you build your literature review.";
+      evidenceList.append(empty);
+    }
+    evidenceItems.slice().reverse().forEach(item=>{
+      const card=document.createElement("article");card.className="pnra-suite-card";
+      const title=document.createElement("h3");title.textContent=item.title;
+      const citation=document.createElement("p");citation.className="pnra-suite-count";citation.textContent=item.citation;
+      const question=document.createElement("p");question.textContent="Research purpose: "+(item.question||"Not recorded");
+      const findings=document.createElement("p");findings.textContent="Findings: "+(item.findings||"Not recorded");
+      const details=document.createElement("details");
+      const summary=document.createElement("summary");summary.textContent="Methods, limitations, and relevance";
+      const detail=document.createElement("div");
+      [["Design and sample",item.design],["Limitations",item.limitations],["Project relevance",item.relevance],["DOI or URL",item.identifier]].forEach(([label,value])=>{
+        const p=document.createElement("p");p.textContent=label+": "+(value||"Not recorded");detail.append(p);
+      });
+      details.append(summary,detail);
+      const remove=document.createElement("button");remove.type="button";remove.className="pnra-suite-button secondary";remove.textContent="Remove source";
+      remove.addEventListener("click",()=>{save("research_evidence",load("research_evidence",[]).filter(x=>x.id!==item.id));renderResearch();});
+      card.append(title,citation,question,findings,details,remove);evidenceList.append(card);
+    });
+    evidencePanel.append(evidenceHeading,evidenceIntro,evidenceForm,evidenceList);
+    toolkit.append(h,intro,guide,ethics,designForm,designList,evidencePanel);root.append(toolkit);
   }
 
   function renderMaps(){
@@ -680,6 +722,7 @@
       ["Planner tasks completed",done+" / "+tasks.length],
       ["Notebook entries",notes],
       ["Research projects",projects],
+      ["Literature review sources",load("research_evidence",[]).length],
       ["Study outlines",designs],
       ["Concept maps",maps],
       ["Case analyses saved",caseNotes],
@@ -726,7 +769,7 @@
     const exportButton=document.createElement("button");exportButton.className="pnra-suite-button";exportButton.textContent="Export Academy workspace";
     const status=document.createElement("p");status.className="pnra-suite-count";status.setAttribute("aria-live","polite");
     exportButton.addEventListener("click",()=>{
-      const keys=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"];
+      const keys=["research_projects","research_designs","research_evidence","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"];
       const data=Object.fromEntries(keys.map(k=>[k,load(k,[])]));
       data.examination_center_history=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history_v1")||"[]");}catch(_){return [];}})();
       const progressKeys=["pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data","pnra_library_watchlist_v1","pnra_lesson_applications_v1"];
@@ -742,7 +785,7 @@
       const f=file.files&&file.files[0];if(!f)return;
       try{
         const parsed=JSON.parse(await f.text()),data=parsed.data||parsed;
-        const allowed=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"];
+        const allowed=["research_projects","research_designs","research_evidence","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"];
         allowed.forEach(key=>{if(data[key]!==undefined&&(Array.isArray(data[key])||key==="preferences"))save(key,data[key]);});
         if(Array.isArray(data.examination_center_history))localStorage.setItem("pnra_examination_center_history_v1",JSON.stringify(data.examination_center_history));
         if(data.academy_progress&&typeof data.academy_progress==="object"){
@@ -757,7 +800,7 @@
     const clear=document.createElement("button");clear.className="pnra-suite-button secondary";clear.textContent="Clear locally saved Academy workspace";
     clear.addEventListener("click",()=>{
       if(!confirm("Delete all locally saved Academy work and learning progress from this browser, including notes, projects, maps, planner tasks, references, video checkpoints, curriculum progress, flashcard progress, and exam history? This cannot be undone."))return;
-      ["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"].forEach(k=>localStorage.removeItem("pnra_suite_"+k));
+      ["research_projects","research_designs","research_evidence","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"].forEach(k=>localStorage.removeItem("pnra_suite_"+k));
       Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).forEach(k=>localStorage.removeItem(k));
       ["pnra_examination_center_history_v1","pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data","pnra_library_watchlist_v1","pnra_lesson_applications_v1"].forEach(key=>localStorage.removeItem(key));
       applyPreferences({theme:"light",largeText:false,reducedMotion:false});
