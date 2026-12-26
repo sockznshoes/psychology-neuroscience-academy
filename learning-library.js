@@ -213,7 +213,7 @@
       bookmark.addEventListener("click",()=>{
         if(watchlist.includes(video.videoId))watchlist=watchlist.filter(id=>id!==video.videoId);
         else watchlist=[...watchlist,video.videoId];
-        saveWatchlist();renderResults();
+        saveWatchlist();render();
       });
       body.append(bookmark);
       card.append(play, body);
