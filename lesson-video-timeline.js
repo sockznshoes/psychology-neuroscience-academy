@@ -454,6 +454,14 @@
       return;
     }
 
+    // Ask the video engine to display this exact checkpoint. This
+    // avoids stopping at an earlier unanswered checkpoint when a learner
+    // selects a later marker on the timeline.
+    if (typeof api.jumpToCheckpoint === "function" &&
+        api.jumpToCheckpoint(context.videoId, checkpoint.id)) {
+      return;
+    }
+
     const timeline = workspace.querySelector(
       ".pnra-dynamic-timeline"
     );
