@@ -2794,6 +2794,91 @@
             "minimumLength": 35
         }
     ]
+,
+"9-XoM2144tk": [
+        {
+            "id": "ap30-01",
+            "time": 94,
+            "type": "multiple-choice",
+            "title": "Red Blood Cells",
+            "question": "What is a major function of erythrocytes?",
+            "answers": [
+                "To transport oxygen through the blood",
+                "To produce antibodies",
+                "To initiate skeletal muscle contraction",
+                "To form the lining of blood vessels"
+            ],
+            "correct": 0,
+            "explanation": "Erythrocytes are red blood cells specialized for transporting oxygen, largely through hemoglobin."
+        },
+        {
+            "id": "ap30-02",
+            "time": 150,
+            "type": "multiple-choice",
+            "title": "Hemoglobin",
+            "question": "What is the primary role of hemoglobin in red blood cells?",
+            "answers": [
+                "To bind and carry oxygen",
+                "To digest nutrients in the bloodstream",
+                "To produce electrical signals",
+                "To form connective tissue fibers"
+            ],
+            "correct": 0,
+            "explanation": "Hemoglobin is the oxygen-binding protein found in red blood cells."
+        },
+        {
+            "id": "ap30-03",
+            "time": 251,
+            "type": "written-response",
+            "title": "Hematopoiesis",
+            "question": "Explain what hematopoiesis is and why the body needs to regulate the production of red blood cells.",
+            "instruction": "Describe where blood cells are formed and connect production to the body's need for oxygen transport.",
+            "explanation": "Hematopoiesis is the formation of blood cells, and regulation helps maintain an adequate number of red blood cells for oxygen transport.",
+            "minimumLength": 35
+        }
+    ],
+    "Cqt4LjHnMEA": [
+        {
+            "id": "ap32-01",
+            "time": 129,
+            "type": "multiple-choice",
+            "title": "Gas Exchange",
+            "question": "Where does oxygen move into the blood during normal pulmonary gas exchange?",
+            "answers": [
+                "Across the thin walls of the alveoli and surrounding capillaries",
+                "Across the skin into systemic arteries",
+                "Inside the stomach during digestion",
+                "Through the valves between the heart chambers"
+            ],
+            "correct": 0,
+            "explanation": "Gas exchange occurs across the respiratory membrane between alveolar air and pulmonary capillary blood."
+        },
+        {
+            "id": "ap32-02",
+            "time": 161,
+            "type": "multiple-choice",
+            "title": "Partial Pressure Gradients",
+            "question": "Why does oxygen move from the alveoli into pulmonary capillary blood?",
+            "answers": [
+                "The difference in partial pressure creates a diffusion gradient",
+                "The heart actively pumps oxygen molecules across the alveolar wall",
+                "Hemoglobin creates oxygen inside the blood",
+                "The lungs use muscle contraction to push oxygen into each red blood cell"
+            ],
+            "correct": 0,
+            "explanation": "Gases diffuse down their partial-pressure gradients across the respiratory membrane."
+        },
+        {
+            "id": "ap32-03",
+            "time": 280,
+            "type": "written-response",
+            "title": "Hemoglobin and Gas Transport",
+            "question": "Explain how hemoglobin helps transport oxygen and why conditions in body tissues can influence how readily it releases oxygen.",
+            "instruction": "Refer generally to oxygen binding and the changing conditions between the lungs and tissues.",
+            "explanation": "Hemoglobin binds oxygen where oxygen availability is high and can release more of it in tissues where conditions favor unloading.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
