@@ -169,6 +169,30 @@ if (!library || !banks) {
 
   const engineSource = read("lesson-videos.js");
   const timelineSource = read("lesson-video-timeline.js");
+  const indexSource = read("index.html");
+
+  const scriptOrder = [
+    "lesson-video-catalog.js",
+    "lesson-video-checkpoints.js",
+    "lesson-videos.js",
+    "lesson-video-timeline.js"
+  ].map(file => indexSource.indexOf('<script src="' + file + '"'));
+
+  if (scriptOrder.some(position => position < 0)) {
+    fail("One or more video modules are not loaded by index.html.");
+  } else if (scriptOrder.some((position, index) =>
+    index > 0 && position <= scriptOrder[index - 1]
+  )) {
+    fail("Video modules must load in catalog, checkpoints, engine, timeline order.");
+  }
+
+  if (!engineSource.includes("if (window.PNRA_UNIQUE_VIDEO_LIBRARY)") ||
+      !engineSource.includes("VIDEO_LIBRARY[lessonId] = [")) {
+    fail("The video engine is not replacing legacy embedded recordings with the unique catalogue.");
+  }
+  if (!engineSource.includes("Object.assign(CHECKPOINTS, window.PNRA_VIDEO_CHECKPOINT_BANKS)")) {
+    fail("The video engine is not loading the checkpoint banks.");
+  }
 
   if (!engineSource.includes("function jumpToCheckpoint(videoRecordId, checkpointId)")) {
     fail("The video engine is missing direct checkpoint navigation.");
