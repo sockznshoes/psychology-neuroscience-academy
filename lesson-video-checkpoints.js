@@ -284,9 +284,7 @@
         "Why might people's predictions about what will make them happy differ from what they later experience?",
         "Use a concept such as adaptation, changing circumstances, or inaccurate forecasting.",
         "Predictions can be influenced by current feelings and incomplete expectations, while experiences and priorities can change over time.")
-    ]
-  };
-
+    ],
 
     "qPix_X-9t7E": [
       mc("ap8-01", 79, "Nervous System Organization",
@@ -422,6 +420,7 @@
         "Mention light sensitivity, color, or visual detail.",
         "Rods are especially sensitive in dim light, while cones support color vision and high-acuity detail.")
     ]
+  };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
   window.PNRA_VIDEO_CHECKPOINT_AUDIT = {
