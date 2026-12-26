@@ -2456,6 +2456,91 @@
             "minimumLength": 35
         }
     ]
+,
+"D-SzmURNBH0": [
+        {
+            "id": "ap4-01",
+            "time": 134,
+            "type": "multiple-choice",
+            "title": "Connective Tissue",
+            "question": "Which statement best describes a common role of connective tissue?",
+            "answers": [
+                "It supports, connects, protects, or helps organize other tissues and organs",
+                "It carries electrical signals only",
+                "It contracts to create movement",
+                "It forms the outer layer of every body surface"
+            ],
+            "correct": 0,
+            "explanation": "Connective tissues support, connect, protect, and help organize structures throughout the body."
+        },
+        {
+            "id": "ap4-02",
+            "time": 247,
+            "type": "multiple-choice",
+            "title": "Extracellular Matrix",
+            "question": "What is the extracellular matrix in connective tissue?",
+            "answers": [
+                "Material outside cells that includes ground substance and protein fibers",
+                "The fluid inside the nucleus",
+                "A layer of muscle surrounding a nerve",
+                "The membrane that separates the epidermis from the dermis"
+            ],
+            "correct": 0,
+            "explanation": "The extracellular matrix surrounds cells and includes ground substance and protein fibers."
+        },
+        {
+            "id": "ap4-03",
+            "time": 394,
+            "type": "written-response",
+            "title": "Connective Tissue Cells",
+            "question": "Explain how the extracellular matrix contributes to the properties of a connective tissue.",
+            "instruction": "Refer to how the matrix and its fibers can provide support or flexibility.",
+            "explanation": "The extracellular matrix influences connective tissue properties through its ground substance and the amount and arrangement of fibers.",
+            "minimumLength": 35
+        }
+    ],
+    "Jvtb0a2RXaY": [
+        {
+            "id": "ap5-01",
+            "time": 130,
+            "type": "multiple-choice",
+            "title": "Loose and Dense Connective Tissue",
+            "question": "What is a general difference between loose and dense connective tissue?",
+            "answers": [
+                "They differ in the amount and arrangement of fibers within the extracellular matrix",
+                "Loose tissue contains no cells while dense tissue contains only blood cells",
+                "Dense tissue is always found in the epidermis",
+                "Loose tissue is a type of nervous tissue"
+            ],
+            "correct": 0,
+            "explanation": "Loose and dense connective tissues differ in fiber density and organization, which affects their mechanical properties."
+        },
+        {
+            "id": "ap5-02",
+            "time": 244,
+            "type": "multiple-choice",
+            "title": "Cartilage Types",
+            "question": "Which statement best describes cartilage?",
+            "answers": [
+                "A supportive connective tissue with a firm but flexible extracellular matrix",
+                "A type of epithelial tissue that lines the lungs",
+                "A group of neurons that transmit pain signals",
+                "A contractile tissue found only in the heart"
+            ],
+            "correct": 0,
+            "explanation": "Cartilage is a connective tissue whose extracellular matrix provides support with some flexibility."
+        },
+        {
+            "id": "ap5-03",
+            "time": 434,
+            "type": "written-response",
+            "title": "Blood as Connective Tissue",
+            "question": "Explain why blood is classified as a connective tissue even though it is fluid.",
+            "instruction": "Describe the role of its cells and the surrounding extracellular matrix.",
+            "explanation": "Blood is classified as connective tissue because its cells are suspended in an extracellular matrix called plasma, which supports transport throughout the body.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
