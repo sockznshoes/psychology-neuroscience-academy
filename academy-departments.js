@@ -1,0 +1,361 @@
+"use strict";
+
+/*
+ * PNRA Department Suite
+ * Functional applications for the Academy's remaining departments.
+ * Content is educational, concise, and expandable. User-created work is
+ * stored locally in this browser and is not sent to a server.
+ */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const load = (key, fallback = []) => {
+    try { const v = JSON.parse(localStorage.getItem("pnra_suite_" + key)); return v ?? fallback; }
+    catch (_) { return fallback; }
+  };
+  const save = (key, value) => {
+    try { localStorage.setItem("pnra_suite_" + key, JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  };
+  const records = {
+    encyclopedia: [
+      ["Classical conditioning","Learning","Learning through associations between stimuli. A previously neutral cue can come to elicit a learned response after repeated pairing.","Pavlovian learning; conditioned stimulus; extinction"],
+      ["Operant conditioning","Learning","Learning in which consequences influence the future probability of a behaviour. Reinforcement increases behaviour; punishment decreases it.","Reinforcement; punishment; shaping"],
+      ["Working memory","Cognition","A limited-capacity system for temporarily maintaining and manipulating information during ongoing tasks.","Executive function; attention; cognitive load"],
+      ["Cognitive dissonance","Social psychology","Discomfort that can arise when beliefs, attitudes, or actions conflict, sometimes motivating attempts to reduce inconsistency.","Attitudes; self-justification; consistency"],
+      ["Attachment theory","Development","A framework describing how early relationships with caregivers contribute to expectations about safety and relationships.","Caregiving; internal working models; development"],
+      ["Bandura's social cognitive theory","Theory","An account of learning that emphasizes observational learning, reciprocal influences, and beliefs about one's capability.","Modelling; self-efficacy; reciprocal determinism"],
+      ["Piaget's cognitive-developmental theory","Theory","A theory proposing that children's reasoning changes through qualitatively different forms of thinking as they develop.","Schemas; assimilation; accommodation"],
+      ["Vygotsky's sociocultural theory","Theory","An approach emphasizing the role of social interaction, language, and cultural tools in cognitive development.","Scaffolding; zone of proximal development"],
+      ["Stress appraisal","Clinical and health","The process of evaluating whether a situation is relevant to well-being and whether resources are available to manage it.","Coping; stress response; resilience"],
+      ["Neuroplasticity","Biopsychology","The nervous system's capacity to change its structure or function in response to experience, learning, or injury.","Synaptic plasticity; learning; development"],
+      ["Signal detection theory","Cognition","A framework for understanding decisions under uncertainty by separating sensitivity from response criterion.","Hits; false alarms; decision threshold"],
+      ["Classical test theory","Psychometrics","A measurement framework representing an observed score as a true-score component plus measurement error.","Reliability; validity; standard error"],
+      ["Attachment-informed intervention","Intervention","An intervention approach that considers relationship patterns, caregiver responsiveness, and the development of felt security.","Caregiver sensitivity; prevention; relational support"],
+      ["Ecological systems theory","Development","A framework describing development through interacting environmental systems, from close relationships to broader social structures.","Microsystem; mesosystem; macrosystem"],
+      ["Theory of mind","Cognition","The ability to reason about other people's beliefs, knowledge, intentions, and perspectives.","Perspective-taking; social cognition"],
+      ["General adaptation syndrome","Health psychology","A historical model describing patterned physiological responses to prolonged stress; contemporary stress science uses more differentiated models.","Stress; HPA axis; allostasis"]
+    ],
+    neuroscience: [
+      ["Prefrontal cortex","Frontal lobe","Supports aspects of planning, working memory, flexible control, decision-making, and goal-directed behaviour.","Executive function; frontal lobe"],
+      ["Hippocampus","Medial temporal lobe","A structure important for forming and organizing many new declarative memories and spatial representations.","Memory; medial temporal lobe"],
+      ["Amygdala","Medial temporal lobe","A group of nuclei involved in learning and processing the emotional significance of events, among other functions.","Emotion; learning; salience"],
+      ["Thalamus","Diencephalon","A major relay and processing hub for many sensory and motor signals, with important roles in attention and arousal.","Sensory systems; cortex"],
+      ["Hypothalamus","Diencephalon","Coordinates homeostatic processes including temperature, hunger, endocrine regulation, and aspects of stress response.","Homeostasis; pituitary; autonomic nervous system"],
+      ["Cerebellum","Hindbrain","Contributes to movement coordination, timing, motor learning, and a range of cognitive processes.","Motor learning; coordination"],
+      ["Basal ganglia","Subcortical nuclei","A set of interconnected nuclei involved in action selection, movement, habit learning, and reward-related processes.","Striatum; dopamine; motor control"],
+      ["Corpus callosum","White matter","A large bundle of axons connecting the cerebral hemispheres and supporting interhemispheric communication.","Hemispheres; white matter"],
+      ["Occipital lobe","Cerebral cortex","Contains primary and associative visual-processing regions.","Vision; visual cortex"],
+      ["Temporal lobe","Cerebral cortex","Contains regions involved in auditory processing, language, memory, and object recognition.","Hearing; language; hippocampus"],
+      ["Parietal lobe","Cerebral cortex","Contributes to somatosensory processing, spatial attention, and integration of sensory information.","Touch; spatial cognition"],
+      ["Insula","Cerebral cortex","Participates in interoception, taste, salience processing, and integration of bodily and emotional information.","Interoception; salience network"],
+      ["Dopamine","Neurotransmitter","A neuromodulator involved in movement, motivation, reinforcement learning, and several cognitive functions.","Reward learning; basal ganglia"],
+      ["Serotonin","Neurotransmitter","A neuromodulator involved in mood, sleep, appetite, and other functions; effects depend on receptor and circuit.","Raphe nuclei; receptor"],
+      ["GABA","Neurotransmitter","The principal inhibitory neurotransmitter in much of the adult mammalian brain.","Inhibition; synapse"],
+      ["Glutamate","Neurotransmitter","The principal excitatory neurotransmitter in much of the brain and central to many forms of synaptic plasticity.","Excitation; NMDA receptor"],
+      ["Action potential","Cellular neuroscience","A brief regenerative change in membrane voltage that propagates along an excitable cell.","Axon; ion channels"],
+      ["Synapse","Cellular neuroscience","A specialized junction through which neurons communicate chemically or electrically.","Neurotransmission; plasticity"],
+      ["Myelin","Cellular neuroscience","An insulating sheath around many axons that supports rapid and efficient electrical conduction.","Oligodendrocyte; Schwann cell"]
+    ],
+    researchers: [
+      ["Mary Ainsworth","Developmental psychology","Developed influential observational research on infant-caregiver attachment, including the Strange Situation procedure.","Attachment; observational research"],
+      ["Albert Bandura","Social cognitive psychology","Advanced social learning research and developed social cognitive theory, including self-efficacy.","Modelling; self-efficacy"],
+      ["Elizabeth Loftus","Cognitive psychology","Conducted influential research on reconstructive memory and the malleability of eyewitness reports.","Memory; misinformation effect"],
+      ["Urie Bronfenbrenner","Developmental psychology","Developed an ecological systems account of development within nested environmental contexts.","Ecological systems; lifespan development"],
+      ["Donald Hebb","Neuropsychology","Proposed influential ideas about cell assemblies and activity-dependent changes in neural connections.","Learning; synaptic plasticity"],
+      ["Brenda Milner","Neuropsychology","Made foundational contributions to understanding memory systems through careful neuropsychological research.","Hippocampus; memory"],
+      ["William James","Psychology","A foundational figure in American psychology whose work addressed consciousness, habit, emotion, and functionalism.","Functionalism; habit"],
+      ["Lev Vygotsky","Developmental psychology","Emphasized social interaction, language, and cultural tools in cognitive development.","Sociocultural theory; scaffolding"],
+      ["B. F. Skinner","Behaviour analysis","Developed experimental analyses of operant behaviour and the role of consequences in learning.","Operant conditioning; reinforcement"],
+      ["Anna Freud","Psychoanalytic and developmental work","Contributed to child psychoanalysis and the study of psychological development and defensive processes.","Child development; defense mechanisms"],
+      ["Michael Seto","Clinical and forensic psychology","Researches sexual interests, risk assessment, treatment, and prevention related to sexual offending and child sexual abuse.","Forensic psychology; prevention science"],
+      ["Eleanor Gibson","Developmental psychology","Conducted influential research on perceptual development and learning, including visual cliff studies.","Perception; development"]
+    ],
+    cases: [
+      ["Memory and the misinformation effect","Cognitive psychology","A classroom research vignette: participants see a brief event and later receive differently worded descriptions. Discuss how post-event information may influence recall.","Identify independent and dependent variables; consider demand characteristics; distinguish confidence from accuracy.","Do not infer that every memory is unreliable. Explain limits and alternative explanations."],
+      ["Attention and divided-task performance","Cognitive psychology","A student alternates between a reading task and message notifications. Examine how task switching may affect speed and accuracy.","Define operational measures; identify confounds; propose a within-subject design.","Avoid treating a single classroom demonstration as a clinical assessment."],
+      ["Stress, sleep, and learning","Health psychology","A fictional student reports difficulty concentrating during a demanding academic period with irregular sleep.","Map possible bidirectional relationships; identify confounds; propose ethical observational measures.","Do not diagnose from a vignette or assume one cause."],
+      ["Neuropsychological memory profile","Neuropsychology","A fictional adult shows a selective difficulty learning new episodic information after a neurological event, while other abilities vary.","Discuss memory systems; consider assessment validity; distinguish localization from simplistic one-region explanations.","Real clinical interpretation requires qualified assessment and full history."],
+      ["Group influence and decision-making","Social psychology","A fictional research team changes its public answer after hearing a confident majority opinion.","Distinguish conformity from informational influence; design an ethical replication.","Protect participants from coercion and debrief deception where applicable."],
+      ["Intervention evaluation","Prevention science","A school evaluates a voluntary skills programme using baseline and follow-up measures, with a comparison group where feasible.","Specify outcomes; consider selection effects; plan transparent reporting.","Do not make causal claims beyond the design's evidence."]
+    ],
+    library: [
+      ["APA Style","Writing and citation guide","Official guidance for formatting academic papers, citations, references, and research reporting.","https://apastyle.apa.org/"],
+      ["PubMed","Biomedical literature database","Search biomedical and life-sciences literature, including neuroscience and health research.","https://pubmed.ncbi.nlm.nih.gov/"],
+      ["PubMed Central","Open full-text archive","A free archive of full-text biomedical and life-sciences journal literature.","https://pmc.ncbi.nlm.nih.gov/"],
+      ["PsyArXiv","Psychology preprint repository","A repository for sharing preprints and other scholarly works in psychological science. Preprints may not be peer reviewed.","https://psyarxiv.com/"],
+      ["OSF","Open science platform","Tools for managing projects, preregistrations, materials, and research outputs.","https://osf.io/"],
+      ["Google Scholar","Scholarly search engine","Discover scholarly literature and follow citation trails. Check publication quality and version carefully.","https://scholar.google.com/"],
+      ["National Institute of Mental Health","Research and public information","Research summaries and educational information about mental health and neuroscience.","https://www.nimh.nih.gov/"],
+      ["National Institute of Neurological Disorders and Stroke","Neuroscience resource","Research and educational material on neurological conditions and nervous-system science.","https://www.ninds.nih.gov/"],
+      ["Cochrane Library","Evidence synthesis","Systematic reviews and evidence resources for health interventions.","https://www.cochranelibrary.com/"],
+      ["APA","Professional association","Professional resources, research publications, ethical guidance, and psychology information.","https://www.apa.org/"]
+    ]
+  };
+
+  const configs = {
+    encyclopedia: {title:"Psychology Encyclopedia",subtitle:"Long-form explanations of psychological concepts, theories, and mechanisms.",data:records.encyclopedia,kind:"entry"},
+    neuroscience: {title:"Neuroscience Center",subtitle:"Explore brain structures, neural systems, cells, and chemical signalling.",data:records.neuroscience,kind:"entry"},
+    researchers: {title:"Researcher Database",subtitle:"A starting index of influential contributors and their scholarly work.",data:records.researchers,kind:"entry"},
+    "case-studies": {title:"Case Study Library",subtitle:"Fictional educational vignettes for research reasoning. These are not clinical cases.",data:records.cases,kind:"case"},
+    "academic-library": {title:"Academic Library",subtitle:"A curated gateway to scholarly databases, open repositories, and research guidance.",data:records.library,kind:"resource"},
+    "knowledge-base": {title:"Knowledge Base",subtitle:"A cross-disciplinary reference index connecting concepts and related ideas.",data:records.encyclopedia.concat(records.neuroscience),kind:"entry"}
+  };
+
+  function card(item, kind) {
+    const [title, category, description, extra, caution] = item;
+    const article = document.createElement("article");
+    article.className = "pnra-suite-card";
+    const h = document.createElement("h3"); h.textContent = title;
+    const tag = document.createElement("p"); tag.className = "pnra-suite-tag"; tag.textContent = category;
+    const p = document.createElement("p"); p.textContent = description;
+    article.append(tag,h,p);
+    if (kind === "case") {
+      const prompt = document.createElement("details");
+      const summary = document.createElement("summary"); summary.textContent = "Analysis prompts and ethical considerations";
+      const body = document.createElement("div"); body.className = "pnra-suite-detail";
+      body.textContent = "Consider: " + extra + " Ethical note: " + caution;
+      prompt.append(summary,body); article.append(prompt);
+    } else if (kind === "resource") {
+      const a = document.createElement("a"); a.href = extra; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "Visit resource";
+      article.append(a);
+    } else if (extra) {
+      const rel = document.createElement("p"); rel.className = "pnra-suite-related"; rel.textContent = "Related: " + extra; article.append(rel);
+    }
+    return article;
+  }
+
+  function addStyles() {
+    if ($("#pnra-suite-styles")) return;
+    const style = document.createElement("style"); style.id = "pnra-suite-styles";
+    style.textContent = `
+      .pnra-suite-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0;padding:15px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-surface)}
+      .pnra-suite-toolbar input,.pnra-suite-toolbar select,.pnra-suite-form input,.pnra-suite-form textarea,.pnra-suite-form select{min-height:40px;padding:9px 11px;border:1px solid var(--color-border-dark);border-radius:5px;background:#fffdf8;color:#302820;font:13px Arial,sans-serif}
+      .pnra-suite-toolbar input{flex:1;min-width:220px}
+      .pnra-suite-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+      .pnra-suite-card,.pnra-suite-panel{padding:17px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-surface);box-shadow:var(--shadow-subtle)}
+      .pnra-suite-card h3{font-size:17px;margin:5px 0 9px}.pnra-suite-card p{font-size:12px;line-height:1.7;color:var(--color-text-secondary)}
+      .pnra-suite-tag{font:700 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--color-primary)!important}
+      .pnra-suite-related{padding-top:9px;border-top:1px solid var(--color-border)}
+      .pnra-suite-card a,.pnra-suite-panel a{color:var(--color-primary);font-weight:700;font-size:12px}
+      .pnra-suite-card details{font-size:12px;line-height:1.65}.pnra-suite-card summary{cursor:pointer;font-weight:700}
+      .pnra-suite-detail{padding:10px 0;color:var(--color-text-secondary)}
+      .pnra-suite-count{margin:12px 0;color:var(--color-text-secondary);font-size:12px}
+      .pnra-suite-form{display:grid;gap:10px;margin:18px 0;padding:18px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-surface)}
+      .pnra-suite-form label{display:grid;gap:5px;font-size:11px;font-weight:700;color:var(--color-text-secondary)}
+      .pnra-suite-form textarea{min-height:100px;resize:vertical}
+      .pnra-suite-button{width:max-content;padding:10px 15px;border:1px solid var(--color-primary);border-radius:5px;background:var(--color-primary);color:white;font:12px Arial,sans-serif;cursor:pointer}
+      .pnra-suite-button.secondary{background:transparent;color:var(--color-primary)}
+      .pnra-suite-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--color-border)}
+      .pnra-suite-row p{margin:4px 0;font-size:12px;color:var(--color-text-secondary)}
+      .pnra-suite-empty{padding:22px;border:1px dashed var(--color-border);border-radius:8px;color:var(--color-text-secondary)}
+      .pnra-atlas-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:18px}
+      .pnra-atlas-map{padding:15px;border:1px solid var(--color-border);border-radius:9px;background:#f4eee5}
+      .pnra-atlas-map svg{width:100%;height:auto;display:block}
+      .pnra-atlas-region{cursor:pointer;stroke:#6d5144;stroke-width:2;fill:#d8c4aa}
+      .pnra-atlas-region:hover,.pnra-atlas-region:focus{fill:#b98c73;outline:none}
+      .pnra-atlas-info{padding:18px;border:1px solid var(--color-border);border-radius:9px;background:var(--color-surface)}
+      .pnra-atlas-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+      .pnra-stat-result{font:600 25px var(--font-heading);color:var(--color-primary)}
+      .pnra-suite-check{display:flex;gap:8px;align-items:center;font-size:12px}
+      @media(max-width:850px){.pnra-suite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pnra-atlas-layout{grid-template-columns:1fr}}
+      @media(max-width:580px){.pnra-suite-grid{grid-template-columns:1fr}.pnra-suite-toolbar{display:grid}.pnra-suite-toolbar input{min-width:0}}
+    `;
+    document.head.appendChild(style);
+  }
+
+  function renderCatalogue(id, config) {
+    const root = $("#" + id + "-app"); if (!root) return;
+    root.replaceChildren();
+    const toolbar = document.createElement("div"); toolbar.className = "pnra-suite-toolbar";
+    const search = document.createElement("input"); search.type = "search"; search.placeholder = "Search " + config.title.toLowerCase() + "..."; search.setAttribute("aria-label", "Search " + config.title);
+    const select = document.createElement("select");
+    const categories = [...new Set(config.data.map(x=>x[1]))].sort();
+    [["all","All categories"],...categories.map(x=>[x,x])].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;select.append(o);});
+    toolbar.append(search,select);
+    const count = document.createElement("p"); count.className="pnra-suite-count";
+    const grid = document.createElement("div"); grid.className="pnra-suite-grid";
+    function update(){
+      const q=search.value.toLowerCase(), cat=select.value;
+      const found=config.data.filter(x=>(cat==="all"||x[1]===cat)&&x.slice(0,4).join(" ").toLowerCase().includes(q));
+      count.textContent=found.length+" resources";
+      grid.replaceChildren();
+      if(!found.length){const p=document.createElement("p");p.className="pnra-suite-empty";p.textContent="No matches. Try a broader search or another category.";grid.append(p);}
+      found.forEach(item=>grid.append(card(item,config.kind)));
+    }
+    search.addEventListener("input",update);select.addEventListener("change",update);
+    root.append(toolbar,count,grid);update();
+  }
+
+  function makeForm(fields, submitLabel, onSubmit) {
+    const form=document.createElement("form");form.className="pnra-suite-form";
+    fields.forEach(field=>{
+      const label=document.createElement("label");label.textContent=field.label;
+      let input;
+      if(field.type==="textarea"){input=document.createElement("textarea");}
+      else {input=document.createElement("input");input.type=field.type||"text";}
+      input.name=field.name;input.required=!!field.required;input.placeholder=field.placeholder||"";
+      if(field.type==="date") input.value=field.value||"";
+      label.append(input);form.append(label);
+    });
+    const button=document.createElement("button");button.className="pnra-suite-button";button.type="submit";button.textContent=submitLabel;form.append(button);
+    form.addEventListener("submit",e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form).entries());onSubmit(data);form.reset();});
+    return form;
+  }
+
+  function renderWorkspace(id, title, description, key, fields) {
+    const root=$("#"+id+"-app");if(!root)return;root.replaceChildren();
+    const form=makeForm(fields,"Save "+title.toLowerCase(),data=>{
+      const list=load(key,[]);list.push({id:Date.now()+"-"+Math.random().toString(36).slice(2),...data,created:new Date().toISOString(),done:false});save(key,list);renderWorkspace(id,title,description,key,fields);
+    });
+    const listWrap=document.createElement("div");listWrap.className="pnra-suite-panel";
+    const heading=document.createElement("h2");heading.textContent="Saved "+title.toLowerCase();
+    listWrap.append(heading);
+    const list=load(key,[]);
+    if(!list.length){const p=document.createElement("p");p.className="pnra-suite-empty";p.textContent="Nothing saved yet. Use the form above to create your first item.";listWrap.append(p);}
+    list.slice().reverse().forEach(item=>{
+      const row=document.createElement("div");row.className="pnra-suite-row";
+      const body=document.createElement("div");const h=document.createElement("strong");h.textContent=item.title||item.name||item.goal||"Untitled";const p=document.createElement("p");p.textContent=[item.category,item.date,item.description,item.notes].filter(Boolean).join(" · ");body.append(h,p);
+      const remove=document.createElement("button");remove.className="pnra-suite-button secondary";remove.type="button";remove.textContent="Delete";remove.addEventListener("click",()=>{save(key,load(key,[]).filter(x=>x.id!==item.id));renderWorkspace(id,title,description,key,fields);});
+      row.append(body,remove);listWrap.append(row);
+    });
+    root.append(form,listWrap);
+  }
+
+  function renderAtlas(){
+    const root=$("#brain-atlas-app");if(!root)return;
+    const parts=[
+      ["Frontal lobe","Planning, working memory, voluntary movement, and aspects of language."],
+      ["Parietal lobe","Somatosensory processing, spatial attention, and sensory integration."],
+      ["Temporal lobe","Auditory processing, language comprehension, and memory-related functions."],
+      ["Occipital lobe","Visual processing, including primary visual cortex."],
+      ["Cerebellum","Movement coordination, timing, motor learning, and other cognitive contributions."],
+      ["Brainstem","Core pathways and nuclei involved in arousal, breathing, cardiovascular regulation, and reflexes."]
+    ];
+    root.replaceChildren();
+    const layout=document.createElement("div");layout.className="pnra-atlas-layout";
+    const map=document.createElement("div");map.className="pnra-atlas-map";
+    map.innerHTML='<svg viewBox="0 0 640 390" role="img" aria-label="Schematic lateral view of major brain regions"><path d="M75 205 C45 150 78 75 165 62 C220 12 335 28 385 67 C478 57 555 111 548 191 C578 245 518 292 451 287 C417 342 334 339 292 305 C220 331 139 291 130 257 C96 250 76 232 75 205Z" fill="#eadbc7" stroke="#745b4d" stroke-width="5"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Frontal lobe" d="M84 196 C62 140 98 83 166 68 L205 160 L180 270 C130 268 95 241 84 196Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Parietal lobe" d="M205 65 C270 34 346 46 391 80 L365 178 L215 166Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Occipital lobe" d="M391 80 C478 58 548 116 540 185 L460 218 L365 178Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Temporal lobe" d="M181 208 L215 166 L365 178 L460 218 C432 272 349 290 270 276 L180 270Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Cerebellum" d="M420 270 C455 247 503 248 528 271 C520 320 461 330 423 302Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Brainstem" d="M382 265 L420 270 L423 302 L400 345 L375 331Z"/></svg>';
+    const info=document.createElement("div");info.className="pnra-atlas-info";
+    const h=document.createElement("h2");h.textContent="Explore a brain region";
+    const p=document.createElement("p");p.textContent="Select a labelled region in the schematic to read a concise functional overview. This is a simplified educational diagram, not a clinical or surgical atlas.";
+    const related=document.createElement("p");related.className="pnra-suite-count";related.textContent="Choose a region to begin.";
+    info.append(h,p,related);layout.append(map,info);root.append(layout);
+    const selectPart=name=>{const part=parts.find(x=>x[0]===name);if(!part)return;h.textContent=part[0];p.textContent=part[1];related.textContent="Explore related topics in the Neuroscience Center: "+part[0]+", neural systems, and functional networks.";};
+    map.querySelectorAll("[data-part]").forEach(shape=>{shape.addEventListener("click",()=>selectPart(shape.dataset.part));shape.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectPart(shape.dataset.part);}});});
+  }
+
+  function renderStatistics(){
+    const root=$("#statistics-app");if(!root)return;root.replaceChildren();
+    const panel=document.createElement("div");panel.className="pnra-suite-panel";
+    const p=document.createElement("p");p.textContent="Enter a small set of numeric observations separated by commas. The calculator reports descriptive statistics only; it does not infer causation or replace a planned statistical analysis.";
+    const input=document.createElement("textarea");input.placeholder="Example: 4, 7, 7, 9, 12";input.setAttribute("aria-label","Numeric observations");
+    const result=document.createElement("div");result.className="pnra-stat-result";result.setAttribute("aria-live","polite");
+    const button=document.createElement("button");button.className="pnra-suite-button";button.textContent="Calculate descriptive statistics";
+    button.addEventListener("click",()=>{
+      const values=input.value.split(/[,s]+/).filter(Boolean).map(Number);
+      if(values.length<2||values.some(x=>!Number.isFinite(x))){result.textContent="Enter at least two valid numbers.";return;}
+      const sorted=values.slice().sort((a,b)=>a-b),mean=values.reduce((a,b)=>a+b,0)/values.length;
+      const median=sorted.length%2?sorted[(sorted.length-1)/2]:(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2;
+      const variance=values.reduce((s,x)=>s+(x-mean)**2,0)/(values.length-1);
+      const frequencies=new Map();values.forEach(x=>frequencies.set(x,(frequencies.get(x)||0)+1));
+      const maxFreq=Math.max(...frequencies.values()),modes=[...frequencies].filter(x=>x[1]===maxFreq).map(x=>x[0]);
+      result.textContent="n = "+values.length+" | Mean = "+mean.toFixed(3)+" | Median = "+median+" | Mode = "+(maxFreq===1?"No repeated mode":modes.join(", "))+" | Sample SD = "+Math.sqrt(variance).toFixed(3)+" | Min = "+sorted[0]+" | Max = "+sorted[sorted.length-1];
+    });
+    panel.append(p,input,button,result);root.append(panel);
+  }
+
+  function renderResearch(){
+    renderWorkspace("research","research project","Plan a research project","research_projects",[
+      {name:"title",label:"Project title",required:true,placeholder:"Working title"},
+      {name:"question",label:"Research question",required:true,placeholder:"What relationship or process will you investigate?"},
+      {name:"hypothesis",label:"Hypothesis",placeholder:"Your testable prediction"},
+      {name:"method",label:"Design and methods",type:"textarea",placeholder:"Participants, variables, measures, procedure, and analysis"}
+    ]);
+  }
+
+  function renderMaps(){
+    const root=$("#concept-maps-app");if(!root)return;root.replaceChildren();
+    root.append(makeForm([{name:"title",label:"Map title",required:true},{name:"concepts",label:"Concepts (separate with commas)",required:true},{name:"relationship",label:"How are they connected?",type:"textarea",required:true}], "Create concept map",data=>{
+      const maps=load("concept_maps",[]);maps.push({id:Date.now(),...data});save("concept_maps",maps);renderMaps();
+    }));
+    const maps=load("concept_maps",[]);const grid=document.createElement("div");grid.className="pnra-suite-grid";
+    maps.slice().reverse().forEach(map=>{
+      const box=document.createElement("article");box.className="pnra-suite-card";const h=document.createElement("h3");h.textContent=map.title;const p=document.createElement("p");p.textContent=map.relationship;const nodes=document.createElement("div");nodes.className="pnra-suite-atlas-buttons";
+      map.concepts.split(",").map(x=>x.trim()).filter(Boolean).forEach(term=>{const chip=document.createElement("span");chip.className="pnra-suite-tag";chip.textContent=term;nodes.append(chip);});
+      box.append(h,p,nodes);grid.append(box);
+    });
+    if(!maps.length){const p=document.createElement("p");p.className="pnra-suite-empty";p.textContent="Create your first concept map above.";grid.append(p);}
+    root.append(grid);
+  }
+
+  function renderPlanner(){
+    const root=$("#planner-app");if(!root)return;root.replaceChildren();
+    root.append(makeForm([{name:"title",label:"Task or goal",required:true},{name:"date",label:"Target date",type:"date"},{name:"category",label:"Subject or project"},{name:"description",label:"Details",type:"textarea"}],"Add to planner",data=>{
+      const tasks=load("planner_tasks",[]);tasks.push({id:Date.now(),...data,done:false});save("planner_tasks",tasks);renderPlanner();
+    }));
+    const tasks=load("planner_tasks",[]);const panel=document.createElement("div");panel.className="pnra-suite-panel";panel.append(Object.assign(document.createElement("h2"),{textContent:"Your tasks"}));
+    if(!tasks.length){const p=document.createElement("p");p.className="pnra-suite-empty";p.textContent="Your study tasks and goals will appear here.";panel.append(p);}
+    tasks.slice().sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")).forEach(task=>{
+      const row=document.createElement("div");row.className="pnra-suite-row";const label=document.createElement("label");label.className="pnra-suite-check";const check=document.createElement("input");check.type="checkbox";check.checked=task.done;check.addEventListener("change",()=>{const all=load("planner_tasks",[]);const item=all.find(x=>x.id===task.id);if(item)item.done=check.checked;save("planner_tasks",all);renderPlanner();});const span=document.createElement("span");span.textContent=task.title+(task.date?" · "+task.date:"");label.append(check,span);
+      const del=document.createElement("button");del.className="pnra-suite-button secondary";del.textContent="Delete";del.addEventListener("click",()=>{save("planner_tasks",load("planner_tasks",[]).filter(x=>x.id!==task.id));renderPlanner();});row.append(label,del);panel.append(row);
+    });
+    root.append(panel);
+  }
+
+  function renderAnalytics(){
+    const root=$("#analytics-app");if(!root)return;root.replaceChildren();
+    const videos=window.AcademyLearningLibrary?.getCount?.()||Object.values(window.PNRA_UNIQUE_VIDEO_LIBRARY||{}).reduce((n,a)=>n+a.length,0);
+    const exams=load("examination_center_history",[]).length;
+    const tasks=load("planner_tasks",[]),done=tasks.filter(x=>x.done).length;
+    const notes=load("notebook_entries",[]).length,projects=load("research_projects",[]).length;
+    const stats=[["Catalogue videos",videos],["Practice exams completed",exams],["Planner tasks completed",done+" / "+tasks.length],["Notebook entries",notes],["Research projects",projects]];
+    const grid=document.createElement("div");grid.className="pnra-suite-grid";
+    stats.forEach(([label,value])=>{const c=document.createElement("article");c.className="pnra-suite-card";const h=document.createElement("h3");h.textContent=value;const p=document.createElement("p");p.textContent=label;c.append(h,p);grid.append(c);});
+    const note=document.createElement("p");note.className="pnra-suite-count";note.textContent="Analytics are calculated from activity stored in this browser. They do not include activity on other devices or private account data.";
+    root.append(grid,note);
+  }
+
+  function renderSettings(){
+    const root=$("#settings-app");if(!root)return;root.replaceChildren();
+    const panel=document.createElement("div");panel.className="pnra-suite-panel";const h=document.createElement("h2");h.textContent="Local data and preferences";
+    const p=document.createElement("p");p.textContent="Your notes, planner tasks, projects, concept maps, and exam history are stored in this browser. Clearing browser storage or switching devices may make them unavailable.";
+    const exportButton=document.createElement("button");exportButton.className="pnra-suite-button";exportButton.textContent="Export Academy workspace";
+    exportButton.addEventListener("click",()=>{
+      const keys=["research_projects","concept_maps","planner_tasks","notebook_entries","examination_center_history"];
+      const data={exportedAt:new Date().toISOString(),data:Object.fromEntries(keys.map(k=>[k,load(k,[])]))};
+      const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+      const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="pnra-workspace-backup.json";a.click();URL.revokeObjectURL(url);
+    });
+    const importLabel=document.createElement("label");importLabel.className="pnra-suite-form";importLabel.textContent="Import workspace backup (JSON)";
+    const file=document.createElement("input");file.type="file";file.accept=".json,application/json";
+    file.addEventListener("change",async()=>{
+      const f=file.files&&file.files[0];if(!f)return;
+      try{const parsed=JSON.parse(await f.text());const data=parsed.data||parsed;Object.entries(data).forEach(([key,value])=>{if(["research_projects","concept_maps","planner_tasks","notebook_entries","examination_center_history"].includes(key)&&Array.isArray(value))save(key,value);});status.textContent="Workspace backup imported.";}
+      catch(_){status.textContent="That file could not be read as a valid Academy backup.";}
+    });
+    importLabel.append(file);
+    const status=document.createElement("p");status.className="pnra-suite-count";status.setAttribute("aria-live","polite");
+    const clear=document.createElement("button");clear.className="pnra-suite-button secondary";clear.textContent="Clear locally saved Academy workspace";
+    clear.addEventListener("click",()=>{if(!confirm("Delete locally saved notes, projects, maps, planner tasks, and exam history from this browser? This cannot be undone."))return;["research_projects","concept_maps","planner_tasks","notebook_entries","examination_center_history"].forEach(k=>localStorage.removeItem("pnra_suite_"+k));status.textContent="Local workspace data cleared.";});
+    panel.append(h,p,exportButton,importLabel,clear,status);root.append(panel);
+  }
+
+  function initialize(){
+    addStyles();
+    Object.entries(configs).forEach(([id,config])=>renderCatalogue(id,config));
+    renderAtlas();renderStatistics();renderResearch();renderMaps();renderPlanner();renderAnalytics();renderSettings();
+    renderWorkspace("notebook","notebook entry","Save a note","notebook_entries",[
+      {name:"title",label:"Note title",required:true},{name:"category",label:"Course or topic"},{name:"notes",label:"Your notes",type:"textarea",required:true}
+    ]);
+    window.AcademyDepartmentSuite={
+      refresh:initialize,
+      getCounts:()=>Object.fromEntries(Object.entries(configs).map(([k,v])=>[k,v.data.length]))
+    };
+    console.info("[PNRA Department Suite] All remaining departments initialized.");
+  }
+
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initialize,{once:true});
+  else initialize();
+})();
