@@ -574,8 +574,4 @@ function initializeCorConDashboard() {
     console.error("Dashboard initialization failed:", error);
   }
 }
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializeCorConDashboard, { once: true });
-} else {
-  initializeCorConDashboard();
-}
+document.addEventListener("corcon:academy-ready", initializeCorConDashboard, { once: true });
