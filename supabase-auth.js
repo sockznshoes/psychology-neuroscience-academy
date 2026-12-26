@@ -13,7 +13,7 @@
   });
 
   const APP_SCRIPTS = [
-    "script.js?v=developer-route-20261226",
+    "script.js?v=developer-route-20261226a",
     "dashboard.js",
     "curriculum.js",
     "lesson-experience.js",
@@ -393,8 +393,8 @@
     }
     activeRole = roleRecord.role === "developer" ? "developer" : "student";
     window.CorConAccount = Object.freeze({
-      getRole: () => activeRole,
-      isDeveloper: () => activeRole === "developer",
+      getRole: () => activeUser ? activeRole : "unauthenticated",
+      isDeveloper: () => Boolean(activeUser) && activeRole === "developer",
       getUser: () => activeUser ? {
         id: activeUser.id,
         email: activeUser.email || ""
