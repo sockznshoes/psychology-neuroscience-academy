@@ -17,7 +17,67 @@ begin
   ) then
     raise exception 'public.user_roles must contain user_id and role columns. Review the existing schema before applying this migration.';
   end if;
-end $$;
+end $;
+
+-- Allow the new Teacher role for either a text-based role column or an enum.
+-- For enum columns, add the enum label. For text columns, replace a simple
+-- role-only allowlist check (if present) with a NOT VALID check so existing
+-- rows are not forced through a risky bulk rewrite.
+do $
+declare
+  role_attnum smallint;
+  role_type_kind "char";
+  role_type_schema text;
+  role_type_name text;
+  role_constraint record;
+begin
+  select a.attnum, t.typtype, tn.nspname, t.typname
+  into role_attnum, role_type_kind, role_type_schema, role_type_name
+  from pg_attribute a
+  join pg_class c on c.oid = a.attrelid
+  join pg_type t on t.oid = a.atttypid
+  join pg_namespace tn on tn.oid = t.typnamespace
+  where c.oid = 'public.user_roles'::regclass
+    and a.attname = 'role'
+    and not a.attisdropped;
+
+  if role_type_kind = 'e' then
+    if not exists (
+      select 1
+      from pg_enum e
+      join pg_type t on t.oid = e.enumtypid
+      join pg_namespace n on n.oid = t.typnamespace
+      where n.nspname = role_type_schema
+        and t.typname = role_type_name
+        and e.enumlabel = 'teacher'
+    ) then
+      execute format('alter type %I.%I add value %L', role_type_schema, role_type_name, 'teacher');
+    end if;
+  else
+    for role_constraint in
+      select conname
+      from pg_constraint
+      where conrelid = 'public.user_roles'::regclass
+        and contype = 'c'
+        and conkey = array[role_attnum]::smallint[]
+        and pg_get_constraintdef(oid) ilike '%student%'
+        and pg_get_constraintdef(oid) ilike '%developer%'
+    loop
+      execute format('alter table public.user_roles drop constraint %I', role_constraint.conname);
+    end loop;
+
+    if not exists (
+      select 1
+      from pg_constraint
+      where conrelid = 'public.user_roles'::regclass
+        and conname = 'corcon_user_roles_role_allowed'
+    ) then
+      alter table public.user_roles
+        add constraint corcon_user_roles_role_allowed
+        check (role::text in ('student','teacher','developer')) not valid;
+    end if;
+  end if;
+end $;
 
 -- This SECURITY DEFINER helper reads the authoritative role row without
 -- relying on client-supplied role values or recursive role-table RLS.
