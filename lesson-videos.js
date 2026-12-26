@@ -3,7 +3,7 @@
 /*
  * Psychology & Neuroscience Research Academy
  * Interactive Video Learning Engine
- * Version: 4.2.0
+ * Version: 4.3.0
  *
  * Nearpod-inspired interactive video learning.
  *
@@ -1769,6 +1769,14 @@
     return VIDEO_LIBRARY[lessonId] || [];
   }
 
+  const CHECKPOINT_YOUTUBE_IDS = {
+    "crash-course-intro": "vo4pMVb0R6M",
+    "crash-course-research": "hFV71QPvX2I",
+    "crash-course-chemical-mind": "W4N-7AlzK7s",
+    "crash-course-brain": "vHrmiy4W9C0",
+    "crash-course-perception": "unWnZvXJH2o"
+  };
+
   function getCheckpoints(videoId) {
     const direct = CHECKPOINTS[videoId] || [];
     if (direct.length) return direct;
@@ -1784,17 +1792,11 @@
 
     if (!target || !target.videoId) return [];
 
-    for (const videos of Object.values(VIDEO_LIBRARY)) {
-      const matching = videos.find(video =>
-        video.videoId === target.videoId &&
-        CHECKPOINTS[video.id] &&
-        CHECKPOINTS[video.id].length
-      );
+    const matchingBank = Object.entries(CHECKPOINT_YOUTUBE_IDS).find(
+      ([, youtubeId]) => youtubeId === target.videoId
+    );
 
-      if (matching) return CHECKPOINTS[matching.id];
-    }
-
-    return [];
+    return matchingBank ? (CHECKPOINTS[matchingBank[0]] || []) : [];
   }
 
   function getLessonId(workspace) {
@@ -2381,19 +2383,25 @@
       <section>
         <h3 class="pnra-video-heading">Interactive Video Learning</h3>
         <p class="pnra-video-intro">
-          Explore the video collection for this lesson. Embedded
-          videos include interactive checkpoints when available.
+          Every lesson contains at least five distinct, playable videos.
+          Module collections are supplementary and do not count toward
+          the individual-video minimum. Checkpoint questions appear on
+          videos with a verified question bank.
           Your progress, answers, and lecture notes save on this device.
         </p>
 
         <div class="pnra-video-stat-row">
           <div class="pnra-video-stat">
-            <strong>${totalResources}</strong>
-            <span>Lesson + module resources</span>
+            <strong>${individualVideoCount}</strong>
+            <span>Individual playable videos</span>
           </div>
           <div class="pnra-video-stat">
-            <strong>${embeddedCount}</strong>
-            <span>Embedded videos</span>
+            <strong>${checkpointedVideoCount}</strong>
+            <span>Videos with checkpoint questions</span>
+          </div>
+          <div class="pnra-video-stat">
+            <strong>${totalResources}</strong>
+            <span>Lesson + module resources</span>
           </div>
         </div>
       </section>
