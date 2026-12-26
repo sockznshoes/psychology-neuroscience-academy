@@ -4,17 +4,28 @@
 /*
  * Psychology & Neuroscience Research Academy
  * Interactive Video Timeline Extension
- * Version: 1.1.0
+ * Version: 2.0.0
  *
- * Correctly maps YouTube IDs to Academy video IDs.
- * Adds clickable checkpoint navigation and saved-response review.
+ * Curriculum-wide dynamic checkpoint navigation.
+ *
+ * FEATURES
+ * - Dynamically discovers curriculum lesson IDs
+ * - Prioritizes the currently open lesson
+ * - Maps YouTube IDs to Academy video IDs
+ * - Clickable checkpoint navigation
+ * - Saved-response review
+ * - Completed checkpoint indicators
+ * - Written-response indicators
+ * - Responsive timeline
+ * - Dynamic video duration detection
+ * - Backward compatibility with existing lessons
  */
 
 (() => {
   const MODULE_ID = "pnra-video-timeline";
   const STYLE_ID = "pnra-video-timeline-styles";
 
-  const LESSON_IDS = [
+  const LEGACY_LESSON_IDS = [
     "origins",
     "physiology",
     "scientific-method",
@@ -60,6 +71,53 @@
     return window.AcademyLessonVideos || null;
   }
 
+  /*
+   * Read the duration from metadata such as:
+   * "10:54", "49 minutes", or "71 min".
+   */
+  function parseDuration(value) {
+    if (typeof value === "number" && value > 0) {
+      return value;
+    }
+
+    if (!value) return 0;
+
+    const text = String(value).trim();
+
+    const clockMatch = text.match(
+      /^(\d+):(\d{1,2})(?::(\d{1,2}))?$/
+    );
+
+    if (clockMatch) {
+      if (clockMatch[3] !== undefined) {
+        return (
+          Number(clockMatch[1]) * 3600 +
+          Number(clockMatch[2]) * 60 +
+          Number(clockMatch[3])
+        );
+      }
+
+      return (
+        Number(clockMatch[1]) * 60 +
+        Number(clockMatch[2])
+      );
+    }
+
+    const minuteMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:minutes|min)\b/i);
+
+    if (minuteMatch) {
+      return Math.round(Number(minuteMatch[1]) * 60);
+    }
+
+    const hourMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:hours|hour|hr)\b/i);
+
+    if (hourMatch) {
+      return Math.round(Number(hourMatch[1]) * 3600);
+    }
+
+    return 0;
+  }
+
   function getCurrentYouTubeId(workspace) {
     const iframe = workspace.querySelector(
       ".pnra-video-frame iframe"
@@ -77,23 +135,116 @@
   }
 
   /*
-   * IMPORTANT:
-   * The YouTube ID is not the same as the Academy video ID.
-   * Resolve the YouTube ID against the lesson video library first.
+   * DYNAMIC CURRICULUM DISCOVERY
+   *
+   * Sources:
+   * 1. The current lesson workspace.
+   * 2. AcademyLessonExperience curriculum data.
+   * 3. CurriculumModule course data.
+   * 4. Legacy lesson IDs as a compatibility fallback.
    */
+
+  function getCurriculumLessonIds(workspace) {
+    const ids = [];
+    const seen = new Set();
+
+    function add(id) {
+      if (!id || typeof id !== "string" || seen.has(id)) {
+        return;
+      }
+
+      seen.add(id);
+      ids.push(id);
+    }
+
+    // Always prioritize the lesson currently being viewed.
+    if (workspace && workspace.dataset.lessonId) {
+      add(workspace.dataset.lessonId);
+    }
+
+    // Discover lessons through the lesson experience module.
+    const experience = window.AcademyLessonExperience;
+
+    if (
+      experience &&
+      typeof experience.getCurriculumLessons === "function"
+    ) {
+      try {
+        const lessons = experience.getCurriculumLessons();
+
+        if (Array.isArray(lessons)) {
+          lessons.forEach(lesson => add(lesson.id));
+        }
+      } catch (error) {
+        console.warn(
+          `[${MODULE_ID}] Lesson experience discovery failed`,
+          error
+        );
+      }
+    }
+
+    // Discover lessons directly through the curriculum module.
+    const curriculum = window.CurriculumModule;
+
+    if (
+      curriculum &&
+      typeof curriculum.getCourses === "function"
+    ) {
+      try {
+        const courses = curriculum.getCourses();
+
+        if (Array.isArray(courses)) {
+          courses.forEach(course => {
+            (course.modules || []).forEach(module => {
+              (module.lessons || []).forEach(lesson => {
+                add(lesson.id);
+              });
+            });
+          });
+        }
+      } catch (error) {
+        console.warn(
+          `[${MODULE_ID}] Curriculum discovery failed`,
+          error
+        );
+      }
+    }
+
+    // Discover lesson IDs already present in the page.
+    document.querySelectorAll(
+      ".lesson-workspace[data-lesson-id]"
+    ).forEach(item => {
+      add(item.dataset.lessonId);
+    });
+
+    // Preserve compatibility with the original ten lessons.
+    LEGACY_LESSON_IDS.forEach(add);
+
+    return ids;
+  }
+
+  /*
+   * IMPORTANT:
+   * A YouTube ID is not the Academy video ID.
+   *
+   * Resolve the current YouTube ID against the current lesson
+   * first, then search the remaining curriculum.
+   */
+
   function findVideoContext(workspace, api) {
     const youtubeId = getCurrentYouTubeId(workspace);
 
     if (!youtubeId) return null;
 
-    for (const lessonId of LESSON_IDS) {
+    const lessonIds = getCurriculumLessonIds(workspace);
+
+    for (const lessonId of lessonIds) {
       const videos = api.getLessonVideos(lessonId);
 
       if (!Array.isArray(videos)) continue;
 
       for (const video of videos) {
         if (video.videoId !== youtubeId) continue;
-
         if (!video.id) continue;
 
         const checkpoints = api.getCheckpoints(video.id);
@@ -115,15 +266,50 @@
     return null;
   }
 
-  function getDuration(videoId, api) {
+  function getDuration(context, api) {
     const progress = api.getProgress() || {};
-    const saved = progress[videoId];
+    const saved = progress[context.videoId];
 
     if (saved && Number(saved.duration) > 0) {
       return Number(saved.duration);
     }
 
-    return VIDEO_DURATIONS[videoId] || 0;
+    if (VIDEO_DURATIONS[context.videoId]) {
+      return VIDEO_DURATIONS[context.videoId];
+    }
+
+    const metadataDuration = parseDuration(
+      context.video.duration
+    );
+
+    if (metadataDuration > 0) {
+      return metadataDuration;
+    }
+
+    /*
+     * A temporary scale allows a timeline to render when
+     * checkpoints exist but the full duration is unknown.
+     *
+     * It is explicitly labeled approximate.
+     */
+    const latestCheckpoint = Math.max(
+      ...context.checkpoints.map(item => Number(item.time) || 0)
+    );
+
+    return latestCheckpoint > 0
+      ? latestCheckpoint + 60
+      : 0;
+  }
+
+  function isApproximateDuration(context, api) {
+    const progress = api.getProgress() || {};
+    const saved = progress[context.videoId];
+
+    return !(
+      (saved && Number(saved.duration) > 0) ||
+      VIDEO_DURATIONS[context.videoId] ||
+      parseDuration(context.video.duration)
+    );
   }
 
   function sendPlayerCommand(workspace, command, args = []) {
@@ -477,12 +663,16 @@
 
     const answersByVideo = api.getAnswers() || {};
     const answers = answersByVideo[context.videoId] || {};
-    const duration = getDuration(context.videoId, api);
+    const duration = getDuration(context, api);
 
     if (!duration) return;
 
+    const approximate = isApproximateDuration(context, api);
+
     const signature = [
+      context.lessonId,
       context.videoId,
+      duration,
       ...context.checkpoints.map(checkpoint =>
         `${checkpoint.id}:${Boolean(answers[checkpoint.id])}`
       )
@@ -500,8 +690,9 @@
 
     const description = document.createElement("p");
     description.className = "pnra-video-status";
-    description.textContent =
-      "Select a checkpoint to jump to its question or review a completed response.";
+    description.textContent = approximate
+      ? "Select a checkpoint to jump to its question or review a completed response. The timeline scale is approximate until the video duration is recorded."
+      : "Select a checkpoint to jump to its question or review a completed response.";
 
     const rail = document.createElement("div");
     rail.className = "pnra-timeline-rail";
@@ -563,7 +754,7 @@
     labels.className = "pnra-timeline-labels";
     labels.innerHTML = `
       <span>0:00</span>
-      <span>${formatTime(duration)}</span>
+      <span>${formatTime(duration)}${approximate ? " approx." : ""}</span>
     `;
 
     const legend = document.createElement("div");
@@ -651,11 +842,13 @@
 
     window.AcademyVideoTimeline = {
       refresh,
-      version: "1.1.0"
+      getCurriculumLessonIds,
+      findVideoContext,
+      version: "2.0.0"
     };
 
     console.info(
-      `[${MODULE_ID}] Timeline extension initialized.`
+      `[${MODULE_ID}] Curriculum-wide timeline extension initialized.`
     );
   }
 
