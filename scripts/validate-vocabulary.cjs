@@ -191,11 +191,18 @@ if (database) {
     "vocabulary-explorer.js",
     "vocabulary-practice.js"
   ];
-  const positions = scriptNames.map(file =>
+  const directPositions = scriptNames.map(file =>
     index.indexOf('<script src="' + file + '"')
   );
+  const authLoader = read("supabase-auth.js");
+  const deferredPositions = scriptNames.map(file =>
+    authLoader.indexOf('"' + file + '"')
+  );
+  const positions = directPositions.every(position => position >= 0)
+    ? directPositions
+    : deferredPositions;
   if (positions.some(position => position < 0)) {
-    fail("One or more vocabulary modules are not loaded by index.html.");
+    fail("One or more vocabulary modules are not loaded by index.html or the authenticated module loader.");
   } else if (positions.some((position, index) =>
     index > 0 && position <= positions[index - 1]
   )) {
