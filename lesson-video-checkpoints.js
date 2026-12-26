@@ -2371,6 +2371,91 @@
             "minimumLength": 35
         }
     ]
+,
+"lUe_RI_m-Vg": [
+        {
+            "id": "ap3-01",
+            "time": 98,
+            "type": "multiple-choice",
+            "title": "Epithelial Tissue",
+            "question": "Which statement best describes a major function of epithelial tissue?",
+            "answers": [
+                "It covers surfaces, lines cavities, and forms many glands",
+                "It carries electrical signals between distant brain regions",
+                "It contracts to move bones",
+                "It stores genetic information for the whole organism"
+            ],
+            "correct": 0,
+            "explanation": "Epithelial tissue covers and lines body surfaces and cavities and contributes to glandular structures."
+        },
+        {
+            "id": "ap3-02",
+            "time": 214,
+            "type": "multiple-choice",
+            "title": "Cell Shape and Function",
+            "question": "Why can the shape of epithelial cells be important to their function?",
+            "answers": [
+                "Cell shape contributes to how a tissue performs roles such as protection, absorption, or secretion",
+                "Cell shape determines the number of chromosomes in each cell",
+                "All epithelial cells have the same shape and function",
+                "Cell shape prevents cells from forming layers"
+            ],
+            "correct": 0,
+            "explanation": "The form of epithelial cells and their arrangement are related to their functional roles."
+        },
+        {
+            "id": "ap3-03",
+            "time": 426,
+            "type": "written-response",
+            "title": "Simple and Stratified Epithelium",
+            "question": "Explain one difference between simple and stratified epithelial tissue and describe how that difference relates to function.",
+            "instruction": "Refer to the number of cell layers and a role such as exchange or protection.",
+            "explanation": "Simple epithelium has one cell layer and can support exchange or absorption, while stratified epithelium has multiple layers and often provides protection.",
+            "minimumLength": 35
+        }
+    ],
+    "EN-x-zXXVwQ": [
+        {
+            "id": "ap7-01",
+            "time": 83,
+            "type": "multiple-choice",
+            "title": "Protective and Sensory Functions",
+            "question": "Which statement describes an important role of the integumentary system?",
+            "answers": [
+                "It provides a protective barrier and contains structures involved in sensation",
+                "It produces all the body's red blood cells",
+                "It controls conscious thought and memory",
+                "It replaces the function of the kidneys"
+            ],
+            "correct": 0,
+            "explanation": "The integumentary system provides protection and contains sensory structures that help detect information from the environment."
+        },
+        {
+            "id": "ap7-02",
+            "time": 136,
+            "type": "multiple-choice",
+            "title": "Skin and Homeostasis",
+            "question": "How does the integumentary system contribute to homeostasis?",
+            "answers": [
+                "It helps regulate body temperature and participates in several protective and maintenance functions",
+                "It prevents all heat exchange with the environment",
+                "It maintains blood glucose without endocrine signaling",
+                "It controls every movement of skeletal muscle"
+            ],
+            "correct": 0,
+            "explanation": "The skin contributes to temperature regulation, protection, and other processes that help maintain internal stability."
+        },
+        {
+            "id": "ap7-03",
+            "time": 417,
+            "type": "written-response",
+            "title": "Skin Glands",
+            "question": "Compare the general functions of sweat glands and sebaceous glands.",
+            "instruction": "Describe what each gland releases and one role of that secretion.",
+            "explanation": "Sweat glands release sweat, which contributes to cooling and other functions, while sebaceous glands release sebum that helps lubricate skin and hair.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
