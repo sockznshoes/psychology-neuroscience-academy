@@ -180,6 +180,28 @@
         line-height: 1.7;
       }
 
+
+      .lesson-application-studio { display: grid; gap: 18px; }
+      .lesson-application-intro, .lesson-application-objectives, .lesson-application-card, .lesson-application-rubric { padding: 20px; border: 1px solid #ded3c5; border-radius: 12px; background: #fffdf8; min-width: 0; }
+      .lesson-application-intro h3, .lesson-application-objectives h4, .lesson-application-card h4, .lesson-application-rubric h4 { color: #4e0000; font-family: "Book Antiqua", Georgia, serif; }
+      .lesson-application-intro p, .lesson-application-card p, .lesson-application-objectives li, .lesson-application-rubric p { line-height: 1.7; }
+      .lesson-application-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; align-items: start; }
+      .lesson-application-card { display: flex; flex-direction: column; gap: 12px; }
+      .lesson-application-card-header { display: flex; align-items: center; gap: 12px; }
+      .lesson-application-card-header h4 { margin: 0; }
+      .lesson-application-number { display: inline-grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; background: #eee6d9; color: #4e0000; font-weight: 700; }
+      .lesson-application-context { padding: 14px; border-radius: 9px; background: #f5f0e6; }
+      .lesson-application-context p { margin-bottom: 10px; }
+      .lesson-application-context p:last-child { margin-bottom: 0; }
+      .lesson-application-deliverable { font-weight: 700; }
+      .lesson-application-response-label { display: grid; gap: 8px; font-weight: 700; }
+      .lesson-application-response { width: 100%; min-height: 170px; box-sizing: border-box; padding: 12px; border: 1px solid #cdbda9; border-radius: 8px; background: #fff; color: #29231d; font: inherit; line-height: 1.6; resize: vertical; }
+      .lesson-application-save-status, .lesson-application-progress, .lesson-application-note { font-size: .92rem; color: #65594d; }
+      .lesson-application-rubric-list { display: grid; gap: 10px; }
+      .lesson-application-rubric-item { display: flex; align-items: flex-start; gap: 10px; line-height: 1.55; }
+      .lesson-application-rubric-item input { margin-top: 4px; accent-color: #4e0000; }
+      @media(max-width: 600px) { .lesson-application-intro, .lesson-application-objectives, .lesson-application-card, .lesson-application-rubric { padding: 15px; } }
+
       .lesson-tab-panel:focus {
         outline: none;
       }
@@ -426,12 +448,15 @@
       panels.apply.appendChild(example);
     }
 
-    panels.apply.appendChild(
-      makePlaceholder(
-        "Applied learning activities",
-        "This area will contain case applications, research exercises, written assignments, and other activities connected to this lesson."
-      )
-    );
+    if (window.AcademyLessonApplications &&
+        typeof window.AcademyLessonApplications.render === "function") {
+      panels.apply.appendChild(window.AcademyLessonApplications.render(lessonId));
+    } else {
+      panels.apply.appendChild(makePlaceholder(
+        "Applied learning activities unavailable",
+        "The application activity module did not load. Refresh the page and try opening this lesson again."
+      ));
+    }
 
     // REVIEW
     if (objectives) panels.review.appendChild(objectives);
