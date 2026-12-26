@@ -35,7 +35,8 @@
     "https://unpkg.com/three@0.137.0/examples/js/loaders/GLTFLoader.js",
     "https://unpkg.com/three@0.137.0/examples/js/loaders/DRACOLoader.js",
     "brain-atlas-companion.js?v=hip-expression-map-20261226b",
-    "academy-departments.js"
+    "academy-departments.js",
+    "developer-dashboard.js?v=developer-dashboard-20261226"
   ];
 
   const nativeSet = Storage.prototype.setItem;
@@ -301,6 +302,12 @@
   }
 
   function addAccountControls() {
+    const isDeveloper = activeRole === "developer";
+    const developerNav = document.getElementById("developer-dashboard-nav");
+    const developerHeading = document.getElementById("developer-admin-heading");
+    if (developerNav) developerNav.hidden = !isDeveloper;
+    if (developerHeading) developerHeading.hidden = !isDeveloper;
+
     const header = document.querySelector(".header-status");
     if (!header || document.getElementById("corcon-account-control")) return;
     const control = document.createElement("div");
@@ -385,6 +392,14 @@
       throw new Error("Your account role could not be verified. Please contact the CorCon developer.");
     }
     activeRole = roleRecord.role === "developer" ? "developer" : "student";
+    window.CorConAccount = Object.freeze({
+      getRole: () => activeRole,
+      isDeveloper: () => activeRole === "developer",
+      getUser: () => activeUser ? {
+        id: activeUser.id,
+        email: activeUser.email || ""
+      } : null
+    });
 
     try {
       await restorePrivateData();
