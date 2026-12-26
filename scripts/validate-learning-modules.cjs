@@ -25,7 +25,7 @@ if(!html.includes('src="lesson-application.js"'))errors.push("Lesson Application
 if(!applications.includes("window.AcademyLessonApplications")||!applications.includes("pnra_lesson_applications_v1"))errors.push("Lesson Application Studio API or persistent storage is missing.");
 if(!experience.includes("AcademyLessonApplications.render(lessonId)"))errors.push("Lesson Apply tab is not connected to lesson-specific activities.");
 if(experience.includes('"Applied learning activities",\n        "This area will contain'))errors.push("Generic Apply placeholder remains.");
-const lessonIds=[...new Set([...curriculum.matchAll(/makeLesson\\(\\s*"([^"]+)"/g)].map(x=>x[1]))];
+const lessonIds=[...new Set([...curriculum.matchAll(/makeLesson\(\s*"([^"]+)"/g)].map(x=>x[1]))];
 if(lessonIds.length<40)errors.push("Expected at least 40 curriculum lessons; found "+lessonIds.length);
 if(!flashcards.includes("function buildSupplementalCards")||!flashcards.includes("vocabulary?.getDefinition?.(term)"))errors.push("Lesson-specific flashcard generation from curriculum vocabulary is unavailable.");
 if(!quizzes.includes("const questions = getQuestionBank(lessonId)"))errors.push("Lesson quiz panels do not use generated question banks for uncatalogued lessons.");
