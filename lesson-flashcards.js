@@ -1,17 +1,18 @@
-
+```javascript
 "use strict";
 
 /*
  * Psychology & Neuroscience Research Academy
  * Lesson Flashcard System
- * Version: 1.0.0
+ * Version: 1.1.0
  *
  * Features:
  * - Lesson-specific flashcard collections
- * - Interactive card flipping
+ * - Automatic lesson identification by title
+ * - Interactive 3D card flipping
  * - Know it / Review again tracking
  * - Persistent review progress
- * - Lesson content integration
+ * - Integration with the lesson Study tab
  * - Expandable flashcard architecture
  */
 
@@ -20,16 +21,40 @@
 
   const progress = loadProgress();
 
+  /*
+   * Maps the actual lesson titles in curriculum.js
+   * to their corresponding lesson IDs.
+   */
+  const lessonTitleMap = {
+    "The Origins of Psychological Inquiry": "origins",
+    "The Development of Experimental Psychology": "physiology",
+    "Psychology as a Scientific Discipline": "scientific-method",
+    "Structuralism and Functionalism": "structuralism-functionalism",
+    "Behaviorism and Learning": "behaviorism",
+    "Gestalt, Psychoanalytic, and Humanistic Psychology":
+      "gestalt-psychoanalytic-humanistic",
+    "The Cognitive Revolution": "cognitive-revolution",
+    "Contemporary Perspectives": "modern-perspectives",
+    "Levels of Analysis": "levels-analysis",
+    "Research Ethics and Replication": "ethics-replication"
+  };
+
   function loadProgress() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-    } catch {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      return saved && typeof saved === "object" ? saved : {};
+    } catch (error) {
+      console.warn("Lesson flashcard progress could not be loaded.", error);
       return {};
     }
   }
 
   function saveProgress() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (error) {
+      console.error("Lesson flashcard progress could not be saved.", error);
+    }
   }
 
   function createCard(front, back, category = "Lesson content") {
@@ -216,6 +241,7 @@
       .lesson-flashcard-area {
         display: grid;
         gap: 18px;
+        margin-top: 18px;
       }
 
       .lesson-flashcard {
@@ -327,6 +353,12 @@
         color: #766c63;
         font-size: .9rem;
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        .lesson-flashcard-inner {
+          transition: none;
+        }
+      }
     `;
 
     document.head.appendChild(style);
@@ -334,7 +366,6 @@
 
   function createFlashcardInterface(lessonId) {
     const cards = getCards(lessonId);
-
     const area = createElement("div", "lesson-flashcard-area");
 
     if (!cards.length) {
@@ -356,7 +387,6 @@
     const card = createElement("div", "lesson-flashcard");
     card.tabIndex = 0;
     card.setAttribute("role", "button");
-    card.setAttribute("aria-label", "Flashcard. Activate to reveal the answer.");
 
     const inner = createElement("div", "lesson-flashcard-inner");
     const front = createElement("div", "lesson-flashcard-face lesson-flashcard-front");
@@ -367,7 +397,6 @@
 
     front.appendChild(frontHeading);
     back.appendChild(backHeading);
-
     inner.append(front, back);
     card.appendChild(inner);
 
@@ -383,6 +412,11 @@
     const next = createElement("button", "", "Next");
     const review = createElement("button", "", "Review again");
     const known = createElement("button", "known-button", "✓ Know it");
+
+    previous.type = "button";
+    next.type = "button";
+    review.type = "button";
+    known.type = "button";
 
     function updateProgress() {
       const stats = getLessonProgress(lessonId);
@@ -410,7 +444,9 @@
 
       card.setAttribute(
         "aria-label",
-        flipped ? "Answer displayed" : "Question displayed. Activate to reveal answer."
+        flipped
+          ? "Answer displayed. Activate to show the question."
+          : "Question displayed. Activate to reveal the answer."
       );
 
       updateProgress();
@@ -457,12 +493,28 @@
     known.addEventListener("click", () => rate("known"));
 
     controls.append(previous, review, known, next);
-
     area.append(counter, progressDisplay, card, hint, controls);
 
     render();
 
     return area;
+  }
+
+  /*
+   * Identify the current lesson using its title.
+   * This avoids depending on a data attribute that
+   * curriculum.js does not currently create.
+   */
+  function getLessonId(workspace) {
+    if (workspace.dataset.lessonId) {
+      return workspace.dataset.lessonId;
+    }
+
+    const title = workspace.querySelector(".lesson-header h2");
+
+    if (!title) return null;
+
+    return lessonTitleMap[title.textContent.trim()] || null;
   }
 
   function attachToLesson(workspace) {
@@ -474,9 +526,12 @@
 
     if (!studyPanel) return;
 
-    const lessonId = workspace.dataset.lessonId;
+    const lessonId = getLessonId(workspace);
 
-    if (!lessonId) return;
+    if (!lessonId) {
+      console.warn("Could not identify lesson for flashcards.");
+      return;
+    }
 
     const heading = createElement("h3", "", "Lesson Flashcards");
 
@@ -492,7 +547,10 @@
       createFlashcardInterface(lessonId)
     );
 
+    workspace.dataset.lessonId = lessonId;
     workspace.dataset.lessonFlashcardsReady = "true";
+
+    console.info(`Flashcards connected to lesson: ${lessonId}`);
   }
 
   function initialize() {
@@ -500,7 +558,10 @@
 
     const curriculum = document.getElementById("curriculum");
 
-    if (!curriculum) return;
+    if (!curriculum) {
+      console.warn("Curriculum section not found. Flashcards were not initialized.");
+      return;
+    }
 
     function scan() {
       curriculum.querySelectorAll(".lesson-workspace").forEach(attachToLesson);
@@ -532,3 +593,4 @@
     initialize();
   }
 })();
+```
