@@ -624,9 +624,24 @@
     const heading=document.createElement("h2");heading.textContent="Your learning activity";
     const grid=document.createElement("div");grid.className="pnra-suite-grid";
     stats.forEach(([label,value])=>{const c=document.createElement("article");c.className="pnra-suite-card";const h=document.createElement("h3");h.textContent=value;const p=document.createElement("p");p.textContent=label;c.append(h,p);grid.append(c);});
+    const progressPanel=document.createElement("section");progressPanel.className="pnra-suite-panel";progressPanel.style.marginTop="16px";
+    const progressHeading=document.createElement("h2");progressHeading.textContent="Progress at a glance";progressPanel.append(progressHeading);
+    const vocabTotal=window.AcademyVocabulary?.getTerms?.().length||0;
+    const plannerPercent=tasks.length?Math.round(done/tasks.length*100):0;
+    const videoPercent=videos?Math.round(videosCompleted/videos*100):0;
+    const masteryPercent=vocabTotal?Math.min(100,Math.round(flashcards.mastered.length/vocabTotal*100)):0;
+    [[ "Curriculum",curriculum.percent||0,curriculum.completedLessons+" of "+curriculum.totalLessons+" lessons"],
+     ["Video completion",videoPercent,videosCompleted+" of "+videos+" catalogue videos"],
+     ["Vocabulary mastery",masteryPercent,flashcards.mastered.length+" of "+vocabTotal+" terms marked mastered"],
+     ["Planner completion",plannerPercent,done+" of "+tasks.length+" tasks completed"]].forEach(([label,value,detail])=>{
+      const row=document.createElement("div");row.style.margin="14px 0";
+      const top=document.createElement("div");top.className="pnra-suite-row";const name=document.createElement("strong");name.textContent=label;const percent=document.createElement("span");percent.textContent=value+"%";top.append(name,percent);
+      const bar=document.createElement("progress");bar.max=100;bar.value=value;bar.style.width="100%";bar.style.height="12px";bar.setAttribute("aria-label",label+" progress");
+      const description=document.createElement("p");description.className="pnra-suite-count";description.textContent=detail;row.append(top,bar,description);progressPanel.append(row);
+    });
     const note=document.createElement("p");note.className="pnra-suite-count";note.textContent="These figures are read from this browser's saved Academy activity. Some counts update when you revisit this page; they do not represent activity on other devices.";
     const refresh=document.createElement("button");refresh.type="button";refresh.className="pnra-suite-button secondary";refresh.textContent="Refresh activity totals";refresh.addEventListener("click",renderAnalytics);
-    root.append(heading,grid,note,refresh);
+    root.append(heading,grid,progressPanel,note,refresh);
   }
 
   function renderSettings(){
