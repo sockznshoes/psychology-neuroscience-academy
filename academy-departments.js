@@ -18,6 +18,319 @@
     try { localStorage.setItem("pnra_suite_" + key, JSON.stringify(value)); return true; }
     catch (_) { return false; }
   };
+  const THEMES =   [
+    {
+      "id": "academia-light",
+      "name": "Light Academia",
+      "mode": "light",
+      "description": "Parchment · walnut · antique burgundy",
+      "swatches": [
+        "#f5f0e6",
+        "#fffdf8",
+        "#ded3c5",
+        "#4e0000"
+      ],
+      "tokens": {
+        "--color-primary": "#4e0000",
+        "--color-primary-hover": "#390000",
+        "--color-primary-light": "#6d2525",
+        "--color-background": "#f5f0e6",
+        "--color-surface": "#fffdf8",
+        "--color-surface-secondary": "#eee6d9",
+        "--color-sidebar": "#eee7da",
+        "--color-text": "#29231f",
+        "--color-text-secondary": "#766c63",
+        "--color-heading": "#4e0000",
+        "--color-border": "#ded3c5",
+        "--color-border-dark": "#c8b9a6",
+        "--color-form-bg": "#fffdf8",
+        "--color-atlas-surface": "#f4eee5",
+        "--color-atlas-region": "#d8c4aa",
+        "--color-atlas-region-stroke": "#6d5144",
+        "--color-atlas-region-hover": "#b98c73"
+      }
+    },
+    {
+      "id": "academia-dark",
+      "name": "Dark Academia",
+      "mode": "dark",
+      "description": "Espresso · tobacco · aged gold",
+      "swatches": [
+        "#211d1a",
+        "#2c2520",
+        "#a47d5a",
+        "#e4c9a0"
+      ],
+      "tokens": {
+        "--color-primary": "#b98c73",
+        "--color-primary-hover": "#a47761",
+        "--color-primary-light": "#d0a58b",
+        "--color-background": "#211d1a",
+        "--color-surface": "#2c2520",
+        "--color-surface-secondary": "#382f28",
+        "--color-sidebar": "#2b241f",
+        "--color-text": "#eee5d8",
+        "--color-text-secondary": "#c1b3a2",
+        "--color-heading": "#e4c9a0",
+        "--color-border": "#514338",
+        "--color-border-dark": "#665646",
+        "--color-form-bg": "#352d26",
+        "--color-atlas-surface": "#352d26",
+        "--color-atlas-region": "#9b7966",
+        "--color-atlas-region-stroke": "#d0a58b",
+        "--color-atlas-region-hover": "#c39a7f"
+      }
+    },
+    {
+      "id": "botanical-light",
+      "name": "Botanical Study",
+      "mode": "light",
+      "description": "Sage · forest · natural ivory",
+      "swatches": [
+        "#e9e6d9",
+        "#b8bca1",
+        "#75866d",
+        "#34483b"
+      ],
+      "tokens": {
+        "--color-primary": "#48634d",
+        "--color-primary-hover": "#344a39",
+        "--color-primary-light": "#718a73",
+        "--color-background": "#f0f1e9",
+        "--color-surface": "#fafbf5",
+        "--color-surface-secondary": "#e5e8dc",
+        "--color-sidebar": "#e1e6d8",
+        "--color-text": "#29352e",
+        "--color-text-secondary": "#647266",
+        "--color-heading": "#354d3d",
+        "--color-border": "#d1d9ca",
+        "--color-border-dark": "#b8c5b5",
+        "--color-form-bg": "#fafbf5",
+        "--color-atlas-surface": "#e7eadf",
+        "--color-atlas-region": "#bdc9b2",
+        "--color-atlas-region-stroke": "#526b57",
+        "--color-atlas-region-hover": "#93a88e"
+      }
+    },
+    {
+      "id": "botanical-dark",
+      "name": "Botanical Night",
+      "mode": "dark",
+      "description": "Deep forest · eucalyptus · soft moss",
+      "swatches": [
+        "#1d2923",
+        "#26352d",
+        "#769078",
+        "#d1dfc8"
+      ],
+      "tokens": {
+        "--color-primary": "#96b08e",
+        "--color-primary-hover": "#aac49f",
+        "--color-primary-light": "#c3d4bb",
+        "--color-background": "#1d2923",
+        "--color-surface": "#26352d",
+        "--color-surface-secondary": "#314238",
+        "--color-sidebar": "#233129",
+        "--color-text": "#e8eee5",
+        "--color-text-secondary": "#b0c1ae",
+        "--color-heading": "#d1dfc8",
+        "--color-border": "#44584b",
+        "--color-border-dark": "#5b705f",
+        "--color-form-bg": "#304238",
+        "--color-atlas-surface": "#304238",
+        "--color-atlas-region": "#607b66",
+        "--color-atlas-region-stroke": "#b4c9ad",
+        "--color-atlas-region-hover": "#819d83"
+      }
+    },
+    {
+      "id": "oxblood-light",
+      "name": "Oxblood Library",
+      "mode": "light",
+      "description": "Burgundy · parchment · muted rose",
+      "swatches": [
+        "#f4ece7",
+        "#dfcecb",
+        "#ad8179",
+        "#642f3b"
+      ],
+      "tokens": {
+        "--color-primary": "#743747",
+        "--color-primary-hover": "#5d2938",
+        "--color-primary-light": "#a66c78",
+        "--color-background": "#f4ece7",
+        "--color-surface": "#fffaf7",
+        "--color-surface-secondary": "#ede0dc",
+        "--color-sidebar": "#eee2de",
+        "--color-text": "#38272a",
+        "--color-text-secondary": "#79666a",
+        "--color-heading": "#642f3b",
+        "--color-border": "#dfcecb",
+        "--color-border-dark": "#cdb9b7",
+        "--color-form-bg": "#fffaf7",
+        "--color-atlas-surface": "#eee1dc",
+        "--color-atlas-region": "#d5b7ad",
+        "--color-atlas-region-stroke": "#794956",
+        "--color-atlas-region-hover": "#b47c80"
+      }
+    },
+    {
+      "id": "oxblood-dark",
+      "name": "Oxblood After Hours",
+      "mode": "dark",
+      "description": "Black cherry · wine · aged rose",
+      "swatches": [
+        "#24191d",
+        "#302126",
+        "#a66c78",
+        "#e3bec2"
+      ],
+      "tokens": {
+        "--color-primary": "#cc8c96",
+        "--color-primary-hover": "#dd9da7",
+        "--color-primary-light": "#e7b8bd",
+        "--color-background": "#24191d",
+        "--color-surface": "#302126",
+        "--color-surface-secondary": "#3b292f",
+        "--color-sidebar": "#2e2025",
+        "--color-text": "#f1e5e2",
+        "--color-text-secondary": "#c6b0b2",
+        "--color-heading": "#e3bec2",
+        "--color-border": "#584047",
+        "--color-border-dark": "#73535b",
+        "--color-form-bg": "#3b292f",
+        "--color-atlas-surface": "#3b292f",
+        "--color-atlas-region": "#80515b",
+        "--color-atlas-region-stroke": "#e7b8bd",
+        "--color-atlas-region-hover": "#a96d79"
+      }
+    },
+    {
+      "id": "slate-light",
+      "name": "Slate & Silver",
+      "mode": "light",
+      "description": "Cool grey · graphite · blue slate",
+      "swatches": [
+        "#edf0f2",
+        "#cfd9de",
+        "#839ba5",
+        "#344b58"
+      ],
+      "tokens": {
+        "--color-primary": "#526b78",
+        "--color-primary-hover": "#405966",
+        "--color-primary-light": "#839ba5",
+        "--color-background": "#edf0f2",
+        "--color-surface": "#fafbfc",
+        "--color-surface-secondary": "#e0e6e9",
+        "--color-sidebar": "#e5e9eb",
+        "--color-text": "#28343b",
+        "--color-text-secondary": "#64737b",
+        "--color-heading": "#344b58",
+        "--color-border": "#cfd9de",
+        "--color-border-dark": "#b2c1c8",
+        "--color-form-bg": "#fafbfc",
+        "--color-atlas-surface": "#e2e8eb",
+        "--color-atlas-region": "#b7c6cc",
+        "--color-atlas-region-stroke": "#526b78",
+        "--color-atlas-region-hover": "#8ea6af"
+      }
+    },
+    {
+      "id": "slate-dark",
+      "name": "Slate After Dark",
+      "mode": "dark",
+      "description": "Graphite · steel · pale silver",
+      "swatches": [
+        "#1d252b",
+        "#27323a",
+        "#91abb6",
+        "#d2e0e5"
+      ],
+      "tokens": {
+        "--color-primary": "#91abb6",
+        "--color-primary-hover": "#a6c0ca",
+        "--color-primary-light": "#bfd1d8",
+        "--color-background": "#1d252b",
+        "--color-surface": "#27323a",
+        "--color-surface-secondary": "#303e47",
+        "--color-sidebar": "#243039",
+        "--color-text": "#e6edf0",
+        "--color-text-secondary": "#b0bdc3",
+        "--color-heading": "#d2e0e5",
+        "--color-border": "#43545e",
+        "--color-border-dark": "#5a6f7b",
+        "--color-form-bg": "#303e47",
+        "--color-atlas-surface": "#303e47",
+        "--color-atlas-region": "#5e7783",
+        "--color-atlas-region-stroke": "#bfd1d8",
+        "--color-atlas-region-hover": "#819eaa"
+      }
+    },
+    {
+      "id": "violet-light",
+      "name": "Lilac Archive",
+      "mode": "light",
+      "description": "Lavender paper · ink · muted violet",
+      "swatches": [
+        "#efedf4",
+        "#d6d0e1",
+        "#a399bd",
+        "#4c4563"
+      ],
+      "tokens": {
+        "--color-primary": "#74688d",
+        "--color-primary-hover": "#5c5272",
+        "--color-primary-light": "#a399bd",
+        "--color-background": "#efedf4",
+        "--color-surface": "#fbfaff",
+        "--color-surface-secondary": "#e6e1ef",
+        "--color-sidebar": "#e4e0eb",
+        "--color-text": "#302d3a",
+        "--color-text-secondary": "#706a80",
+        "--color-heading": "#4c4563",
+        "--color-border": "#d6d0e1",
+        "--color-border-dark": "#bcb4ce",
+        "--color-form-bg": "#fbfaff",
+        "--color-atlas-surface": "#e8e4ef",
+        "--color-atlas-region": "#c7bdd9",
+        "--color-atlas-region-stroke": "#625978",
+        "--color-atlas-region-hover": "#a89bbb"
+      }
+    },
+    {
+      "id": "violet-dark",
+      "name": "Midnight Violet",
+      "mode": "dark",
+      "description": "Ink · muted violet · quiet lavender",
+      "swatches": [
+        "#20202b",
+        "#2b2b3a",
+        "#8980a8",
+        "#d7d1e9"
+      ],
+      "tokens": {
+        "--color-primary": "#a79ac9",
+        "--color-primary-hover": "#b9add9",
+        "--color-primary-light": "#cbc2e4",
+        "--color-background": "#20202b",
+        "--color-surface": "#2b2b3a",
+        "--color-surface-secondary": "#363548",
+        "--color-sidebar": "#292938",
+        "--color-text": "#eceaf2",
+        "--color-text-secondary": "#bcb8cd",
+        "--color-heading": "#d7d1e9",
+        "--color-border": "#4c4a60",
+        "--color-border-dark": "#626078",
+        "--color-form-bg": "#363548",
+        "--color-atlas-surface": "#363548",
+        "--color-atlas-region": "#6e678b",
+        "--color-atlas-region-stroke": "#cbc2e4",
+        "--color-atlas-region-hover": "#9289b0"
+      }
+    }
+  ];
+
   const records = {
     encyclopedia: [
       ["Classical conditioning","Learning","Learning through associations between stimuli. A previously neutral cue can come to elicit a learned response after repeated pairing.","Pavlovian learning; conditioned stimulus; extinction"],
@@ -190,7 +503,7 @@
     const style = document.createElement("style"); style.id = "pnra-suite-styles";
     style.textContent = `
       .pnra-suite-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0;padding:15px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-surface)}
-      .pnra-suite-toolbar input,.pnra-suite-toolbar select,.pnra-suite-form input,.pnra-suite-form textarea,.pnra-suite-form select{min-height:40px;padding:9px 11px;border:1px solid var(--color-border-dark);border-radius:5px;background:#fffdf8;color:#302820;font:13px Arial,sans-serif}
+      .pnra-suite-toolbar input,.pnra-suite-toolbar select,.pnra-suite-form input,.pnra-suite-form textarea,.pnra-suite-form select{min-height:40px;padding:9px 11px;border:1px solid var(--color-border-dark);border-radius:5px;background:var(--color-form-bg);color:var(--color-text);font:13px Arial,sans-serif}
       .pnra-suite-toolbar input{flex:1;min-width:220px}
       .pnra-suite-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
       .pnra-suite-card,.pnra-suite-panel{padding:17px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-surface);box-shadow:var(--shadow-subtle)}
@@ -210,10 +523,10 @@
       .pnra-suite-row p{margin:4px 0;font-size:12px;color:var(--color-text-secondary)}
       .pnra-suite-empty{padding:22px;border:1px dashed var(--color-border);border-radius:8px;color:var(--color-text-secondary)}
       .pnra-atlas-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:18px}
-      .pnra-atlas-map{padding:15px;border:1px solid var(--color-border);border-radius:9px;background:#f4eee5}
+      .pnra-atlas-map{padding:15px;border:1px solid var(--color-border);border-radius:9px;background:var(--color-atlas-surface)}
       .pnra-atlas-map svg{width:100%;height:auto;display:block}
-      .pnra-atlas-region{cursor:pointer;stroke:#6d5144;stroke-width:2;fill:#d8c4aa}
-      .pnra-atlas-region:hover,.pnra-atlas-region:focus{fill:#b98c73;outline:none}
+      .pnra-atlas-region{cursor:pointer;stroke:var(--color-atlas-region-stroke);stroke-width:2;fill:var(--color-atlas-region)}
+      .pnra-atlas-region:hover,.pnra-atlas-region:focus{fill:var(--color-atlas-region-hover);outline:none}
       .pnra-atlas-info{padding:18px;border:1px solid var(--color-border);border-radius:9px;background:var(--color-surface)}
       .pnra-atlas-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
       .pnra-stat-result{font:600 25px var(--font-heading);color:var(--color-primary)}
@@ -222,24 +535,24 @@
       @media(max-width:580px){.pnra-suite-grid{grid-template-columns:1fr}.pnra-suite-toolbar{display:grid}.pnra-suite-toolbar input{min-width:0}}
     `;
     style.textContent += `
-      body.pnra-dark-academia{--color-background:#211d1a;--color-surface:#2c2520;--color-surface-secondary:#382f28;--color-sidebar:#2b241f;--color-text:#eee5d8;--color-text-secondary:#c1b3a2;--color-heading:#e4c9a0;--color-border:#514338;--color-border-dark:#665646;--color-primary:#b98c73;--color-primary-hover:#a47761;--color-primary-light:#d0a58b;--shadow-subtle:0 2px 10px rgba(0,0,0,.18);--shadow-card:0 5px 18px rgba(0,0,0,.24)}
-      body.pnra-dark-academia .pnra-suite-toolbar input,body.pnra-dark-academia .pnra-suite-toolbar select,body.pnra-dark-academia .pnra-suite-form input,body.pnra-dark-academia .pnra-suite-form textarea,body.pnra-dark-academia .pnra-suite-form select,body.pnra-dark-academia .pnra-suite-card textarea,body.pnra-dark-academia #academic-library-app textarea{background:#352d26;color:#eee5d8;border-color:#665646}
-      body.pnra-dark-academia input:not([type=checkbox]),body.pnra-dark-academia select,body.pnra-dark-academia textarea{background:#352d26!important;color:#eee5d8!important;border-color:#665646!important}
-      body.pnra-dark-academia .pnra-exam-field select,body.pnra-dark-academia .pnra-exam-option{background:#352d26;color:#eee5d8}
-      body.pnra-dark-academia .pnra-atlas-map{background:#352d26}
-      body.pnra-dark-academia .pnra-atlas-region{fill:#9b7966;stroke:#d0a58b}
-      body.pnra-dark-academia .pnra-atlas-region:hover,body.pnra-dark-academia .pnra-atlas-region:focus{fill:#c39a7f}
+      body.pnra-dark-academia .pnra-suite-toolbar input,body.pnra-dark-academia .pnra-suite-toolbar select,body.pnra-dark-academia .pnra-suite-form input,body.pnra-dark-academia .pnra-suite-form textarea,body.pnra-dark-academia .pnra-suite-form select,body.pnra-dark-academia .pnra-suite-card textarea,body.pnra-dark-academia #academic-library-app textarea{background:var(--color-form-bg);color:var(--color-text);border-color:var(--color-border-dark)}
+      body.pnra-dark-academia input:not([type=checkbox]),body.pnra-dark-academia select,body.pnra-dark-academia textarea{background:var(--color-form-bg)!important;color:var(--color-text)!important;border-color:var(--color-border-dark)!important}
+      body.pnra-dark-academia .pnra-exam-field select,body.pnra-dark-academia .pnra-exam-option{background:var(--color-form-bg);color:var(--color-text)}
       body.pnra-large-text{font-size:16px}
       body.pnra-large-text .pnra-suite-card p,body.pnra-large-text .pnra-suite-row p,body.pnra-large-text .pnra-suite-count,body.pnra-large-text .pnra-suite-form label{font-size:14px}
       body.pnra-reduced-motion *,body.pnra-reduced-motion *::before,body.pnra-reduced-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-    `;
-    document.head.appendChild(style);
+    `;    document.head.appendChild(style);
   }
 
-  function applyPreferences(prefs=load("preferences",{theme:"light",largeText:false,reducedMotion:false})){
-    document.body.classList.toggle("pnra-dark-academia",prefs.theme==="dark");
+  function applyPreferences(prefs=load("preferences",{theme:"academia-light",largeText:false,reducedMotion:false})){
+    const requested=prefs.theme==="dark"?"academia-dark":prefs.theme==="light"?"academia-light":prefs.theme;
+    const selected=THEMES.find(theme=>theme.id===requested)||THEMES[0];
+    document.body.dataset.theme=selected.id;
+    document.body.classList.toggle("pnra-dark-academia",selected.mode==="dark");
     document.body.classList.toggle("pnra-large-text",!!prefs.largeText);
     document.body.classList.toggle("pnra-reduced-motion",!!prefs.reducedMotion);
+    const themeColor=document.querySelector('meta[name="theme-color"]');
+    if(themeColor)themeColor.setAttribute("content",selected.tokens["--color-primary"]);
   }
 
   function renderCatalogue(id, config) {
@@ -679,16 +992,52 @@
 
   function renderSettings(){
     const root=$("#settings-app");if(!root)return;root.replaceChildren();
-    const panel=document.createElement("div");panel.className="pnra-suite-panel";const h=document.createElement("h2");h.textContent="Appearance and accessibility";
-    const prefs=load("preferences",{theme:"light",largeText:false,reducedMotion:false});
-    const themeLabel=document.createElement("label");themeLabel.className="pnra-suite-form";themeLabel.textContent="Academy appearance";
-    const theme=document.createElement("select");[["light","Light academia"],["dark","Dark academia"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;theme.append(o);});theme.value=prefs.theme||"light";themeLabel.append(theme);
+    const prefs=load("preferences",{theme:"academia-light",largeText:false,reducedMotion:false});
+    const panel=document.createElement("div");panel.className="pnra-suite-panel";
+    const h=document.createElement("h2");h.textContent="Appearance and accessibility";
+    const intro=document.createElement("p");intro.className="pnra-suite-count";intro.textContent="Choose a complete colour system for the Academy. Each palette is designed as a coordinated light or dark environment.";
+    const galleryHeading=document.createElement("h3");galleryHeading.className="pnra-theme-heading";galleryHeading.textContent="Theme gallery";
+    const grid=document.createElement("div");grid.className="pnra-theme-grid";
+    const currentTheme=()=>THEMES.find(item=>item.id===(prefs.theme==="dark"?"academia-dark":prefs.theme==="light"?"academia-light":prefs.theme))||THEMES[0];
+    const status=document.createElement("p");status.className="pnra-suite-count pnra-theme-status";status.setAttribute("aria-live","polite");
+    function syncThemeButtons(){
+      const active=currentTheme();
+      grid.querySelectorAll(".pnra-theme-choice").forEach(button=>{
+        const selected=button.dataset.theme===active.id;
+        button.classList.toggle("is-active",selected);
+        button.setAttribute("aria-pressed",String(selected));
+        const state=button.querySelector(".pnra-theme-state");
+        if(state)state.textContent=selected?"Currently selected":"Select palette";
+      });
+      status.textContent="Current palette: "+active.name;
+    }
+    THEMES.forEach(theme=>{
+      const button=document.createElement("button");button.type="button";button.className="pnra-theme-choice";button.dataset.theme=theme.id;
+      button.setAttribute("aria-label","Use "+theme.name+" theme");
+      const swatches=document.createElement("span");swatches.className="pnra-theme-swatches";
+      theme.swatches.forEach(colour=>{const chip=document.createElement("i");chip.style.backgroundColor=colour;chip.setAttribute("aria-hidden","true");swatches.append(chip);});
+      const name=document.createElement("strong");name.className="pnra-theme-name";name.textContent=theme.name;
+      const description=document.createElement("span");description.className="pnra-theme-description";description.textContent=theme.description;
+      const state=document.createElement("span");state.className="pnra-theme-state";
+      button.append(swatches,name,description,state);
+      button.addEventListener("click",()=>{
+        prefs.theme=theme.id;
+        save("preferences",{...prefs,theme:theme.id});
+        applyPreferences(prefs);
+        syncThemeButtons();
+      });
+      grid.append(button);
+    });
+    const accessHeading=document.createElement("h3");accessHeading.className="pnra-theme-heading";accessHeading.textContent="Accessibility";
     const largeLabel=document.createElement("label");largeLabel.className="pnra-suite-check";const large=document.createElement("input");large.type="checkbox";large.checked=!!prefs.largeText;largeLabel.append(large,document.createTextNode("Use larger text"));
     const motionLabel=document.createElement("label");motionLabel.className="pnra-suite-check";const motion=document.createElement("input");motion.type="checkbox";motion.checked=!!prefs.reducedMotion;motionLabel.append(motion,document.createTextNode("Reduce animations and transitions"));
-    const updatePrefs=()=>{const next={theme:theme.value,largeText:large.checked,reducedMotion:motion.checked};save("preferences",next);applyPreferences(next);};
-    theme.addEventListener("change",updatePrefs);large.addEventListener("change",updatePrefs);motion.addEventListener("change",updatePrefs);
-    const prefNote=document.createElement("p");prefNote.className="pnra-suite-count";prefNote.textContent="Appearance and accessibility preferences are saved in this browser.";
-    panel.append(h,themeLabel,largeLabel,motionLabel,prefNote);
+    const updateAccessibility=()=>{
+      const next={...prefs,theme:currentTheme().id,largeText:large.checked,reducedMotion:motion.checked};
+      Object.assign(prefs,next);save("preferences",next);applyPreferences(next);
+    };
+    large.addEventListener("change",updateAccessibility);motion.addEventListener("change",updateAccessibility);
+    const prefNote=document.createElement("p");prefNote.className="pnra-suite-count";prefNote.textContent="Your selected palette and accessibility preferences are saved in this browser.";
+    panel.append(h,intro,galleryHeading,grid,status,accessHeading,largeLabel,motionLabel,prefNote);
     const dataPanel=document.createElement("div");dataPanel.className="pnra-suite-panel";dataPanel.style.marginTop="16px";
     const dh=document.createElement("h2");dh.textContent="Workspace data management";
     const p=document.createElement("p");p.textContent="Your notes, planner tasks, projects, maps, case analyses, references, and research outlines are stored in this browser. Export backups regularly if you want to move your work to another device.";
