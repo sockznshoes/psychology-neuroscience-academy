@@ -1,0 +1,92 @@
+/* ============================================================
+   CORCON ACCOUNT EXPERIENCE
+   ============================================================ */
+[hidden] { display: none !important; }
+.corcon-auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(169,130,76,.12), transparent 32%),
+    linear-gradient(145deg, #f5efe5, #e9dfd2);
+  color: #392b28;
+  font-family: Arial, sans-serif;
+}
+.corcon-auth-card {
+  width: min(100%, 440px);
+  padding: clamp(26px, 5vw, 42px);
+  border: 1px solid #cbb994;
+  border-radius: 12px;
+  background: rgba(255,252,247,.97);
+  box-shadow: 0 18px 55px rgba(55,34,27,.13);
+}
+.corcon-auth-brand { text-align: center; margin-bottom: 26px; }
+.corcon-auth-monogram {
+  display: inline-grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 12px;
+  border: 1px solid #a9824c;
+  border-radius: 50%;
+  color: #581b24;
+  font: 700 18px Georgia, serif;
+}
+.corcon-auth-eyebrow {
+  margin: 0 0 7px;
+  color: #a9824c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.3px;
+}
+.corcon-auth-brand h1 {
+  margin: 0;
+  color: #581b24;
+  font: 700 clamp(25px, 5vw, 31px) Georgia, serif;
+}
+.corcon-auth-subtitle { margin: 8px 0 0; color: #75665b; font-size: 12px; }
+.corcon-auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 7px; background: #f0e9df; }
+.corcon-auth-tab {
+  min-height: 40px; border: 0; border-radius: 5px; background: transparent;
+  color: #69564e; font-weight: 700; cursor: pointer;
+}
+.corcon-auth-tab.is-active { background: #fffdf9; color: #581b24; box-shadow: 0 1px 5px rgba(45,25,20,.1); }
+.corcon-auth-form { display: grid; gap: 9px; margin-top: 23px; }
+.corcon-auth-form label { margin-top: 5px; color: #4d3a34; font-size: 12px; font-weight: 700; }
+.corcon-auth-form input {
+  box-sizing: border-box; width: 100%; min-height: 46px; padding: 11px 12px;
+  border: 1px solid #d7cabb; border-radius: 6px; background: #fff;
+  color: #332622; font: inherit;
+}
+.corcon-auth-form input:focus { outline: 2px solid rgba(169,130,76,.35); border-color: #a9824c; }
+.corcon-auth-submit {
+  width: 100%; min-height: 47px; margin-top: 12px; border: 0; border-radius: 6px;
+  background: #581b24; color: #fffaf2; font-weight: 700; cursor: pointer;
+}
+.corcon-auth-submit:hover { background: #42121a; }
+.corcon-auth-submit:disabled { opacity: .65; cursor: wait; }
+.corcon-auth-reset { display: block; margin: 15px auto 0; border: 0; background: none; color: #785b46; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.corcon-auth-hint, .corcon-auth-privacy { color: #776b61; font-size: 11px; line-height: 1.6; }
+.corcon-auth-message { margin: 16px 0 0; padding: 11px 12px; border-radius: 6px; background: #f1ece5; color: #4d3a34; font-size: 12px; line-height: 1.55; }
+.corcon-auth-message[data-kind="error"] { background: #f8e8e7; color: #8b2525; }
+.corcon-auth-message[data-kind="success"] { background: #eaf2e8; color: #315c37; }
+.corcon-auth-privacy { margin: 22px 0 0; text-align: center; }
+.corcon-account-control {
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+  padding: 9px 18px; border-bottom: 1px solid var(--color-border, #ddd);
+  background: var(--color-surface, #fff);
+}
+.corcon-account-identity { display: grid; gap: 3px; text-align: right; }
+.corcon-account-identity strong { color: var(--color-primary, #581b24); font-size: 9px; letter-spacing: 1px; }
+.corcon-account-identity small { color: var(--color-text-secondary, #776b61); font-size: 11px; }
+.corcon-signout {
+  padding: 7px 11px; border: 1px solid var(--color-border, #cbb994);
+  border-radius: 5px; background: transparent; color: var(--color-text, #392b28);
+  font-size: 11px; cursor: pointer;
+}
+.corcon-signout:disabled { opacity: .6; }
+@media (max-width: 520px) {
+  .corcon-account-control { align-items: flex-start; padding: 9px 12px; }
+  .corcon-account-identity small { max-width: 180px; overflow-wrap: anywhere; }
+}
