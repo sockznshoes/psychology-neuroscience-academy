@@ -567,10 +567,15 @@ const DashboardModule = (() => {
    INITIALIZE DASHBOARD AFTER DOCUMENT LOAD
    ============================================================ */
 
-document.addEventListener("DOMContentLoaded", () => {
+function initializeCorConDashboard() {
   try {
     DashboardModule.initialize();
   } catch (error) {
     console.error("Dashboard initialization failed:", error);
   }
-});
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeCorConDashboard, { once: true });
+} else {
+  initializeCorConDashboard();
+}
