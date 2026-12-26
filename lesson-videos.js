@@ -1846,6 +1846,37 @@
     return matchingBank ? (CHECKPOINTS[matchingBank[0]] || []) : [];
   }
 
+  function jumpToCheckpoint(videoRecordId, checkpointId) {
+    if (!player || !activeVideo || activeVideo.id !== videoRecordId) {
+      return false;
+    }
+
+    const checkpoints = getCheckpoints(videoRecordId);
+    const checkpoint = checkpoints.find(item => item.id === checkpointId);
+    const savedAnswer = getAnswers()[videoRecordId]?.[checkpointId];
+    const container = activePanel?.querySelector(
+      ".pnra-video-library.pnra-video-player"
+    );
+    const area = container?.querySelector(".pnra-checkpoint-area");
+
+    if (!checkpoint || savedAnswer || !container || !area ||
+        typeof player.seekTo !== "function") {
+      return false;
+    }
+
+    // Replace any unanswered overlay already on screen. The requested
+    // question is shown directly, so an earlier unanswered marker cannot
+    // intercept a jump to a later checkpoint.
+    area.querySelector(".pnra-checkpoint-overlay")?.remove();
+
+    pendingCheckpoint = checkpoint;
+    player.pauseVideo();
+    player.seekTo(checkpoint.time, true);
+    renderCheckpoint(checkpoint, container, checkpoints);
+
+    return true;
+  }
+
   function validateVideoLibrary() {
     const occurrences = new Map();
     const lessonSummaries = [];
@@ -2438,7 +2469,11 @@
             ${escapeHTML(video.level)}
           </span>
           <span class="pnra-video-tag">
-            ${video.videoId ? "Embedded video" : "Video collection"}
+            ${video.videoId
+              ? (checkpoints.length
+                  ? "Video with checkpoints"
+                  : "Video · checkpoints pending")
+              : "Video collection"}
           </span>
         </div>
 
@@ -2460,13 +2495,17 @@
                 ${checkpoints.length
                   ? " · " + completedQuestions + "/" +
                     checkpoints.length + " checkpoints"
-                  : ""}
+                  : " · Checkpoint questions are being prepared"}
               </p>
               <button class="pnra-video-button"
                 data-open-video="${escapeHTML(video.id)}">
-                ${progress.currentTime > 0 && !progress.completed
-                  ? "Resume interactive video"
-                  : "Start interactive video"}
+                ${checkpoints.length
+                  ? (progress.currentTime > 0 && !progress.completed
+                      ? "Resume interactive video"
+                      : "Start interactive video")
+                  : (progress.currentTime > 0 && !progress.completed
+                      ? "Resume video"
+                      : "Start video")}
               </button>
             `
             : `
@@ -3175,6 +3214,7 @@
       getLessonVideos,
       getModuleVideos,
       getCheckpoints,
+      jumpToCheckpoint,
       getProgress,
       getCurrentDuration,
       getNotes,
