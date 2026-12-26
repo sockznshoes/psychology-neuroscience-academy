@@ -31,3 +31,6 @@ jobs:
 
       - name: Audit Learning Library and Examination Center
         run: node scripts/validate-learning-modules.cjs
+
+      - name: Audit all remaining department applications
+        run: node scripts/validate-departments.cjs
