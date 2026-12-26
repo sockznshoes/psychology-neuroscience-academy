@@ -3,7 +3,7 @@
 /*
  * Psychology & Neuroscience Research Academy
  * Interactive Video Learning Engine
- * Version: 4.3.0
+ * Version: 4.4.0
  *
  * Nearpod-inspired interactive video learning.
  *
@@ -1707,6 +1707,20 @@
     return readStorage(PROGRESS_KEY, {});
   }
 
+  function getCurrentDuration(videoId) {
+    if (!player || !activeVideo || activeVideo.id !== videoId ||
+        typeof player.getDuration !== "function") {
+      return 0;
+    }
+
+    try {
+      const duration = Number(player.getDuration());
+      return Number.isFinite(duration) && duration > 0 ? duration : 0;
+    } catch (error) {
+      return 0;
+    }
+  }
+
   function getNotes() {
     return readStorage(NOTES_KEY, {});
   }
@@ -1777,26 +1791,94 @@
     "crash-course-perception": "unWnZvXJH2o"
   };
 
-  function getCheckpoints(videoId) {
-    const direct = CHECKPOINTS[videoId] || [];
+  function findVideoRecord(videoRecordId) {
+    for (const [lessonId, videos] of Object.entries(VIDEO_LIBRARY)) {
+      const record = videos.find(video => video.id === videoRecordId);
+      if (record) return { lessonId, record };
+    }
+
+    return null;
+  }
+
+  function getCheckpoints(videoRecordId) {
+    const direct = CHECKPOINTS[videoRecordId] || [];
     if (direct.length) return direct;
 
-    // A reused recording carries its verified checkpoint set into every
-    // lesson where that same YouTube video appears.
-    let target = null;
+    const found = findVideoRecord(videoRecordId);
+    if (!found || !found.record.videoId) return [];
 
-    Object.values(VIDEO_LIBRARY).some(videos => {
-      target = videos.find(video => video.id === videoId) || null;
-      return Boolean(target);
-    });
+    // Legacy question banks are attached only when that YouTube recording
+    // occurs once in the entire lesson catalogue. This prevents a question
+    // bank or answer state from being silently reused across lessons.
+    const matchingRecords = Object.values(VIDEO_LIBRARY)
+      .flat()
+      .filter(video => video.videoId === found.record.videoId);
 
-    if (!target || !target.videoId) return [];
+    if (matchingRecords.length !== 1) return [];
 
     const matchingBank = Object.entries(CHECKPOINT_YOUTUBE_IDS).find(
-      ([, youtubeId]) => youtubeId === target.videoId
+      ([, youtubeId]) => youtubeId === found.record.videoId
     );
 
     return matchingBank ? (CHECKPOINTS[matchingBank[0]] || []) : [];
+  }
+
+  function validateVideoLibrary() {
+    const occurrences = new Map();
+    const lessonSummaries = [];
+
+    Object.entries(VIDEO_LIBRARY).forEach(([lessonId, videos]) => {
+      const uniqueIds = new Set();
+
+      videos.forEach(video => {
+        if (!video.videoId) return;
+
+        uniqueIds.add(video.videoId);
+
+        if (!occurrences.has(video.videoId)) {
+          occurrences.set(video.videoId, []);
+        }
+
+        occurrences.get(video.videoId).push({
+          lessonId,
+          recordId: video.id,
+          title: video.title
+        });
+      });
+
+      lessonSummaries.push({
+        lessonId,
+        individualVideos: uniqueIds.size,
+        meetsFiveVideoMinimum: uniqueIds.size >= 5
+      });
+    });
+
+    const duplicates = [...occurrences.entries()]
+      .filter(([, locations]) => locations.length > 1)
+      .map(([youtubeId, locations]) => ({ youtubeId, locations }));
+
+    const uniqueRecordings = occurrences.size;
+    const checkpointedUniqueRecordings = [...occurrences.entries()]
+      .filter(([youtubeId, locations]) =>
+        locations.length === 1 &&
+        getCheckpoints(locations[0].recordId).length > 0
+      ).length;
+
+    return {
+      lessonCount: lessonSummaries.length,
+      totalIndividualVideoPlacements: lessonSummaries.reduce(
+        (sum, lesson) => sum + lesson.individualVideos, 0
+      ),
+      uniqueRecordings,
+      duplicateRecordingCount: duplicates.length,
+      duplicates,
+      checkpointedUniqueRecordings,
+      recordingsMissingCheckpoints: uniqueRecordings - checkpointedUniqueRecordings,
+      lessonsBelowFiveVideos: lessonSummaries.filter(
+        lesson => !lesson.meetsFiveVideoMinimum
+      ),
+      lessonSummaries
+    };
   }
 
   function getLessonId(workspace) {
@@ -2645,6 +2727,11 @@
 
               startProgressTracking(video, container, version);
               startCheckpointTracking(video, container, version);
+
+              // The player now exposes its real duration. Refresh the
+              // timeline so markers appear immediately, including on
+              // university videos whose catalogue duration is text-only.
+              window.AcademyVideoTimeline?.refresh?.();
             },
 
             onStateChange: event => {
@@ -3049,10 +3136,28 @@
       getModuleVideos,
       getCheckpoints,
       getProgress,
+      getCurrentDuration,
       getNotes,
       getAnswers,
+      validateVideoLibrary,
       refresh
     };
+
+    const audit = validateVideoLibrary();
+
+    if (audit.duplicateRecordingCount) {
+      console.warn(
+        `[${MODULE_ID}] Duplicate recordings detected:`,
+        audit.duplicates
+      );
+    }
+
+    if (audit.recordingsMissingCheckpoints) {
+      console.warn(
+        `[${MODULE_ID}] Unique recordings still missing checkpoint banks:`,
+        audit.recordingsMissingCheckpoints
+      );
+    }
   }
 
   if (document.readyState === "loading") {
