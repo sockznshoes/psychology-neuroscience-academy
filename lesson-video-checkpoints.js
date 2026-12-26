@@ -4263,8 +4263,108 @@
             "minimumLength": 35
         }
     ]
+
+    "tZE_fQFK8EY": [
+      mc("bio1-01", 134, "Characteristics of Life",
+        "Which statement best describes a shared characteristic used to identify living systems?",
+        ["Living systems use organized biological processes and exchange matter and energy with their surroundings", "Every living organism must move from place to place", "All living things reproduce in the same way", "A living system must be visible without magnification"],
+        0, "Biologists identify life through a collection of shared characteristics and processes rather than one single feature."),
+      mc("bio1-02", 378, "Are Viruses Alive?",
+        "Why are viruses often discussed as being at the boundary of living and nonliving systems?",
+        ["They depend on host cells to reproduce and do not carry out all life processes independently", "They are made of many specialized organs", "They reproduce through ordinary cell division", "They generate their own cellular energy"],
+        0, "Viruses contain genetic material and evolve, but they depend on host-cell machinery to make new virus particles."),
+      wr("bio1-03", 644, "Shared Ancestry",
+        "Explain how the idea that all life is connected helps biologists understand similarities among organisms.",
+        "Refer to shared ancestry, inherited information, or evolutionary relationships.",
+        "Shared ancestry explains why organisms can share fundamental biological features while also evolving diverse adaptations.",
+        35)
+    ],
+    "aO3Yp45zmw8": [
+      mc("bio5-01", 73, "Biotic and Abiotic Factors",
+        "Which example is an abiotic factor in an ecosystem?",
+        ["The amount of sunlight reaching a habitat", "The number of insects in a meadow", "A population of grasses", "A group of competing birds"],
+        0, "Abiotic factors are nonliving components of an environment, such as light, temperature, water, and soil chemistry."),
+      mc("bio5-02", 424, "Trophic Levels",
+        "What does a trophic level represent?",
+        ["An organism's feeding position in a food chain or food web", "The number of species in a habitat", "The amount of rainfall in an ecosystem", "The age of an individual organism"],
+        0, "Trophic levels organize organisms by how they obtain energy within food chains and food webs."),
+      wr("bio5-03", 565, "Energy Flow",
+        "Explain why energy moves through an ecosystem while matter is recycled.",
+        "Describe how organisms obtain energy and how nutrients can move between organisms and the environment.",
+        "Energy enters ecosystems, is transferred through organisms, and is eventually dissipated as heat; matter is continually reused through biogeochemical cycles.",
+        35)
+    ],
+    "yGYnwMSflBU": [
+      mc("bio6-01", 149, "Community Disturbance",
+        "What is an ecological disturbance?",
+        ["An event that changes community structure or resource availability", "A permanent absence of interactions among species", "The movement of energy out of all ecosystems", "A process that affects only one organism's genes"],
+        0, "Disturbances alter ecological conditions and can change the composition and interactions of a community."),
+      mc("bio6-02", 235, "Interspecies Interactions",
+        "Which interaction benefits both species involved?",
+        ["Mutualism", "Competition", "Predation", "Parasitism"],
+        0, "Mutualism is an interaction in which both species receive a benefit."),
+      wr("bio6-03", 455, "Competition and Resources",
+        "Explain how competition can influence the distribution or abundance of species in an ecological community.",
+        "Refer to limited resources and how species may affect one another's access to them.",
+        "Competition occurs when organisms use the same limited resource, which can influence survival, reproduction, and patterns of coexistence.",
+        35)
+    ],
+    "Y1mPWVzaGQY": [
+      mc("bio8-01", 144, "The Greenhouse Effect",
+        "What is the greenhouse effect?",
+        ["The warming that occurs when certain atmospheric gases absorb and re-emit infrared radiation", "The reflection of all sunlight by clouds", "The process by which plants release oxygen during photosynthesis", "The seasonal movement of ocean currents"],
+        0, "Greenhouse gases absorb and re-emit infrared radiation, reducing the rate at which heat escapes to space."),
+      mc("bio8-02", 506, "Carbon Sinks",
+        "What is a carbon sink?",
+        ["A system that absorbs and stores more carbon than it releases over a given period", "A source that always releases more carbon than it absorbs", "A measurement of daily air temperature", "A type of greenhouse gas"],
+        0, "Carbon sinks, including forests and oceans, take up and store carbon, helping regulate atmospheric carbon dioxide."),
+      wr("bio8-03", 607, "Environmental Justice",
+        "Explain why the effects of climate change may be experienced unequally by different communities.",
+        "Consider differences in exposure, resources, infrastructure, and capacity to respond.",
+        "Climate risks interact with social and economic conditions, so communities differ in exposure, vulnerability, and access to adaptation resources.",
+        35)
+    ],
+    "HsAUGbUgx6Y": [
+      mc("bio9climate-01", 141, "Ecosystem Effects",
+        "How can climate change affect an ecological community?",
+        ["It can alter conditions and shift interactions among populations and species", "It affects only nonliving parts of ecosystems", "It prevents all organisms from adapting or moving", "It has the same effect on every species"],
+        0, "Changing environmental conditions can affect species differently and alter food webs, habitats, and population interactions."),
+      mc("bio9climate-02", 278, "Ecosystem Responses",
+        "Why can a change in one population affect other parts of an ecosystem?",
+        ["Species are connected through food webs and other ecological interactions", "Every population is independent of all others", "Energy is not transferred between organisms", "Only predators influence ecological communities"],
+        0, "Ecological communities are interconnected, so changes in one population can ripple through food webs and species interactions."),
+      wr("bio9climate-03", 424, "Climate and Biological Systems",
+        "Describe one way a change in climate conditions could affect a population and then influence other species in the same ecosystem.",
+        "Build a cause-and-effect explanation that includes at least two connected ecological effects.",
+        "Climate-related changes can alter habitat conditions or resource availability, which can then affect population size and interactions with other species.",
+        35)
+    ],
+    "IALw687nswo": [
+      mc("bio10conservation-01", 190, "Human Impacts",
+        "Which set of factors can contribute to biodiversity loss?",
+        ["Habitat destruction, pollution, overexploitation, and climate change", "Only ordinary seasonal weather variation", "Only competition among individuals of the same species", "Only changes in the age structure of one population"],
+        0, "Multiple human activities can reduce biodiversity by changing habitats, resource availability, and ecological conditions."),
+      mc("bio10conservation-02", 332, "Environmental Injustice",
+        "Why is environmental justice relevant to conservation biology?",
+        ["Environmental harms and conservation benefits can be distributed unequally among communities", "All communities experience identical environmental conditions", "Conservation decisions never affect people", "Environmental risks are unrelated to social conditions"],
+        0, "Environmental justice considers how environmental burdens and benefits are distributed and how communities participate in decisions."),
+      wr("bio10conservation-03", 561, "Conservation Biology",
+        "Explain how conservation biology can combine ecological research and human decision-making to protect biodiversity.",
+        "Mention habitat protection, restoration, sustainable practices, or community participation.",
+        "Conservation biology uses evidence about species and ecosystems to guide protection, restoration, and sustainable management while considering human communities.",
+        35)
+    ],
+
   };
 
+  window.PNRA_VIDEO_CHECKPOINT_SOURCES = {
+    "tZE_fQFK8EY": "https://nerdfighteria.info/v/tZE_fQFK8EY/",
+    "aO3Yp45zmw8": "https://nerdfighteria.info/v/aO3Yp45zmw8/",
+    "yGYnwMSflBU": "https://nerdfighteria.info/v/yGYnwMSflBU/",
+    "Y1mPWVzaGQY": "https://nerdfighteria.info/v/Y1mPWVzaGQY/",
+    "HsAUGbUgx6Y": "https://nerdfighteria.info/v/HsAUGbUgx6Y/",
+    "IALw687nswo": "https://nerdfighteria.info/v/IALw687nswo/"
+  };
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
   window.PNRA_VIDEO_CHECKPOINT_AUDIT = {
     bankCount: Object.keys(banks).length,
