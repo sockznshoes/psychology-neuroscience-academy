@@ -419,7 +419,67 @@
         "Compare the main contributions of rods and cones to vision.",
         "Mention light sensitivity, color, or visual detail.",
         "Rods are especially sensitive in dim light, while cones support color vision and high-acuity detail.")
+    ],
+"fxZWtc0mYpQ": [
+      mc("psych6-01", 82, "The Sensory Homunculus",
+        "What does the sensory homunculus represent?",
+        ["A map of how much cortical tissue is devoted to processing input from different body regions", "A complete anatomical model of the body's internal organs", "A map showing that every body region receives equal cortical space", "A diagram of the sequence of sleep stages"],
+        0, "The sensory homunculus illustrates the relative cortical representation of body regions, which is not proportional to their physical size."),
+      mc("psych6-02", 264, "Sensory Receptors",
+        "What is the primary role of a sensory receptor?",
+        ["To detect a form of environmental or bodily energy and begin sensory transduction", "To store long-term memories of previous sensations", "To decide whether a stimulus is emotionally important", "To control voluntary movement directly"],
+        0, "Sensory receptors respond to particular forms of energy and convert them into neural signals."),
+      wr("psych6-03", 443, "Body Position and Movement",
+        "Explain how information about body position or movement contributes to the way a person experiences the world.",
+        "Use a concept such as kinesthesia or the vestibular sense.",
+        "Kinesthetic and vestibular information help the nervous system monitor body position, movement, and balance.")
+    ],
+
+    "n46umYA_4dM": [
+      mc("psych7-01", 66, "Perceptual Processing",
+        "Which statement best describes perception?",
+        ["The organization and interpretation of sensory information", "The detection of energy by sensory receptors only", "The storage of information in long-term memory", "The production of a motor response without sensory input"],
+        0, "Perception involves organizing and interpreting sensory information rather than simply detecting it."),
+      mc("psych7-02", 224, "Figure and Ground",
+        "In perceptual organization, what is the figure-ground relationship?",
+        ["The tendency to distinguish a focal object from its background", "The ability to detect the smallest difference between two sounds", "The process of converting light into neural activity", "The tendency to remember the first item in a list"],
+        0, "Figure-ground organization separates the focal element of a scene from the surrounding background."),
+      wr("psych7-03", 495, "Perceptual Constancy",
+        "Describe an example of perceptual constancy and explain why it is useful when viewing objects under changing conditions.",
+        "You may discuss size, shape, or color constancy.",
+        "Perceptual constancy helps objects remain recognizable even when the sensory information reaching the eyes changes.")
+    ],
+
+    "jReX7qKU2yc": [
+      mc("psych8-01", 111, "States of Consciousness",
+        "Which statement best describes consciousness?",
+        ["Awareness of internal experiences and aspects of the external environment", "The total amount of information stored in long-term memory", "The automatic activity of sensory receptors alone", "A process that occurs only while a person is asleep"],
+        0, "Consciousness involves awareness, although the contents and level of awareness can vary."),
+      mc("psych8-02", 263, "Selective Attention",
+        "What is selective attention?",
+        ["Focusing awareness on some information while other information receives less processing", "Processing every available stimulus equally", "Remembering every detail of an event", "Preventing unconscious processes from influencing behavior"],
+        0, "Selective attention prioritizes some information for processing while other information may be missed."),
+      wr("psych8-03", 373, "Inattentional Blindness",
+        "Explain how a person can fail to notice a visible event even when their eyes are directed toward it.",
+        "Use the idea of attentional focus and limited processing capacity.",
+        "Inattentional blindness can occur when attention is engaged elsewhere, so an unexpected stimulus is not consciously noticed.")
+    ],
+
+    "rMHus-0wFSo": [
+      mc("psych9-01", 80, "Why Sleep Matters",
+        "Which statement best reflects the scientific study of why sleep is important?",
+        ["Sleep supports multiple biological and cognitive functions", "Sleep is simply a period when the brain completely stops working", "Sleep has no relationship to learning or health", "Every person requires exactly the same amount of sleep"],
+        0, "Sleep is an active biological process associated with a range of restorative and cognitive functions."),
+      mc("psych9-02", 188, "Sleep Stages",
+        "What is one important feature of REM sleep?",
+        ["It is associated with rapid eye movements and vivid dreaming in many people", "It is the only stage in which the brain shows electrical activity", "It always occurs immediately after a person closes their eyes", "It is identical to deep slow-wave sleep"],
+        0, "REM sleep is a distinct stage characterized by rapid eye movements, characteristic brain activity, and vivid dreaming in many cases."),
+      wr("psych9-03", 446, "Dreaming",
+        "Summarize one explanation researchers have proposed for why people dream, and identify one limitation of treating that explanation as settled fact.",
+        "Distinguish a scientific hypothesis from a proven universal explanation.",
+        "Dream research includes competing explanations, and evidence does not establish one simple explanation for every dream.")
     ]
+
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
