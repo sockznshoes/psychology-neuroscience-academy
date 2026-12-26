@@ -1313,6 +1313,91 @@
             "minimumLength": 35
         }
     ]
+,
+"GtV-VYdNt_g": [
+        {
+            "id": "stats8-01",
+            "time": 37,
+            "type": "multiple-choice",
+            "title": "Reading a Scatterplot",
+            "question": "What is the main purpose of a scatterplot?",
+            "answers": [
+                "To display the relationship between two variables",
+                "To show the order of events in an experiment",
+                "To display the parts of a single category",
+                "To calculate the average of one variable"
+            ],
+            "correct": 0,
+            "explanation": "A scatterplot places paired values on two axes so a researcher can inspect the relationship between two variables."
+        },
+        {
+            "id": "stats8-02",
+            "time": 222,
+            "type": "multiple-choice",
+            "title": "Direction of Correlation",
+            "question": "What does a negative correlation indicate?",
+            "answers": [
+                "As one variable increases, the other tends to decrease",
+                "Both variables always increase together",
+                "The variables have no variation",
+                "One variable has been proven to cause the other"
+            ],
+            "correct": 0,
+            "explanation": "A negative correlation indicates that higher values of one variable tend to occur with lower values of the other."
+        },
+        {
+            "id": "stats8-03",
+            "time": 479,
+            "type": "written-response",
+            "title": "Correlation and Causation",
+            "question": "A study finds that two variables are correlated. Explain why this result alone does not establish that one variable causes the other.",
+            "instruction": "Mention reverse direction, a third variable, or coincidence.",
+            "explanation": "An association may reflect reverse causation, a confounding variable, or chance, so correlation alone does not establish a causal relationship.",
+            "minimumLength": 35
+        }
+    ],
+    "Rf-fIpB4D50": [
+        {
+            "id": "stats10-01",
+            "time": 127,
+            "type": "multiple-choice",
+            "title": "Survey Question Design",
+            "question": "Why can a multiple-choice survey question with too few response options create a measurement problem?",
+            "answers": [
+                "Respondents may be unable to select an answer that accurately represents their experience",
+                "It guarantees that the survey has a representative sample",
+                "It automatically eliminates response bias",
+                "It makes the question measure every possible variable"
+            ],
+            "correct": 0,
+            "explanation": "Limited response options can force inaccurate answers or cause respondents to skip a question."
+        },
+        {
+            "id": "stats10-02",
+            "time": 278,
+            "type": "multiple-choice",
+            "title": "Nonresponse Bias",
+            "question": "What is nonresponse bias?",
+            "answers": [
+                "A problem that occurs when people who respond differ systematically from those who do not",
+                "A problem caused only by having too many questions",
+                "A method for ensuring each subgroup has equal representation",
+                "A technique for estimating the average of a sample"
+            ],
+            "correct": 0,
+            "explanation": "Nonresponse bias can occur when the people who complete a survey are systematically different from those who do not respond."
+        },
+        {
+            "id": "stats10-03",
+            "time": 421,
+            "type": "written-response",
+            "title": "Stratified Random Sampling",
+            "question": "Explain how stratified random sampling can help a researcher obtain representation from important subgroups in a population.",
+            "instruction": "Describe dividing the population into groups and randomly selecting participants within each group.",
+            "explanation": "Stratified random sampling separates a population into relevant strata and randomly samples within them to help ensure each group is represented.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
