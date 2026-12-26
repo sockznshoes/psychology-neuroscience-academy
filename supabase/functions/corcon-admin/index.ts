@@ -56,9 +56,29 @@ Deno.serve(async request => {
   }
 
   const action = String(body.action || "");
-  const isSelfService = action === "submit_teacher_application";
 
-  if (isSelfService) {
+  if (action === "get_my_teacher_application") {
+    const { data, error } = await serviceClient
+      .from("teacher_applications")
+      .select("id,display_name,institution,subject_areas,application_note,status,created_at,reviewed_at")
+      .eq("user_id", actor.id)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (error) {
+      console.error("[corcon-admin] Own teacher application lookup failed:", error.message);
+      return fail("Your teacher application status could not be loaded.", 500);
+    }
+    return json({ application: data || null });
+  }
+
+  if (action === "submit_teacher_application") {
+    const { data: applicantRole, error: applicantRoleError } = await serviceClient
+      .from("user_roles").select("role").eq("user_id", actor.id).maybeSingle();
+    if (applicantRoleError) return fail("Your account role could not be checked.", 500);
+    if (String(applicantRole?.role || "").toLowerCase() !== "student") {
+      return fail("Only student accounts may submit a teacher application.", 403);
+    }
     const displayName = String(body.display_name || "").trim();
     const institution = String(body.institution || "").trim();
     const applicationNote = String(body.application_note || "").trim();
