@@ -999,7 +999,7 @@
     const galleryHeading=document.createElement("h3");galleryHeading.className="pnra-theme-heading";galleryHeading.textContent="Theme gallery";
     const grid=document.createElement("div");grid.className="pnra-theme-grid";
     const currentTheme=()=>THEMES.find(item=>item.id===(prefs.theme==="dark"?"academia-dark":prefs.theme==="light"?"academia-light":prefs.theme))||THEMES[0];
-    const status=document.createElement("p");status.className="pnra-suite-count pnra-theme-status";status.setAttribute("aria-live","polite");
+    const themeStatus=document.createElement("p");themeStatus.className="pnra-suite-count pnra-theme-status";themeStatus.setAttribute("aria-live","polite");
     function syncThemeButtons(){
       const active=currentTheme();
       grid.querySelectorAll(".pnra-theme-choice").forEach(button=>{
@@ -1009,7 +1009,7 @@
         const state=button.querySelector(".pnra-theme-state");
         if(state)state.textContent=selected?"Currently selected":"Select palette";
       });
-      status.textContent="Current palette: "+active.name;
+      themeStatus.textContent="Current palette: "+active.name;
     }
     THEMES.forEach(theme=>{
       const button=document.createElement("button");button.type="button";button.className="pnra-theme-choice";button.dataset.theme=theme.id;
@@ -1037,7 +1037,7 @@
     };
     large.addEventListener("change",updateAccessibility);motion.addEventListener("change",updateAccessibility);
     const prefNote=document.createElement("p");prefNote.className="pnra-suite-count";prefNote.textContent="Your selected palette and accessibility preferences are saved in this browser.";
-    panel.append(h,intro,galleryHeading,grid,status,accessHeading,largeLabel,motionLabel,prefNote);
+    panel.append(h,intro,galleryHeading,grid,themeStatus,accessHeading,largeLabel,motionLabel,prefNote);
     const dataPanel=document.createElement("div");dataPanel.className="pnra-suite-panel";dataPanel.style.marginTop="16px";
     const dh=document.createElement("h2");dh.textContent="Workspace data management";
     const p=document.createElement("p");p.textContent="Your notes, planner tasks, projects, maps, case analyses, references, and research outlines are stored in this browser. Export backups regularly if you want to move your work to another device.";
