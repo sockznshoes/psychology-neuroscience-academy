@@ -3,7 +3,7 @@
 /*
  * Psychology & Neuroscience Research Academy
  * Interactive Video Learning Engine
- * Version: 4.1.0
+ * Version: 4.2.0
  *
  * Nearpod-inspired interactive video learning.
  *
@@ -540,6 +540,223 @@
       }
     ]
   };
+
+
+  function makeExpandedVideo(id, title, creator, source, level, description, videoId) {
+    return { id, title, creator, source, level, type: "Educational video", videoId, description };
+  }
+
+  function makeExpandedCollection(id, title, creator, source, level, description, externalUrl) {
+    return { id, title, creator, source, level, type: "Video collection", description, externalUrl };
+  }
+
+  /*
+   * Expanded lesson-level library. Each previously under-resourced lesson
+   * receives topic-matched embedded material and/or a clearly labelled
+   * university video collection.
+   */
+  const ADDITIONAL_LESSON_VIDEOS = {
+    origins: [
+      makeExpandedVideo("origins-crash-course", "Intro to Psychology: Crash Course Psychology #1", "Hank Green", "Crash Course", "Introductory", "An introduction to psychology as a scientific discipline and the questions that shaped the field.", "vo4pMVb0R6M"),
+      makeExpandedCollection("origins-mit", "MIT Introduction to Psychology: Lecture Videos", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "University lectures introducing psychology's scientific foundations and major areas of study.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/")
+    ],
+    physiology: [
+      makeExpandedVideo("physiology-chemical-mind", "The Chemical Mind: Crash Course Psychology #3", "Hank Green", "Crash Course", "Introductory", "An introduction to biological research and chemical communication in the nervous system.", "W4N-7AlzK7s"),
+      makeExpandedCollection("physiology-mit", "MIT Introduction to Psychology: Brain and Behavior Lectures", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Explore lectures on brain structure, neurons, and the scientific study of behavior.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/")
+    ],
+    behaviorism: [
+      makeExpandedVideo("behaviorism-learning", "How We Learn: Crash Course Psychology", "Hank Green", "Crash Course", "Introductory", "An introduction to learning and conditioning, central topics in behaviorist explanations.", "qG2SwE_6uVM"),
+      makeExpandedCollection("behaviorism-crash-course", "Crash Course Psychology: Learning and Behavior", "Crash Course", "Crash Course", "Introductory", "Explore the psychology series for episodes on learning, conditioning, memory, and behavior.", "https://thecrashcourse.com/topic/psychology/")
+    ],
+    "cog-sensation-perception": [
+      makeExpandedVideo("cog-perception-crash", "Sensation and Perception: Crash Course Psychology", "Hank Green", "Crash Course", "Introductory", "An accessible overview of how sensory information is organized and interpreted.", "unWnZvXJH2o"),
+      makeExpandedCollection("cog-perception-mit", "MIT Lectures: Vision and Perception", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Includes lectures on vision, visual illusions, recognition, and interpretation of sensory input.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/")
+    ],
+    "cog-attention": [
+      makeExpandedVideo("cog-attention-consciousness", "Consciousness: Crash Course Psychology", "Hank Green", "Crash Course", "Introductory", "Introduces awareness and the limits of conscious processing.", "jReX7qKU2yc"),
+      makeExpandedCollection("cog-attention-mit", "MIT Lectures: Attention and Visual Awareness", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Includes demonstrations of limits of attention, attention and neglect, and lecture material on attention.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/")
+    ],
+    "cog-memory-systems": [
+      makeExpandedVideo("cog-memory-learning", "How We Learn: Crash Course Psychology", "Hank Green", "Crash Course", "Introductory", "Introduces learning processes that support the formation and modification of memory.", "qG2SwE_6uVM"),
+      makeExpandedCollection("cog-memory-mit", "MIT Lectures: Learning and Memory", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Includes lectures on learning, memory systems, memory formation, and the neuroscience of remembering.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/")
+    ],
+    "cog-memory-forgetting": [
+      makeExpandedCollection("cog-forgetting-mit", "MIT Lectures: Memory, Amnesia, and Retrieval", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Includes A Mnemonist's Memory, Long-Term Memory, and the lecture on patient H.M. and memory formation.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/"),
+      makeExpandedCollection("cog-forgetting-yale", "Yale Open Courses: Introduction to Psychology", "Professor Paul Bloom", "Yale University", "University", "A full university course with lectures on cognition, memory-related topics, and the scientific study of the mind.", "https://oyc.yale.edu/psychology/psyc-110")
+    ],
+    "cog-language": [
+      makeExpandedCollection("cog-language-mit", "MIT Lectures: Language and Cognition", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Includes language basics, language acquisition, bilingualism, syntax, semantics, and comprehension.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/"),
+      makeExpandedCollection("cog-language-yale", "Yale Open Courses: Introduction to Psychology", "Professor Paul Bloom", "Yale University", "University", "University lectures exploring language, cognition, development, and human thought.", "https://oyc.yale.edu/psychology/psyc-110")
+    ],
+    "cog-reasoning": [
+      makeExpandedCollection("cog-reasoning-mit", "MIT Lectures: Thinking and Intelligence", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Includes lectures on thinking, intelligence, cognitive processing, and neural mechanisms supporting cognition.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/"),
+      makeExpandedCollection("cog-reasoning-yale", "Yale Open Courses: Introduction to Psychology", "Professor Paul Bloom", "Yale University", "University", "A university lecture series introducing reasoning, cognition, and the scientific study of thought.", "https://oyc.yale.edu/psychology/psyc-110")
+    ],
+    "dev-foundations": [
+      makeExpandedCollection("dev-foundations-mit", "MIT Lectures: Child and Adult Development", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "A university lecture collection with sessions on child development and adult development.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/"),
+      makeExpandedCollection("dev-foundations-yale", "Yale Open Courses: Introduction to Psychology", "Professor Paul Bloom", "Yale University", "University", "A complete university course with lectures on development and the origins of human behavior.", "https://oyc.yale.edu/psychology/psyc-110")
+    ],
+    "dev-theories": [
+      makeExpandedVideo("dev-theories-learning", "How We Learn: Crash Course Psychology", "Hank Green", "Crash Course", "Introductory", "Provides a foundation for learning theories and the role of experience in development.", "qG2SwE_6uVM"),
+      makeExpandedCollection("dev-theories-yale", "Yale Open Courses: Introduction to Psychology", "Professor Paul Bloom", "Yale University", "University", "University lectures on development, language, emotion, and the origins of behavior.", "https://oyc.yale.edu/psychology/psyc-110")
+    ],
+    "dev-infancy": [
+      makeExpandedCollection("dev-infancy-mit", "MIT Lectures: Infancy and Early Development", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Includes lecture material on babies, early learning, and the development of cognitive abilities.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/"),
+      makeExpandedCollection("dev-infancy-yale", "Yale Open Courses: Introduction to Psychology", "Professor Paul Bloom", "Yale University", "University", "University lectures exploring how children develop and learn about the world.", "https://oyc.yale.edu/psychology/psyc-110")
+    ],
+    "dev-childhood": [
+      makeExpandedVideo("dev-childhood-learning", "How We Learn: Crash Course Psychology", "Hank Green", "Crash Course", "Introductory", "Connects learning processes with the development of knowledge and behavior.", "qG2SwE_6uVM"),
+      makeExpandedCollection("dev-childhood-mit", "MIT Lectures: Child Development and Language Acquisition", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Includes language acquisition and the child development lecture.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/")
+    ],
+    "dev-adolescence": [
+      makeExpandedVideo("dev-adolescence-brain", "Meet Your Master: Getting to Know Your Brain: Crash Course Psychology #4", "Hank Green", "Crash Course", "Introductory", "Introduces brain systems relevant to ongoing development and behavioral regulation.", "vHrmiy4W9C0"),
+      makeExpandedCollection("dev-adolescence-mit", "MIT Lectures: Development Across the Lifespan", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Includes child development, adult development, brain development, and related lectures.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/")
+    ],
+    "dev-adulthood-aging": [
+      makeExpandedVideo("dev-aging-sleep", "To Sleep, Perchance to Dream: Crash Course Psychology #9", "Hank Green", "Crash Course", "Introductory", "Introduces sleep and biological processes that change across development.", "rMHus-0wFSo"),
+      makeExpandedCollection("dev-aging-mit", "MIT Lectures: Adult Development", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Includes a dedicated adult development lecture in the full psychology collection.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/")
+    ],
+    "neuro-neuron-structure": [
+      makeExpandedVideo("neuro-neurons-part-one", "The Nervous System, Part 1: Crash Course Anatomy & Physiology", "Hank Green", "Crash Course", "Introductory", "Introduces nervous-system structure and basic cellular organization.", "qPix_X-9t7E"),
+      makeExpandedCollection("neuro-neurons-mit", "MIT Neuroscience and Behavior: Lecture Collection", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Undergraduate lectures on neuroanatomy, neurophysiology, and neuronal integration.", "https://ocw.mit.edu/courses/9-01-neuroscience-and-behavior-fall-2003/")
+    ],
+    "neuro-glia": [
+      makeExpandedVideo("neuro-glia-part-one", "The Nervous System, Part 1: Crash Course Anatomy & Physiology", "Hank Green", "Crash Course", "Introductory", "Introduces nervous-system organization and the cellular context in which neurons and glia function.", "qPix_X-9t7E"),
+      makeExpandedCollection("neuro-glia-human-brain", "MIT The Human Brain: Lecture Video Collection", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "University lectures on brain structure, neural organization, and methods for studying the human brain.", "https://ocw.mit.edu/courses/9-13-the-human-brain-spring-2019/resources/lecture-videos/")
+    ],
+    "neuro-action-potential": [
+      makeExpandedVideo("neuro-action-potential", "The Nervous System, Part 2: Action! Potential!: Crash Course A&P", "Hank Green", "Crash Course", "Introductory", "Introduces the electrical signaling principles underlying neural communication.", "OZG8M_ldA1M"),
+      makeExpandedCollection("neuro-action-mit", "MIT Neuroscience and Behavior: Neurophysiology Lectures", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Explore the course's neurophysiology and neuronal integration materials.", "https://ocw.mit.edu/courses/9-01-neuroscience-and-behavior-fall-2003/")
+    ],
+    "neuro-synapses": [
+      makeExpandedVideo("neuro-synapses", "The Nervous System, Part 3: Synapses!: Crash Course A&P", "Hank Green", "Crash Course", "Introductory", "Introduces synaptic communication and the transfer of information between neurons.", "VitFvNvRIIY"),
+      makeExpandedVideo("neuro-synapses-chemical-mind", "The Chemical Mind: Crash Course Psychology #3", "Hank Green", "Crash Course", "Introductory", "Connects synaptic signaling with neurotransmitters and behavior.", "W4N-7AlzK7s")
+    ],
+    "neuro-organization": [
+      makeExpandedVideo("neuro-organization-brain", "Meet Your Master: Getting to Know Your Brain: Crash Course Psychology #4", "Hank Green", "Crash Course", "Introductory", "Introduces major brain structures and broad nervous-system organization.", "vHrmiy4W9C0"),
+      makeExpandedCollection("neuro-organization-mit", "MIT The Human Brain: Lecture Video Collection", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Includes lectures on brain structure, functional organization, and cognitive neuroscience.", "https://ocw.mit.edu/courses/9-13-the-human-brain-spring-2019/resources/lecture-videos/")
+    ],
+    "neuro-plasticity": [
+      makeExpandedVideo("neuro-plasticity-learning", "How We Learn: Crash Course Psychology", "Hank Green", "Crash Course", "Introductory", "Introduces learning as a process associated with experience-dependent change.", "qG2SwE_6uVM"),
+      makeExpandedCollection("neuro-plasticity-mit", "MIT Neuroscience and Behavior: Learning and Memory", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "The course covers neural processes in learning and memory alongside neurophysiology and brain systems.", "https://ocw.mit.edu/courses/9-01-neuroscience-and-behavior-fall-2003/")
+    ],
+    "research-questions": [
+      makeExpandedVideo("research-questions-crash", "Research Methods: Crash Course Psychology #2", "Hank Green", "Crash Course", "Introductory", "Introduces how psychologists develop questions and investigate them scientifically.", "hFV71QPvX2I"),
+      makeExpandedCollection("research-questions-mit", "MIT Introduction to Psychology: Course Materials", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "A self-study course with lectures, reading assignments, check-yourself questions, and exams.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/")
+    ],
+    "research-designs": [
+      makeExpandedVideo("research-designs-crash", "Research Methods: Crash Course Psychology #2", "Hank Green", "Crash Course", "Introductory", "Introduces research questions, methods, and the logic of psychological investigation.", "hFV71QPvX2I"),
+      makeExpandedCollection("research-designs-mit", "MIT Introduction to Psychology: Course Materials", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Explore university lecture and assessment materials as examples of structured scientific instruction.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/")
+    ],
+    "research-measurement": [
+      makeExpandedVideo("research-measurement-crash", "Research Methods: Crash Course Psychology #2", "Hank Green", "Crash Course", "Introductory", "Introduces measurement and the scientific logic behind psychological research.", "hFV71QPvX2I"),
+      makeExpandedCollection("research-measurement-mit", "MIT Introduction to Psychology: Course Materials", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Includes university lectures and self-check questions for examining evidence.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/")
+    ],
+    "research-sampling": [
+      makeExpandedVideo("research-sampling-crash", "Research Methods: Crash Course Psychology #2", "Hank Green", "Crash Course", "Introductory", "An overview of how psychologists investigate questions using research methods.", "hFV71QPvX2I"),
+      makeExpandedCollection("research-sampling-mit", "MIT Introduction to Psychology: Course Materials", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Use the lecture collection and course materials to explore how psychological evidence is developed and evaluated.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/")
+    ],
+    "research-statistics": [
+      makeExpandedVideo("research-statistics-crash", "Research Methods: Crash Course Psychology #2", "Hank Green", "Crash Course", "Introductory", "Introduces the research process that produces data for descriptive and inferential analysis.", "hFV71QPvX2I"),
+      makeExpandedCollection("research-statistics-mit", "MIT Introduction to Psychology: Course Materials", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Includes check-yourself questions, exams, and supporting materials for evaluating evidence.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/")
+    ],
+    "research-ethics-transparency": [
+      makeExpandedVideo("research-ethics-crash", "Research Methods: Crash Course Psychology #2", "Hank Green", "Crash Course", "Introductory", "Introduces scientific research practices and responsibilities in psychological studies.", "hFV71QPvX2I"),
+      makeExpandedCollection("research-ethics-mit", "MIT Introduction to Psychology: Course Materials", "MIT OpenCourseWare", "MIT OpenCourseWare", "University", "Explore course materials and assessments as examples of transparent university-level teaching resources.", "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/")
+    ]
+  };
+
+  Object.assign(VIDEO_LIBRARY, ADDITIONAL_LESSON_VIDEOS);
+
+  /*
+   * Module collections are separate from individual lesson resources.
+   * The same module collection is shown inside each lesson in that module.
+   */
+  const MODULE_VIDEO_LIBRARY = {
+    "history": ["MIT psychology", "Crash Course Psychology", "Yale Introduction to Psychology"],
+    "schools": ["MIT psychology", "Crash Course Psychology", "Yale Introduction to Psychology"],
+    "modern-psychology": ["MIT psychology", "MIT human brain", "Yale Introduction to Psychology"],
+    "perception-attention": ["MIT psychology", "MIT human brain", "Crash Course Psychology"],
+    "memory-learning": ["MIT psychology", "MIT neuroscience", "Crash Course Psychology"],
+    "language-reasoning": ["MIT psychology", "Yale Introduction to Psychology", "Crash Course Psychology"],
+    "developmental-theories": ["MIT psychology", "Yale Introduction to Psychology", "Crash Course Psychology"],
+    "child-development": ["MIT psychology", "Yale Introduction to Psychology", "Crash Course Psychology"],
+    "lifespan-development": ["MIT psychology", "Yale Introduction to Psychology", "Crash Course Psychology"],
+    "neural-cells": ["MIT neuroscience", "MIT human brain", "Crash Course Psychology"],
+    "neural-signaling": ["MIT neuroscience", "MIT human brain", "Crash Course Psychology"],
+    "nervous-system-organization": ["MIT human brain", "MIT neuroscience", "Crash Course Psychology"],
+    "research-questions-design": ["MIT psychology", "Crash Course Psychology", "Yale Introduction to Psychology"],
+    "measurement-sampling": ["MIT psychology", "Crash Course Psychology", "Yale Introduction to Psychology"],
+    "statistics-ethics": ["MIT psychology", "Crash Course Psychology", "Yale Introduction to Psychology"],
+    "biological-foundations": ["MIT neuroscience", "MIT human brain", "Crash Course Psychology"],
+    "brain-body-regulation": ["MIT neuroscience", "MIT human brain", "Crash Course Psychology"],
+    "biological-methods-rhythms": ["MIT neuroscience", "MIT human brain", "Crash Course Psychology"]
+  };
+
+  const MODULE_COLLECTION_URLS = {
+    "MIT psychology": {
+      url: "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/resources/lecture-videos/",
+      creator: "MIT OpenCourseWare",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "The 24-lecture psychology collection includes brain, perception, attention, learning, memory, language, thinking, intelligence, emotion, personality, child development, adult development, stress, and social psychology."
+    },
+    "MIT neuroscience": {
+      url: "https://ocw.mit.edu/courses/9-01-neuroscience-and-behavior-fall-2003/",
+      creator: "MIT OpenCourseWare",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "An undergraduate course on neuronal integration, functional neuroanatomy, neurophysiology, sensory and motor systems, sleep, motivation, emotion, and neural processes in learning and memory."
+    },
+    "MIT human brain": {
+      url: "https://ocw.mit.edu/courses/9-13-the-human-brain-spring-2019/resources/lecture-videos/",
+      creator: "MIT OpenCourseWare",
+      source: "MIT OpenCourseWare",
+      level: "University",
+      description: "A university lecture collection on human brain structure, cognitive neuroscience, and methods for studying the brain."
+    },
+    "Crash Course Psychology": {
+      url: "https://thecrashcourse.com/topic/psychology/",
+      creator: "Crash Course",
+      source: "Crash Course",
+      level: "Introductory",
+      description: "A broad collection of short educational psychology episodes spanning research, learning, perception, the brain, development, and other core topics."
+    },
+    "Yale Introduction to Psychology": {
+      url: "https://oyc.yale.edu/psychology/psyc-110",
+      creator: "Professor Paul Bloom",
+      source: "Yale University",
+      level: "University",
+      description: "A full university lecture course introducing psychology, development, cognition, language, emotion, and human behavior."
+    }
+  };
+
+  function getModuleVideos(moduleId) {
+    const names = MODULE_VIDEO_LIBRARY[moduleId] || [];
+    return names.map((name, index) => {
+      const resource = MODULE_COLLECTION_URLS[name];
+      if (!resource) return null;
+      return {
+        id: "module-" + moduleId + "-" + index,
+        title: name + ": Module Video Collection",
+        creator: resource.creator,
+        source: resource.source,
+        level: resource.level,
+        type: "Video collection",
+        description: resource.description,
+        externalUrl: resource.url
+      };
+    }).filter(Boolean);
+  }
+
+  function getModuleForLesson(lessonId) {
+    try {
+      const result = window.CurriculumModule?.getLesson?.(lessonId);
+      return result?.module || null;
+    } catch (error) {
+      return null;
+    }
+  }
 
   /*
    * CHECKPOINT BANK
@@ -1671,7 +1888,7 @@
             ${escapeHTML(video.level)}
           </span>
           <span class="pnra-video-tag">
-            ${video.videoId ? "Interactive video" : "External resource"}
+            ${video.videoId ? "Embedded video" : "Video collection"}
           </span>
         </div>
 
@@ -1720,11 +1937,16 @@
 
     const version = ++renderVersion;
     const videos = getLessonVideos(lessonId);
+    const module = getModuleForLesson(lessonId);
+    const moduleVideos = module ? getModuleVideos(module.id) : [];
 
     const container = document.createElement("div");
     container.className = "pnra-video-library";
 
-    const embeddedCount = videos.filter(video => video.videoId).length;
+    const embeddedCount =
+      videos.filter(video => video.videoId).length +
+      moduleVideos.filter(video => video.videoId).length;
+    const totalResources = videos.length + moduleVideos.length;
 
     container.innerHTML = `
       <section>
@@ -1737,8 +1959,8 @@
 
         <div class="pnra-video-stat-row">
           <div class="pnra-video-stat">
-            <strong>${videos.length}</strong>
-            <span>Learning resources</span>
+            <strong>${totalResources}</strong>
+            <span>Lesson + module resources</span>
           </div>
           <div class="pnra-video-stat">
             <strong>${embeddedCount}</strong>
@@ -1749,12 +1971,29 @@
 
       ${
         videos.length
-          ? `<div class="pnra-video-grid">
-               ${videos.map(renderCard).join("")}
-             </div>`
+          ? `<section>
+               <h3 class="pnra-video-heading">Videos for This Lesson</h3>
+               <div class="pnra-video-grid">
+                 ${videos.map(renderCard).join("")}
+               </div>
+             </section>`
           : `<div class="pnra-video-empty">
                The video library for this lesson is being developed.
              </div>`
+      }
+
+      ${
+        moduleVideos.length
+          ? `<section>
+               <h3 class="pnra-video-heading">${escapeHTML(module.title)}: Module Video Collection</h3>
+               <p class="pnra-video-intro">
+                 These collections extend beyond this individual lesson and support the wider module.
+               </p>
+               <div class="pnra-video-grid">
+                 ${moduleVideos.map(renderCard).join("")}
+               </div>
+             </section>`
+          : ""
       }
 
       ${renderChannels()}
@@ -2370,6 +2609,7 @@
 
     window.AcademyLessonVideos = {
       getLessonVideos,
+      getModuleVideos,
       getCheckpoints,
       getProgress,
       getNotes,
