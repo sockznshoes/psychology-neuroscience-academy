@@ -168,6 +168,21 @@ if (!library || !banks) {
   }
 
   const engineSource = read("lesson-videos.js");
+  const timelineSource = read("lesson-video-timeline.js");
+
+  if (!engineSource.includes("function jumpToCheckpoint(videoRecordId, checkpointId)")) {
+    fail("The video engine is missing direct checkpoint navigation.");
+  }
+  if (!engineSource.includes("      jumpToCheckpoint,")) {
+    fail("The video engine does not expose direct checkpoint navigation.");
+  }
+  if (!timelineSource.includes("api.jumpToCheckpoint(context.videoId, checkpoint.id)")) {
+    fail("The timeline is not opening the exact selected unanswered checkpoint.");
+  }
+  if (!engineSource.includes("Video · checkpoints pending") ||
+      !engineSource.includes('"Start video"')) {
+    fail("Videos without question banks are incorrectly labelled as interactive.");
+  }
   const legacyBanksStart = engineSource.indexOf("  const CHECKPOINTS = {");
   const legacyBanksEnd = engineSource.indexOf("  if (window.PNRA_VIDEO_CHECKPOINT_BANKS)", legacyBanksStart);
   const legacyMapStart = engineSource.indexOf("  const CHECKPOINT_YOUTUBE_IDS = {");
