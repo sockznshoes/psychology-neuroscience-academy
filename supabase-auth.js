@@ -321,6 +321,7 @@
 
     try {
       for (const src of APP_SCRIPTS) await loadScript(src);
+      document.dispatchEvent(new Event("corcon:academy-ready"));
     } catch (error) {
       appLoaded = false;
       app.hidden = true;
