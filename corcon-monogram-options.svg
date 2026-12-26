@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1080">
+<title>CorCon logo options: four integrated brain monograms</title>
+<defs>
+<style>
+.bg{fill:#f4efe5}.ink{stroke:#4b1016;fill:none;stroke-linecap:round;stroke-linejoin:round}.gold{stroke:#a88755;fill:none;stroke-linecap:round;stroke-linejoin:round}.fill{fill:#4b1016}.serif{font-family:'Book Antiqua','Palatino Linotype',Georgia,serif}.sans{font-family:Arial,sans-serif}.heading{font-size:19px;letter-spacing:4px;fill:#4b1016}.sub{font-size:15px;letter-spacing:1px;fill:#71665c}.word{font-size:35px;letter-spacing:7px;fill:#4b1016;font-weight:700}.short{font-size:22px;letter-spacing:4px;fill:#4b1016;font-style:italic}
+</style>
+</defs>
+<rect class="bg" width="1500" height="1080"/>
+<text x="75" y="78" class="sans sub" letter-spacing="4">CORTEX / CONTEXT  ·  CORCON IDENTITY EXPLORATION</text>
+<text x="75" y="145" class="serif" font-size="48" fill="#4b1016">Four monogram directions</text>
+<text x="75" y="182" class="sans sub">Two C-shaped hemispheres · one bold diagonal division · brain folds integrated into the letterforms</text>
+<path d="M75 210H1425" stroke="#cbbda9" stroke-width="1"/>
+
+<!-- Option 1: Organic anatomical -->
+<g transform="translate(375 425)">
+<path class="ink" stroke-width="15" d="M-18 -130 C-80 -159 -159 -120 -169 -49 C-182 27 -139 105 -71 117 C-39 123 -15 109 -1 91"/>
+<path class="ink" stroke-width="15" d="M18 -130 C80 -159 159 -120 169 -49 C182 27 139 105 71 117 C39 123 15 109 1 91"/>
+<g class="gold" stroke-width="4">
+<path d="M-147 -63 C-111 -88 -93 -52 -115 -25 C-132 -3 -107 17 -82 4"/>
+<path d="M-147 34 C-119 14 -102 44 -119 66"/>
+<path d="M-96 -112 C-67 -100 -70 -72 -91 -62"/>
+<path d="M147 -63 C111 -88 93 -52 115 -25 C132 -3 107 17 82 4"/>
+<path d="M147 34 C119 14 102 44 119 66"/>
+<path d="M96 -112 C67 -100 70 -72 91 -62"/>
+</g>
+<path class="ink" stroke-width="18" d="M-20 -151L20 151"/>
+</g>
+<text x="375" y="640" text-anchor="middle" class="sans heading">01  ·  CORTICAL</text>
+<text x="375" y="670" text-anchor="middle" class="sans sub">Soft, anatomical, immediately brain-like</text>
+<g transform="translate(375 730)">
+<text x="0" y="0" text-anchor="middle" class="serif word">CORTEX</text><text x="0" y="43" text-anchor="middle" class="serif word">CONTEXT</text><text x="0" y="82" text-anchor="middle" class="serif short">CorCon</text>
+</g>
+
+<!-- Option 2: Architectural geometry -->
+<g transform="translate(1125 425)">
+<path class="ink" stroke-width="16" d="M-18 -137 C-94 -137 -151 -86 -151 -12 C-151 65 -103 119 -32 119"/>
+<path class="ink" stroke-width="16" d="M18 -137 C94 -137 151 -86 151 -12 C151 65 103 119 32 119"/>
+<path class="ink" stroke-width="10" d="M-19 -86 C-78 -105 -112 -65 -112 -17 C-112 26 -87 58 -48 69"/>
+<path class="ink" stroke-width="10" d="M19 -86 C78 -105 112 -65 112 -17 C112 26 87 58 48 69"/>
+<g class="gold" stroke-width="3">
+<path d="M-130 -92L-88 -65L-111 -35L-75 -12"/>
+<path d="M-129 42L-91 21L-77 54"/>
+<path d="M130 -92L88 -65L111 -35L75 -12"/>
+<path d="M129 42L91 21L77 54"/>
+</g>
+<path class="fill" d="M-15 -155L15 -155L29 155L-1 155Z"/>
+</g>
+<text x="1125" y="640" text-anchor="middle" class="sans heading">02  ·  ARCHITECTURAL</text>
+<text x="1125" y="670" text-anchor="middle" class="sans sub">Precise, symmetrical, contemporary</text>
+<g transform="translate(1125 730)">
+<text x="0" y="0" text-anchor="middle" class="serif word">CORTEX</text><text x="0" y="43" text-anchor="middle" class="serif word">CONTEXT</text><text x="0" y="82" text-anchor="middle" class="serif short">CorCon</text>
+</g>
+
+<!-- Option 3: Interlocking continuous C -->
+<g transform="translate(375 900)">
+<path class="ink" stroke-width="18" d="M-22 -105 C-90 -155 -171 -92 -159 -9 C-150 59 -87 107 -23 63"/>
+<path class="ink" stroke-width="18" d="M22 -105 C90 -155 171 -92 159 -9 C150 59 87 107 23 63"/>
+<path class="gold" stroke-width="6" d="M-130 -50C-95 -73 -70 -42 -94 -13C-111 8 -89 32 -61 19"/>
+<path class="gold" stroke-width="6" d="M130 -50C95 -73 70 -42 94 -13C111 8 89 32 61 19"/>
+<path class="fill" d="M-11 -143L11 -143L29 143L7 143Z"/>
+<path class="gold" stroke-width="3" d="M-189 0H-168M168 0H189"/>
+</g>
+<text x="375" y="1040" text-anchor="middle" class="sans heading">03  ·  INTERLOCKED</text>
+
+<!-- Option 4: Institutional seal -->
+<g transform="translate(1125 900)">
+<circle r="151" class="ink" stroke-width="3"/>
+<circle r="137" class="gold" stroke-width="2"/>
+<path class="ink" stroke-width="13" d="M-15 -83C-69 -117 -117 -72 -115 -13C-112 39 -72 82 -22 57"/>
+<path class="ink" stroke-width="13" d="M15 -83C69 -117 117 -72 115 -13C112 39 72 82 22 57"/>
+<g class="gold" stroke-width="3"><path d="M-99 -39C-75 -57 -62 -32 -78 -13C-90 1 -73 16 -55 8"/><path d="M99 -39C75 -57 62 -32 78 -13C90 1 73 16 55 8"/></g>
+<path class="fill" d="M-10 -105L10 -105L24 105L4 105Z"/>
+<text y="-117" text-anchor="middle" class="serif" font-size="15" letter-spacing="4" fill="#4b1016">CORTEX</text>
+<text y="126" text-anchor="middle" class="serif" font-size="15" letter-spacing="4" fill="#4b1016">CONTEXT</text>
+</g>
+<text x="1125" y="1040" text-anchor="middle" class="sans heading">04  ·  INSTITUTIONAL</text>
+</svg>
