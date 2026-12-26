@@ -568,6 +568,169 @@
     "Ethics in Psychological Research": "ethics"
   };
 
+  const generatedQuestionCache = Object.create(null);
+
+  function compactQuestionText(value, limit = 360) {
+    const text = String(value || "").replace(/\s+/g, " ").trim();
+    if (text.length <= limit) return text;
+    const shortened = text.slice(0, limit - 1);
+    const lastSpace = shortened.lastIndexOf(" ");
+    return shortened.slice(0, lastSpace > limit * 0.72 ? lastSpace : shortened.length) + "…";
+  }
+
+  function buildSupplementalQuestionBank(lessonId) {
+    let lesson = null;
+    try {
+      lesson = window.CurriculumModule?.getAllLessons?.()
+        .find(item => item.id === lessonId) || null;
+    } catch (error) {
+      console.warn("Could not retrieve lesson content for the quiz engine.", error);
+    }
+    if (!lesson) return [];
+
+    const generated = [];
+    const seen = new Set();
+    const vocabulary = window.AcademyVocabulary;
+    const allTerms = vocabulary?.getTerms?.() || [];
+
+    function add(question, answers, correct, explanation) {
+      const prompt = compactQuestionText(question, 240);
+      const options = Array.isArray(answers)
+        ? answers.map(answer => compactQuestionText(answer, 360)).filter(Boolean)
+        : [];
+      const uniqueOptions = [...new Set(options)];
+      const answerIndex = Number(correct);
+
+      if (!prompt || uniqueOptions.length !== 4 ||
+          !Number.isInteger(answerIndex) || answerIndex < 0 ||
+          answerIndex >= options.length) return;
+
+      const signature = prompt.toLowerCase();
+      if (seen.has(signature)) return;
+      seen.add(signature);
+
+      generated.push({
+        question: prompt,
+        answers: options,
+        correct: answerIndex,
+        explanation: compactQuestionText(explanation || options[answerIndex], 520)
+      });
+    }
+
+    const lessonTerms = Array.isArray(lesson.vocabulary) ? lesson.vocabulary : [];
+    lessonTerms.forEach(term => {
+      if (generated.length >= 5) return;
+      const entry = vocabulary?.getDefinition?.(term);
+      if (!entry?.definition) return;
+
+      const correctDefinition = compactQuestionText(entry.definition, 360);
+      const candidates = allTerms
+        .filter(item => item && item.definition &&
+          String(item.term).toLowerCase() !== String(entry.term || term).toLowerCase() &&
+          compactQuestionText(item.definition, 360) !== correctDefinition)
+        .sort((a, b) => {
+          const aMatch = a.category === entry.category ? 0 : 1;
+          const bMatch = b.category === entry.category ? 0 : 1;
+          return aMatch - bMatch;
+        });
+
+      if (candidates.length < 3) return;
+
+      const seed = String(term).split("").reduce(
+        (total, character) => (total * 31 + character.charCodeAt(0)) >>> 0, 7
+      );
+      const distractors = [];
+      for (let offset = 0; offset < candidates.length && distractors.length < 3; offset++) {
+        const candidate = candidates[(seed + offset * 7) % candidates.length];
+        const definition = compactQuestionText(candidate.definition, 360);
+        if (definition !== correctDefinition && !distractors.includes(definition)) {
+          distractors.push(definition);
+        }
+      }
+
+      if (distractors.length !== 3) return;
+
+      const answer = [
+        correctDefinition,
+        ...distractors
+      ];
+      add(
+        "Which definition best describes " + (entry.term || term) + "?",
+        answer,
+        0,
+        [
+          correctDefinition,
+          entry.example ? "Example: " + entry.example : ""
+        ].filter(Boolean).join(" ")
+      );
+    });
+
+    const content = lesson.content || {};
+    const sections = Array.isArray(content.sections) ? content.sections : [];
+    const facts = [
+      ...sections.map(section => compactQuestionText(
+        (Array.isArray(section.paragraphs) ? section.paragraphs : []).join(" "),
+        360
+      )),
+      ...(Array.isArray(content.keyTakeaways)
+        ? content.keyTakeaways.map(item => compactQuestionText(item, 360))
+        : [])
+    ].filter(Boolean);
+
+    sections.forEach(section => {
+      if (generated.length >= 5 || !section.title) return;
+      const correctStatement = compactQuestionText(
+        (Array.isArray(section.paragraphs) ? section.paragraphs : []).join(" "),
+        360
+      );
+      if (!correctStatement) return;
+
+      const distractors = facts.filter(item => item !== correctStatement);
+      const uniqueDistractors = [...new Set(distractors)].slice(0, 3);
+      if (uniqueDistractors.length !== 3) return;
+
+      add(
+        "Which statement best summarizes " + section.title + "?",
+        [correctStatement, ...uniqueDistractors],
+        0,
+        "This statement summarizes the lesson section "" + section.title + "". " + correctStatement
+      );
+    });
+
+    if (generated.length < 3 && content.question?.prompt &&
+        Array.isArray(content.question.options)) {
+      add(
+        content.question.prompt,
+        content.question.options,
+        content.question.answer,
+        content.question.explanation
+      );
+    }
+
+    return generated.slice(0, 5);
+  }
+
+  function getQuestionBank(lessonId) {
+    if (questionBanks[lessonId]) return questionBanks[lessonId];
+
+    if (!Object.prototype.hasOwnProperty.call(generatedQuestionCache, lessonId)) {
+      generatedQuestionCache[lessonId] = buildSupplementalQuestionBank(lessonId);
+    }
+
+    return generatedQuestionCache[lessonId];
+  }
+
+  function getAllQuestionBanks() {
+    const result = { ...questionBanks };
+    const lessons = window.CurriculumModule?.getAllLessons?.() || [];
+    lessons.forEach(lesson => {
+      if (!result[lesson.id]) {
+        result[lesson.id] = getQuestionBank(lesson.id);
+      }
+    });
+    return result;
+  }
+
   function readHistory() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -898,7 +1061,9 @@
 
     const lessonId = getLessonId(workspace);
 
-    if (!lessonId || !questionBanks[lessonId]) return;
+    if (!lessonId) return;
+    const questions = getQuestionBank(lessonId);
+    if (!questions.length) return;
 
     if (practicePanel.querySelector('[data-quiz-engine="' + MODULE_ID + '"]')) {
       workspace.dataset.lessonQuizReady = "true";
@@ -1046,7 +1211,7 @@
       workspace,
       practicePanel,
       lessonId,
-      questionBanks[lessonId]
+      questions
     );
 
     practicePanel.appendChild(quiz);
@@ -1083,9 +1248,10 @@
   }
 
   window.AcademyLessonQuizzes = {
-    getQuestionBanks: () => questionBanks,
+    getQuestionBanks: getAllQuestionBanks,
     getHistory,
     getBestScore,
+    getQuestionBank,
     refresh: scanLessons
   };
 
