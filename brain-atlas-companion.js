@@ -58,9 +58,16 @@
    const apply=object=>{if(!object.material)return;const mats=Array.isArray(object.material)?object.material:[object.material];mats.forEach(mat=>{if(!mat.emissive)return;mat.emissive.set(mode==="selected"?0xffb45e:mode==="hover"?0x5ee7ff:0x000000);mat.emissiveIntensity=mode==="selected"?1.15:mode==="hover"?.72:0;});};
    if(typeof mesh.traverse==="function")mesh.traverse(apply);else apply(mesh);
   }
+  function matchingMeshes(mesh){
+   if(!mesh)return [];
+   const node=manifest.find(n=>n.id===mesh.userData.bx_id);
+   if(!node)return [mesh];
+   return meshes.filter(candidate=>{const other=manifest.find(n=>n.id===candidate.userData.bx_id);return other&&other.label===node.label;});
+  }
+  function paintMatches(mesh,mode){matchingMeshes(mesh).forEach(item=>paint(item,mode));}
   function setHover(mesh){
-   if(mesh===hovered)return;if(hovered&&hovered!==selected)paint(hovered,"none");hovered=mesh;
-   if(hovered&&hovered!==selected)paint(hovered,"hover");
+   if(mesh===hovered)return;if(hovered&&hovered!==selected)paintMatches(hovered,"none");hovered=mesh;
+   if(hovered&&hovered!==selected)paintMatches(hovered,"hover");
    if(hovered){const n=manifest.find(x=>x.id===hovered.userData.bx_id);hoverLabel.textContent=n?.label||hovered.name||"Brain structure";hoverLabel.classList.add("is-visible");canvas.style.cursor="pointer";}
    else{hoverLabel.textContent="";hoverLabel.classList.remove("is-visible");canvas.style.cursor="grab";}
   }
