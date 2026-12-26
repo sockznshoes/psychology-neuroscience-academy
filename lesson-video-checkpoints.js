@@ -3051,6 +3051,34 @@
             "minimumLength": 35
         }
     ]
+,
+"iTgy87R9yRE": [
+        {
+            "id": "mit901-03-01",
+            "time": 1704,
+            "type": "multiple-choice",
+            "title": "Behavioral Analysis and Brain Function",
+            "question": "Why must researchers understand the behavior being studied before drawing conclusions about its neural basis?",
+            "answers": [
+                "Because an incomplete description of behavior can lead to misleading claims about which brain systems support it",
+                "Because anatomy is unrelated to behavior",
+                "Because behavioral observations can replace all neurological evidence",
+                "Because every behavior is controlled by one isolated brain region"
+            ],
+            "correct": 0,
+            "explanation": "Neural explanations depend on accurate behavioral analysis; poorly defined behavior can make localization claims misleading."
+        },
+        {
+            "id": "mit901-03-02",
+            "time": 2118,
+            "type": "written-response",
+            "title": "Correlation and Causation",
+            "question": "A study finds that activity in a brain region is correlated with a behavior. Explain why this result alone does not show that the activity causes the behavior.",
+            "instruction": "Mention at least one alternative explanation, such as reverse direction, a third factor, or a broader network process.",
+            "explanation": "Correlation establishes an association, but it does not establish direction or rule out third variables and broader interacting systems.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
