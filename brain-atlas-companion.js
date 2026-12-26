@@ -3,7 +3,14 @@
  const MODEL="https://cdn.jsdelivr.net/gh/itayinbarr/brainproject@main/brain-atlas/models/brain.glb";
  const MANIFEST="https://cdn.jsdelivr.net/gh/itayinbarr/brainproject@main/brain-atlas/models/manifest.json";
  const DRACO="https://cdn.jsdelivr.net/gh/itayinbarr/brainproject@main/brain-atlas/vendor/draco/gltf/";
- const COLORS={cortex:0xd9cbb8,white_matter:0xe5dfd2,deep_grey:0x9a78a8,diencephalon:0x7889bd,brainstem:0xd9a65e,cerebellum:0xc77e67,ventricles:0x72b9c2,arteries:0xc85c62,veins_sinuses:0x6689b8,cranial_nerves:0xd4c56a,meninges_dura:0xb58cae,tracts:0x65a99c};
+ const COLORS={cortex:0xe7dec9,white_matter:0xd7dde8,deep_grey:0xb57be0,diencephalon:0x7e8cf2,brainstem:0xe8b24a,cerebellum:0xf0894e,ventricles:0x3fc8d6,arteries:0xf05068,veins_sinuses:0x5078e8,cranial_nerves:0xd9d24a,meninges_dura:0xcc63cc,tracts:0x46c2b0};
+ const CAT_SHADE={cortex:.62,white_matter:.8};
+ const CAT_EMISS={cortex:.05,white_matter:.16,deep_grey:.44,diencephalon:.42,brainstem:.22,cerebellum:.12,ventricles:.54,arteries:.6,veins_sinuses:.5,cranial_nerves:.54,meninges_dura:.06,tracts:.5};
+ const MAX_OPACITY={meninges_dura:.34,ventricles:.9};
+ const VESSEL=new Set(["arteries","veins_sinuses","cranial_nerves","tracts"]);
+ const DEFAULT_LAYERS={cortex:true,white_matter:true,deep_grey:true,diencephalon:true,brainstem:true,cerebellum:true,ventricles:true,arteries:false,veins_sinuses:false,cranial_nerves:false,meninges_dura:false,tracts:true};
+ const WHOLE_LAYERS={cortex:true,white_matter:false,deep_grey:false,diencephalon:false,brainstem:true,cerebellum:true,ventricles:false,arteries:false,veins_sinuses:false,cranial_nerves:false,meninges_dura:false,tracts:false};
+ const shade=(category,color)=>{const c=new THREE.Color(color);if(CAT_SHADE[category])c.multiplyScalar(CAT_SHADE[category]);return c;};
  const INFO={
  "Hippocampus":["Memory formation and spatial navigation","The hippocampus helps form and organize many new memories. It also contributes to building mental maps of places and is part of the medial temporal lobe.","Think of me as the brain's memory librarian. I help organize new experiences so they can become memories you can revisit."],
  "Amygdaloid body":["Emotional learning and significance","The amygdala is a group of nuclei that helps detect and learn the emotional significance of events. It contributes to threat learning, reward learning, and emotional memory. It is not simply a fear centre.","I help tag experiences with emotional importance. I work with many other regions, not all by myself!"],
@@ -27,21 +34,127 @@
  const mascot='<img src="/psychology-neuroscience-academy/hippo-campus.webp" alt="Hippo(Campus), the academy\'s illustrated neuroscience guide" loading="eager" decoding="async">';
  function mount(root){
   if(!root||root.dataset.pnra3dMounted)return;root.dataset.pnra3dMounted="1";
-  root.innerHTML='<div class="pnra3d-shell"><div class="pnra3d-stage"><div class="pnra3d-loading" role="status">Preparing the 3D brain model…</div><canvas aria-label="Interactive 3D brain. Drag to rotate, scroll to zoom, and click a structure to learn about it."></canvas><div class="pnra3d-hint">Drag to rotate · Scroll to zoom · Hover to illuminate · Click to explore</div><div class="pnra3d-hover-label" aria-live="polite"></div></div><aside class="pnra3d-info"><div class="pnra3d-mascot">'+mascot+'</div><div class="pnra3d-brand">YOUR NEUROSCIENCE GUIDE</div><h3>Meet Hippo(Campus)</h3><p class="pnra3d-welcome">I am Hippo(Campus), your brain-study companion! Click a visible brain structure and I will explain what it is, what it does, and why psychologists study it.</p><div class="pnra3d-detail" hidden><span class="pnra3d-kicker">STRUCTURE SELECTED</span><h3 class="pnra3d-name"></h3><p class="pnra3d-side"></p><h4 class="pnra3d-function"></h4><p class="pnra3d-description"></p><div class="pnra3d-hippo-note"><strong>Hippo(Campus) explains</strong><p></p></div><p class="pnra3d-path"></p></div><button type="button" class="pnra3d-reset">Reset view</button><p class="pnra3d-credit">3D anatomy by Brain Project (Itay Inbar), using Z-Anatomy / BodyParts3D assets. Educational use only. <a href="https://github.com/itayinbarr/brainproject#attribution--licence" target="_blank" rel="noopener">Credits & licensing</a>.</p></aside></div>';
-  const css='.pnra3d-shell{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:14px}.pnra3d-stage{height:min(76vh,760px);min-height:500px;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 42%,#273349,#101722 72%);border:1px solid #384356}.pnra3d-stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}.pnra3d-layer-controls{position:absolute;top:12px;right:12px;z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:52%;max-height:42%;overflow:auto;padding:6px;border-radius:10px;background:#101722c9}.pnra3d-layer-controls button{border:1px solid #738096;border-radius:999px;padding:5px 8px;background:#263449;color:#f5eee4;font:600 10px system-ui;cursor:pointer}.pnra3d-layer-controls button[aria-pressed="false"]{opacity:.45;text-decoration:line-through;background:#111827}.pnra3d-layer-controls button:focus-visible{outline:2px solid #5ee7ff;outline-offset:2px}.pnra3d-loading{position:absolute;inset:0;display:grid;place-items:center;color:#f5e9d5;font:600 14px system-ui;z-index:2;pointer-events:none}.pnra3d-hint{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;color:#e8e5e0;background:#111827c9;padding:9px;border-radius:9px;font:12px system-ui;pointer-events:none}.pnra3d-info{border:1px solid var(--border,#d4c6b3);border-radius:16px;padding:17px;background:var(--panel,#fbf8f1);color:var(--ink,#302a29);display:flex;flex-direction:column;min-height:500px}.pnra3d-mascot{width:220px;max-width:88%;min-height:220px;margin:0 auto 8px;display:flex;justify-content:center;align-items:flex-end;overflow:visible}.pnra3d-brand,.pnra3d-kicker{font:700 10px system-ui;letter-spacing:.14em;color:#8b5364;text-align:center}.pnra3d-info h3{font:700 22px Georgia,serif;text-align:center;margin:6px 0 10px}.pnra3d-info p{font:14px/1.55 system-ui;color:var(--muted,#625c58)}.pnra3d-detail{border-top:1px solid var(--border,#d4c6b3);margin-top:12px;padding-top:12px}.pnra3d-detail .pnra3d-kicker{display:block}.pnra3d-detail h3{text-align:left;font-size:21px}.pnra3d-side{font-size:12px!important;margin-top:-7px}.pnra3d-function{font:700 13px system-ui;color:#8b5364;margin:12px 0 2px}.pnra3d-description{margin:0}.pnra3d-hippo-note{background:#f0e8ef;border-left:4px solid #8b789e;border-radius:8px;padding:10px 12px;margin-top:12px}.pnra3d-hippo-note strong{font:700 12px system-ui;color:#58445f}.pnra3d-hippo-note p{margin:4px 0 0;color:#4d405a}.pnra3d-path{font:11px/1.5 system-ui!important;margin-top:12px!important}.pnra3d-reset{margin-top:auto;align-self:flex-start;border:1px solid var(--border,#d4c6b3);border-radius:9px;background:transparent;padding:9px 13px;color:inherit;cursor:pointer}.pnra3d-credit{font-size:10px!important;margin-top:14px}.pnra3d-credit a{color:inherit}@media(max-width:850px){.pnra3d-shell{grid-template-columns:1fr}.pnra3d-stage{height:58vh;min-height:380px}.pnra3d-info{min-height:0}.pnra3d-mascot{width:120px}}.pnra3d-mascot img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 10px rgba(35,25,42,.18))}.pnra3d-stage canvas{cursor:grab}.pnra3d-stage canvas:active{cursor:grabbing}.pnra3d-hover-label{position:absolute;top:12px;left:12px;max-width:70%;padding:8px 11px;border-radius:9px;background:#101722dc;color:#fff3df;font:600 12px system-ui;pointer-events:none;opacity:0;transition:opacity .12s}.pnra3d-hover-label.is-visible{opacity:1}.pnra3d-info{position:relative}.pnra3d-mascot{width:230px;max-width:96%;margin:0 auto 4px;min-height:245px;display:flex;align-items:center;justify-content:center}.pnra3d-welcome{margin-top:2px}';
+  root.innerHTML='<div class="pnra3d-shell"><div class="pnra3d-stage"><div class="pnra3d-loading" role="status">Preparing the 3D brain model…</div><canvas aria-label="Interactive color-coded brain cutaway. Drag to rotate, scroll to zoom, choose a hemisphere, and click a structure to learn about it."></canvas><div class="pnra3d-hint">Drag to rotate · Scroll to zoom · Choose left, right, or both hemispheres · Click a structure</div><div class="pnra3d-hover-label" aria-live="polite"></div><button type="button" class="pnra3d-expand" aria-expanded="false">Expand atlas</button></div><aside class="pnra3d-info"><div class="pnra3d-mascot">'+mascot+'</div><div class="pnra3d-brand">YOUR NEUROSCIENCE GUIDE</div><h3>Meet Hippo(Campus)</h3><p class="pnra3d-welcome">I am Hippo(Campus), your brain-study companion! Click a visible brain structure and I will explain what it is, what it does, and why psychologists study it.</p><div class="pnra3d-detail" hidden><span class="pnra3d-kicker">STRUCTURE SELECTED</span><h3 class="pnra3d-name"></h3><p class="pnra3d-side"></p><h4 class="pnra3d-function"></h4><p class="pnra3d-description"></p><div class="pnra3d-hippo-note"><strong>Hippo(Campus) explains</strong><p></p></div><p class="pnra3d-path"></p></div><button type="button" class="pnra3d-reset">Reset view</button><p class="pnra3d-credit">3D anatomy by Brain Project (Itay Inbar), using Z-Anatomy / BodyParts3D assets. Educational use only. <a href="https://github.com/itayinbarr/brainproject#attribution--licence" target="_blank" rel="noopener">Credits & licensing</a>.</p></aside></div>';
+  const css=String.raw`.pnra3d-shell{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:14px;position:relative}
+.pnra3d-stage{height:min(76vh,760px);min-height:500px;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 42%,#293a55,#0c1018 76%);border:1px solid #384356}
+.pnra3d-stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.pnra3d-view-controls{position:absolute;top:12px;left:12px;z-index:4;display:grid;gap:8px;width:218px;max-width:calc(100% - 250px);padding:10px;border-radius:11px;background:#101722df;border:1px solid #58657b;color:#f5eee4;font:11px system-ui;box-shadow:0 4px 18px #0005}
+.pnra3d-control-label{font:700 9px system-ui;letter-spacing:.12em;color:#b8c3d4}
+.pnra3d-hemi-buttons,.pnra3d-preset-buttons{display:flex;gap:4px}
+.pnra3d-view-controls button,.pnra3d-expand{border:1px solid #738096;border-radius:7px;padding:6px 8px;background:#263449;color:#f5eee4;font:600 10px system-ui;cursor:pointer}
+.pnra3d-view-controls button[aria-pressed=true],.pnra3d-view-controls button.active{background:#446ca5;border-color:#9dc2f2;color:#fff}
+.pnra3d-hemi-buttons button,.pnra3d-preset-buttons button{flex:1}
+.pnra3d-opacity-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}
+.pnra3d-opacity-row input{grid-column:1/-1;width:100%;accent-color:#8ec7eb}
+.pnra3d-opacity-row output{font-variant-numeric:tabular-nums;color:#e8c99c}
+.pnra3d-layer-controls{position:absolute;top:12px;right:12px;z-index:3;display:flex;flex-direction:column;gap:4px;width:196px;max-height:calc(100% - 84px);overflow:auto;padding:8px;border-radius:10px;background:#101722d9;border:1px solid #46546b}
+.pnra3d-layer-controls button{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid #3e4e66;border-radius:7px;padding:6px 8px;background:#263449;color:#f5eee4;font:600 10px system-ui;cursor:pointer}
+.pnra3d-layer-controls button[aria-pressed=false]{opacity:.42;text-decoration:line-through;background:#111827}
+.pnra3d-layer-dot{width:8px;height:8px;flex:0 0 8px;border-radius:99px;box-shadow:0 0 7px currentColor}
+.pnra3d-loading{position:absolute;inset:0;display:grid;place-items:center;color:#f5e9d5;font:600 14px system-ui;z-index:2;pointer-events:none}
+.pnra3d-hint{position:absolute;bottom:12px;left:12px;right:220px;text-align:center;color:#e8e5e0;background:#111827c9;padding:9px;border-radius:9px;font:11px system-ui;pointer-events:none}
+.pnra3d-hover-label{position:absolute;top:12px;left:250px;max-width:calc(100% - 480px);padding:8px 11px;border-radius:9px;background:#101722ed;color:#fff3df;font:600 12px system-ui;pointer-events:none;opacity:0;transition:opacity .12s}
+.pnra3d-hover-label.is-visible{opacity:1}
+.pnra3d-expand{position:absolute;right:12px;bottom:12px;z-index:5;background:#42648f;border-color:#a6bddb}
+.pnra3d-info{border:1px solid var(--border,#d4c6b3);border-radius:16px;padding:17px;background:var(--panel,#fbf8f1);color:var(--ink,#302a29);display:flex;flex-direction:column;min-height:500px}
+.pnra3d-mascot{width:220px;max-width:88%;min-height:220px;margin:0 auto 8px;display:flex;justify-content:center;align-items:flex-end;overflow:visible}
+.pnra3d-mascot img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 10px rgba(35,25,42,.18))}
+.pnra3d-brand,.pnra3d-kicker{font:700 10px system-ui;letter-spacing:.14em;color:#8b5364;text-align:center}
+.pnra3d-info h3{font:700 22px Georgia,serif;text-align:center;margin:6px 0 10px}
+.pnra3d-info p{font:14px/1.55 system-ui;color:var(--muted,#625c58)}
+.pnra3d-detail{border-top:1px solid var(--border,#d4c6b3);margin-top:12px;padding-top:12px}
+.pnra3d-detail .pnra3d-kicker{display:block}
+.pnra3d-detail h3{text-align:left;font-size:21px}
+.pnra3d-side{font-size:12px!important;margin-top:-7px}
+.pnra3d-function{font:700 13px system-ui;color:#8b5364;margin:12px 0 2px}
+.pnra3d-description{margin:0}
+.pnra3d-hippo-note{background:#f0e8ef;border-left:4px solid #8b789e;border-radius:8px;padding:10px 12px;margin-top:12px}
+.pnra3d-hippo-note strong{font:700 12px system-ui;color:#58445f}
+.pnra3d-hippo-note p{margin:4px 0 0;color:#4d405a}
+.pnra3d-path{font:11px/1.5 system-ui!important;margin-top:12px!important}
+.pnra3d-reset{margin-top:auto;align-self:flex-start;border:1px solid var(--border,#d4c6b3);border-radius:9px;background:transparent;padding:9px 13px;color:inherit;cursor:pointer}
+.pnra3d-credit{font-size:10px!important;margin-top:14px}
+.pnra3d-credit a{color:inherit}
+.pnra3d-shell.is-expanded{position:fixed;inset:10px;z-index:100000;grid-template-columns:minmax(0,1fr) minmax(250px,300px);gap:12px;padding:10px;background:#111a28;border:1px solid #46546b;border-radius:16px;box-shadow:0 18px 70px #000a;overflow:auto}
+.pnra3d-shell.is-expanded .pnra3d-stage{height:calc(100vh - 42px);min-height:0}
+.pnra3d-shell.is-expanded .pnra3d-info{height:calc(100vh - 42px);min-height:0;overflow:auto}
+@media(max-width:850px){.pnra3d-shell{grid-template-columns:1fr}.pnra3d-stage{height:64vh;min-height:430px}.pnra3d-info{min-height:0}.pnra3d-mascot{width:140px}.pnra3d-view-controls{width:190px;max-width:calc(100% - 218px)}.pnra3d-layer-controls{width:178px}.pnra3d-hover-label{left:210px;max-width:calc(100% - 410px)}.pnra3d-hint{right:195px}}
+@media(max-width:600px){.pnra3d-stage{height:67vh;min-height:470px}.pnra3d-view-controls{width:158px;max-width:calc(100% - 172px);padding:7px}.pnra3d-layer-controls{width:148px;top:12px;right:8px;max-height:calc(100% - 100px)}.pnra3d-layer-controls button{padding:5px 6px;font-size:9px}.pnra3d-hover-label{left:8px;top:184px;max-width:calc(100% - 16px)}.pnra3d-hint{left:8px;right:8px;bottom:44px;font-size:10px}.pnra3d-expand{right:8px;bottom:8px}.pnra3d-shell.is-expanded{inset:0;border-radius:0;grid-template-columns:1fr;padding:6px}.pnra3d-shell.is-expanded .pnra3d-stage{height:62vh;min-height:400px}.pnra3d-shell.is-expanded .pnra3d-info{height:auto;overflow:visible}}
+
   const st=document.createElement("style");st.textContent=css;root.append(st);
   const canvas=root.querySelector("canvas"),loading=root.querySelector(".pnra3d-loading"),detail=root.querySelector(".pnra3d-detail"),hoverLabel=root.querySelector(".pnra3d-hover-label");
-  const layerNames={cortex:"Cortex",white_matter:"White matter",deep_grey:"Deep nuclei",diencephalon:"Diencephalon",brainstem:"Brainstem",cerebellum:"Cerebellum",ventricles:"Ventricles",arteries:"Arteries",veins_sinuses:"Veins",cranial_nerves:"Cranial nerves",meninges_dura:"Meninges",tracts:"Tracts"};
+  const layerNames={cortex:"Cortex",white_matter:"White matter",deep_grey:"Deep nuclei",diencephalon:"Diencephalon",brainstem:"Brainstem",cerebellum:"Cerebellum",ventricles:"Ventricles",arteries:"Arteries",veins_sinuses:"Veins",cranial_nerves:"Cranial nerves",meninges_dura:"Meninges",tracts:"White-matter tracts"};
+  const layerState={...DEFAULT_LAYERS};
+  let hemisphere="left",cortexOpacity=.18;
+  let meshes=[],manifest=[],manifestById=new Map(),drag=false,lastX=0,lastY=0,downX=0,downY=0,loaded=false,hovered=null,selected=null;
+  const shell=root.querySelector(".pnra3d-shell"),stage=root.querySelector(".pnra3d-stage");
   const layerBar=document.createElement("div");layerBar.className="pnra3d-layer-controls";layerBar.setAttribute("aria-label","Brain anatomy layers");
-  Object.entries(layerNames).forEach(([key,label])=>{const button=document.createElement("button");button.type="button";button.textContent=label;button.dataset.layer=key;button.setAttribute("aria-pressed","true");button.addEventListener("click",()=>{const on=button.getAttribute("aria-pressed")!=="true";button.setAttribute("aria-pressed",String(on));meshes.filter(m=>m.userData.bx_cat===key).forEach(m=>{m.visible=on;if(!on&&m===selected){selected=null;detail.hidden=true;root.querySelector(".pnra3d-welcome").hidden=false;}});});layerBar.append(button);});
-  root.querySelector(".pnra3d-stage").append(layerBar);
+  const viewControls=document.createElement("div");viewControls.className="pnra3d-view-controls";
+  viewControls.innerHTML='<div class="pnra3d-control-label">HEMISPHERE VIEW</div><div class="pnra3d-hemi-buttons"><button type="button" data-hemi="left" aria-pressed="true">Left</button><button type="button" data-hemi="both" aria-pressed="false">Both</button><button type="button" data-hemi="right" aria-pressed="false">Right</button></div><div class="pnra3d-opacity-row"><span class="pnra3d-control-label">CORTEX OPACITY</span><output>18%</output><input type="range" min="0" max="1" step=".02" value=".18" aria-label="Cortex opacity"></div><div class="pnra3d-control-label">ANATOMY PRESETS</div><div class="pnra3d-preset-buttons"><button type="button" data-view="cutaway" class="active">Cutaway</button><button type="button" data-view="whole">Whole brain</button><button type="button" data-view="deep">Deep</button></div>';
+  const hemiButtons=[...viewControls.querySelectorAll("[data-hemi]")],opacitySlider=viewControls.querySelector('input[type="range"]'),opacityOutput=viewControls.querySelector("output"),presetButtons=[...viewControls.querySelectorAll("[data-view]")];
+  function refreshControlStates(){
+    hemiButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.hemi===hemisphere)));
+    opacitySlider.value=String(cortexOpacity);opacityOutput.textContent=Math.round(cortexOpacity*100)+"%";
+    presetButtons.forEach(button=>button.classList.toggle("active",button.dataset.view===activePreset));
+    layerBar.querySelectorAll("[data-layer]").forEach(button=>button.setAttribute("aria-pressed",String(!!layerState[button.dataset.layer])));
+  }
+  function applyVisibility(){
+    meshes.forEach(mesh=>{
+      const category=mesh.userData.bx_cat,side=mesh.userData.bx_side||"median";
+      const sideOn=hemisphere==="both"||side==="median"||side===hemisphere;
+      const layerOn=layerState[category]!==false;
+      const opacity=category==="cortex"?cortexOpacity:(MAX_OPACITY[category]??1);
+      mesh.material.transparent=opacity<.999;mesh.material.opacity=opacity;
+      mesh.material.depthWrite=opacity>=.98;
+      mesh.visible=sideOn&&layerOn&&opacity>.012;
+    });
+  }
+  function clearSelected(){
+    if(selected)paintMatches(selected,"none");
+    selected=null;detail.hidden=true;root.querySelector(".pnra3d-welcome").hidden=false;
+    root.querySelector(".pnra3d-brand").textContent="YOUR NEUROSCIENCE GUIDE";
+  }
+  function setHemisphere(side){
+    hemisphere=side;refreshControlStates();applyVisibility();
+    if(selected&&!meshes.some(mesh=>mesh.userData.bx_id===selected.userData.bx_id&&mesh.visible))clearSelected();
+  }
+  function setPreset(name){
+    activePreset=name;
+    if(name==="whole"){hemisphere="both";cortexOpacity=1;Object.assign(layerState,WHOLE_LAYERS);}
+    else if(name==="deep"){hemisphere="left";cortexOpacity=.05;Object.assign(layerState,DEFAULT_LAYERS);}
+    else{hemisphere="left";cortexOpacity=.18;Object.assign(layerState,DEFAULT_LAYERS);}
+    clearSelected();refreshControlStates();applyVisibility();
+  }
+  Object.entries(layerNames).forEach(([key,label])=>{
+    const button=document.createElement("button");button.type="button";button.dataset.layer=key;button.setAttribute("aria-pressed",String(!!layerState[key]));
+    const dot=document.createElement("span");dot.className="pnra3d-layer-dot";dot.style.background="#"+COLORS[key].toString(16).padStart(6,"0");dot.style.color=dot.style.background;
+    const text=document.createElement("span");text.textContent=label;button.append(dot,text);
+    button.addEventListener("click",()=>{
+      layerState[key]=!layerState[key];refreshControlStates();applyVisibility();
+      if(selected&&selected.userData.bx_cat===key&&!layerState[key])clearSelected();
+    });
+    layerBar.append(button);
+  });
+  hemiButtons.forEach(button=>button.addEventListener("click",()=>setHemisphere(button.dataset.hemi)));
+  opacitySlider.addEventListener("input",()=>{
+    cortexOpacity=Number(opacitySlider.value);activePreset="custom";refreshControlStates();applyVisibility();
+  });
+  presetButtons.forEach(button=>button.addEventListener("click",()=>setPreset(button.dataset.view)));
+  const expandButton=root.querySelector(".pnra3d-expand");
+  function setExpanded(on){
+    shell.classList.toggle("is-expanded",on);expandButton.setAttribute("aria-expanded",String(on));expandButton.textContent=on?"Exit full view":"Expand atlas";
+  }
+  expandButton.addEventListener("click",()=>setExpanded(!shell.classList.contains("is-expanded")));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&shell.classList.contains("is-expanded"))setExpanded(false);});
+  stage.append(viewControls,layerBar);
+  setPreset("cutaway");
   if(!window.THREE){loading.textContent="The 3D library could not load. Use the full-screen source atlas.";return;}
-  const T=THREE,scene=new T.Scene();scene.background=new T.Color(0x111a28);const camera=new T.PerspectiveCamera(36,1,.01,100);camera.position.set(0,0,4.3);
-  const renderer=new T.WebGLRenderer({canvas:canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputEncoding=T.sRGBEncoding;
-  scene.add(new T.HemisphereLight(0xf3e8d8,0x38435a,1.6));const key=new T.DirectionalLight(0xffffff,2.1);key.position.set(3,4,5);scene.add(key);const fill=new T.DirectionalLight(0x8ea9dc,1);fill.position.set(-4,-2,-3);scene.add(fill);
-  const group=new T.Group();scene.add(group);const ray=new T.Raycaster(),pointer=new T.Vector2();let meshes=[],manifest=[],drag=false,lastX=0,lastY=0,downX=0,downY=0,loaded=false,hovered=null,selected=null;
+  const T=THREE,scene=new T.Scene();scene.background=new T.Color(0x0c1018);const camera=new T.PerspectiveCamera(38,1,.01,200);
+  const renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.LinearToneMapping;renderer.toneMappingExposure=.95;
+  scene.add(new T.HemisphereLight(0xc6d2ff,0x14171f,.5));const key=new T.DirectionalLight(0xffffff,1.05);key.position.set(4,6.5,7);scene.add(key);const fill=new T.DirectionalLight(0xaebfff,.34);fill.position.set(-6,1,3);scene.add(fill);const rim=new T.DirectionalLight(0x8ee0ff,.8);rim.position.set(-3,3,-8);scene.add(rim);const rim2=new T.DirectionalLight(0xff9bb6,.3);rim2.position.set(5,-2,-6);scene.add(rim2);
+  const group=new T.Group();group.rotation.y=-.25;scene.add(group);const ray=new T.Raycaster(),pointer=new T.Vector2();
   const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(canvas);resize();
-  const reset=()=>{group.rotation.set(-.12,.25,0);camera.position.set(0,0,4.3);camera.lookAt(0,0,0);};root.querySelector(".pnra3d-reset").addEventListener("click",reset);
+  const reset=()=>{setPreset("cutaway");group.rotation.set(0,-.25,0);camera.position.set(3.58,6.67,.63);camera.lookAt(0,-.05,0);};root.querySelector(".pnra3d-reset").addEventListener("click",reset);
   function show(node,mesh){
    const label=node?.label||mesh?.name||"Selected structure",side=node?.side||"median",info=INFO[label]||[String(node?.category||"Anatomical structure").replace(/_/g," "),"This is "+label+", an individually identified anatomical structure in the 3D brain atlas. Its precise role depends on its connections and the wider neural systems in which it participates.",label+" is one part of a much larger network. Study its connections as well as its location."];
    root.querySelector(".pnra3d-name").textContent=label;root.querySelector(".pnra3d-side").textContent=side==="median"?"Midline structure":side.charAt(0).toUpperCase()+side.slice(1)+" hemisphere";root.querySelector(".pnra3d-function").textContent=info[0];root.querySelector(".pnra3d-description").textContent=info[1];root.querySelector(".pnra3d-hippo-note p").textContent=info[2];
@@ -49,14 +162,19 @@
   }
   function resolveHit(e){
    const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;ray.setFromCamera(pointer,camera);
-   const hit=ray.intersectObjects(meshes,true)[0];if(!hit)return null;
+   const candidates=meshes.filter(m=>m.visible&&(m.userData.bx_cat!=="cortex"||m.material.opacity>.35));
+   const hit=ray.intersectObjects(candidates,false)[0];if(!hit)return null;
    let m=hit.object;while(m&&m.userData.bx_id==null&&m.parent)m=m.parent;
    return m&&m.userData.bx_id!=null?m:null;
   }
   function paint(mesh,mode){
-   if(!mesh)return;
-   const apply=object=>{if(!object.material)return;const mats=Array.isArray(object.material)?object.material:[object.material];mats.forEach(mat=>{if(!mat.emissive)return;mat.emissive.set(mode==="selected"?0xffb45e:mode==="hover"?0x5ee7ff:0x000000);mat.emissiveIntensity=mode==="selected"?1.15:mode==="hover"?.72:0;});};
-   if(typeof mesh.traverse==="function")mesh.traverse(apply);else apply(mesh);
+   if(!mesh||!mesh.material)return;
+   const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+   mats.forEach(mat=>{
+    if(!mat.emissive)return;
+    if(mode==="none"){mat.emissive.copy(mat.userData.pnraBaseEmissive||new T.Color(0));mat.emissiveIntensity=mat.userData.pnraBaseEmissiveIntensity??.06;}
+    else{mat.emissive.set(mode==="selected"?0xffb45e:0x5ee7ff);mat.emissiveIntensity=mode==="selected"?1.25:.95;}
+   });
   }
   function matchingMeshes(mesh){
    if(!mesh)return [];
@@ -78,11 +196,30 @@
   }
   canvas.addEventListener("pointerdown",e=>{drag=true;lastX=e.clientX;lastY=e.clientY;downX=e.clientX;downY=e.clientY;canvas.setPointerCapture(e.pointerId);});
   canvas.addEventListener("pointermove",e=>{if(!drag){if(loaded)setHover(resolveHit(e));return;}const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;group.rotation.y+=dx*.006;group.rotation.x+=dy*.006;});
-  canvas.addEventListener("pointerup",e=>{if(drag&&Math.hypot(e.clientX-downX,e.clientY-downY)<6)pick(e);drag=false;});canvas.addEventListener("pointercancel",()=>drag=false);canvas.addEventListener("pointerleave",()=>{if(!drag)setHover(null);});canvas.addEventListener("wheel",e=>{e.preventDefault();camera.position.z=Math.max(2.2,Math.min(7,camera.position.z+e.deltaY*.003));},{passive:false});
+  canvas.addEventListener("pointerup",e=>{if(drag&&Math.hypot(e.clientX-downX,e.clientY-downY)<6)pick(e);drag=false;});canvas.addEventListener("pointercancel",()=>drag=false);canvas.addEventListener("pointerleave",()=>{if(!drag)setHover(null);});canvas.addEventListener("wheel",e=>{e.preventDefault();const target=new T.Vector3(0,-.05,0),offset=camera.position.clone().sub(target),distance=Math.max(2.6,Math.min(16,offset.length()*(1+e.deltaY*.0009)));camera.position.copy(target).add(offset.normalize().multiplyScalar(distance));camera.lookAt(target);},{passive:false});
   async function start(){try{
-   const mr=await fetch(MANIFEST);if(!mr.ok)throw Error("Manifest unavailable");manifest=(await mr.json()).nodes||[];
+   const mr=await fetch(MANIFEST);if(!mr.ok)throw Error("Manifest unavailable");manifest=(await mr.json()).nodes||[];manifestById=new Map(manifest.map(node=>[node.id,node]));
    const draco=new T.DRACOLoader();draco.setDecoderPath(DRACO);const loader=new T.GLTFLoader();loader.setDRACOLoader(draco);
-   loader.load(MODEL,gltf=>{group.add(gltf.scene);gltf.scene.traverse(o=>{if(!o.isMesh)return;let source=o;let ex={};while(source){if(source.userData&&(source.userData.bx_id!=null||source.userData.bx_cat!=null)){ex=source.userData;break;}source=source.parent;}o.userData.bx_id=ex.bx_id??null;o.userData.bx_cat=ex.bx_cat||"cortex";o.userData.bx_side=ex.bx_side||"median";o.material=new T.MeshStandardMaterial({color:COLORS[o.userData.bx_cat]||0xb9a99b,roughness:.82,metalness:0,side:T.DoubleSide});meshes.push(o);});const core=new T.Box3();let hasCore=false;gltf.scene.traverse(o=>{if(o.isMesh&&o.userData.bx_id!=null){const node=manifest.find(n=>n.id===o.userData.bx_id);if(node&&node.core){core.expandByObject(o);hasCore=true;}}});const box=hasCore?core:new T.Box3().setFromObject(gltf.scene),center=box.getCenter(new T.Vector3()),radius=box.getBoundingSphere(new T.Sphere()).radius||1;gltf.scene.position.sub(center);gltf.scene.rotation.y=Math.PI;group.scale.setScalar(1.7/radius);reset();loaded=true;loading.remove();},xhr=>{if(xhr.total)loading.textContent="Loading 3D anatomy · "+Math.round(xhr.loaded/xhr.total*100)+"%";},err=>{console.error(err);loading.textContent="The 3D model could not load. Open the full-screen atlas instead.";});
+   loader.load(MODEL,gltf=>{
+    group.add(gltf.scene);
+    gltf.scene.traverse(o=>{
+     if(!o.isMesh)return;
+     let categoryData={},idData={},source=o;
+     while(source){if(source.userData?.bx_cat!=null){categoryData=source.userData;break;}source=source.parent;}
+     source=o;while(source){if(source.userData?.bx_id!=null){idData=source.userData;break;}source=source.parent;}
+     const id=idData.bx_id??categoryData.bx_id??null,node=id!=null?manifestById.get(id):null;
+     const category=categoryData.bx_cat||node?.category||"other",side=categoryData.bx_side||idData.bx_side||node?.side||"median";
+     const base=shade(category,COLORS[category]??0xc9c3b9),baseIntensity=CAT_EMISS[category]??.06;
+     const material=new T.MeshStandardMaterial({color:base.clone(),roughness:VESSEL.has(category)?.5:.82,metalness:0,transparent:true,opacity:1,emissive:base.clone(),emissiveIntensity:baseIntensity,side:category==="meninges_dura"?T.DoubleSide:T.FrontSide,depthWrite:true});
+     material.userData.pnraBaseEmissive=base.clone();material.userData.pnraBaseEmissiveIntensity=baseIntensity;
+     o.material=material;o.userData={...o.userData,bx_id:id,bx_cat:category,bx_side:side};meshes.push(o);
+    });
+    const core=new T.Box3();let hasCore=false;
+    meshes.forEach(mesh=>{const node=manifestById.get(mesh.userData.bx_id);if(node&&node.core){core.expandByObject(mesh);hasCore=true;}});
+    const box=hasCore?core:new T.Box3().setFromObject(gltf.scene),center=box.getCenter(new T.Vector3()),radius=box.getBoundingSphere(new T.Sphere()).radius||1;
+    gltf.scene.position.sub(center);gltf.scene.rotation.y=Math.PI;group.scale.setScalar(1.7/radius);
+    reset();loaded=true;applyVisibility();loading.remove();
+   },xhr=>{if(xhr.total)loading.textContent="Loading 3D anatomy · "+Math.round(xhr.loaded/xhr.total*100)+"%";},err=>{console.error(err);loading.textContent="The 3D model could not load. Please refresh and try again.";});
   }catch(err){console.error(err);loading.textContent="The anatomy index could not load. Please try the full-screen atlas.";}}
   function animate(){requestAnimationFrame(animate);renderer.render(scene,camera);}animate();start();
  }
