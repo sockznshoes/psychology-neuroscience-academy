@@ -243,6 +243,7 @@
       const label=document.createElement("label");label.textContent=field.label;
       let input;
       if(field.type==="textarea"){input=document.createElement("textarea");}
+      else if(field.type==="select"){input=document.createElement("select");(field.options||[]).forEach(option=>{const item=document.createElement("option");item.value=option.value;item.textContent=option.label;input.append(item);});}
       else {input=document.createElement("input");input.type=field.type||"text";}
       input.name=field.name;input.required=!!field.required;input.placeholder=field.placeholder||"";
       if(field.type==="date") input.value=field.value||"";
@@ -414,15 +415,28 @@
 
   function renderPlanner(){
     const root=$("#planner-app");if(!root)return;root.replaceChildren();
-    root.append(makeForm([{name:"title",label:"Task or goal",required:true},{name:"date",label:"Target date",type:"date"},{name:"category",label:"Subject or project"},{name:"description",label:"Details",type:"textarea"}],"Add to planner",data=>{
+    root.append(makeForm([{name:"title",label:"Task or goal",required:true},{name:"date",label:"Target date",type:"date"},{name:"category",label:"Subject or project"},{name:"priority",label:"Priority",type:"select",options:[{value:"Normal",label:"Normal"},{value:"High",label:"High"},{value:"Low",label:"Low"}]},{name:"description",label:"Details",type:"textarea"}],"Add to planner",data=>{
       const tasks=load("planner_tasks",[]);tasks.push({id:Date.now(),...data,done:false});save("planner_tasks",tasks);renderPlanner();
     }));
     const tasks=load("planner_tasks",[]);const panel=document.createElement("div");panel.className="pnra-suite-panel";panel.append(Object.assign(document.createElement("h2"),{textContent:"Your tasks"}));
+    const doneCount=tasks.filter(x=>x.done).length;
+    const summary=document.createElement("p");summary.className="pnra-suite-count";summary.textContent=tasks.length+" total · "+doneCount+" completed · "+(tasks.length-doneCount)+" remaining";panel.append(summary);
+    const filter=document.createElement("select");filter.setAttribute("aria-label","Filter planner tasks");
+    [["all","All tasks"],["open","Incomplete"],["done","Completed"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;filter.append(o);});
+    panel.append(filter);
     if(!tasks.length){const p=document.createElement("p");p.className="pnra-suite-empty";p.textContent="Your study tasks and goals will appear here.";panel.append(p);}
-    tasks.slice().sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")).forEach(task=>{
+    const taskList=document.createElement("div");panel.append(taskList);
+    function drawTasks(){
+      taskList.replaceChildren();
+      const visible=tasks.filter(t=>filter.value==="all"||(filter.value==="done"?t.done:!t.done)).slice().sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999"));
+      if(!visible.length){const empty=document.createElement("p");empty.className="pnra-suite-empty";empty.textContent="No tasks in this view.";taskList.append(empty);}
+      visible.forEach(task=>{
       const row=document.createElement("div");row.className="pnra-suite-row";const label=document.createElement("label");label.className="pnra-suite-check";const check=document.createElement("input");check.type="checkbox";check.checked=task.done;check.addEventListener("change",()=>{const all=load("planner_tasks",[]);const item=all.find(x=>x.id===task.id);if(item)item.done=check.checked;save("planner_tasks",all);renderPlanner();});const span=document.createElement("span");span.textContent=task.title+(task.date?" · "+task.date:"");label.append(check,span);
-      const del=document.createElement("button");del.className="pnra-suite-button secondary";del.textContent="Delete";del.addEventListener("click",()=>{save("planner_tasks",load("planner_tasks",[]).filter(x=>x.id!==task.id));renderPlanner();});row.append(label,del);panel.append(row);
-    });
+      const del=document.createElement("button");del.className="pnra-suite-button secondary";del.textContent="Delete";del.addEventListener("click",()=>{save("planner_tasks",load("planner_tasks",[]).filter(x=>x.id!==task.id));renderPlanner();});row.append(label,del);
+      const meta=document.createElement("p");meta.textContent=[task.priority||"Normal priority",task.category,task.description].filter(Boolean).join(" · ");meta.className="pnra-suite-count";row.append(meta);taskList.append(row);
+      });
+    }
+    filter.addEventListener("change",drawTasks);drawTasks();
     root.append(panel);
   }
 
@@ -432,7 +446,9 @@
     const exams=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history")||"[]").length;}catch(_){return 0;}})();
     const tasks=load("planner_tasks",[]),done=tasks.filter(x=>x.done).length;
     const notes=load("notebook_entries",[]).length,projects=load("research_projects",[]).length;
-    const stats=[["Catalogue videos",videos],["Practice exams completed",exams],["Planner tasks completed",done+" / "+tasks.length],["Notebook entries",notes],["Research projects",projects]];
+    const designs=load("research_designs",[]).length,maps=load("concept_maps",[]).length;
+    const caseNotes=Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")&&localStorage.getItem(k)).length;
+    const stats=[["Catalogue videos",videos],["Practice exams completed",exams],["Planner tasks completed",done+" / "+tasks.length],["Notebook entries",notes],["Research projects",projects],["Study outlines",designs],["Concept maps",maps],["Case analyses saved",caseNotes]];
     const grid=document.createElement("div");grid.className="pnra-suite-grid";
     stats.forEach(([label,value])=>{const c=document.createElement("article");c.className="pnra-suite-card";const h=document.createElement("h3");h.textContent=value;const p=document.createElement("p");p.textContent=label;c.append(h,p);grid.append(c);});
     const note=document.createElement("p");note.className="pnra-suite-count";note.textContent="Analytics are calculated from activity stored in this browser. They do not include activity on other devices or private account data.";
