@@ -255,16 +255,16 @@
   function createInterface() {
     if (document.getElementById("vocabulary-explorer")) return;
 
-    const vocabularyPage = document.getElementById("vocabulary");
-    if (!vocabularyPage) return;
+    const encyclopediaPage = document.getElementById("encyclopedia");
+    if (!encyclopediaPage) return;
 
     const explorer = document.createElement("section");
     explorer.id = "vocabulary-explorer";
     explorer.setAttribute("aria-labelledby", "ve-title");
 
     explorer.innerHTML = `
-      <p class="eyebrow">ACADEMIC TERMINOLOGY DATABASE</p>
-      <h2 class="ve-heading" id="ve-title">Explore the Glossary</h2>
+      <p class="eyebrow">ACADEMIC TERMINOLOGY INDEX</p>
+      <h2 class="ve-heading" id="ve-title">Psychology &amp; Neuroscience Terminology</h2>
       <p class="ve-description">
         Search definitions, applied examples, and related concepts across
         psychology, neuroscience, clinical science, research methods, and statistics.
@@ -303,7 +303,7 @@
       </div>
 
       <div class="ve-results-heading">
-        <strong>Vocabulary catalogue</strong>
+        <strong>Terminology catalogue</strong>
         <span id="ve-result-label" aria-live="polite">Loading terms...</span>
       </div>
 
@@ -311,7 +311,7 @@
       <nav class="ve-pagination" id="ve-pagination" aria-label="Vocabulary result pages"></nav>
     `;
 
-    vocabularyPage.appendChild(explorer);
+    encyclopediaPage.appendChild(explorer);
 
     populateFilters();
     attachEvents();
