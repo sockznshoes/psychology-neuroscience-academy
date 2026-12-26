@@ -13,7 +13,7 @@
   });
 
   const APP_SCRIPTS = [
-    "script.js",
+    "script.js?v=developer-route-20261226",
     "dashboard.js",
     "curriculum.js",
     "lesson-experience.js",
@@ -36,7 +36,7 @@
     "https://unpkg.com/three@0.137.0/examples/js/loaders/DRACOLoader.js",
     "brain-atlas-companion.js?v=hip-expression-map-20261226b",
     "academy-departments.js",
-    "developer-dashboard.js?v=developer-dashboard-20261226"
+    "developer-dashboard.js?v=developer-dashboard-20261226a"
   ];
 
   const nativeSet = Storage.prototype.setItem;
