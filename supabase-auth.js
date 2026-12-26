@@ -85,8 +85,8 @@
             <label for="corcon-auth-email">Email address</label>
             <input id="corcon-auth-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
             <label for="corcon-auth-password">Password</label>
-            <input id="corcon-auth-password" name="password" type="password" autocomplete="${mode === "signup" ? "new-password" : "current-password"}" required minlength="8" placeholder="At least 8 characters">
-            ${mode === "signup" ? '<p class="corcon-auth-hint">Use a password you have not used elsewhere. New accounts begin with student access.</p>' : ""}
+            <input id="corcon-auth-password" name="password" type="password" autocomplete="${mode === "signup" ? "new-password" : "current-password"}" required minlength="8" placeholder="Create a password" spellcheck="false">
+            ${mode === "signup" ? '<div class="corcon-password-guide" aria-live="polite"><p class="corcon-password-guide-title">Password requirements</p><ul class="corcon-password-rules"><li data-password-rule="length"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>At least 8 characters</li><li data-password-rule="lower"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>One lowercase letter (a–z)</li><li data-password-rule="upper"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>One uppercase letter (A–Z)</li><li data-password-rule="number"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>One number (0–9)</li><li data-password-rule="symbol"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>One symbol (such as !, #, or %)</li></ul></div><p class="corcon-auth-hint">Choose a password you do not use on another website. New accounts begin with student access.</p>' : ""}
             <button class="corcon-auth-submit" type="submit">${mode === "signup" ? "Create student account" : "Sign in to CorCon"}</button>
           </form>
           <button type="button" class="corcon-auth-reset" id="corcon-auth-reset">Forgot your password?</button>
@@ -101,6 +101,35 @@
 
     document.getElementById("corcon-auth-form").addEventListener("submit", submitAuth);
     document.getElementById("corcon-auth-reset").addEventListener("click", resetPassword);
+
+    if (mode === "signup") {
+      const passwordInput = document.getElementById("corcon-auth-password");
+      passwordInput.addEventListener("input", updatePasswordChecklist);
+      updatePasswordChecklist();
+    }
+  }
+
+  function getPasswordRequirements(password) {
+    return [
+      { key: "length", label: "at least 8 characters", valid: password.length >= 8 },
+      { key: "lower", label: "a lowercase letter", valid: /[a-z]/.test(password) },
+      { key: "upper", label: "an uppercase letter", valid: /[A-Z]/.test(password) },
+      { key: "number", label: "a number", valid: /[0-9]/.test(password) },
+      { key: "symbol", label: "a symbol", valid: /[^A-Za-z0-9]/.test(password) }
+    ];
+  }
+
+  function updatePasswordChecklist() {
+    const input = document.getElementById("corcon-auth-password");
+    if (!input) return;
+    const requirements = getPasswordRequirements(input.value);
+    requirements.forEach(requirement => {
+      const item = document.querySelector('[data-password-rule="' + requirement.key + '"]');
+      if (!item) return;
+      item.dataset.valid = requirement.valid ? "true" : "false";
+      const icon = item.querySelector(".corcon-password-rule-icon");
+      if (icon) icon.textContent = requirement.valid ? "✓" : "○";
+    });
   }
 
   async function submitAuth(event) {
@@ -110,6 +139,16 @@
     const password = form.elements.password.value;
     const mode = shell.querySelector(".corcon-auth-tab.is-active")?.dataset.mode || "signin";
     const submit = form.querySelector('[type="submit"]');
+
+    if (mode === "signup") {
+      const missing = getPasswordRequirements(password).filter(requirement => !requirement.valid);
+      updatePasswordChecklist();
+      if (missing.length) {
+        setMessage("Your password still needs " + missing.map(requirement => requirement.label).join(", ") + ".", "error");
+        return;
+      }
+    }
+
     submit.disabled = true;
     submit.textContent = mode === "signup" ? "Creating account…" : "Signing in…";
     setMessage("");
