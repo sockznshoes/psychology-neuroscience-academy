@@ -159,6 +159,13 @@
       const body = document.createElement("div"); body.className = "pnra-suite-detail";
       body.textContent = "Consider: " + extra + " Ethical note: " + caution;
       prompt.append(summary,body); article.append(prompt);
+      const response=document.createElement("textarea");response.rows=4;response.placeholder="Write your research analysis here...";response.setAttribute("aria-label","Your analysis for "+title);
+      const responseKey="case_response_"+title.toLowerCase().replace(/[^a-z0-9]+/g,"_");
+      response.value=load(responseKey,"");
+      const saveResponse=document.createElement("button");saveResponse.type="button";saveResponse.className="pnra-suite-button secondary";saveResponse.textContent="Save analysis";
+      const saved=document.createElement("span");saved.className="pnra-suite-count";saved.setAttribute("aria-live","polite");
+      saveResponse.addEventListener("click",()=>{save(responseKey,response.value);saved.textContent="Saved in this browser.";});
+      article.append(response,saveResponse,saved);
     } else if (kind === "resource") {
       const a = document.createElement("a"); a.href = extra; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "Visit resource";
       article.append(a);
@@ -279,6 +286,10 @@
     const layout=document.createElement("div");layout.className="pnra-atlas-layout";
     const map=document.createElement("div");map.className="pnra-atlas-map";
     map.innerHTML='<svg viewBox="0 0 640 390" role="img" aria-label="Schematic lateral view of major brain regions"><path d="M75 205 C45 150 78 75 165 62 C220 12 335 28 385 67 C478 57 555 111 548 191 C578 245 518 292 451 287 C417 342 334 339 292 305 C220 331 139 291 130 257 C96 250 76 232 75 205Z" fill="#eadbc7" stroke="#745b4d" stroke-width="5"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Frontal lobe" d="M84 196 C62 140 98 83 166 68 L205 160 L180 270 C130 268 95 241 84 196Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Parietal lobe" d="M205 65 C270 34 346 46 391 80 L365 178 L215 166Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Occipital lobe" d="M391 80 C478 58 548 116 540 185 L460 218 L365 178Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Temporal lobe" d="M181 208 L215 166 L365 178 L460 218 C432 272 349 290 270 276 L180 270Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Cerebellum" d="M420 270 C455 247 503 248 528 271 C520 320 461 330 423 302Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Brainstem" d="M382 265 L420 270 L423 302 L400 345 L375 331Z"/></svg>';
+    const legend=document.createElement("div");legend.className="pnra-atlas-buttons";
+    parts.forEach(part=>{const button=document.createElement("button");button.type="button";button.className="pnra-suite-button secondary";button.textContent=part[0];button.addEventListener("click",()=>selectPart(part[0]));legend.append(button);});
+    const mapNote=document.createElement("p");mapNote.className="pnra-suite-count";mapNote.textContent="Schematic lateral view. Anterior (front) is to the left; posterior (back) is to the right. Select a region by shape or button.";
+    map.append(mapNote,legend);
     const info=document.createElement("div");info.className="pnra-atlas-info";
     const h=document.createElement("h2");h.textContent="Explore a brain region";
     const p=document.createElement("p");p.textContent="Select a labelled region in the schematic to read a concise functional overview. This is a simplified educational diagram, not a clinical or surgical atlas.";
@@ -303,7 +314,10 @@
       const variance=values.reduce((s,x)=>s+(x-mean)**2,0)/(values.length-1);
       const frequencies=new Map();values.forEach(x=>frequencies.set(x,(frequencies.get(x)||0)+1));
       const maxFreq=Math.max(...frequencies.values()),modes=[...frequencies].filter(x=>x[1]===maxFreq).map(x=>x[0]);
-      result.textContent="n = "+values.length+" | Mean = "+mean.toFixed(3)+" | Median = "+median+" | Mode = "+(maxFreq===1?"No repeated mode":modes.join(", "))+" | Sample SD = "+Math.sqrt(variance).toFixed(3)+" | Min = "+sorted[0]+" | Max = "+sorted[sorted.length-1];
+      const mid=Math.floor(sorted.length/2),lower=sorted.slice(0,mid),upper=sorted.slice(Math.ceil(sorted.length/2));
+      const med=arr=>arr.length%2?arr[(arr.length-1)/2]:(arr.length?((arr[arr.length/2-1]+arr[arr.length/2])/2):median);
+      const q1=med(lower),q3=med(upper),sd=Math.sqrt(variance);
+      result.textContent="n = "+values.length+" | Mean = "+mean.toFixed(3)+" | Median = "+median+" | Mode = "+(maxFreq===1?"No repeated mode":modes.join(", "))+" | Sample variance = "+variance.toFixed(3)+" | Sample SD = "+sd.toFixed(3)+" | SEM = "+(sd/Math.sqrt(values.length)).toFixed(3)+" | Q1 = "+q1+" | Q3 = "+q3+" | IQR = "+(q3-q1)+" | Range = "+(sorted[sorted.length-1]-sorted[0]);
     });
     panel.append(p,input,button,result);root.append(panel);
 
