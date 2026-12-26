@@ -162,21 +162,22 @@
         margin-bottom: 16px;
       }
 
-      .lesson-tab-placeholder {
-        padding: 24px;
+      .lesson-tab-notice {
+        padding: 18px;
         margin-bottom: 16px;
-        border: 1px dashed #cdbda9;
-        border-radius: 12px;
+        border: 1px solid #d6c7b8;
+        border-left: 4px solid #9b6d59;
+        border-radius: 10px;
         background: #fffdf8;
       }
 
-      .lesson-tab-placeholder h3 {
+      .lesson-tab-notice h3 {
         margin-top: 0;
         color: #4e0000;
         font-family: "Book Antiqua", Georgia, serif;
       }
 
-      .lesson-tab-placeholder p {
+      .lesson-tab-notice p {
         line-height: 1.7;
       }
 
@@ -233,9 +234,9 @@
     document.head.appendChild(style);
   }
 
-  function makePlaceholder(title, description) {
+  function makeNotice(title, description) {
     const section = document.createElement("section");
-    section.className = "lesson-tab-placeholder";
+    section.className = "lesson-tab-notice";
 
     const heading = document.createElement("h3");
     heading.textContent = title;
@@ -244,7 +245,6 @@
     paragraph.textContent = description;
 
     section.append(heading, paragraph);
-
     return section;
   }
 
@@ -419,24 +419,12 @@
     if (instruction) panels.learn.appendChild(instruction);
 
     // WATCH
-    panels.watch.appendChild(
-      makePlaceholder(
-        "Video lessons",
-        "Explore curated educational videos, university lectures, and interactive checkpoint activities connected to this lesson."
-      )
-    );
+    // AcademyLessonVideos mounts the lesson's actual video catalogue here.
+    // Do not place a temporary placeholder in a panel managed by that module.
 
     // STUDY
-    if (vocabulary) {
-      panels.study.appendChild(vocabulary);
-    } else {
-      panels.study.appendChild(
-        makePlaceholder(
-          "Lesson vocabulary",
-          "Lesson-specific vocabulary and study materials will appear here."
-        )
-      );
-    }
+    // The curriculum supplies the lesson vocabulary panel. The flashcard
+    // module mounts the complete study set into the same tab.
 
     // PRACTICE
     if (knowledgeCheck) {
@@ -452,7 +440,7 @@
         typeof window.AcademyLessonApplications.render === "function") {
       panels.apply.appendChild(window.AcademyLessonApplications.render(lessonId));
     } else {
-      panels.apply.appendChild(makePlaceholder(
+      panels.apply.appendChild(makeNotice(
         "Applied learning activities unavailable",
         "The application activity module did not load. Refresh the page and try opening this lesson again."
       ));
