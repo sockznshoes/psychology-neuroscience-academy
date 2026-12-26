@@ -693,7 +693,7 @@
         "Which statement best summarizes " + section.title + "?",
         [correctStatement, ...uniqueDistractors],
         0,
-        "This statement summarizes the lesson section "" + section.title + "". " + correctStatement
+        "This statement summarizes the lesson section \"" + section.title + "\". " + correctStatement
       );
     });
 
