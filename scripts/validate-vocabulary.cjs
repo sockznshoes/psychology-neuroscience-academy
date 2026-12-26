@@ -147,10 +147,25 @@ if (database) {
     fail("The Vocabulary navigation link or independent page section is missing.");
   }
 
-  if (practiceSource.includes('getElementById("curriculum")') ||
-      !practiceSource.includes('getElementById("vocabulary")') ||
-      !practiceSource.includes("vocabularyPage.append(panel)")) {
-    fail("Vocabulary Practice Lab is not mounted inside the separate Vocabulary page.");
+  function indexContainsFlashcardsRoute() {
+    const page = read("index.html");
+    return page.includes('href="#flashcards"') &&
+      page.includes('<section id="flashcards" class="page-section" hidden>');
+  }
+
+  if (!indexContainsFlashcardsRoute()) {
+    fail("The Flashcard Studio navigation link or independent page section is missing.");
+  }
+
+  if (practiceSource.includes('getElementById("vocabulary")') ||
+      !practiceSource.includes('getElementById("flashcards")') ||
+      !practiceSource.includes("flashcardsPage.append(panel)") ||
+      !practiceSource.includes('const PANEL_ID = "flashcard-practice-studio"')) {
+    fail("The flashcard practice system is not mounted inside the separate Flashcard Studio page.");
+  }
+
+  if (read("vocabulary-explorer.js").includes("vocabulary-practice")) {
+    fail("The Vocabulary catalogue must not contain or depend on the flashcard practice panel.");
   }
 
   const explorerSource = read("vocabulary-explorer.js");
