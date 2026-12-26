@@ -31,18 +31,40 @@
  "Nucleus accumbens":["Motivation and reward learning","The nucleus accumbens is part of the ventral striatum and contributes to motivation, reinforcement learning, and reward-guided behaviour.","I help connect motivation, learning, and choices."],
  "Substantia nigra":["Dopamine and movement circuits","The substantia nigra is a midbrain structure with important roles in basal-ganglia circuits. Dopamine-producing neurons in its pars compacta contribute to movement and learning.","I contribute dopamine signals to circuits that regulate movement and learning."]
  };
+ const HIP_ASSET_VERSION="?v=hip6-20261226";
  const HIP_SPRITES=Object.freeze({
-  neutral:"/assets/hip/hip-neutral.webp",
-  explaining:"/assets/hip/hip-explaining.webp",
-  thinking:"/assets/hip/hip-thinking.webp",
-  curious:"/assets/hip/hip-curious.webp",
-  pleased:"/assets/hip/hip-pleased.webp",
-  serious:"/assets/hip/hip-serious.webp"
+  neutral:"/assets/hip/hip-neutral.webp"+HIP_ASSET_VERSION,
+  explaining:"/assets/hip/hip-explaining.webp"+HIP_ASSET_VERSION,
+  thinking:"/assets/hip/hip-thinking.webp"+HIP_ASSET_VERSION,
+  curious:"/assets/hip/hip-curious.webp"+HIP_ASSET_VERSION,
+  pleased:"/assets/hip/hip-pleased.webp"+HIP_ASSET_VERSION,
+  serious:"/assets/hip/hip-serious.webp"+HIP_ASSET_VERSION
+ });
+ const HIP_STRUCTURE_EXPRESSIONS=Object.freeze({
+  "hippocampus":"thinking",
+  "amygdaloid body":"curious",
+  "amygdala":"curious",
+  "thalamus":"explaining",
+  "hypothalamus":"curious",
+  "precentral gyrus":"pleased",
+  "postcentral gyrus":"curious",
+  "cerebellum":"pleased",
+  "corpus callosum":"explaining",
+  "occipital lobe":"curious",
+  "temporal lobe":"thinking",
+  "parietal lobe":"curious",
+  "frontal lobe":"serious",
+  "insula":"curious",
+  "pons":"explaining",
+  "medulla oblongata":"serious",
+  "midbrain":"thinking",
+  "nucleus accumbens":"pleased",
+  "substantia nigra":"serious"
  });
  const HIP_WELCOME="Welcome to the Interactive Brain Atlas. Select a structure on the 3D model and I will guide you through what it does and why it matters.";
  function mount(root){
   if(!root||root.dataset.pnra3dMounted)return;root.dataset.pnra3dMounted="1";
-  root.innerHTML='<div class="pnra3d-shell"><div class="pnra3d-stage"><div class="pnra3d-loading" role="status">Preparing the 3D brain model…</div><canvas aria-label="Interactive color-coded brain cutaway. Drag to rotate, scroll to zoom, choose a hemisphere, and click a structure to learn about it."></canvas><div class="pnra3d-hint">Drag to rotate · Scroll to zoom · Choose left, right, or both hemispheres · Click a structure</div><div class="pnra3d-hover-label" aria-live="polite"></div><button type="button" class="pnra3d-expand" aria-expanded="false">Expand atlas</button></div><aside class="pnra3d-info pnra3d-novel" aria-label="Hip O. Campus learning companion"><header class="pnra3d-novel-header"><img class="pnra3d-novel-logo" src="corcon-cognitive-prism.webp" alt="Official CorCon Cortex Context logo"><div><p class="pnra3d-novel-brand">CORTEX / CONTEXT · CORCON ACADEMY</p><h3>Hip O. Campus</h3><p class="pnra3d-novel-tagline">Your guide to the mind, and beyond.</p></div></header><div class="pnra3d-character-stage"><img class="pnra3d-character-sprite" src="/assets/hip/hip-neutral.webp" alt="Hip O. Campus, CorCon Academy neuroscience guide." decoding="async" fetchpriority="high"></div><section class="pnra3d-dialogue-box" aria-live="polite" aria-atomic="true"><div class="pnra3d-dialogue-name">HIP O. CAMPUS</div><p class="pnra3d-dialogue-text">Welcome to the Interactive Brain Atlas. Select a structure on the 3D model and I will guide you through what it does and why it matters.</p><div class="pnra3d-dialogue-controls"><button type="button" class="pnra3d-dialogue-button secondary" data-dialogue-more disabled>Tell me more</button><button type="button" class="pnra3d-dialogue-button" data-dialogue-next disabled>Next →</button></div></section><section class="pnra3d-more-panel" hidden><span class="pnra3d-more-kicker">ANATOMICAL DETAIL</span><h4 class="pnra3d-more-name"></h4><p class="pnra3d-more-side"></p><h5 class="pnra3d-more-function"></h5><p class="pnra3d-more-description"></p><p class="pnra3d-more-path"></p></section><button type="button" class="pnra3d-reset">Reset view</button><p class="pnra3d-credit">3D anatomy by Brain Project (Itay Inbar), using Z-Anatomy / BodyParts3D assets. Educational use only. <a href="https://github.com/itayinbarr/brainproject#attribution--licence" target="_blank" rel="noopener">Credits & licensing</a>.</p></aside></div>';
+  root.innerHTML='<div class="pnra3d-shell"><div class="pnra3d-stage"><div class="pnra3d-loading" role="status">Preparing the 3D brain model…</div><canvas aria-label="Interactive color-coded brain cutaway. Drag to rotate, scroll to zoom, choose a hemisphere, and click a structure to learn about it."></canvas><div class="pnra3d-hint">Drag to rotate · Scroll to zoom · Choose left, right, or both hemispheres · Click a structure</div><div class="pnra3d-hover-label" aria-live="polite"></div><button type="button" class="pnra3d-expand" aria-expanded="false">Expand atlas</button></div><aside class="pnra3d-info pnra3d-novel" aria-label="Hip O. Campus learning companion"><header class="pnra3d-novel-header"><img class="pnra3d-novel-logo" src="corcon-cognitive-prism.webp" alt="Official CorCon Cortex Context logo"><div><p class="pnra3d-novel-brand">CORTEX / CONTEXT · CORCON ACADEMY</p><h3>Hip O. Campus</h3><p class="pnra3d-novel-tagline">Your guide to the mind, and beyond.</p></div></header><div class="pnra3d-character-stage"><img class="pnra3d-character-sprite" src="/assets/hip/hip-neutral.webp?v=hip6-20261226" alt="Hip O. Campus, CorCon Academy neuroscience guide." decoding="async" fetchpriority="high"></div><section class="pnra3d-dialogue-box" aria-live="polite" aria-atomic="true"><div class="pnra3d-dialogue-name">HIP O. CAMPUS</div><p class="pnra3d-dialogue-text">Welcome to the Interactive Brain Atlas. Select a structure on the 3D model and I will guide you through what it does and why it matters.</p><div class="pnra3d-dialogue-controls"><button type="button" class="pnra3d-dialogue-button secondary" data-dialogue-more disabled>Tell me more</button><button type="button" class="pnra3d-dialogue-button" data-dialogue-next disabled>Next →</button></div></section><section class="pnra3d-more-panel" hidden><span class="pnra3d-more-kicker">ANATOMICAL DETAIL</span><h4 class="pnra3d-more-name"></h4><p class="pnra3d-more-side"></p><h5 class="pnra3d-more-function"></h5><p class="pnra3d-more-description"></p><p class="pnra3d-more-path"></p></section><button type="button" class="pnra3d-reset">Reset view</button><p class="pnra3d-credit">3D anatomy by Brain Project (Itay Inbar), using Z-Anatomy / BodyParts3D assets. Educational use only. <a href="https://github.com/itayinbarr/brainproject#attribution--licence" target="_blank" rel="noopener">Credits & licensing</a>.</p></aside></div>';
   const css=String.raw`.pnra3d-shell{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:14px;position:relative}
 .pnra3d-stage{height:min(76vh,760px);min-height:500px;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 42%,#293a55,#0c1018 76%);border:1px solid #384356}
 .pnra3d-stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
@@ -97,7 +119,9 @@
 .pnra3d-novel-header h3{margin:2px 0!important;color:#fff0d7;font:700 21px/1.15 Georgia,serif!important;text-align:left!important}
 .pnra3d-novel-tagline{margin:4px 0 0!important;color:#e4cda9!important;font:italic 11px/1.35 Georgia,serif!important}
 .pnra3d-character-stage{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;display:flex;align-items:stretch;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#70505a 0%,#34232b 58%,#1d171c 100%);border-bottom:1px solid #b58b4d}
-.pnra3d-character-sprite{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3));transition:opacity .12s ease}
+.pnra3d-character-sprite{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3));opacity:1;transform:translateY(0);transition:opacity .18s ease,transform .18s ease}
+.pnra3d-character-sprite.is-switching{opacity:.22;transform:translateY(3px)}
+@media(prefers-reduced-motion:reduce){.pnra3d-character-sprite{transition:none}.pnra3d-character-sprite.is-switching{transform:none}}
 
 .pnra3d-dialogue-box{position:relative;margin:12px;padding:17px 13px 12px;background:linear-gradient(180deg,#fff5e4,#f0dfc7);border:2px solid #aa7b40;border-radius:12px;box-shadow:inset 0 0 0 2px #fffaf0,0 4px 12px #3d202016}
 .pnra3d-dialogue-name{display:inline-block;margin:-30px 0 9px;padding:5px 12px;background:#4a1622;border:1px solid #c69a58;border-radius:7px;color:#f6e4c4;font:700 10px system-ui;letter-spacing:.11em}
@@ -127,29 +151,59 @@
   const characterSprite=root.querySelector(".pnra3d-character-sprite"),dialogueText=root.querySelector(".pnra3d-dialogue-text"),nextDialogueButton=root.querySelector("[data-dialogue-next]"),moreDialogueButton=root.querySelector("[data-dialogue-more]"),morePanel=root.querySelector(".pnra3d-more-panel");
   const moreName=root.querySelector(".pnra3d-more-name"),moreSide=root.querySelector(".pnra3d-more-side"),moreFunction=root.querySelector(".pnra3d-more-function"),moreDescription=root.querySelector(".pnra3d-more-description"),morePath=root.querySelector(".pnra3d-more-path");
   let activeLabel="",activeInfo=null,dialoguePages=[],dialoguePage=0,moreOpen=false;
+  const hipSpriteImages=new Map();
+  let hipSpriteRequest=0;
   function preloadHipSprites(){
-    Object.values(HIP_SPRITES).forEach(src=>{
+    Object.entries(HIP_SPRITES).forEach(([name,src])=>{
       const preload=new Image();
       preload.decoding="async";
+      preload.onload=()=>hipSpriteImages.set(name,preload);
+      preload.onerror=()=>console.warn("[Hip] Could not preload expression:",name,src);
       preload.src=src;
+      hipSpriteImages.set(name,preload);
     });
   }
   function setHipExpression(expression){
     const next=HIP_SPRITES[expression]?expression:"neutral";
-    if(characterSprite.dataset.expression===next)return;
+    if(characterSprite.dataset.expression===next&&characterSprite.complete&&characterSprite.naturalWidth>0)return;
+    const request=++hipSpriteRequest;
+    const sprite=hipSpriteImages.get(next);
+    const src=sprite&&sprite.complete&&sprite.naturalWidth>0?sprite.src:HIP_SPRITES[next];
     characterSprite.dataset.expression=next;
     characterSprite.alt="Hip O. Campus, CorCon Academy neuroscience guide, "+next+" expression.";
-    characterSprite.src=HIP_SPRITES[next];
+    characterSprite.classList.add("is-switching");
+    const reveal=()=>{
+      if(request!==hipSpriteRequest)return;
+      characterSprite.classList.remove("is-switching");
+    };
+    characterSprite.onload=reveal;
+    characterSprite.onerror=()=>{
+      if(request!==hipSpriteRequest)return;
+      characterSprite.onerror=null;
+      characterSprite.classList.remove("is-switching");
+      if(next!=="neutral"){
+        characterSprite.dataset.expression="neutral";
+        characterSprite.alt="Hip O. Campus, CorCon Academy neuroscience guide, neutral expression.";
+        characterSprite.src=HIP_SPRITES.neutral;
+      }
+    };
+    characterSprite.src=src;
+    if(characterSprite.complete&&characterSprite.naturalWidth>0)reveal();
   }
   function expressionFor(label,page){
     if(page>0)return "serious";
     if(moreOpen)return "thinking";
-    const key=String(label||"").toLowerCase();
-    if(/hippocampus|memory|thalamus|corpus callosum|temporal lobe|occipital|visual/.test(key))return "thinking";
-    if(/amygd|insula|hypothalamus|postcentral|attention|emotion|salience/.test(key))return "curious";
-    if(/cerebellum|precentral|motor|movement|nucleus accumbens|reward|motivation/.test(key))return "pleased";
-    if(/medulla|pons|autonomic|substantia nigra|brainstem/.test(key))return "serious";
-    return "explaining";
+    const key=String(label||"").trim().toLowerCase().replace(/\\s+/g," ");
+    if(HIP_STRUCTURE_EXPRESSIONS[key])return HIP_STRUCTURE_EXPRESSIONS[key];
+    if(/hippocamp|memory|thalam|corpus callosum|temporal|episodic|semantic/.test(key))return "thinking";
+    if(/amygd|insula|hypothalam|postcentral|parietal|attention|emotion|salience|occipital|visual/.test(key))return "curious";
+    if(/cerebell|precentral|motor|movement|nucleus accumbens|reward|motivation|basal ganglia/.test(key))return "pleased";
+    if(/medulla|pons|autonomic|substantia nigra|brainstem|frontal|prefrontal/.test(key))return "serious";
+    if(/synapse|action potential|dopamine|serotonin|gaba|glutamate|neurotransmitter/.test(key))return "explaining";
+    let hash=0;
+    for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;
+    const fallback=["explaining","curious","thinking","pleased","serious"];
+    return fallback[hash%fallback.length];
   }
   function renderDialogue(){
     const hasSelection=!!activeLabel&&dialoguePages.length>0;
