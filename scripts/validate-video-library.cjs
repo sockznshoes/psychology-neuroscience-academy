@@ -29,6 +29,10 @@ try {
     filename: "lesson-video-checkpoints.js",
     timeout: 5000
   });
+  vm.runInNewContext(read("lesson-video-checkpoints-expanded.js"), sandbox, {
+    filename: "lesson-video-checkpoints-expanded.js",
+    timeout: 5000
+  });
 } catch (error) {
   console.error("[video-audit] Could not load catalogue modules:", error);
   process.exit(1);
@@ -37,6 +41,7 @@ try {
 const library = sandbox.window.PNRA_UNIQUE_VIDEO_LIBRARY;
 const banks = sandbox.window.PNRA_VIDEO_CHECKPOINT_BANKS;
 const checkpointSources = sandbox.window.PNRA_VIDEO_CHECKPOINT_SOURCES || {};
+const timingBasis = sandbox.window.PNRA_VIDEO_CHECKPOINT_TIMING_BASIS || {};
 
 if (!library || !banks) {
   fail("The video catalogue or checkpoint-bank module did not expose its data.");
@@ -174,6 +179,7 @@ if (!library || !banks) {
   const scriptOrder = [
     "lesson-video-catalog.js",
     "lesson-video-checkpoints.js",
+    "lesson-video-checkpoints-expanded.js",
     "lesson-videos.js",
     "lesson-video-timeline.js"
   ].map(file => indexSource.indexOf('<script src="' + file + '"'));
@@ -237,11 +243,34 @@ if (!library || !banks) {
     }
   }
 
+  for (const videoId of Object.keys(timingBasis)) {
+    const questions = banks[videoId] || [];
+    const mcCount = questions.filter(question => question.type === "multiple-choice").length;
+    const writtenCount = questions.filter(question => question.type === "written-response").length;
+    if (!catalogIdSet.has(videoId)) {
+      fail("A timing-basis entry points to a video outside the catalogue: " + videoId);
+    }
+    if (questions.length !== 4 || mcCount !== 3 || writtenCount !== 1) {
+      fail("Each expanded video bank must contain three multiple-choice and one written-response checkpoint: " + videoId);
+    }
+    if (!checkpointSources[videoId]) {
+      fail("An expanded checkpoint bank is missing its source URL: " + videoId);
+    }
+  }
+
   const bankedVideoIds = new Set([...bankIds, ...legacyVideoIds]);
   const missingVideos = allVideos.filter(video => !bankedVideoIds.has(video.videoId));
   const coverage = allVideos.length
     ? Math.round((bankedVideoIds.size / allVideos.length) * 100)
     : 0;
+
+  if (missingVideos.length) {
+    fail("Checkpoint coverage is incomplete: " + missingVideos.length + " videos have no checkpoint bank.");
+  }
+
+  if (bankedVideoIds.size !== allVideos.length) {
+    fail("The total number of banked videos does not equal the catalogue video count.");
+  }
 
   if (multipleChoiceCount <= writtenResponseCount) {
     fail("Multiple-choice questions should be the majority of checkpoint questions.");
