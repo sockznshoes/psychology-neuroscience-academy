@@ -4525,9 +4525,35 @@
         40)
     ],
 
+
+    "VNNsN9IJkws": [
+      mc("harvard-brain-01", 7, "Experience and Brain Architecture",
+        "What role do early experiences play in the developing brain?",
+        ["They influence how neural connections are formed and strengthened", "They determine every future behavior in an unchangeable way", "They stop neurons from communicating", "They replace the need for inherited biological processes"],
+        0, "The video explains that early experiences influence the architecture of the developing brain and its foundation for later learning and behavior."),
+      mc("harvard-brain-02", 28, "Neurons and Circuits",
+        "How do neurons contribute to the formation of brain circuits?",
+        ["Neurons communicate through electrical signals, and their connections form circuits", "Neurons function independently and do not communicate", "Neurons create circuits only after adulthood", "Neurons communicate only through muscle movement"],
+        0, "The transcript explains that neurons send electrical signals to communicate and that their connections form circuits."),
+      mc("harvard-brain-03", 42, "Repeated Use",
+        "What can happen to neural connections when they are used repeatedly?",
+        ["They can be reinforced and become part of more established circuits", "They are always removed from the brain", "They stop transmitting signals", "They become unrelated to learning"],
+        0, "The transcript describes circuits and connections as being reinforced through repeated use."),
+      mc("harvard-brain-04", 80, "Circuits and Development",
+        "Which statement best reflects the video's description of brain development?",
+        ["Circuits supporting different functions develop and become interconnected", "Every skill is supported by one completely isolated circuit", "Brain circuits develop only for language", "Connections are unrelated to later behavior and learning"],
+        0, "The transcript describes circuits supporting emotion, motor skills, behavioral control, logic, language, and memory, and emphasizes that these systems are interconnected."),
+      wr("harvard-brain-05", 97, "Interconnected Development",
+        "Explain why the video describes brain circuits as interconnected rather than as separate systems.",
+        "Use one or more examples of developmental functions mentioned in the video.",
+        "Circuits supporting functions such as language, memory, emotion, and behavioral control interact and support one another, so development in one area is connected to other areas.",
+        35)
+    ],
+
   };
 
   window.PNRA_VIDEO_CHECKPOINT_SOURCES = {
+    "VNNsN9IJkws": "https://www.coursehero.com/file/189567649/CHD1220-Observation-Assignment-Twoedited-Stephaniedocx/",
     "1r8hj72bfGo": "https://www.studocu.com/en-us/document/tufts-university/child-study-human-development/inbrief-understanding-resilience-science-its-growth-impact/143431885?origin=related-document",
     "tZE_fQFK8EY": "https://nerdfighteria.info/v/tZE_fQFK8EY/",
     "aO3Yp45zmw8": "https://nerdfighteria.info/v/aO3Yp45zmw8/",
