@@ -24,25 +24,27 @@ Deno.serve(async request => {
   if (!authorization.startsWith("Bearer ")) return fail("A signed-in session is required.", 401);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const readKey = (legacyName, keyMapName) => {
-    const legacy = Deno.env.get(legacyName);
-    if (legacy) return legacy;
+  const readKey = (keyMapName, legacyName) => {
     const keyMapRaw = Deno.env.get(keyMapName);
-    if (!keyMapRaw) return null;
-    try {
-      const keyMap = JSON.parse(keyMapRaw);
-      if (keyMap && typeof keyMap === "object") {
-        if (typeof keyMap.default === "string" && keyMap.default) return keyMap.default;
-        const firstKey = Object.values(keyMap).find(value => typeof value === "string" && value);
-        return firstKey || null;
+    if (keyMapRaw) {
+      try {
+        const keyMap = JSON.parse(keyMapRaw);
+        const defaultKey = keyMap && typeof keyMap.default === "string"
+          ? keyMap.default
+          : null;
+        if (defaultKey) return defaultKey;
+        console.error("[corcon-admin] The default key is missing from:", keyMapName);
+      } catch {
+        console.error("[corcon-admin] Could not parse Supabase key map:", keyMapName);
       }
-    } catch (error) {
-      console.error("[corcon-admin] Could not parse Supabase key map:", keyMapName);
     }
-    return null;
+
+    // Legacy variables are retained only as a compatibility fallback.
+    return Deno.env.get(legacyName) || null;
   };
-  const anonKey = readKey("SUPABASE_ANON_KEY", "SUPABASE_PUBLISHABLE_KEYS");
-  const serviceRoleKey = readKey("SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SECRET_KEYS");
+
+  const anonKey = readKey("SUPABASE_PUBLISHABLE_KEYS", "SUPABASE_ANON_KEY");
+  const serviceRoleKey = readKey("SUPABASE_SECRET_KEYS", "SUPABASE_SERVICE_ROLE_KEY");
 
   if (!supabaseUrl || !anonKey || !serviceRoleKey) {
     console.error("[corcon-admin] Required Supabase function secrets are missing.");
@@ -53,7 +55,17 @@ Deno.serve(async request => {
     global: { headers: { Authorization: authorization } },
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
   });
+  // New sb_secret keys must be sent in the apikey header only.
+  // supabase-js normally mirrors its key into Authorization, so remove that
+  // header for server-admin requests and let Supabase authorize via apikey.
+  const serviceFetch: typeof fetch = (input, init = {}) => {
+    const headers = new Headers(init.headers);
+    headers.delete("Authorization");
+    return fetch(input, { ...init, headers });
+  };
+
   const serviceClient = createClient(supabaseUrl, serviceRoleKey, {
+    global: { fetch: serviceFetch },
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
   });
 
