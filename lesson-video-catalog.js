@@ -497,7 +497,19 @@
       "sourceUrl": "https://thecrashcourse.com/topic/psychology/",
       "series": "psych"
     }
-  ],
+,
+    {
+      "id": "XoTx7Rt4dig",
+      "videoId": "XoTx7Rt4dig",
+      "title": "Aggression vs. Altruism: Crash Course Psychology #40",
+      "creator": "Hank Green",
+      "source": "Crash Course Psychology",
+      "level": "Introductory",
+      "type": "Individual educational video",
+      "description": "Examines conflict, cooperation, aggression, altruism, helping behavior, and the bystander effect.",
+      "sourceUrl": "https://nerdfighteria.info/v/XoTx7Rt4dig/",
+      "series": "psych"
+    }  ],
   "levels-analysis": [
     {
       "id": "0sY1vIwzrqM",
@@ -745,7 +757,43 @@
       "sourceUrl": "https://thecrashcourse.com/",
       "series": "bioNew"
     }
-  ],
+,
+    {
+      "id": "CBezq1fFUEA",
+      "videoId": "CBezq1fFUEA",
+      "title": "Heredity: Crash Course Biology #9",
+      "creator": "Hank Green",
+      "source": "Crash Course Biology",
+      "level": "Introductory",
+      "type": "Individual educational video",
+      "description": "Introduces heredity, Mendelian inheritance, polygenic traits, alleles, genotypes, phenotypes, and sex-linked inheritance.",
+      "sourceUrl": "https://nerdfighteria.info/v/CBezq1fFUEA/",
+      "series": "bio"
+    },
+    {
+      "id": "WhFKPaRnTdQ",
+      "videoId": "WhFKPaRnTdQ",
+      "title": "Population Genetics: When Darwin Met Mendel: Crash Course Biology #18",
+      "creator": "Hank Green",
+      "source": "Crash Course Biology",
+      "level": "Introductory",
+      "type": "Individual educational video",
+      "description": "Explores allele frequencies, population genetics, evolutionary forces, and the Hardy-Weinberg model.",
+      "sourceUrl": "https://nerdfighteria.info/v/WhFKPaRnTdQ/",
+      "series": "bio"
+    },
+    {
+      "id": "8kK2zwjRV0M",
+      "videoId": "8kK2zwjRV0M",
+      "title": "DNA Structure and Replication: Crash Course Biology #10",
+      "creator": "Hank Green",
+      "source": "Crash Course Biology",
+      "level": "Introductory",
+      "type": "Individual educational video",
+      "description": "Explains nucleic acids, DNA structure, complementary base pairing, RNA, and DNA replication.",
+      "sourceUrl": "https://nerdfighteria.info/v/8kK2zwjRV0M/",
+      "series": "bio"
+    }  ],
   "brain-systems-behavior": [
     {
       "id": "KZMHfXW5UwU",
