@@ -359,7 +359,7 @@
     const output=document.createElement("p");output.className="pnra-stat-result";output.setAttribute("aria-live","polite");
     function setMode(){const corr=mode.value==="correlation";b.hidden=!corr;a.placeholder=corr?"Dataset X: 2, 4, 5, 7, 9":"Group 1: 12, 14, 15, 16";help.textContent=corr?"Enter paired observations in matching order. Pearson r describes the strength and direction of a linear association.":"Enter two independent groups. Cohen's d expresses the difference between group means in pooled standard-deviation units.";output.textContent=""; }
     mode.addEventListener("change",setMode);
-    const parse=field=>field.value.split(/[ ,;\\n\\t]+/).filter(Boolean).map(Number);
+    const parse=field=>field.value.split(/[,;\\s]+/).filter(Boolean).map(Number);
     calculate.addEventListener("click",()=>{
       const x=parse(a),y=parse(b);
       if(x.length<2||x.some(v=>!Number.isFinite(v))){output.textContent="Enter at least two valid numbers in the first dataset.";return;}
@@ -525,9 +525,9 @@
     const exams=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history_v1")||"[]").length;}catch(_){return 0;}})();
     const tasks=load("planner_tasks",[]),done=tasks.filter(x=>x.done).length;
     const notes=load("notebook_entries",[]).length,projects=load("research_projects",[]).length;
-    const designs=load("research_designs",[]).length,maps=load("concept_maps",[]).length;
+    const designs=load("research_designs",[]).length,maps=load("concept_maps",[]).length,citations=load("saved_citations",[]).length;
     const caseNotes=Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")&&localStorage.getItem(k)).length;
-    const stats=[["Catalogue videos",videos],["Practice exams completed",exams],["Planner tasks completed",done+" / "+tasks.length],["Notebook entries",notes],["Research projects",projects],["Study outlines",designs],["Concept maps",maps],["Case analyses saved",caseNotes]];
+    const stats=[["Catalogue videos",videos],["Practice exams completed",exams],["Planner tasks completed",done+" / "+tasks.length],["Notebook entries",notes],["Research projects",projects],["Study outlines",designs],["Concept maps",maps],["Case analyses saved",caseNotes],["References saved",citations]];
     const grid=document.createElement("div");grid.className="pnra-suite-grid";
     stats.forEach(([label,value])=>{const c=document.createElement("article");c.className="pnra-suite-card";const h=document.createElement("h3");h.textContent=value;const p=document.createElement("p");p.textContent=label;c.append(h,p);grid.append(c);});
     const note=document.createElement("p");note.className="pnra-suite-count";note.textContent="Analytics are calculated from activity stored in this browser. They do not include activity on other devices or private account data.";
@@ -540,7 +540,7 @@
     const p=document.createElement("p");p.textContent="Your notes, planner tasks, projects, maps, case analyses, and research outlines are stored in this browser. Export backups regularly if you want to move your work to another device.";
     const exportButton=document.createElement("button");exportButton.className="pnra-suite-button";exportButton.textContent="Export Academy workspace";
     exportButton.addEventListener("click",()=>{
-      const keys=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries"];
+      const keys=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations"];
       const data=Object.fromEntries(keys.map(k=>[k,load(k,[])]));
       data.examination_center_history=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history_v1")||"[]");}catch(_){return [];}})();
       data.case_analyses=Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).map(k=>({key:k,value:localStorage.getItem(k)}));
@@ -554,7 +554,7 @@
       const f=file.files&&file.files[0];if(!f)return;
       try{
         const parsed=JSON.parse(await f.text()),data=parsed.data||parsed;
-        const allowed=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries"];
+        const allowed=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations"];
         allowed.forEach(key=>{if(Array.isArray(data[key]))save(key,data[key]);});
         if(Array.isArray(data.examination_center_history))localStorage.setItem("pnra_examination_center_history_v1",JSON.stringify(data.examination_center_history));
         if(Array.isArray(data.case_analyses))data.case_analyses.forEach(item=>{if(item&&typeof item.key==="string"&&item.key.startsWith("pnra_suite_case_response_")&&typeof item.value==="string")localStorage.setItem(item.key,item.value);});
@@ -566,7 +566,7 @@
     const clear=document.createElement("button");clear.className="pnra-suite-button secondary";clear.textContent="Clear locally saved Academy workspace";
     clear.addEventListener("click",()=>{
       if(!confirm("Delete locally saved notes, projects, maps, planner tasks, case analyses, and exam history from this browser? This cannot be undone."))return;
-      ["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries"].forEach(k=>localStorage.removeItem("pnra_suite_"+k));
+      ["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations"].forEach(k=>localStorage.removeItem("pnra_suite_"+k));
       Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).forEach(k=>localStorage.removeItem(k));
       localStorage.removeItem("pnra_examination_center_history_v1");
       status.textContent="Local workspace data cleared.";
