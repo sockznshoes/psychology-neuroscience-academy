@@ -131,20 +131,17 @@ if (database) {
 
   const coreSource = read("script.js");
   const practiceSource = read("vocabulary-practice.js");
+  const indexPage = read("index.html");
 
-  if (!coreSource.includes('"vocabulary"') ||
-      !indexContainsVocabularyRoute()) {
-    fail("Vocabulary is not registered as an independent Academy route.");
+  if (coreSource.includes('"vocabulary"') ||
+      indexPage.includes('href="#vocabulary"') ||
+      indexPage.includes('<section id="vocabulary"')) {
+    fail("Vocabulary should be integrated into Psychology Encyclopedia, not remain a separate route.");
   }
 
-  function indexContainsVocabularyRoute() {
-    const page = read("index.html");
-    return page.includes('href="#vocabulary"') &&
-      page.includes('<section id="vocabulary" class="page-section" hidden>');
-  }
-
-  if (!indexContainsVocabularyRoute()) {
-    fail("The Vocabulary navigation link or independent page section is missing.");
+  if (!indexPage.includes('href="#encyclopedia"') ||
+      !indexPage.includes('<section id="encyclopedia" class="page-section" hidden>')) {
+    fail("Psychology Encyclopedia route is missing.");
   }
 
   function indexContainsFlashcardsRoute() {
@@ -159,27 +156,23 @@ if (database) {
 
   if (practiceSource.includes('getElementById("vocabulary")') ||
       !practiceSource.includes('getElementById("flashcards")') ||
-      !practiceSource.includes("flashcardsPage.append(panel)") ||
+      !practiceSource.includes('flashcardsPage.append(panel)') ||
       !practiceSource.includes('const PANEL_ID = "flashcard-practice-studio"')) {
     fail("The flashcard practice system is not mounted inside the separate Flashcard Studio page.");
   }
 
-  if (read("vocabulary-explorer.js").includes("vocabulary-practice")) {
-    fail("The Vocabulary catalogue must not contain or depend on the flashcard practice panel.");
+  const explorerSource = read("vocabulary-explorer.js");
+  if (!explorerSource.includes('getElementById("encyclopedia")') ||
+      !explorerSource.includes('id = "vocabulary-explorer"')) {
+    fail("The searchable terminology catalogue is not mounted inside Psychology Encyclopedia.");
   }
 
-  const explorerSource = read("vocabulary-explorer.js");
   if (!explorerSource.includes('pageSize: 24') ||
       !explorerSource.includes('id="ve-pagination"') ||
       !explorerSource.includes('data-page-action="previous"') ||
       !explorerSource.includes('data-page-action="next"') ||
       !explorerSource.includes('a.term.localeCompare(b.term)')) {
-    fail("Vocabulary Explorer is missing alphabetical pagination or navigation controls.");
-  }
-
-  if (explorerSource.includes('getElementById("curriculum")') ||
-      !explorerSource.includes('getElementById("vocabulary")')) {
-    fail("Vocabulary Explorer is still attached to the curriculum instead of its own page.");
+    fail("The integrated terminology catalogue is missing alphabetical pagination or navigation controls.");
   }
 
   const searchPosition = explorerSource.indexOf('id="ve-search"');
@@ -188,7 +181,7 @@ if (database) {
   if (searchPosition < 0 || statisticsPosition < 0 ||
       resultsPosition < 0 ||
       !(searchPosition < statisticsPosition && statisticsPosition < resultsPosition)) {
-    fail("Vocabulary search controls must appear above the catalogue statistics and terms.");
+    fail("Terminology search controls must appear above the catalogue statistics and terms.");
   }
 
   const index = read("index.html");
