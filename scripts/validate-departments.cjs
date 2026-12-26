@@ -11,6 +11,9 @@ for(const marker of ["renderCatalogue","renderAtlas","renderStatistics","renderR
 if(!source.includes("localStorage")||!source.includes("Export Academy workspace"))errors.push("Workspace persistence/export is missing.");
 if(!source.includes("Pearson correlation")||!source.includes("Cohen's d"))errors.push("Advanced statistics tools are missing.");
 if(!source.includes("Research design builder")||!source.includes("APA 7 reference builder"))errors.push("Research planning or citation builder is missing.");
+if(!source.includes("Literature review evidence matrix")||!source.includes("research_evidence"))errors.push("Literature review evidence matrix is missing.");
+if(!source.includes("pnra_lesson_applications_v1"))errors.push("Lesson application responses are not included in workspace backup and restore.");
+if(!source.includes("AcademyLessonApplications"))errors.push("Applied learning progress is not connected to analytics.");
 if(!source.includes("Save analysis")||!source.includes("Saved study outlines"))errors.push("Case analysis or research outline persistence is missing.");
 if(!source.includes("saved_citations")||!source.includes("pnra_examination_center_history_v1"))errors.push("Workspace backup is missing saved citations or exam history.");
 const countBetween=(start,end)=>{const a=source.indexOf(start),b=source.indexOf(end,a);return a<0||b<0?0:(source.slice(a,b).match(/^\s*\["/gm)||[]).length;};
