@@ -193,7 +193,7 @@
   function expressionFor(label,page){
     if(page>0)return "serious";
     if(moreOpen)return "thinking";
-    const key=String(label||"").trim().toLowerCase().replace(/\\s+/g," ");
+    const key=String(label||"").trim().toLowerCase().replace(/\s+/g," ");
     if(HIP_STRUCTURE_EXPRESSIONS[key])return HIP_STRUCTURE_EXPRESSIONS[key];
     if(/hippocamp|memory|thalam|corpus callosum|temporal|episodic|semantic/.test(key))return "thinking";
     if(/amygd|insula|hypothalam|postcentral|parietal|attention|emotion|salience|occipital|visual/.test(key))return "curious";
