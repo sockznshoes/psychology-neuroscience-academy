@@ -3079,6 +3079,175 @@
             "minimumLength": 35
         }
     ]
+,
+"kn83BA7cRNM": [
+        {
+            "id": "stats3-01",
+            "time": 56,
+            "type": "multiple-choice",
+            "title": "Mean",
+            "question": "How is the arithmetic mean calculated?",
+            "answers": [
+                "Add all values and divide by the number of values",
+                "Select the most frequent value",
+                "Choose the middle value after ordering the data",
+                "Subtract the smallest value from the largest value"
+            ],
+            "correct": 0,
+            "explanation": "The mean is the sum of the observations divided by the number of observations."
+        },
+        {
+            "id": "stats3-02",
+            "time": 92,
+            "type": "multiple-choice",
+            "title": "Median",
+            "question": "What is the median of an ordered dataset?",
+            "answers": [
+                "The middle value, or the average of the two middle values when there is an even number of observations",
+                "The value that appears most often",
+                "The sum of all values divided by their count",
+                "The difference between the two extreme values"
+            ],
+            "correct": 0,
+            "explanation": "The median is the central value of an ordered dataset and is less sensitive to extreme values than the mean."
+        },
+        {
+            "id": "stats3-03",
+            "time": 139,
+            "type": "written-response",
+            "title": "Choosing a Measure of Center",
+            "question": "Explain why the median may describe the center of a strongly skewed dataset better than the mean.",
+            "instruction": "Discuss how extreme values affect the two measures.",
+            "explanation": "The mean is pulled toward extreme values, while the median depends on the middle position and is therefore more resistant to unusually large or small observations.",
+            "minimumLength": 35
+        }
+    ],
+    "hEWY6kkBdpo": [
+        {
+            "id": "stats5-01",
+            "time": 37,
+            "type": "multiple-choice",
+            "title": "Types of Data",
+            "question": "Which statement best distinguishes quantitative data from categorical data?",
+            "answers": [
+                "Quantitative data are numeric measurements with meaningful order and spacing; categorical data describe groups or labels",
+                "Quantitative data always have labels, while categorical data always have units",
+                "Categorical data can always be averaged, while quantitative data cannot",
+                "The two types differ only in how many observations are collected"
+            ],
+            "correct": 0,
+            "explanation": "Quantitative data support meaningful numerical comparisons, while categorical data identify groups or types."
+        },
+        {
+            "id": "stats5-02",
+            "time": 192,
+            "type": "multiple-choice",
+            "title": "Bar Charts and Pie Charts",
+            "question": "Which visualization is designed to compare frequencies across categories using bar heights?",
+            "answers": [
+                "A bar chart",
+                "A scatterplot",
+                "A line graph of continuous measurements",
+                "A box plot"
+            ],
+            "correct": 0,
+            "explanation": "Bar charts compare categorical frequencies by representing each category with a bar."
+        },
+        {
+            "id": "stats5-03",
+            "time": 497,
+            "type": "written-response",
+            "title": "Histograms",
+            "question": "Explain why the bars in a histogram touch, while the bars in a typical categorical bar chart are separated.",
+            "instruction": "Refer to continuous numerical intervals compared with distinct categories.",
+            "explanation": "Histogram bars represent adjacent intervals of a quantitative variable, while separated bars in a categorical chart represent distinct categories.",
+            "minimumLength": 35
+        }
+    ],
+    "HMkllhBI91Y": [
+        {
+            "id": "stats6-01",
+            "time": 46,
+            "type": "multiple-choice",
+            "title": "Dot Plots",
+            "question": "What does each dot in a basic dot plot represent?",
+            "answers": [
+                "An individual data value",
+                "A category label only",
+                "The mean of the entire dataset",
+                "The distance between quartiles"
+            ],
+            "correct": 0,
+            "explanation": "A dot plot uses one dot for each observation, making frequencies and individual values visible."
+        },
+        {
+            "id": "stats6-02",
+            "time": 91,
+            "type": "multiple-choice",
+            "title": "Stem-and-Leaf Plots",
+            "question": "What is an advantage of a stem-and-leaf plot compared with a histogram?",
+            "answers": [
+                "It can display the shape of a distribution while preserving individual data values",
+                "It always produces a perfectly symmetric distribution",
+                "It removes the need to order data",
+                "It identifies causation between two variables"
+            ],
+            "correct": 0,
+            "explanation": "A stem-and-leaf plot organizes values into groups while retaining the original observations."
+        },
+        {
+            "id": "stats6-03",
+            "time": 217,
+            "type": "written-response",
+            "title": "Box Plots and Outliers",
+            "question": "Explain how the interquartile range and the 1.5-IQR rule are used to identify potential outliers in a box plot.",
+            "instruction": "Define Q1, Q3, and IQR, then describe how the rule establishes lower and upper fences.",
+            "explanation": "The IQR is Q3 minus Q1; values below Q1 minus 1.5 IQR or above Q3 plus 1.5 IQR are flagged as potential outliers.",
+            "minimumLength": 35
+        }
+    ],
+    "bPFNxD3Yg6U": [
+        {
+            "id": "stats7-01",
+            "time": 93,
+            "type": "multiple-choice",
+            "title": "Distributions",
+            "question": "What does a distribution describe?",
+            "answers": [
+                "The possible values in a dataset and how frequently those values occur",
+                "Only the largest and smallest values",
+                "The order in which data were collected",
+                "The causal relationship between two variables"
+            ],
+            "correct": 0,
+            "explanation": "A distribution describes the values a variable can take and how often those values occur."
+        },
+        {
+            "id": "stats7-02",
+            "time": 135,
+            "type": "multiple-choice",
+            "title": "Continuous and Discrete Distributions",
+            "question": "Which statement distinguishes a continuous variable from a discrete variable?",
+            "answers": [
+                "A continuous variable can take values across an interval, while a discrete variable takes distinct countable values",
+                "A continuous variable can only be whole numbers",
+                "A discrete variable must always be categorical",
+                "There is no statistical difference between them"
+            ],
+            "correct": 0,
+            "explanation": "Continuous variables can take values across an interval, whereas discrete variables have distinct countable possibilities."
+        },
+        {
+            "id": "stats7-03",
+            "time": 219,
+            "type": "written-response",
+            "title": "Sampling Distributions",
+            "question": "Explain why researchers compare the shapes of samples when making inferences about a larger population.",
+            "instruction": "Describe how a sample can provide information about a population without containing every member.",
+            "explanation": "Samples provide partial evidence about a population; their patterns can help researchers estimate the shape and characteristics of the underlying distribution.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
