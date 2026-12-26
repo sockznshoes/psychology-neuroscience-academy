@@ -9,6 +9,10 @@ const library=read("learning-library.js");
 const exam=read("examination-center.js");
 const applications=read("lesson-application.js");
 const experience=read("lesson-experience.js");
+const flashcards=read("lesson-flashcards.js");
+const curriculum=read("curriculum.js");
+const lessonVideos=read("lesson-videos.js");
+const dashboard=html;
 const videoIds=[...catalog.matchAll(/"videoId"\s*:\s*"([^"]+)"/g)].map(x=>x[1]);
 if(videoIds.length<200)errors.push("Expected at least 200 catalogue video records; found "+videoIds.length);
 if(new Set(videoIds).size!==videoIds.length)errors.push("Duplicate video IDs detected in source catalogue.");
@@ -21,7 +25,15 @@ if(!html.includes('src="lesson-application.js"'))errors.push("Lesson Application
 if(!applications.includes("window.AcademyLessonApplications")||!applications.includes("pnra_lesson_applications_v1"))errors.push("Lesson Application Studio API or persistent storage is missing.");
 if(!experience.includes("AcademyLessonApplications.render(lessonId)"))errors.push("Lesson Apply tab is not connected to lesson-specific activities.");
 if(experience.includes('"Applied learning activities",\n        "This area will contain'))errors.push("Generic Apply placeholder remains.");
+const lessonIds=[...new Set([...curriculum.matchAll(/makeLesson\\(\\s*"([^"]+)"/g)].map(x=>x[1]))];
+if(lessonIds.length<40)errors.push("Expected at least 40 curriculum lessons; found "+lessonIds.length);
+if(!flashcards.includes("function buildSupplementalCards")||!flashcards.includes("vocabulary?.getDefinition?.(term)"))errors.push("Lesson-specific flashcard generation from curriculum vocabulary is unavailable.");
+if(flashcards.includes("Flashcards for this lesson are being developed"))errors.push("Lesson flashcard development placeholder remains.");
+if(experience.includes("makePlaceholder")||experience.includes("lesson-tab-placeholder"))errors.push("Temporary lesson tab placeholders remain.");
+if(lessonVideos.includes("The video library for this lesson is being developed"))errors.push("Video development placeholder remains.");
+if(dashboard.includes("Each department will become an interconnected workspace"))errors.push("Dashboard still describes completed departments as future work.");
 if(errors.length){errors.forEach(x=>console.error("[learning-modules-audit]",x));process.exit(1);}
 console.log("[learning-modules-audit] "+videoIds.length+" unique video records found.");
 console.log("[learning-modules-audit] Learning Library and Examination Center are connected.");
 console.log("[learning-modules-audit] Lesson Application Studio is connected and backed up.");
+console.log("[learning-modules-audit] "+lessonIds.length+" curriculum lessons are supported by generated study cards and no temporary lesson placeholders remain.");
