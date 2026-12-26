@@ -5,7 +5,7 @@ const vm = require("node:vm");
 
 const read = file => fs.readFileSync(file, "utf8");
 const errors = [];
-let readyHandlers = [];
+const readyHandlers = new Map();
 
 const curriculumRoot = {
   querySelectorAll: () => [],
@@ -16,7 +16,8 @@ const curriculumRoot = {
 const document = {
   readyState: "loading",
   addEventListener(type, callback) {
-    if (type === "DOMContentLoaded") readyHandlers.push(callback);
+    if (!readyHandlers.has(type)) readyHandlers.set(type, []);
+    readyHandlers.get(type).push(callback);
   },
   getElementById(id) {
     if (id === "curriculum") return curriculumRoot;
@@ -63,10 +64,17 @@ const sandbox = {
 sandbox.window = sandbox;
 vm.createContext(sandbox);
 
+function dispatchReadyEvents() {
+  for (const eventName of ["DOMContentLoaded", "corcon:academy-ready"]) {
+    const handlers = readyHandlers.get(eventName) || [];
+    readyHandlers.set(eventName, []);
+    handlers.forEach(callback => callback());
+  }
+}
+
 function loadModule(path, runReady = false) {
-  readyHandlers = [];
   vm.runInContext(read(path), sandbox, { filename: path });
-  if (runReady) readyHandlers.forEach(callback => callback());
+  if (runReady) dispatchReadyEvents();
 }
 
 loadModule("curriculum.js");
