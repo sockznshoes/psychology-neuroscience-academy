@@ -14,6 +14,7 @@ if(!quizzes.includes("getQuestionBanks: () => questionBanks"))errors.push("Lesso
 if(!html.includes('src="learning-library.js"')||!html.includes('id="learning-library-app"'))errors.push("Learning Library is not connected in index.html.");
 if(!html.includes('src="examination-center.js"')||!html.includes('id="examination-center-app"'))errors.push("Examination Center is not connected in index.html.");
 if(!library.includes("window.AcademyLearningLibrary")||!exam.includes("window.AcademyExaminationCenter"))errors.push("A department public API is missing.");
+if(!library.includes("getWatchlist")||!library.includes("pnra_library_watchlist_v1"))errors.push("Learning Library watchlist is missing.");
 if(errors.length){errors.forEach(x=>console.error("[learning-modules-audit]",x));process.exit(1);}
 console.log("[learning-modules-audit] "+videoIds.length+" unique video records found.");
 console.log("[learning-modules-audit] Learning Library and Examination Center are connected.");
