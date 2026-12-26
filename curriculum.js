@@ -1,748 +1,2081 @@
-
 "use strict";
 
 /*
  * Psychology & Neuroscience Research Academy
- * Curriculum Module
- * Version: 2.0.0
+ * Comprehensive Curriculum Module
+ * Version: 3.0.0
  *
- * Features:
- * - Searchable course catalogue
- * - Academic-level filtering
- * - Structured courses, modules, and lessons
- * - Dedicated lesson learning environment
- * - Learning objectives and vocabulary
- * - Teaching content and applied examples
- * - Interactive knowledge checks with explanations
- * - Persistent lesson notes
- * - Persistent knowledge-check results
- * - Persistent lesson completion
- * - Automatic course progress calculations
+ * EXPANSION
+ * - Preserves the original ten Foundations of Psychology lesson IDs.
+ * - Adds 24 structured lessons across four additional courses.
+ * - 34 total lessons in this curriculum release.
+ * - Structured departments, courses, modules, and lessons.
+ * - Individual learning objectives and vocabulary.
+ * - Instructional content, applied examples, and key takeaways.
+ * - Interactive knowledge checks with explanations.
+ * - Persistent completion, notes, and quiz results.
+ * - Dynamic lesson identification for the lesson experience.
+ * - Course-level and academy-level progress calculations.
  */
 
 (() => {
   const STORAGE_KEY = "pnra_curriculum_v1";
 
+  /*
+   * LESSON BUILDER
+   *
+   * Every lesson uses the same structured format so that
+   * the curriculum can grow without changing the renderer.
+   */
+
+  function makeLesson(
+    id,
+    title,
+    description,
+    objectives,
+    vocabulary,
+    introduction,
+    sections,
+    example,
+    keyTakeaways,
+    question
+  ) {
+    return {
+      id,
+      title,
+      description,
+      objectives,
+      vocabulary,
+      content: {
+        introduction,
+        sections: sections.map((section, index) => ({
+          title: `${index + 1}. ${section.title}`,
+          paragraphs: section.paragraphs
+        })),
+        example,
+        keyTakeaways,
+        question
+      }
+    };
+  }
+
+  function makeModule(id, title, description, objectives, lessons) {
+    return { id, title, description, objectives, lessons };
+  }
+
+  function makeCourse(id, title, department, level, description, modules) {
+    return {
+      id,
+      title,
+      department,
+      level,
+      credits: "Core course",
+      description,
+      status: modules.length ? "Available" : "Catalogue entry",
+      modules
+    };
+  }
+
+  /*
+   * FOUNDATIONS OF PSYCHOLOGY
+   *
+   * The original course ID, module IDs, and lesson IDs
+   * are retained so existing progress remains recognizable.
+   */
+
+  const foundationsPsychology = makeCourse(
+    "foundations-psychology",
+    "Foundations of Psychology",
+    "Psychology",
+    "Foundational",
+    "Explore the history, philosophical foundations, major schools of thought, and scientific development of modern psychology.",
+    [
+      makeModule(
+        "history",
+        "Module 1: History and Philosophy of Psychology",
+        "Understand how psychology developed into an empirical scientific discipline.",
+        [
+          "Explain the distinction between philosophical inquiry and empirical psychology.",
+          "Describe the influence of early physiological research.",
+          "Compare major historical schools of psychological thought."
+        ],
+        [
+          makeLesson(
+            "origins",
+            "The Origins of Psychological Inquiry",
+            "Examine early philosophical questions about the mind, behavior, knowledge, and human nature.",
+            [
+              "Identify major philosophical questions that shaped psychology.",
+              "Explain the distinction between rationalism and empiricism.",
+              "Explain why introspection alone cannot establish scientific conclusions."
+            ],
+            ["Empiricism", "Rationalism", "Introspection", "Epistemology"],
+            "Psychology did not begin as a laboratory science. Questions about thought, emotion, memory, knowledge, and human behavior were investigated for centuries through philosophy. Modern psychology developed as researchers transformed these broad questions into questions that could be examined through systematic observation and evidence.",
+            [
+              {
+                title: "Philosophical foundations",
+                paragraphs: [
+                  "Rationalism emphasizes reason and logical thought as sources of knowledge. Empiricism emphasizes experience and observation. Both traditions influenced later debates about learning, perception, development, and the origins of knowledge."
+                ]
+              },
+              {
+                title: "From philosophy to scientific inquiry",
+                paragraphs: [
+                  "A scientific approach turns broad questions into testable investigations. Researchers define concepts, develop hypotheses, select appropriate methods, and collect evidence that can support or challenge an explanation."
+                ]
+              },
+              {
+                title: "Introspection and its limitations",
+                paragraphs: [
+                  "Introspection involves examining one's own conscious experience. It can provide useful subjective information, but personal reports may be incomplete or inconsistent. Scientific conclusions therefore require systematic methods and evidence that others can evaluate."
+                ]
+              }
+            ],
+            "A researcher investigating concentration could begin with a philosophical question about attention, then define concentration through a specific task and measure performance under different conditions.",
+            [
+              "Philosophy helped establish many of psychology's central questions.",
+              "Rationalism emphasizes reason; empiricism emphasizes experience and observation.",
+              "Introspection can provide information but has methodological limitations.",
+              "Modern psychology uses systematic evidence to evaluate explanations."
+            ],
+            {
+              prompt: "Which statement best describes empiricism?",
+              options: [
+                "Knowledge is acquired primarily through reason alone.",
+                "Knowledge is developed through experience and observation.",
+                "Personal opinions are sufficient to establish scientific facts.",
+                "Mental processes cannot be studied scientifically."
+              ],
+              answer: 1,
+              explanation: "Empiricism emphasizes experience and observation as important sources of knowledge."
+            }
+          ),
+
+          makeLesson(
+            "physiology",
+            "The Development of Experimental Psychology",
+            "Study the influence of physiology, psychophysics, and laboratory experimentation.",
+            [
+              "Explain how physiological research influenced psychology.",
+              "Describe psychophysics and its research questions.",
+              "Explain the importance of controlled observation and measurement."
+            ],
+            ["Psychophysics", "Reaction time", "Experimental method", "Measurement"],
+            "The development of experimental psychology was closely connected to advances in physiology. Researchers began investigating sensation, perception, reaction time, and relationships between physical stimulation and experience. These developments helped establish that psychological processes could be investigated through controlled procedures.",
+            [
+              {
+                title: "Physiology and the nervous system",
+                paragraphs: [
+                  "Physiology is the scientific study of how living organisms and their parts function. Research on sensory systems and nervous-system activity helped connect physical processes with psychological experience."
+                ]
+              },
+              {
+                title: "Psychophysics",
+                paragraphs: [
+                  "Psychophysics investigates relationships between physical stimuli and the sensations or perceptions they produce. Researchers may examine how changes in sound intensity, brightness, or weight relate to reported experience or performance."
+                ]
+              },
+              {
+                title: "Reaction time and measurement",
+                paragraphs: [
+                  "Reaction time is the interval between a stimulus and a measurable response. It provides one way to investigate the timing of information processing. Consistent procedures and clearly defined measurements make findings easier to interpret."
+                ]
+              }
+            ],
+            "A researcher presents visual signals at different brightness levels and records how quickly participants respond. The researcher keeps the task consistent so that response differences can be interpreted more carefully.",
+            [
+              "Physiology contributed methods and concepts for studying sensation.",
+              "Psychophysics examines relationships between physical stimuli and experience.",
+              "Reaction time is a measurable response interval.",
+              "Controlled procedures improve the consistency of research."
+            ],
+            {
+              prompt: "What does psychophysics investigate?",
+              options: [
+                "The relationship between physical stimuli and psychological experience.",
+                "The classification of personality types.",
+                "The historical development of philosophical arguments.",
+                "The treatment of neurological disorders."
+              ],
+              answer: 0,
+              explanation: "Psychophysics investigates how physical properties of stimuli relate to sensation and perception."
+            }
+          ),
+
+          makeLesson(
+            "scientific-method",
+            "Psychology as a Scientific Discipline",
+            "Examine hypotheses, variables, operational definitions, and falsifiability.",
+            [
+              "Distinguish a hypothesis from a theory.",
+              "Identify independent and dependent variables.",
+              "Explain operational definitions and falsifiability."
+            ],
+            ["Hypothesis", "Theory", "Operational definition", "Falsifiability"],
+            "Psychology develops and evaluates explanations of behavior and mental processes. Scientific reasoning depends on testable questions, careful measurement, transparent procedures, and conclusions that remain open to revision when new evidence becomes available.",
+            [
+              {
+                title: "Hypotheses and theories",
+                paragraphs: [
+                  "A hypothesis is a specific, testable prediction. A scientific theory is a broader explanatory framework supported by a body of evidence. Theories organize findings and generate new hypotheses."
+                ]
+              },
+              {
+                title: "Variables and measurement",
+                paragraphs: [
+                  "In an experiment, the independent variable is deliberately manipulated, while the dependent variable is the measured outcome. An operational definition specifies exactly how a variable is measured or manipulated."
+                ]
+              },
+              {
+                title: "Falsifiability",
+                paragraphs: [
+                  "A claim is falsifiable when it is possible to identify evidence that would count against it. Scientific explanations are evaluated through evidence, alternative explanations, measurement quality, and replication."
+                ]
+              }
+            ],
+            "A researcher investigates whether background noise affects memory-test scores. The sound condition is the independent variable, while the memory-test score is the dependent variable.",
+            [
+              "A hypothesis is a specific testable prediction.",
+              "A theory is a broader evidence-supported explanation.",
+              "Operational definitions clarify how variables are measured.",
+              "Falsifiability means evidence could potentially challenge a claim."
+            ],
+            {
+              prompt: "In an experiment testing whether background noise affects memory-test scores, what is the dependent variable?",
+              options: [
+                "The background-noise condition.",
+                "The participant's memory-test score.",
+                "The researcher's hypothesis.",
+                "The name of the laboratory."
+              ],
+              answer: 1,
+              explanation: "The dependent variable is the measured outcome. Here, it is the memory-test score."
+            }
+          )
+        ]
+      ),
+
+      makeModule(
+        "schools",
+        "Module 2: Major Schools of Psychological Thought",
+        "Compare historical frameworks that shaped contemporary psychology.",
+        [
+          "Compare structuralism and functionalism.",
+          "Explain the central assumptions of behaviorism.",
+          "Describe Gestalt, psychoanalytic, and humanistic approaches."
+        ],
+        [
+          makeLesson(
+            "structuralism-functionalism",
+            "Structuralism and Functionalism",
+            "Explore early attempts to understand the structure and function of conscious experience.",
+            [
+              "Define structuralism and functionalism.",
+              "Compare their central research questions."
+            ],
+            ["Structuralism", "Functionalism", "Consciousness", "Adaptation"],
+            "Structuralism and functionalism were influential early schools of psychology. Both attempted to understand conscious experience, but they approached it through different questions.",
+            [
+              {
+                title: "Structuralism",
+                paragraphs: [
+                  "Structuralism attempted to identify the basic elements of conscious experience. Researchers were interested in how sensations and other elements could be described and organized."
+                ]
+              },
+              {
+                title: "Functionalism",
+                paragraphs: [
+                  "Functionalism focused on what mental processes and behavior do, especially how they help organisms adapt to their environments. It was influenced by evolutionary ideas."
+                ]
+              },
+              {
+                title: "Comparing the approaches",
+                paragraphs: [
+                  "Structuralism asked about the components of experience. Functionalism asked about the purposes and adaptive functions of psychological processes."
+                ]
+              }
+            ],
+            "A structuralist might investigate the components of a person's experience of fear. A functionalist might investigate how fear influences attention and responses to potential danger.",
+            [
+              "Structuralism focused on the components of conscious experience.",
+              "Functionalism focused on the functions of mental processes.",
+              "Both approaches influenced the development of psychology."
+            ],
+            {
+              prompt: "Which question is most closely associated with functionalism?",
+              options: [
+                "What are the basic components of conscious experience?",
+                "How do mental processes help an organism adapt?",
+                "Can every experience be reduced to one sensation?",
+                "Why should research avoid observation?"
+              ],
+              answer: 1,
+              explanation: "Functionalism emphasized what psychological processes do and how they may contribute to adaptation."
+            }
+          ),
+
+          makeLesson(
+            "behaviorism",
+            "Behaviorism and Learning",
+            "Study observable behavior, conditioning, reinforcement, and environmental influence.",
+            [
+              "Explain classical conditioning.",
+              "Explain operant conditioning.",
+              "Distinguish reinforcement from punishment."
+            ],
+            ["Behaviorism", "Conditioning", "Reinforcement", "Stimulus"],
+            "Behaviorism became an influential approach that emphasized observable behavior and the ways environmental conditions influence learning. It contributed important research traditions around conditioning and behavior change.",
+            [
+              {
+                title: "The behaviorist perspective",
+                paragraphs: [
+                  "Behaviorism emphasized the scientific study of observable behavior. Early behaviorists argued that psychology should prioritize phenomena that could be publicly observed and measured."
+                ]
+              },
+              {
+                title: "Classical conditioning",
+                paragraphs: [
+                  "Classical conditioning involves learning an association between stimuli. A stimulus that initially does not produce a particular response may come to produce that response after being associated with another stimulus."
+                ]
+              },
+              {
+                title: "Operant conditioning",
+                paragraphs: [
+                  "Operant conditioning concerns how consequences influence future behavior. Reinforcement increases behavior, while punishment decreases behavior. Negative reinforcement increases behavior by removing or reducing an unpleasant condition."
+                ]
+              }
+            ],
+            "A student receives useful feedback after completing a practice exercise. If the feedback increases the likelihood of completing similar exercises, it may function as reinforcement.",
+            [
+              "Behaviorism emphasizes observable behavior and environmental influences.",
+              "Classical conditioning involves learned associations between stimuli.",
+              "Operant conditioning examines how consequences influence behavior.",
+              "Negative reinforcement is not the same as punishment."
+            ],
+            {
+              prompt: "Which statement correctly describes negative reinforcement?",
+              options: [
+                "A behavior decreases because an unpleasant consequence is added.",
+                "A behavior increases because an unpleasant condition is removed.",
+                "A behavior is ignored until it disappears.",
+                "A behavior is always followed by a reward."
+              ],
+              answer: 1,
+              explanation: "Negative reinforcement increases behavior by removing or reducing an unpleasant condition."
+            }
+          ),
+
+          makeLesson(
+            "gestalt-psychoanalytic-humanistic",
+            "Gestalt, Psychoanalytic, and Humanistic Psychology",
+            "Examine three influential perspectives and their different assumptions about human experience.",
+            [
+              "Describe Gestalt psychology.",
+              "Summarize the historical influence of psychoanalytic theory.",
+              "Identify central themes of humanistic psychology."
+            ],
+            ["Gestalt", "Unconscious", "Humanism", "Self-actualization"],
+            "Gestalt, psychoanalytic, and humanistic psychology represent different historical approaches to understanding human experience. Their assumptions and research traditions differ considerably.",
+            [
+              {
+                title: "Gestalt psychology",
+                paragraphs: [
+                  "Gestalt psychology emphasized that experience is organized. People tend to perceive patterns, relationships, and meaningful wholes rather than simply experiencing isolated sensory elements."
+                ]
+              },
+              {
+                title: "Psychoanalytic theory",
+                paragraphs: [
+                  "Psychoanalytic theory, historically associated with Sigmund Freud, emphasized unconscious processes, internal conflict, and the influence of early experiences. Specific classical claims vary in their empirical support."
+                ]
+              },
+              {
+                title: "Humanistic psychology",
+                paragraphs: [
+                  "Humanistic psychology emphasized subjective experience, personal meaning, agency, and growth. Self-actualization is associated with the development or realization of a person's capacities."
+                ]
+              }
+            ],
+            "A person interpreting a complex image may perceive a meaningful pattern. A Gestalt explanation would emphasize perceptual organization, while other perspectives might explore personal meaning or unconscious influences.",
+            [
+              "Gestalt psychology emphasizes organized patterns and wholes.",
+              "Psychoanalytic theory historically emphasized unconscious processes.",
+              "Humanistic psychology emphasizes meaning, agency, and growth.",
+              "Historical influence and empirical support are separate questions."
+            ],
+            {
+              prompt: "Which perspective is most directly associated with organized wholes shaping perception?",
+              options: [
+                "Behaviorism",
+                "Gestalt psychology",
+                "Structuralism",
+                "Psychoanalytic theory"
+              ],
+              answer: 1,
+              explanation: "Gestalt psychology emphasizes how elements are organized into meaningful patterns and wholes."
+            }
+          ),
+
+          makeLesson(
+            "cognitive-revolution",
+            "The Cognitive Revolution",
+            "Understand the shift toward studying internal mental processes using scientific methods.",
+            [
+              "Explain why cognitive psychology emerged.",
+              "Describe information-processing models.",
+              "Explain how mental processes can be investigated indirectly."
+            ],
+            ["Cognitive revolution", "Information processing", "Mental representation"],
+            "The cognitive revolution involved renewed scientific attention to internal mental processes, including memory, attention, language, reasoning, and problem-solving.",
+            [
+              {
+                title: "Renewed interest in mental processes",
+                paragraphs: [
+                  "Researchers increasingly sought explanations for complex activities such as language, planning, memory, and reasoning. Observable behavior alone did not answer every question about how these processes work."
+                ]
+              },
+              {
+                title: "Information-processing models",
+                paragraphs: [
+                  "Information-processing approaches describe how information may be received, transformed, stored, retrieved, and used. Models simplify complex processes so that researchers can develop and evaluate predictions."
+                ]
+              },
+              {
+                title: "Studying processes indirectly",
+                paragraphs: [
+                  "Researchers infer mental processes from measurable patterns such as performance, response times, errors, and self-reports. Cognitive neuroscience also investigates relationships between cognition and brain function."
+                ]
+              }
+            ],
+            "A researcher compares how well people remember words when they organize them into categories. Differences in recall can help evaluate explanations of memory encoding and retrieval.",
+            [
+              "The cognitive revolution renewed scientific investigation of mental processes.",
+              "Information-processing models represent components of cognition.",
+              "Researchers infer mental processes from measurable patterns.",
+              "Cognitive psychology and cognitive neuroscience use related but distinct methods."
+            ],
+            {
+              prompt: "What is a central feature of information-processing models?",
+              options: [
+                "They describe how information may be received, transformed, stored, and retrieved.",
+                "They claim mental processes cannot be investigated.",
+                "They explain all behavior through reinforcement alone.",
+                "They replace experiments with personal opinion."
+              ],
+              answer: 0,
+              explanation: "Information-processing models represent how information moves through and is transformed by cognitive systems."
+            }
+          )
+        ]
+      ),
+
+      makeModule(
+        "modern-psychology",
+        "Module 3: Modern Scientific Psychology",
+        "Connect historical perspectives to contemporary psychological research.",
+        [
+          "Identify major contemporary perspectives.",
+          "Explain multiple levels of analysis.",
+          "Evaluate research ethics and replication."
+        ],
+        [
+          makeLesson(
+            "modern-perspectives",
+            "Contemporary Perspectives",
+            "Explore biological, cognitive, behavioral, developmental, social, and cultural perspectives.",
+            [
+              "Distinguish major contemporary perspectives.",
+              "Apply multiple perspectives to one psychological question."
+            ],
+            ["Biopsychosocial", "Cognitive", "Developmental", "Sociocultural"],
+            "Contemporary psychology includes multiple perspectives that investigate behavior and mental processes at different levels. These perspectives can provide complementary information about the same research question.",
+            [
+              {
+                title: "Biological and cognitive perspectives",
+                paragraphs: [
+                  "Biological psychology investigates nervous-system activity, genetics, hormones, and physiological processes. Cognitive psychology investigates attention, memory, language, reasoning, and decision-making."
+                ]
+              },
+              {
+                title: "Behavioral and developmental perspectives",
+                paragraphs: [
+                  "Behavioral approaches examine observable actions and learning histories. Developmental psychology investigates change and continuity across the lifespan."
+                ]
+              },
+              {
+                title: "Social and cultural perspectives",
+                paragraphs: [
+                  "Social psychology examines how people think, feel, and behave in social contexts. Cultural approaches investigate how shared practices, meanings, institutions, and environments relate to psychological processes."
+                ]
+              }
+            ],
+            "A study of sleep and academic performance could examine sleep physiology, attention and memory, study routines, and the social conditions that shape schedules.",
+            [
+              "Contemporary psychology contains multiple research perspectives.",
+              "Different perspectives ask different but potentially complementary questions.",
+              "A biopsychosocial approach considers interacting levels of influence."
+            ],
+            {
+              prompt: "What is the main purpose of a biopsychosocial approach?",
+              options: [
+                "To explain behavior through biology alone.",
+                "To consider biological, psychological, and social influences together.",
+                "To avoid measuring environmental influences.",
+                "To replace research methods with opinion."
+              ],
+              answer: 1,
+              explanation: "The biopsychosocial approach considers biological, psychological, and social influences together."
+            }
+          ),
+
+          makeLesson(
+            "levels-analysis",
+            "Levels of Analysis",
+            "Investigate how biological, psychological, and social explanations can complement one another.",
+            [
+              "Differentiate biological, psychological, and social levels.",
+              "Explain reductionism.",
+              "Describe multilevel analysis."
+            ],
+            ["Reductionism", "Emergence", "Multilevel analysis"],
+            "Levels of analysis describe different ways of investigating a phenomenon. Researchers may examine biological mechanisms, individual psychological processes, interpersonal relationships, or broader social and cultural conditions.",
+            [
+              {
+                title: "Biological and psychological levels",
+                paragraphs: [
+                  "Biological explanations may investigate genes, cells, neural circuits, hormones, or physiological processes. Psychological explanations investigate processes such as memory, attention, emotion, motivation, and decision-making."
+                ]
+              },
+              {
+                title: "Social and cultural levels",
+                paragraphs: [
+                  "Social explanations may examine relationships, institutions, communities, and interactions. Cultural explanations may investigate shared practices, values, norms, and meanings."
+                ]
+              },
+              {
+                title: "Reductionism and integration",
+                paragraphs: [
+                  "Reductionism focuses on a smaller or more basic level of explanation. This can clarify mechanisms but may overlook interactions between levels. Multilevel analysis examines how processes at different levels relate."
+                ]
+              }
+            ],
+            "A study of learning could examine neural changes, cognitive strategies, teacher feedback, and the broader learning environment. Each level contributes a different kind of information.",
+            [
+              "Biological, psychological, and social levels describe different explanations.",
+              "Reductionism can clarify mechanisms but may omit context.",
+              "Multilevel analysis examines relationships across levels."
+            ],
+            {
+              prompt: "What is a potential limitation of an exclusively reductionist explanation?",
+              options: [
+                "It may overlook interactions between different levels of influence.",
+                "It always includes too many variables.",
+                "It prevents researchers from measuring biology.",
+                "It makes every research question impossible to test."
+              ],
+              answer: 0,
+              explanation: "A narrow explanation may identify one mechanism while overlooking psychological, social, or environmental influences."
+            }
+          ),
+
+          makeLesson(
+            "ethics-replication",
+            "Research Ethics and Replication",
+            "Learn why ethical oversight, transparent methods, and reproducible findings matter.",
+            [
+              "Explain informed consent and confidentiality.",
+              "Describe replication and reproducibility.",
+              "Identify why findings require critical evaluation."
+            ],
+            ["Informed consent", "Confidentiality", "Replication", "Reproducibility"],
+            "Psychological research must meet ethical standards and use methods that allow findings to be critically evaluated. Ethical oversight protects participants, while transparent methods and replication help researchers assess reliability.",
+            [
+              {
+                title: "Informed consent and privacy",
+                paragraphs: [
+                  "Informed consent is a process through which participants receive relevant information and voluntarily agree to participate. Researchers should explain procedures, foreseeable risks, confidentiality practices, and the right to withdraw."
+                ]
+              },
+              {
+                title: "Ethical review",
+                paragraphs: [
+                  "Research involving human participants may require review by an institutional ethics committee or review board. Review considers risks, benefits, consent, participant selection, and privacy protections."
+                ]
+              },
+              {
+                title: "Replication and reproducibility",
+                paragraphs: [
+                  "Replication involves conducting a study again to evaluate whether a finding can be observed through repeated investigation. Reproducibility often concerns whether the same data and analytical procedures produce the same results."
+                ]
+              }
+            ],
+            "A research team publishes its methods and analysis procedures. Another team evaluates whether those procedures can be followed and whether the findings can be observed again.",
+            [
+              "Informed consent supports voluntary participation.",
+              "Confidentiality and privacy are essential research protections.",
+              "Ethical review evaluates participant protections.",
+              "Replication helps researchers evaluate scientific findings."
+            ],
+            {
+              prompt: "What is the primary purpose of replication?",
+              options: [
+                "To guarantee that the original study was correct.",
+                "To evaluate whether a finding can be observed through repeated investigation.",
+                "To prevent other researchers from examining the methods.",
+                "To replace ethical review."
+              ],
+              answer: 1,
+              explanation: "Replication allows researchers to evaluate whether a finding can be observed again."
+            }
+          )
+        ]
+      )
+    ]
+  );
+
+  /*
+   * COGNITIVE PSYCHOLOGY
+   * 6 lessons across 3 modules.
+   */
+
+  const cognitivePsychology = makeCourse(
+    "cognitive-psychology",
+    "Cognitive Psychology",
+    "Psychology",
+    "Intermediate",
+    "Explore attention, perception, memory, learning, language, reasoning, decision-making, and consciousness.",
+    [
+      makeModule(
+        "perception-attention",
+        "Module 1: Perception and Attention",
+        "Investigate how people select, organize, and interpret information.",
+        [
+          "Distinguish sensation from perception.",
+          "Explain selective attention.",
+          "Evaluate how expectations influence interpretation."
+        ],
+        [
+          makeLesson(
+            "cog-sensation-perception",
+            "Sensation and Perception",
+            "Examine how sensory systems detect information and how the mind organizes experience.",
+            [
+              "Distinguish sensation from perception.",
+              "Explain bottom-up and top-down processing.",
+              "Identify factors that influence perceptual interpretation."
+            ],
+            ["Sensation", "Perception", "Bottom-up processing", "Top-down processing"],
+            "Sensation and perception are related but distinct processes. Sensation concerns the detection of physical information by sensory systems. Perception concerns how the nervous system organizes and interprets that information.",
+            [
+              {
+                title: "Sensation",
+                paragraphs: [
+                  "Sensory receptors respond to forms of physical energy, such as light, sound, pressure, and chemical signals. Sensory systems convert this information into neural signals that can be processed by the nervous system."
+                ]
+              },
+              {
+                title: "Perceptual organization",
+                paragraphs: [
+                  "Perception involves organizing sensory information into meaningful experiences. The brain integrates information across features and context rather than simply recording the world as a camera would."
+                ]
+              },
+              {
+                title: "Bottom-up and top-down processing",
+                paragraphs: [
+                  "Bottom-up processing begins with sensory information. Top-down processing uses expectations, knowledge, goals, and context to influence interpretation. Both can contribute to everyday perception."
+                ]
+              }
+            ],
+            "An ambiguous image may be interpreted differently depending on what a viewer expects to see. The sensory information is similar, but prior knowledge influences perceptual interpretation.",
+            [
+              "Sensation involves detecting physical information.",
+              "Perception involves organizing and interpreting sensory information.",
+              "Bottom-up and top-down processing can operate together."
+            ],
+            {
+              prompt: "Which statement best distinguishes sensation from perception?",
+              options: [
+                "Sensation detects physical information; perception organizes and interprets it.",
+                "Sensation involves memory; perception involves only reflexes.",
+                "They are identical processes.",
+                "Perception occurs without sensory information."
+              ],
+              answer: 0,
+              explanation: "Sensation concerns detection, while perception concerns the organization and interpretation of sensory information."
+            }
+          ),
+
+          makeLesson(
+            "cog-attention",
+            "Attention and Selective Processing",
+            "Study how cognitive systems prioritize some information while filtering other information.",
+            [
+              "Define selective attention.",
+              "Compare focused and divided attention.",
+              "Explain limits on attentional capacity."
+            ],
+            ["Selective attention", "Divided attention", "Attentional capacity", "Inattentional blindness"],
+            "People encounter more information than they can fully process at one time. Attention helps prioritize information that is relevant to current goals, tasks, and environmental demands.",
+            [
+              {
+                title: "Selective attention",
+                paragraphs: [
+                  "Selective attention involves prioritizing some information while reducing processing of other information. Selection can be influenced by goals, expectations, novelty, and the properties of a stimulus."
+                ]
+              },
+              {
+                title: "Divided attention",
+                paragraphs: [
+                  "Divided attention refers to attempting to manage multiple tasks or information streams. Performance often declines when tasks require overlapping cognitive resources or frequent switching."
+                ]
+              },
+              {
+                title: "Limits and attentional errors",
+                paragraphs: [
+                  "Attentional capacity is limited. Inattentional blindness describes failing to notice an unexpected event when attention is focused elsewhere. It demonstrates that seeing depends partly on attention."
+                ]
+              }
+            ],
+            "A person reading a difficult passage in a noisy room may focus on the text while missing parts of nearby conversations. Their attention prioritizes the reading task.",
+            [
+              "Attention prioritizes information relevant to current goals.",
+              "Dividing attention can reduce performance.",
+              "Attentional capacity is limited.",
+              "Inattentional blindness illustrates that attention shapes awareness."
+            ],
+            {
+              prompt: "What does inattentional blindness demonstrate?",
+              options: [
+                "People can fail to notice an unexpected event when attention is focused elsewhere.",
+                "The visual system stops functioning during concentration.",
+                "People process every stimulus equally.",
+                "Attention has unlimited capacity."
+              ],
+              answer: 0,
+              explanation: "Inattentional blindness occurs when an unexpected event is not noticed because attention is directed elsewhere."
+            }
+          )
+        ]
+      ),
+
+      makeModule(
+        "memory-learning",
+        "Module 2: Memory and Learning",
+        "Explore how information is encoded, stored, retrieved, and modified through experience.",
+        [
+          "Describe major memory processes.",
+          "Compare working memory and long-term memory.",
+          "Explain retrieval and forgetting."
+        ],
+        [
+          makeLesson(
+            "cog-memory-systems",
+            "Memory Systems and Processes",
+            "Examine encoding, storage, retrieval, working memory, and long-term memory.",
+            [
+              "Define encoding, storage, and retrieval.",
+              "Describe working memory.",
+              "Distinguish major forms of long-term memory."
+            ],
+            ["Encoding", "Storage", "Retrieval", "Working memory", "Episodic memory"],
+            "Memory allows information to influence behavior beyond the moment in which it was first experienced. Cognitive psychologists investigate how information is encoded, maintained, stored, and retrieved.",
+            [
+              {
+                title: "Core memory processes",
+                paragraphs: [
+                  "Encoding transforms information into a form that can be retained. Storage refers to maintaining information over time. Retrieval involves accessing information when it is needed."
+                ]
+              },
+              {
+                title: "Working memory",
+                paragraphs: [
+                  "Working memory supports the temporary maintenance and manipulation of information. It is important for reasoning, following instructions, mental calculation, and language comprehension."
+                ]
+              },
+              {
+                title: "Long-term memory",
+                paragraphs: [
+                  "Long-term memory includes different forms of knowledge. Episodic memory concerns personally experienced events, while semantic memory concerns facts and general knowledge. Procedural memory concerns learned skills and procedures."
+                ]
+              }
+            ],
+            "Remembering the steps of a familiar routine involves procedural knowledge, while recalling a particular birthday involves episodic memory.",
+            [
+              "Encoding, storage, and retrieval are core memory processes.",
+              "Working memory temporarily maintains and manipulates information.",
+              "Long-term memory includes episodic, semantic, and procedural forms."
+            ],
+            {
+              prompt: "Which form of memory is most closely associated with personally experienced events?",
+              options: [
+                "Procedural memory",
+                "Episodic memory",
+                "Semantic memory",
+                "Sensory adaptation"
+              ],
+              answer: 1,
+              explanation: "Episodic memory concerns personally experienced events situated in a particular context."
+            }
+          ),
+
+          makeLesson(
+            "cog-memory-forgetting",
+            "Forgetting, Retrieval, and Memory Errors",
+            "Investigate why information becomes difficult to retrieve and how memory can be reconstructed.",
+            [
+              "Describe retrieval cues.",
+              "Compare interference and retrieval failure.",
+              "Explain reconstructive memory."
+            ],
+            ["Retrieval cue", "Interference", "Proactive interference", "Retroactive interference"],
+            "Remembering is not always a perfect replay of an earlier experience. Retrieval depends on cues, context, attention, and the way information was originally encoded. Memory can also be influenced by later information.",
+            [
+              {
+                title: "Retrieval cues",
+                paragraphs: [
+                  "A retrieval cue is information that helps access stored knowledge. Context, related concepts, and distinctive details can make retrieval more likely."
+                ]
+              },
+              {
+                title: "Interference",
+                paragraphs: [
+                  "Proactive interference occurs when older information makes it harder to learn or retrieve newer information. Retroactive interference occurs when newer information makes older information harder to retrieve."
+                ]
+              },
+              {
+                title: "Reconstructive memory",
+                paragraphs: [
+                  "Memory is reconstructive. People use stored information, expectations, and later knowledge when remembering. This can produce errors, especially when details are incomplete or information has changed."
+                ]
+              }
+            ],
+            "A person who learns a new password may find an older password harder to recall. The newer information can interfere with access to the earlier information.",
+            [
+              "Retrieval cues can support access to stored information.",
+              "Proactive interference involves older information affecting newer learning.",
+              "Retroactive interference involves newer information affecting older learning.",
+              "Memory can be reconstructed and is not a perfect recording."
+            ],
+            {
+              prompt: "What is retroactive interference?",
+              options: [
+                "Older learning interferes with newer learning.",
+                "Newer learning interferes with retrieval of older information.",
+                "A memory becomes permanently inaccessible.",
+                "A retrieval cue improves recall."
+              ],
+              answer: 1,
+              explanation: "Retroactive interference occurs when newer information makes older information harder to retrieve."
+            }
+          )
+        ]
+      ),
+
+      makeModule(
+        "language-reasoning",
+        "Module 3: Language, Reasoning, and Decision-Making",
+        "Investigate language, problem-solving, judgment, and cognitive biases.",
+        [
+          "Describe major components of language.",
+          "Explain reasoning and problem-solving.",
+          "Identify cognitive biases in judgment."
+        ],
+        [
+          makeLesson(
+            "cog-language",
+            "Language and Thought",
+            "Examine how language is structured, learned, understood, and related to cognition.",
+            [
+              "Identify major components of language.",
+              "Explain language comprehension and production.",
+              "Discuss relationships between language and thought."
+            ],
+            ["Phoneme", "Morpheme", "Syntax", "Semantics", "Pragmatics"],
+            "Language is a structured system used to communicate meaning. Cognitive psychology investigates how people understand words, produce sentences, learn linguistic patterns, and use language to organize information.",
+            [
+              {
+                title: "Components of language",
+                paragraphs: [
+                  "Phonemes are sound units that distinguish meaning. Morphemes are the smallest meaningful units. Syntax concerns rules for arranging words, while semantics concerns meaning."
+                ]
+              },
+              {
+                title: "Comprehension and production",
+                paragraphs: [
+                  "Language comprehension involves interpreting spoken or written messages. Language production involves selecting words and organizing them into meaningful expressions. Both processes draw on memory and attention."
+                ]
+              },
+              {
+                title: "Language and cognition",
+                paragraphs: [
+                  "Language can influence how people categorize, communicate, and remember information. Researchers investigate how linguistic experience interacts with other cognitive processes without assuming that language determines every aspect of thought."
+                ]
+              }
+            ],
+            "Understanding a sentence requires recognizing words, interpreting their grammatical relationships, and using context to infer the speaker's intended meaning.",
+            [
+              "Language has phonological, morphological, syntactic, semantic, and pragmatic dimensions.",
+              "Comprehension and production involve multiple cognitive processes.",
+              "Language interacts with memory, attention, and thought."
+            ],
+            {
+              prompt: "Which component of language concerns rules for arranging words into sentences?",
+              options: ["Semantics", "Syntax", "Phonetics", "Pragmatics"],
+              answer: 1,
+              explanation: "Syntax concerns the rules and structures used to arrange words into sentences."
+            }
+          ),
+
+          makeLesson(
+            "cog-reasoning",
+            "Reasoning and Problem-Solving",
+            "Study how people draw conclusions, solve problems, and evaluate possible explanations.",
+            [
+              "Distinguish deductive and inductive reasoning.",
+              "Describe problem-solving strategies.",
+              "Explain how prior knowledge influences reasoning."
+            ],
+            ["Deductive reasoning", "Inductive reasoning", "Heuristic", "Insight"],
+            "Reasoning allows people to evaluate information, draw conclusions, and make decisions. Problem-solving involves identifying a goal, considering possible approaches, and evaluating whether a solution works.",
+            [
+              {
+                title: "Deductive and inductive reasoning",
+                paragraphs: [
+                  "Deductive reasoning moves from general premises toward a conclusion that follows if those premises are true and the reasoning is valid. Inductive reasoning uses observations to develop broader conclusions that remain open to revision."
+                ]
+              },
+              {
+                title: "Problem-solving strategies",
+                paragraphs: [
+                  "People use strategies such as breaking a problem into smaller steps, working backward, comparing alternatives, and testing possible solutions. The usefulness of a strategy depends on the problem."
+                ]
+              },
+              {
+                title: "Heuristics and insight",
+                paragraphs: [
+                  "A heuristic is a mental shortcut that can make judgment more efficient. Heuristics can be useful, but they may also produce systematic errors. Insight refers to a sudden change in how a problem is understood."
+                ]
+              }
+            ],
+            "A student solving a complex research question may divide it into smaller questions, evaluate each one, and combine the results into a broader conclusion.",
+            [
+              "Deductive reasoning applies general premises to specific conclusions.",
+              "Inductive reasoning develops broader conclusions from observations.",
+              "Heuristics simplify judgment but can sometimes produce errors.",
+              "Problem-solving strategies depend on the structure of the task."
+            ],
+            {
+              prompt: "Which statement best describes inductive reasoning?",
+              options: [
+                "Applying a rule to reach a logically necessary conclusion.",
+                "Using observations to develop a broader conclusion.",
+                "Ignoring evidence that conflicts with expectations.",
+                "Repeating a solution without evaluating it."
+              ],
+              answer: 1,
+              explanation: "Inductive reasoning uses observations or specific cases to develop broader conclusions."
+            }
+          )
+        ]
+      )
+    ]
+  );
+
+  /*
+   * DEVELOPMENTAL PSYCHOLOGY
+   * 6 lessons across 3 modules.
+   */
+
+  const developmentalPsychology = makeCourse(
+    "developmental-psychology",
+    "Developmental Psychology",
+    "Psychology",
+    "Intermediate",
+    "Examine psychological development across the lifespan, including cognitive, emotional, social, and biological change.",
+    [
+      makeModule(
+        "developmental-theories",
+        "Module 1: Foundations and Theories of Development",
+        "Understand how developmental psychologists explain change and continuity.",
+        [
+          "Define major developmental questions.",
+          "Compare influential developmental theories.",
+          "Explain the role of context and individual differences."
+        ],
+        [
+          makeLesson(
+            "dev-foundations",
+            "Introduction to Lifespan Development",
+            "Explore the major questions, methods, and principles of developmental psychology.",
+            [
+              "Define lifespan development.",
+              "Distinguish continuity and change.",
+              "Explain the importance of developmental context."
+            ],
+            ["Lifespan development", "Continuity", "Discontinuity", "Individual differences"],
+            "Developmental psychology investigates change and continuity across the lifespan. Researchers examine physical, cognitive, emotional, and social development while considering how biological processes and environments interact.",
+            [
+              {
+                title: "Domains of development",
+                paragraphs: [
+                  "Physical development concerns changes in the body and nervous system. Cognitive development concerns thinking, memory, language, and problem-solving. Social and emotional development concerns relationships, emotion, identity, and interaction."
+                ]
+              },
+              {
+                title: "Continuity and change",
+                paragraphs: [
+                  "Some developmental patterns are gradual and continuous, while others involve more noticeable transitions. Researchers examine both stability and change rather than assuming development follows one identical path for everyone."
+                ]
+              },
+              {
+                title: "Context and individual differences",
+                paragraphs: [
+                  "Development occurs within families, communities, cultures, institutions, and historical circumstances. Individual trajectories vary, and findings from one population should not automatically be generalized to everyone."
+                ]
+              }
+            ],
+            "A study of language development may examine changes in vocabulary over time while also considering family interaction, educational experiences, and linguistic environment.",
+            [
+              "Development includes physical, cognitive, social, and emotional domains.",
+              "Development involves both continuity and change.",
+              "Context and individual differences matter when interpreting findings."
+            ],
+            {
+              prompt: "What does lifespan development investigate?",
+              options: [
+                "Only physical changes during childhood.",
+                "Change and continuity across the lifespan.",
+                "Only inherited characteristics.",
+                "Only social relationships in adulthood."
+              ],
+              answer: 1,
+              explanation: "Lifespan development examines change and continuity across the entire lifespan."
+            }
+          ),
+
+          makeLesson(
+            "dev-theories",
+            "Major Theories of Development",
+            "Compare influential approaches to cognitive, social, and emotional development.",
+            [
+              "Describe major developmental theories.",
+              "Compare stage-based and continuous approaches.",
+              "Evaluate the importance of context in development."
+            ],
+            ["Developmental theory", "Schema", "Scaffolding", "Psychosocial development"],
+            "Developmental theories provide frameworks for explaining how people change over time. Different theories emphasize cognition, social interaction, learning, biology, or relationships.",
+            [
+              {
+                title: "Cognitive-developmental approaches",
+                paragraphs: [
+                  "Cognitive-developmental theories examine changes in thinking and knowledge. Jean Piaget proposed that children actively construct understanding and described broad stages of cognitive development."
+                ]
+              },
+              {
+                title: "Sociocultural approaches",
+                paragraphs: [
+                  "Lev Vygotsky emphasized social interaction, cultural tools, and guided learning. Scaffolding describes support that helps a learner perform a task that would otherwise be difficult to complete independently."
+                ]
+              },
+              {
+                title: "Psychosocial approaches",
+                paragraphs: [
+                  "Psychosocial theories examine how social relationships and personal challenges relate to development. These frameworks are useful for organizing questions, but individual development is more varied than any single stage model can capture."
+                ]
+              }
+            ],
+            "A teacher may provide temporary guidance while a student learns a difficult task, then gradually reduce support as the student becomes more independent.",
+            [
+              "Developmental theories emphasize different processes and influences.",
+              "Piaget focused on cognitive development and knowledge construction.",
+              "Vygotsky emphasized social interaction and cultural context.",
+              "Theories are frameworks, not complete descriptions of every individual."
+            ],
+            {
+              prompt: "Which theorist is especially associated with sociocultural approaches to development?",
+              options: ["B. F. Skinner", "Lev Vygotsky", "Ivan Pavlov", "William James"],
+              answer: 1,
+              explanation: "Vygotsky emphasized social interaction, cultural tools, and guided learning."
+            }
+          )
+        ]
+      ),
+
+      makeModule(
+        "child-development",
+        "Module 2: Prenatal Development, Infancy, and Childhood",
+        "Investigate early physical, cognitive, and social development.",
+        [
+          "Describe major domains of early development.",
+          "Explain early learning and attachment research.",
+          "Understand developmental variation."
+        ],
+        [
+          makeLesson(
+            "dev-infancy",
+            "Infancy and Early Cognitive Development",
+            "Examine early perception, learning, memory, and cognitive development.",
+            [
+              "Describe early sensory and perceptual development.",
+              "Explain early learning and memory.",
+              "Identify factors that influence infant development."
+            ],
+            ["Infancy", "Habituation", "Object permanence", "Joint attention"],
+            "Infancy is a period of substantial change in sensory, motor, cognitive, and social abilities. Developmental researchers use age-appropriate methods to investigate how infants perceive information and learn about their environments.",
+            [
+              {
+                title: "Early perception and learning",
+                paragraphs: [
+                  "Infants are capable of learning from patterns in their environments. Researchers may use looking-time procedures, habituation, and other behavioral measures to investigate what infants notice and remember."
+                ]
+              },
+              {
+                title: "Object knowledge",
+                paragraphs: [
+                  "Object permanence refers to understanding that objects continue to exist when they are not currently visible. Researchers study how this understanding develops and how task demands influence observed performance."
+                ]
+              },
+              {
+                title: "Social attention",
+                paragraphs: [
+                  "Joint attention occurs when two people coordinate attention toward the same object or event. It can support communication, social learning, and language development."
+                ]
+              }
+            ],
+            "A researcher presents an infant with repeated images and measures changes in looking time. A change in looking behavior may provide evidence about attention or recognition, although interpretation requires careful design.",
+            [
+              "Infancy involves rapid changes across multiple developmental domains.",
+              "Habituation can help researchers study infant attention and learning.",
+              "Object knowledge and joint attention are important research topics.",
+              "Infant research requires methods appropriate to developmental abilities."
+            ],
+            {
+              prompt: "What is habituation commonly used to investigate in infant research?",
+              options: [
+                "Changes in responding after repeated exposure to a stimulus.",
+                "Adult personality traits.",
+                "Long-term career preferences.",
+                "The structure of written language."
+              ],
+              answer: 0,
+              explanation: "Habituation involves reduced responding after repeated exposure and can help researchers investigate infant attention and recognition."
+            }
+          ),
+
+          makeLesson(
+            "dev-childhood",
+            "Childhood: Learning, Language, and Social Development",
+            "Explore cognitive, linguistic, emotional, and social changes during childhood.",
+            [
+              "Describe language and cognitive development.",
+              "Explain the role of play and social interaction.",
+              "Identify environmental influences on development."
+            ],
+            ["Language acquisition", "Theory of mind", "Executive function", "Socialization"],
+            "Childhood includes major developments in language, memory, reasoning, self-regulation, and social understanding. These changes emerge through interactions among biological development, learning experiences, relationships, and cultural context.",
+            [
+              {
+                title: "Language and cognition",
+                paragraphs: [
+                  "Children develop increasingly complex language abilities and become more capable of using symbols, rules, and abstract representations. Cognitive development is influenced by both maturation and experience."
+                ]
+              },
+              {
+                title: "Theory of mind",
+                paragraphs: [
+                  "Theory of mind refers to understanding that other people have thoughts, beliefs, desires, and knowledge that may differ from one's own. Researchers study how this understanding develops through carefully designed tasks."
+                ]
+              },
+              {
+                title: "Executive function and social learning",
+                paragraphs: [
+                  "Executive functions support planning, working memory, attention control, and flexible thinking. Social interaction and play provide opportunities to practice communication, cooperation, and self-regulation."
+                ]
+              }
+            ],
+            "A cooperative game may require children to remember rules, wait for turns, adjust strategies, and consider what another player knows.",
+            [
+              "Childhood involves growth in language, reasoning, and self-regulation.",
+              "Theory of mind concerns understanding other people's mental states.",
+              "Executive functions support goal-directed behavior.",
+              "Social experiences contribute to learning and development."
+            ],
+            {
+              prompt: "What does theory of mind refer to?",
+              options: [
+                "Understanding that other people have mental states that may differ from one's own.",
+                "Memorizing every event in childhood.",
+                "The ability to control every emotion.",
+                "A measure of physical growth."
+              ],
+              answer: 0,
+              explanation: "Theory of mind involves understanding that other people have beliefs, desires, knowledge, and perspectives."
+            }
+          )
+        ]
+      ),
+
+      makeModule(
+        "lifespan-development",
+        "Module 3: Adolescence, Adulthood, and Aging",
+        "Study identity, relationships, adult development, and cognitive change across later life.",
+        [
+          "Explain developmental questions in adolescence.",
+          "Describe adult development and social relationships.",
+          "Distinguish typical aging from individual variation."
+        ],
+        [
+          makeLesson(
+            "dev-adolescence",
+            "Adolescence and Identity Development",
+            "Examine cognitive, social, emotional, and identity-related development during adolescence.",
+            [
+              "Describe major developmental changes during adolescence.",
+              "Explain identity development.",
+              "Discuss social context and peer relationships."
+            ],
+            ["Adolescence", "Identity", "Autonomy", "Peer influence"],
+            "Adolescence involves changes in biological development, cognitive abilities, social relationships, and identity. Developmental psychologists investigate how these processes interact with family, peers, school, culture, and broader social conditions.",
+            [
+              {
+                title: "Cognitive development",
+                paragraphs: [
+                  "Reasoning, planning, and abstract thinking continue to develop during adolescence. Development is influenced by experience, context, opportunities, and individual variation."
+                ]
+              },
+              {
+                title: "Identity and autonomy",
+                paragraphs: [
+                  "Identity development involves exploring values, interests, roles, and personal commitments. Autonomy concerns increasing capacity for independent decision-making while relationships and support systems remain important."
+                ]
+              },
+              {
+                title: "Peers and social context",
+                paragraphs: [
+                  "Peer relationships can influence social learning, belonging, norms, and decision-making. Their effects depend on the individual, the relationship, and the surrounding context."
+                ]
+              }
+            ],
+            "A student considering future academic paths may explore different interests, seek feedback from trusted people, and gradually develop clearer educational goals.",
+            [
+              "Adolescence involves interacting biological, cognitive, and social changes.",
+              "Identity development involves exploration and personal commitments.",
+              "Autonomy develops within social and cultural contexts.",
+              "Peer influence varies across situations and individuals."
+            ],
+            {
+              prompt: "Which concept concerns developing a clearer sense of personal values, roles, and commitments?",
+              options: ["Habituation", "Identity development", "Sensory adaptation", "Classical conditioning"],
+              answer: 1,
+              explanation: "Identity development concerns exploration and the formation of values, roles, and commitments."
+            }
+          ),
+
+          makeLesson(
+            "dev-adulthood-aging",
+            "Adulthood, Aging, and Lifespan Change",
+            "Explore adult development, relationships, cognitive aging, and individual differences.",
+            [
+              "Describe developmental change during adulthood.",
+              "Distinguish different cognitive abilities in aging.",
+              "Explain individual variation in later life."
+            ],
+            ["Cognitive aging", "Crystallized intelligence", "Fluid intelligence", "Socioemotional selectivity"],
+            "Development continues throughout adulthood. Researchers examine changes in relationships, work, identity, cognition, health, and social roles while recognizing that later-life experiences vary substantially.",
+            [
+              {
+                title: "Adult development",
+                paragraphs: [
+                  "Adulthood includes changing roles and responsibilities. Work, relationships, family structures, education, and community participation can shape developmental experiences."
+                ]
+              },
+              {
+                title: "Cognitive aging",
+                paragraphs: [
+                  "Different cognitive abilities may change in different ways. Fluid intelligence concerns reasoning in novel situations, while crystallized intelligence concerns accumulated knowledge and experience. These abilities do not follow identical patterns."
+                ]
+              },
+              {
+                title: "Individual differences",
+                paragraphs: [
+                  "Aging is influenced by biological, psychological, social, and environmental factors. Researchers distinguish population-level patterns from predictions about any individual person."
+                ]
+              }
+            ],
+            "A person may draw on extensive vocabulary and professional knowledge while finding a new unfamiliar task more demanding than earlier in life. Different abilities can show different patterns of change.",
+            [
+              "Development continues throughout adulthood.",
+              "Cognitive abilities can change in different ways.",
+              "Fluid and crystallized intelligence are distinct concepts.",
+              "Aging involves substantial individual variation."
+            ],
+            {
+              prompt: "What does crystallized intelligence primarily involve?",
+              options: [
+                "Accumulated knowledge and experience.",
+                "Only rapid responses to unfamiliar problems.",
+                "A person's sensory threshold.",
+                "The ability to divide attention without limits."
+              ],
+              answer: 0,
+              explanation: "Crystallized intelligence concerns accumulated knowledge and skills developed through experience."
+            }
+          )
+        ]
+      )
+    ]
+  );
+
+  /*
+   * FOUNDATIONS OF NEUROSCIENCE
+   * 6 lessons across 3 modules.
+   */
+
+  const neuroscienceFoundations = makeCourse(
+    "neuroscience-foundations",
+    "Foundations of Neuroscience",
+    "Neuroscience",
+    "Foundational",
+    "Study neurons, glial cells, neural signaling, nervous-system organization, and foundational neurobiology.",
+    [
+      makeModule(
+        "neural-cells",
+        "Module 1: Neural Cells and Communication",
+        "Understand the cellular structures and electrical and chemical processes underlying neural communication.",
+        [
+          "Identify major parts of a neuron.",
+          "Describe the roles of glial cells.",
+          "Explain basic neural signaling."
+        ],
+        [
+          makeLesson(
+            "neuro-neuron-structure",
+            "Neuron Structure and Function",
+            "Examine the structure of neurons and how their parts contribute to communication.",
+            [
+              "Identify dendrites, soma, axon, and terminals.",
+              "Explain the role of myelin.",
+              "Describe how neurons receive and transmit information."
+            ],
+            ["Neuron", "Dendrite", "Soma", "Axon", "Myelin"],
+            "Neurons are specialized cells that receive, process, and transmit information. Their structure supports communication within the nervous system and helps coordinate sensory, cognitive, emotional, and motor functions.",
+            [
+              {
+                title: "Major neuron structures",
+                paragraphs: [
+                  "Dendrites receive many incoming signals. The cell body, or soma, contains the nucleus and supports cellular functions. The axon carries electrical signals toward other cells."
+                ]
+              },
+              {
+                title: "Axons and myelin",
+                paragraphs: [
+                  "Some axons are surrounded by myelin, a fatty insulating material produced by specialized glial cells. Myelin supports efficient signal conduction along many axons."
+                ]
+              },
+              {
+                title: "Neural communication",
+                paragraphs: [
+                  "Neurons communicate with other neurons, muscles, and glands. Communication depends on electrical changes within cells and chemical signaling between cells."
+                ]
+              }
+            ],
+            "A sensory neuron may receive information from a receptor and transmit signals toward the central nervous system, where additional neural circuits process the information.",
+            [
+              "Neurons are specialized cells for information processing and communication.",
+              "Dendrites receive signals and axons carry signals away from the cell body.",
+              "Myelin supports efficient neural conduction.",
+              "Neural communication involves electrical and chemical processes."
+            ],
+            {
+              prompt: "Which neuron structure generally carries signals away from the cell body?",
+              options: ["Dendrite", "Axon", "Nucleus", "Synaptic cleft"],
+              answer: 1,
+              explanation: "The axon carries electrical signals away from the cell body toward other cells."
+            }
+          ),
+
+          makeLesson(
+            "neuro-glia",
+            "Glial Cells and Neural Support",
+            "Study the functions of glial cells in maintaining and supporting nervous-system activity.",
+            [
+              "Define glial cells.",
+              "Describe major glial cell functions.",
+              "Explain why neural support systems are essential."
+            ],
+            ["Glia", "Astrocyte", "Oligodendrocyte", "Microglia", "Schwann cell"],
+            "The nervous system contains more than neurons. Glial cells provide structural, metabolic, immune, and regulatory support that helps neural systems function.",
+            [
+              {
+                title: "Astrocytes",
+                paragraphs: [
+                  "Astrocytes help regulate the chemical environment around neurons, support metabolic needs, and contribute to communication between neural and vascular systems."
+                ]
+              },
+              {
+                title: "Myelinating glia",
+                paragraphs: [
+                  "Oligodendrocytes produce myelin in the central nervous system. Schwann cells produce myelin around many axons in the peripheral nervous system."
+                ]
+              },
+              {
+                title: "Microglia",
+                paragraphs: [
+                  "Microglia are immune-related cells in the central nervous system. They help monitor tissue conditions and participate in responses to injury and infection."
+                ]
+              }
+            ],
+            "When neural tissue changes or becomes damaged, different glial cell types contribute to maintaining the environment and responding to the change.",
+            [
+              "Glial cells are essential partners in nervous-system function.",
+              "Astrocytes support neural environments and metabolic processes.",
+              "Oligodendrocytes and Schwann cells produce myelin in different nervous-system divisions.",
+              "Microglia contribute to immune surveillance."
+            ],
+            {
+              prompt: "Which cells produce myelin in the central nervous system?",
+              options: ["Astrocytes", "Oligodendrocytes", "Microglia", "Red blood cells"],
+              answer: 1,
+              explanation: "Oligodendrocytes produce myelin around axons in the central nervous system."
+            }
+          )
+        ]
+      ),
+
+      makeModule(
+        "neural-signaling",
+        "Module 2: Electrical and Chemical Neural Signaling",
+        "Investigate how neurons generate electrical signals and communicate across synapses.",
+        [
+          "Explain membrane potential.",
+          "Describe action potentials conceptually.",
+          "Explain chemical synaptic transmission."
+        ],
+        [
+          makeLesson(
+            "neuro-action-potential",
+            "Membrane Potential and Action Potentials",
+            "Understand the electrical principles underlying neural signaling.",
+            [
+              "Define resting membrane potential.",
+              "Explain the purpose of an action potential.",
+              "Describe the role of ion movement."
+            ],
+            ["Membrane potential", "Resting potential", "Action potential", "Ion channel"],
+            "Neurons use electrical changes across their cell membranes to communicate. These changes depend on differences in ion concentrations and the selective movement of charged particles across the membrane.",
+            [
+              {
+                title: "Resting membrane potential",
+                paragraphs: [
+                  "A resting neuron maintains an electrical difference between the inside and outside of its membrane. This difference is influenced by ion distributions and the selective permeability of the membrane."
+                ]
+              },
+              {
+                title: "Action potentials",
+                paragraphs: [
+                  "An action potential is a rapid, temporary change in membrane voltage that travels along an axon. It allows neurons to transmit signals over distance."
+                ]
+              },
+              {
+                title: "Ion channels",
+                paragraphs: [
+                  "Ion channels allow selected ions to cross the membrane. Changes in channel activity contribute to the electrical events involved in neural signaling."
+                ]
+              }
+            ],
+            "When a neuron receives sufficient input, it may generate an action potential that travels along its axon and contributes to communication with another cell.",
+            [
+              "Neural electrical activity depends on membrane voltage and ion movement.",
+              "Resting membrane potential reflects an electrical difference across the membrane.",
+              "Action potentials transmit signals along axons.",
+              "Ion channels help regulate membrane voltage."
+            ],
+            {
+              prompt: "What is the main function of an action potential?",
+              options: [
+                "To transmit an electrical signal along an axon.",
+                "To produce myelin.",
+                "To store memories permanently.",
+                "To remove all ions from a neuron."
+              ],
+              answer: 0,
+              explanation: "An action potential is a rapid electrical event that travels along an axon."
+            }
+          ),
+
+          makeLesson(
+            "neuro-synapses",
+            "Synapses and Neurotransmission",
+            "Examine how neurons communicate with other cells through synaptic signaling.",
+            [
+              "Define a synapse.",
+              "Describe chemical neurotransmission.",
+              "Explain receptor functions."
+            ],
+            ["Synapse", "Neurotransmitter", "Receptor", "Reuptake", "Synaptic transmission"],
+            "Neurons communicate at specialized junctions called synapses. Chemical synaptic transmission allows one cell to influence another through the release and detection of signaling molecules.",
+            [
+              {
+                title: "The synapse",
+                paragraphs: [
+                  "A synapse is a junction where a neuron communicates with another cell. At a chemical synapse, the sending cell releases neurotransmitter molecules that interact with receptors on the receiving cell."
+                ]
+              },
+              {
+                title: "Neurotransmitters and receptors",
+                paragraphs: [
+                  "Neurotransmitters are chemical messengers. Receptors recognize particular signaling molecules and initiate changes in the receiving cell. The effect depends on the receptor and cellular context."
+                ]
+              },
+              {
+                title: "Signal termination",
+                paragraphs: [
+                  "Chemical signals do not remain active indefinitely. Processes such as reuptake, enzymatic breakdown, and diffusion help regulate signaling and prepare the synapse for further communication."
+                ]
+              }
+            ],
+            "A neuron releases a neurotransmitter into a synaptic space. Receptors on the receiving cell detect the signal and influence the cell's activity.",
+            [
+              "Synapses are specialized communication junctions.",
+              "Neurotransmitters are chemical messengers.",
+              "Receptors determine how a receiving cell responds.",
+              "Reuptake and other processes help regulate signaling."
+            ],
+            {
+              prompt: "What is the role of a receptor in chemical neurotransmission?",
+              options: [
+                "To recognize a signaling molecule and influence the receiving cell.",
+                "To produce the axon.",
+                "To permanently store every neural signal.",
+                "To replace the cell nucleus."
+              ],
+              answer: 0,
+              explanation: "Receptors recognize signaling molecules and initiate changes in the receiving cell."
+            }
+          )
+        ]
+      ),
+
+      makeModule(
+        "nervous-system-organization",
+        "Module 3: Nervous-System Organization and Plasticity",
+        "Explore nervous-system divisions, brain organization, and the capacity for neural change.",
+        [
+          "Distinguish central and peripheral nervous systems.",
+          "Identify broad brain structures and functions.",
+          "Explain neuroplasticity."
+        ],
+        [
+          makeLesson(
+            "neuro-organization",
+            "Organization of the Nervous System",
+            "Explore the central and peripheral nervous systems and their major functional divisions.",
+            [
+              "Distinguish the central and peripheral nervous systems.",
+              "Describe somatic and autonomic divisions.",
+              "Explain the broad organization of neural information flow."
+            ],
+            ["Central nervous system", "Peripheral nervous system", "Somatic nervous system", "Autonomic nervous system"],
+            "The nervous system is organized into interconnected divisions that receive information, coordinate activity, and support responses. Understanding this organization provides a foundation for studying behavior and brain function.",
+            [
+              {
+                title: "Central and peripheral systems",
+                paragraphs: [
+                  "The central nervous system consists of the brain and spinal cord. The peripheral nervous system includes nerves and structures outside the central nervous system that connect it with the rest of the body."
+                ]
+              },
+              {
+                title: "Somatic division",
+                paragraphs: [
+                  "The somatic nervous system is associated with sensory information and voluntary control of skeletal muscles. It helps connect the body with central nervous-system processing."
+                ]
+              },
+              {
+                title: "Autonomic division",
+                paragraphs: [
+                  "The autonomic nervous system regulates many functions that do not require continuous conscious control, including aspects of heart activity, digestion, and glandular activity."
+                ]
+              }
+            ],
+            "Touch information from the hand travels through peripheral nerves toward the central nervous system, where it can be processed and used to guide a response.",
+            [
+              "The central nervous system includes the brain and spinal cord.",
+              "The peripheral nervous system connects the central system with the body.",
+              "Somatic and autonomic divisions have different functional roles."
+            ],
+            {
+              prompt: "Which structures make up the central nervous system?",
+              options: [
+                "Brain and spinal cord.",
+                "Heart and lungs.",
+                "Muscles and glands.",
+                "All peripheral nerves."
+              ],
+              answer: 0,
+              explanation: "The central nervous system consists of the brain and spinal cord."
+            }
+          ),
+
+          makeLesson(
+            "neuro-plasticity",
+            "Neuroplasticity and Neural Change",
+            "Investigate how neural systems can change through development, experience, and learning.",
+            [
+              "Define neuroplasticity.",
+              "Describe experience-dependent neural change.",
+              "Distinguish broad forms of plasticity."
+            ],
+            ["Neuroplasticity", "Synaptic plasticity", "Experience-dependent plasticity", "Neural adaptation"],
+            "Neuroplasticity refers to the capacity of the nervous system to change in response to development, experience, learning, and some forms of injury. Plasticity occurs at multiple levels, from synaptic connections to broader neural networks.",
+            [
+              {
+                title: "Synaptic plasticity",
+                paragraphs: [
+                  "Synaptic plasticity involves changes in the strength or effectiveness of communication between neurons. It is an important area of research on learning and memory."
+                ]
+              },
+              {
+                title: "Experience-dependent change",
+                paragraphs: [
+                  "Experience can influence neural systems. Repeated practice, sensory experience, and learning may be associated with changes in neural activity and connectivity."
+                ]
+              },
+              {
+                title: "Plasticity and its limits",
+                paragraphs: [
+                  "Plasticity does not mean that every neural system can change without limits. Developmental stage, biological conditions, the type of experience, and environmental context all influence patterns of change."
+                ]
+              }
+            ],
+            "Learning a new skill involves repeated practice and feedback. Over time, the neural systems supporting that skill may adapt as performance becomes more efficient.",
+            [
+              "Neuroplasticity is the capacity of neural systems to change.",
+              "Synaptic plasticity involves changes in communication between neurons.",
+              "Experience and learning can influence neural organization.",
+              "Plasticity is shaped by biological and environmental conditions."
+            ],
+            {
+              prompt: "What does synaptic plasticity involve?",
+              options: [
+                "Changes in the strength or effectiveness of communication between neurons.",
+                "The complete absence of neural communication.",
+                "The replacement of every neuron during learning.",
+                "The permanent removal of sensory information."
+              ],
+              answer: 0,
+              explanation: "Synaptic plasticity involves changes in the effectiveness of communication between neurons."
+            }
+          )
+        ]
+      )
+    ]
+  );
+
+  /*
+   * RESEARCH METHODS AND SCIENTIFIC REASONING
+   * 6 lessons across 3 modules.
+   */
+
+  const researchMethods = makeCourse(
+    "research-methods",
+    "Research Methods and Scientific Reasoning",
+    "Research",
+    "Foundational",
+    "Develop skills in research design, measurement, sampling, ethics, evidence evaluation, and scientific reasoning.",
+    [
+      makeModule(
+        "research-questions-design",
+        "Module 1: Research Questions and Study Design",
+        "Learn how researchers turn questions into systematic investigations.",
+        [
+          "Develop researchable questions.",
+          "Distinguish major study designs.",
+          "Evaluate the strengths and limitations of different methods."
+        ],
+        [
+          makeLesson(
+            "research-questions",
+            "Developing Research Questions and Hypotheses",
+            "Learn how to develop focused questions and testable research predictions.",
+            [
+              "Distinguish a broad topic from a research question.",
+              "Identify features of a testable hypothesis.",
+              "Explain how theory guides research."
+            ],
+            ["Research question", "Hypothesis", "Theory", "Prediction"],
+            "Scientific research begins with questions about phenomena that can be investigated systematically. A focused research question guides decisions about measurement, participants, design, and analysis.",
+            [
+              {
+                title: "From topic to research question",
+                paragraphs: [
+                  "A broad topic such as memory can lead to many possible investigations. A focused question identifies a population, variables or processes of interest, and the relationship the researcher wants to examine."
+                ]
+              },
+              {
+                title: "Developing hypotheses",
+                paragraphs: [
+                  "A hypothesis is a testable prediction derived from a question or explanatory framework. It should be clear enough that evidence could support or challenge it."
+                ]
+              },
+              {
+                title: "The role of theory",
+                paragraphs: [
+                  "Theories help researchers organize existing findings and develop predictions. Research can then evaluate whether those predictions are consistent with observed evidence."
+                ]
+              }
+            ],
+            "A broad interest in sleep can become a focused question about whether sleep duration is associated with performance on a specified memory task in a defined population.",
+            [
+              "Research questions guide study design and measurement.",
+              "Focused questions are more useful than broad topics.",
+              "Hypotheses are testable predictions.",
+              "Theories help organize evidence and generate new questions."
+            ],
+            {
+              prompt: "Which feature is essential to a scientific hypothesis?",
+              options: [
+                "It must be impossible to challenge.",
+                "It must make a testable prediction.",
+                "It must confirm the researcher's preferred explanation.",
+                "It must explain every possible behavior."
+              ],
+              answer: 1,
+              explanation: "A scientific hypothesis makes a prediction that can be evaluated using evidence."
+            }
+          ),
+
+          makeLesson(
+            "research-designs",
+            "Experimental, Correlational, and Observational Designs",
+            "Compare major research designs and the conclusions each can support.",
+            [
+              "Describe experimental research.",
+              "Explain correlational research.",
+              "Distinguish observation from manipulation."
+            ],
+            ["Experiment", "Correlation", "Observational study", "Confounding variable"],
+            "Research design determines how information is collected and what kinds of conclusions can be justified. Different designs answer different questions and have different strengths and limitations.",
+            [
+              {
+                title: "Experimental designs",
+                paragraphs: [
+                  "Experiments involve deliberate manipulation of an independent variable and measurement of an outcome. Random assignment can help distribute participant characteristics across conditions and strengthen causal interpretation."
+                ]
+              },
+              {
+                title: "Correlational designs",
+                paragraphs: [
+                  "Correlational research measures whether variables are associated. Correlation does not establish causation because alternative explanations, including confounding variables, may account for the relationship."
+                ]
+              },
+              {
+                title: "Observational research",
+                paragraphs: [
+                  "Observational methods involve systematically recording behavior or events without necessarily manipulating the conditions. They can be useful when experimental manipulation is impractical or inappropriate."
+                ]
+              }
+            ],
+            "A researcher finds that two measured variables tend to increase together. This establishes an association, but further evidence is needed before claiming that one variable causes the other.",
+            [
+              "Experiments manipulate variables and measure outcomes.",
+              "Correlational studies investigate associations.",
+              "Correlation alone does not establish causation.",
+              "Observational methods can answer questions that experiments cannot."
+            ],
+            {
+              prompt: "Why does a correlation between two variables not automatically establish causation?",
+              options: [
+                "Because the association may involve confounding variables or alternative explanations.",
+                "Because correlations cannot be measured.",
+                "Because experiments never use measurements.",
+                "Because every correlation is random."
+              ],
+              answer: 0,
+              explanation: "A correlation may reflect confounding variables, reverse direction, or other explanations."
+            }
+          )
+        ]
+      ),
+
+      makeModule(
+        "measurement-sampling",
+        "Module 2: Measurement, Sampling, and Data Quality",
+        "Understand how researchers measure concepts and select participants.",
+        [
+          "Explain operationalization and measurement quality.",
+          "Distinguish reliability and validity.",
+          "Describe sampling and generalizability."
+        ],
+        [
+          makeLesson(
+            "research-measurement",
+            "Measurement, Reliability, and Validity",
+            "Examine how abstract concepts become measurable variables and how measurement quality is evaluated.",
+            [
+              "Explain operational definitions.",
+              "Distinguish reliability and validity.",
+              "Identify common measurement limitations."
+            ],
+            ["Operationalization", "Reliability", "Validity", "Measurement error"],
+            "Psychological concepts such as attention, stress, memory, and motivation cannot always be observed directly. Researchers use measures to represent these concepts and must evaluate how accurately and consistently those measures work.",
+            [
+              {
+                title: "Operationalization",
+                paragraphs: [
+                  "Operationalization specifies how an abstract concept will be measured or manipulated. A researcher might measure a particular aspect of memory using a defined recall task."
+                ]
+              },
+              {
+                title: "Reliability",
+                paragraphs: [
+                  "Reliability concerns the consistency of a measurement. A measure may show consistency across time, across items, or across evaluators, depending on the method being used."
+                ]
+              },
+              {
+                title: "Validity",
+                paragraphs: [
+                  "Validity concerns whether evidence supports the interpretation and use of a measure. A measure can be consistent without accurately representing the concept it is intended to assess."
+                ]
+              }
+            ],
+            "A questionnaire may produce similar scores when repeated, suggesting consistency. Researchers must still evaluate whether the questions actually represent the concept they intend to measure.",
+            [
+              "Operationalization defines how a concept is measured.",
+              "Reliability concerns consistency.",
+              "Validity concerns the support for an interpretation or use.",
+              "A measure can be reliable without being valid."
+            ],
+            {
+              prompt: "Which statement best distinguishes reliability from validity?",
+              options: [
+                "Reliability concerns consistency; validity concerns whether the measure supports its intended interpretation.",
+                "Reliability and validity mean exactly the same thing.",
+                "Validity concerns consistency, while reliability concerns sample size.",
+                "Neither concept applies to psychological research."
+              ],
+              answer: 0,
+              explanation: "Reliability concerns consistency, while validity concerns whether evidence supports the intended interpretation."
+            }
+          ),
+
+          makeLesson(
+            "research-sampling",
+            "Sampling and Generalizability",
+            "Study how researchers select participants and evaluate whether findings apply beyond a sample.",
+            [
+              "Define a population and a sample.",
+              "Describe probability and nonprobability sampling.",
+              "Explain generalizability and sampling bias."
+            ],
+            ["Population", "Sample", "Random sampling", "Sampling bias", "Generalizability"],
+            "Researchers usually study a sample rather than every member of a population. Sampling decisions influence the evidence collected and the extent to which findings may apply beyond the participants who took part.",
+            [
+              {
+                title: "Populations and samples",
+                paragraphs: [
+                  "A population is the broader group a researcher wants to understand. A sample is the subset of that population included in a study."
+                ]
+              },
+              {
+                title: "Sampling approaches",
+                paragraphs: [
+                  "Probability sampling uses random selection procedures that give members of a defined population known chances of selection. Nonprobability sampling uses other selection procedures, such as convenience or purposive recruitment."
+                ]
+              },
+              {
+                title: "Bias and generalizability",
+                paragraphs: [
+                  "Sampling bias occurs when the selection process systematically excludes or overrepresents parts of the population. Generalizability concerns how well findings apply to other people, settings, or circumstances."
+                ]
+              }
+            ],
+            "A study recruiting only volunteers from one university may provide useful evidence, but researchers should be cautious about assuming the results represent every age group or community.",
+            [
+              "A sample is a subset of a broader population.",
+              "Sampling procedures influence who participates.",
+              "Sampling bias can limit interpretation.",
+              "Generalizability depends on the sample and study context."
+            ],
+            {
+              prompt: "What is sampling bias?",
+              options: [
+                "A systematic problem in how participants are selected.",
+                "A method that guarantees a representative sample.",
+                "A statistical result that proves causation.",
+                "A type of experimental manipulation."
+              ],
+              answer: 0,
+              explanation: "Sampling bias occurs when the selection process systematically overrepresents or excludes parts of the population."
+            }
+          )
+        ]
+      ),
+
+      makeModule(
+        "statistics-ethics",
+        "Module 3: Evidence, Statistics, and Research Integrity",
+        "Develop foundational skills for interpreting findings and conducting responsible research.",
+        [
+          "Interpret basic descriptive statistics.",
+          "Understand uncertainty in research findings.",
+          "Explain ethical and transparent research practices."
+        ],
+        [
+          makeLesson(
+            "research-statistics",
+            "Descriptive Statistics and Evidence",
+            "Understand how researchers summarize data and communicate patterns.",
+            [
+              "Distinguish measures of central tendency.",
+              "Explain variability.",
+              "Interpret descriptive summaries cautiously."
+            ],
+            ["Mean", "Median", "Mode", "Variance", "Standard deviation"],
+            "Statistics help researchers organize data, describe patterns, and evaluate evidence. Descriptive statistics summarize the characteristics of a dataset without automatically establishing causes or explaining every individual observation.",
+            [
+              {
+                title: "Measures of central tendency",
+                paragraphs: [
+                  "The mean is the arithmetic average. The median is the middle value when observations are ordered. The mode is the most frequently occurring value. Each describes a different aspect of a distribution."
+                ]
+              },
+              {
+                title: "Variability",
+                paragraphs: [
+                  "Variability describes how spread out observations are. The range, variance, and standard deviation provide different ways of summarizing dispersion."
+                ]
+              },
+              {
+                title: "Interpreting summaries",
+                paragraphs: [
+                  "A summary statistic can hide important details about a distribution. Researchers should consider sample size, measurement quality, outliers, and the shape of the data when interpreting results."
+                ]
+              }
+            ],
+            "Two classes may have the same average score but different amounts of variation. Looking only at the mean would conceal that difference.",
+            [
+              "The mean, median, and mode describe central tendency.",
+              "Variability describes how spread out observations are.",
+              "Summary statistics do not show every feature of a dataset.",
+              "Interpretation requires attention to measurement and distribution."
+            ],
+            {
+              prompt: "Which statistic identifies the middle value in an ordered dataset?",
+              options: ["Mean", "Median", "Variance", "Standard deviation"],
+              answer: 1,
+              explanation: "The median is the middle value when observations are arranged in order."
+            }
+          ),
+
+          makeLesson(
+            "research-ethics-transparency",
+            "Research Ethics, Transparency, and Reproducibility",
+            "Examine ethical responsibilities, open methods, and practices that support trustworthy research.",
+            [
+              "Describe core ethical responsibilities.",
+              "Explain transparent research practices.",
+              "Distinguish reproducibility from replication."
+            ],
+            ["Research ethics", "Informed consent", "Preregistration", "Open science", "Reproducibility"],
+            "Trustworthy research depends on responsible treatment of participants and transparent scientific practices. Ethical conduct and methodological openness help the research community evaluate evidence and identify limitations.",
+            [
+              {
+                title: "Participant protection",
+                paragraphs: [
+                  "Researchers must consider informed consent, privacy, confidentiality, foreseeable risks, and fair participant selection. Ethical review helps evaluate whether a study includes appropriate safeguards."
+                ]
+              },
+              {
+                title: "Transparency",
+                paragraphs: [
+                  "Transparent research reports methods, measures, analyses, and limitations clearly. Preregistration records planned research questions and analyses before results are known, helping distinguish planned tests from later exploratory work."
+                ]
+              },
+              {
+                title: "Reproducibility and replication",
+                paragraphs: [
+                  "Reproducibility concerns whether results can be obtained again using the same data and analytical procedures. Replication involves collecting new data to investigate whether a finding can be observed again."
+                ]
+              }
+            ],
+            "A research team preregisters its main hypothesis, documents its analysis plan, and reports results even when they do not support the original prediction.",
+            [
+              "Research ethics includes participant protection and responsible data handling.",
+              "Transparency makes research easier to evaluate.",
+              "Preregistration documents planned research decisions.",
+              "Reproducibility and replication address related but distinct questions."
+            ],
+            {
+              prompt: "What is one purpose of preregistration?",
+              options: [
+                "To document planned hypotheses and analyses before results are known.",
+                "To guarantee that a hypothesis will be supported.",
+                "To prevent other researchers from evaluating a study.",
+                "To replace informed consent."
+              ],
+              answer: 0,
+              explanation: "Preregistration documents planned research questions and analyses before results are known."
+            }
+          )
+        ]
+      )
+    ]
+  );
+
+  /*
+   * BIOLOGICAL PSYCHOLOGY
+   *
+   * Kept as a catalogue entry in this release.
+   * Its existing course ID is preserved.
+   */
+
+  const biologicalPsychology = makeCourse(
+    "biological-psychology",
+    "Biological Psychology",
+    "Psychology",
+    "Intermediate",
+    "Study the relationships between nervous-system function, biological processes, cognition, emotion, and behavior.",
+    []
+  );
+
   const courses = [
-    {
-      id: "foundations-psychology",
-      title: "Foundations of Psychology",
-      department: "Psychology",
-      level: "Foundational",
-      credits: "Core course",
-      description: "Explore the history, philosophical foundations, major schools of thought, and scientific development of modern psychology.",
-      status: "Available",
-      modules: [
-        {
-          id: "history",
-          title: "Module 1: History and Philosophy of Psychology",
-          description: "Understand how psychology developed into an empirical scientific discipline.",
-          objectives: [
-            "Explain the distinction between philosophical inquiry and empirical psychology.",
-            "Describe the influence of early physiological research.",
-            "Compare major historical schools of psychological thought."
-          ],
-          lessons: [
-            {
-              id: "origins",
-              title: "The Origins of Psychological Inquiry",
-              description: "Examine early philosophical questions about the mind, behavior, knowledge, and human nature.",
-              objectives: [
-                "Identify major philosophical questions that shaped psychology.",
-                "Explain why introspection alone cannot establish scientific conclusions."
-              ],
-              vocabulary: ["Empiricism", "Rationalism", "Introspection", "Epistemology"]
-            },
-            {
-              id: "physiology",
-              title: "The Development of Experimental Psychology",
-              description: "Study the influence of physiology, psychophysics, and laboratory experimentation.",
-              objectives: [
-                "Explain how physiological research influenced psychology.",
-                "Describe the importance of controlled observation and measurement."
-              ],
-              vocabulary: ["Psychophysics", "Reaction time", "Experimental method", "Measurement"]
-            },
-            {
-              id: "scientific-method",
-              title: "Psychology as a Scientific Discipline",
-              description: "Examine operational definitions, hypotheses, variables, and falsifiability.",
-              objectives: [
-                "Distinguish a hypothesis from a theory.",
-                "Identify independent and dependent variables.",
-                "Explain falsifiability and operational definitions."
-              ],
-              vocabulary: ["Hypothesis", "Theory", "Operational definition", "Falsifiability"]
-            }
-          ]
-        },
-        {
-          id: "schools",
-          title: "Module 2: Major Schools of Psychological Thought",
-          description: "Compare the historical frameworks that shaped contemporary psychology.",
-          objectives: [
-            "Compare structuralism and functionalism.",
-            "Explain the central assumptions of behaviorism.",
-            "Describe the contributions of Gestalt, psychoanalytic, and humanistic approaches."
-          ],
-          lessons: [
-            {
-              id: "structuralism-functionalism",
-              title: "Structuralism and Functionalism",
-              description: "Explore early attempts to understand the structure and function of conscious experience.",
-              objectives: [
-                "Define structuralism and functionalism.",
-                "Compare their central research questions."
-              ],
-              vocabulary: ["Structuralism", "Functionalism", "Consciousness", "Adaptation"]
-            },
-            {
-              id: "behaviorism",
-              title: "Behaviorism and Learning",
-              description: "Study observable behavior, conditioning, reinforcement, and environmental influence.",
-              objectives: [
-                "Explain classical and operant conditioning at an introductory level.",
-                "Describe the behaviorist emphasis on observable behavior."
-              ],
-              vocabulary: ["Behaviorism", "Conditioning", "Reinforcement", "Stimulus"]
-            },
-            {
-              id: "gestalt-psychoanalytic-humanistic",
-              title: "Gestalt, Psychoanalytic, and Humanistic Psychology",
-              description: "Examine three influential perspectives and their different assumptions about human experience.",
-              objectives: [
-                "Describe the Gestalt principle that organized wholes matter.",
-                "Summarize the historical influence of psychoanalytic theory.",
-                "Identify central themes of humanistic psychology."
-              ],
-              vocabulary: ["Gestalt", "Unconscious", "Humanism", "Self-actualization"]
-            },
-            {
-              id: "cognitive-revolution",
-              title: "The Cognitive Revolution",
-              description: "Understand the shift toward studying internal mental processes using scientific methods.",
-              objectives: [
-                "Explain why cognitive psychology emerged.",
-                "Describe how information-processing models influenced the field."
-              ],
-              vocabulary: ["Cognitive revolution", "Information processing", "Mental representation"]
-            }
-          ]
-        },
-        {
-          id: "modern-psychology",
-          title: "Module 3: Modern Scientific Psychology",
-          description: "Connect historical perspectives to current psychological research.",
-          objectives: [
-            "Identify major contemporary perspectives.",
-            "Explain why psychological questions often require multiple levels of analysis.",
-            "Evaluate the importance of replication and research ethics."
-          ],
-          lessons: [
-            {
-              id: "modern-perspectives",
-              title: "Contemporary Perspectives",
-              description: "Explore biological, cognitive, behavioral, developmental, social, and cultural perspectives.",
-              objectives: [
-                "Distinguish major contemporary perspectives.",
-                "Apply multiple perspectives to one psychological question."
-              ],
-              vocabulary: ["Biopsychosocial", "Cognitive", "Developmental", "Sociocultural"]
-            },
-            {
-              id: "levels-analysis",
-              title: "Levels of Analysis",
-              description: "Investigate how biological, psychological, and social explanations can complement one another.",
-              objectives: [
-                "Differentiate biological, psychological, and social levels of analysis.",
-                "Explain why complex behavior rarely has one simple explanation."
-              ],
-              vocabulary: ["Reductionism", "Emergence", "Multilevel analysis"]
-            },
-            {
-              id: "ethics-replication",
-              title: "Research Ethics and Replication",
-              description: "Learn why ethical oversight, transparent methods, and reproducible findings matter.",
-              objectives: [
-                "Explain informed consent and confidentiality.",
-                "Describe replication and reproducibility.",
-                "Identify why research findings require critical evaluation."
-              ],
-              vocabulary: ["Informed consent", "Confidentiality", "Replication", "Reproducibility"]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      id: "biological-psychology",
-      title: "Biological Psychology",
-      department: "Psychology",
-      level: "Intermediate",
-      credits: "Core course",
-      description: "Study the relationships between nervous-system function, biological processes, cognition, emotion, and behavior.",
-      status: "Catalogue entry",
-      modules: []
-    },
-    {
-      id: "cognitive-psychology",
-      title: "Cognitive Psychology",
-      department: "Psychology",
-      level: "Intermediate",
-      credits: "Core course",
-      description: "Explore attention, perception, memory, language, reasoning, decision-making, and consciousness.",
-      status: "Catalogue entry",
-      modules: []
-    },
-    {
-      id: "developmental-psychology",
-      title: "Developmental Psychology",
-      department: "Psychology",
-      level: "Intermediate",
-      credits: "Core course",
-      description: "Examine psychological development across the lifespan, including cognitive, emotional, and social change.",
-      status: "Catalogue entry",
-      modules: []
-    },
-    {
-      id: "neuroscience-foundations",
-      title: "Foundations of Neuroscience",
-      department: "Neuroscience",
-      level: "Foundational",
-      credits: "Core course",
-      description: "Study neurons, glial cells, neural signaling, nervous-system organization, and foundational neurobiology.",
-      status: "Catalogue entry",
-      modules: []
-    },
-    {
-      id: "research-methods",
-      title: "Research Methods and Scientific Reasoning",
-      department: "Research",
-      level: "Foundational",
-      credits: "Core course",
-      description: "Develop skills in research design, measurement, sampling, ethics, evidence evaluation, and scientific reasoning.",
-      status: "Catalogue entry",
-      modules: []
-    }
+    foundationsPsychology,
+    biologicalPsychology,
+    cognitivePsychology,
+    developmentalPsychology,
+    neuroscienceFoundations,
+    researchMethods
   ];
 
   /*
-   * Lesson content is kept separate from the course structure.
-   * This allows the learning environment to expand without
-   * changing the course catalogue architecture.
+   * LESSON CONTENT INDEX
+   *
+   * Content is stored separately from the catalogue records
+   * through a generated index. This keeps lesson rendering
+   * consistent across every course.
    */
 
-  const lessonContent = {
-    "origins": {
-      introduction: "Psychology did not begin as a laboratory science. Questions about thought, emotion, memory, knowledge, and human behavior were investigated for centuries through philosophy. The development of modern psychology involved transforming these broad questions into questions that could be investigated through systematic observation and evidence.",
-      sections: [
-        {
-          title: "1. The philosophical foundations",
-          paragraphs: [
-            "Early philosophical inquiry examined questions such as: What is the mind? How do people acquire knowledge? Are human actions determined by reason, experience, biology, or other influences? These questions helped establish the subject matter that psychology would later investigate scientifically.",
-            "Rationalism emphasizes the role of reason and logical thought in acquiring knowledge. Empiricism emphasizes knowledge gained through experience and observation. These traditions influenced later debates about learning, perception, development, and the origins of knowledge."
-          ]
-        },
-        {
-          title: "2. From philosophical questions to scientific questions",
-          paragraphs: [
-            "A philosophical question may ask what consciousness is. A scientific approach attempts to identify observable or measurable aspects of conscious experience, develop a testable explanation, and collect evidence that could support or challenge that explanation.",
-            "This transition did not make philosophy irrelevant. Philosophy continues to contribute to psychology through questions about scientific explanation, consciousness, ethics, and the assumptions underlying research."
-          ]
-        },
-        {
-          title: "3. Introspection and its limitations",
-          paragraphs: [
-            "Introspection is the examination of one's own conscious thoughts and experiences. It can provide information about subjective experience, but it has limitations. People may have difficulty accurately describing mental processes, and different people may interpret similar experiences differently.",
-            "Scientific conclusions therefore require methods that are systematic, clearly defined, open to evaluation, and capable of being challenged by evidence. Self-report can still be useful, especially when combined with other measures."
-          ]
-        }
-      ],
-      example: "Imagine a researcher asking whether background noise affects concentration. A philosophical discussion might explore the nature of attention. An empirical study could define concentration using a specific task, vary the sound environment, and measure task performance. The second approach creates evidence that other researchers can examine.",
-      keyTakeaways: [
-        "Philosophy helped establish many of psychology's central questions.",
-        "Rationalism emphasizes reason; empiricism emphasizes experience and observation.",
-        "Introspection can provide useful subjective information but cannot independently establish broad scientific conclusions.",
-        "Modern psychology combines clearly defined questions with systematic evidence."
-      ],
-      question: {
-        prompt: "Which statement best describes empiricism?",
-        options: [
-          "Knowledge is acquired primarily through reason alone.",
-          "Knowledge is developed through experience and observation.",
-          "Personal opinions are sufficient to establish scientific facts.",
-          "Mental processes cannot be studied scientifically."
-        ],
-        answer: 1,
-        explanation: "Empiricism emphasizes experience and observation as important sources of knowledge. Scientific psychology uses empirical evidence to evaluate explanations."
-      }
-    },
+  const lessonContent = {};
 
-    "physiology": {
-      introduction: "The development of experimental psychology was closely connected to advances in physiology. Researchers began investigating sensation, perception, reaction time, and the relationship between physical stimulation and experience. These developments helped establish that questions about psychological processes could be studied using controlled procedures and measurement.",
-      sections: [
-        {
-          title: "1. Physiology and the study of the nervous system",
-          paragraphs: [
-            "Physiology is the scientific study of how living organisms and their parts function. Research on sensory systems and nervous-system activity helped establish connections between physical processes and psychological experience.",
-            "This work encouraged researchers to investigate how the body detects information, transmits signals, and produces responses. It also helped make the nervous system a central subject of psychological research."
-          ]
-        },
-        {
-          title: "2. Psychophysics",
-          paragraphs: [
-            "Psychophysics investigates relationships between physical stimuli and the sensations or perceptions they produce. Researchers may examine how changes in sound intensity, brightness, or weight relate to reported experience or performance.",
-            "Psychophysical methods helped demonstrate that subjective experiences could be investigated through carefully designed experiments. Researchers could manipulate stimulus properties and record how participants responded."
-          ]
-        },
-        {
-          title: "3. Reaction time and measurement",
-          paragraphs: [
-            "Reaction time is the interval between the presentation of a stimulus and a measurable response. It provides one way to study the timing of information processing and behavior.",
-            "A measurement becomes scientifically useful when researchers define what is being measured, use consistent procedures, and consider sources of error. Controlled experiments make it easier to evaluate whether observed differences are associated with the variables being studied."
-          ]
-        },
-        {
-          title: "4. The experimental laboratory",
-          paragraphs: [
-            "Laboratory research allows investigators to control selected conditions, standardize procedures, and collect observations systematically. Control does not eliminate every limitation, but it can help isolate relationships that would be difficult to evaluate in uncontrolled settings.",
-            "The laboratory tradition contributed to psychology's development as a discipline with its own research questions, methods, and evidence standards."
-          ]
-        }
-      ],
-      example: "A researcher investigates whether a brighter visual signal produces faster responses. Participants complete the same task under different brightness conditions. The researcher records reaction times while keeping other conditions as consistent as possible.",
-      keyTakeaways: [
-        "Physiology contributed methods and concepts for studying sensation and nervous-system function.",
-        "Psychophysics examines relationships between physical stimuli and psychological experience.",
-        "Reaction time is a measurable response interval.",
-        "Controlled procedures improve the consistency and interpretability of research."
-      ],
-      question: {
-        prompt: "What does psychophysics investigate?",
-        options: [
-          "The relationship between physical stimuli and psychological experience.",
-          "The classification of personality types.",
-          "The historical development of philosophical arguments.",
-          "The treatment of neurological disorders."
-        ],
-        answer: 0,
-        explanation: "Psychophysics investigates how physical properties of stimuli relate to sensation and perception."
-      }
-    },
+  function indexLessonContent() {
+    courses.forEach(course => {
+      course.modules.forEach(module => {
+        module.lessons.forEach(lesson => {
+          lessonContent[lesson.id] = lesson.content;
+        });
+      });
+    });
+  }
 
-    "scientific-method": {
-      introduction: "Psychology is a scientific discipline that develops and evaluates explanations of behavior and mental processes. Scientific reasoning depends on testable questions, careful measurement, transparent procedures, and conclusions that remain open to revision when new evidence becomes available.",
-      sections: [
-        {
-          title: "1. Hypotheses and theories",
-          paragraphs: [
-            "A hypothesis is a specific, testable prediction about a relationship, difference, or outcome. A useful hypothesis can be evaluated using evidence and should make clear what observations would count against it.",
-            "A scientific theory is a broader explanatory framework supported by a body of evidence. Theories organize findings, explain patterns, and generate new hypotheses. A theory is not simply a guess."
-          ]
-        },
-        {
-          title: "2. Variables",
-          paragraphs: [
-            "A variable is a characteristic or condition that can take different values. In an experiment, the independent variable is the factor deliberately manipulated by the researcher. The dependent variable is the outcome measured by the researcher.",
-            "Not every study is an experiment. Observational and correlational research may measure variables without manipulating them. The design determines which conclusions are justified."
-          ]
-        },
-        {
-          title: "3. Operational definitions",
-          paragraphs: [
-            "An operational definition specifies exactly how a variable will be measured or manipulated. For example, rather than simply measuring stress, a study might define its outcome as a participant's score on a specified questionnaire.",
-            "Operational definitions improve clarity and make it easier for other researchers to understand, evaluate, and reproduce a procedure. However, any single measure may capture only part of a complex concept."
-          ]
-        },
-        {
-          title: "4. Falsifiability and scientific evaluation",
-          paragraphs: [
-            "A claim is falsifiable when it is possible to identify evidence that would count against it. This does not mean a hypothesis must be false. It means the claim can be meaningfully tested.",
-            "Scientific explanations are evaluated through evidence, alternative explanations, measurement quality, and replication. Findings should be interpreted in proportion to the strength and limitations of the research design."
-          ]
-        }
-      ],
-      example: "Research question: Does a short break improve performance on an attention task? A possible hypothesis predicts higher task scores after a break. The independent variable could be break condition, the dependent variable could be task score, and the operational definition of attention could be the number of correct responses on a specified task.",
-      keyTakeaways: [
-        "A hypothesis is a specific testable prediction.",
-        "A theory is a broader evidence-supported explanatory framework.",
-        "Independent variables are manipulated in experiments; dependent variables are measured outcomes.",
-        "Operational definitions explain exactly how variables are measured or manipulated.",
-        "Falsifiability means evidence could potentially challenge a claim."
-      ],
-      question: {
-        prompt: "In an experiment testing whether background noise affects memory-test scores, what is the dependent variable?",
-        options: [
-          "The background-noise condition.",
-          "The participant's memory-test score.",
-          "The researcher's hypothesis.",
-          "The name of the laboratory."
-        ],
-        answer: 1,
-        explanation: "The dependent variable is the measured outcome. In this example, it is the memory-test score."
-      }
-    },
+  indexLessonContent();
 
-    "structuralism-functionalism": {
-      introduction: "Structuralism and functionalism were influential early schools of psychology. Both attempted to understand conscious experience, but they approached the subject through different questions. Their historical differences helped shape later debates about the goals and methods of psychological research.",
-      sections: [
-        {
-          title: "1. Structuralism",
-          paragraphs: [
-            "Structuralism attempted to identify the basic elements or components of conscious experience. Its researchers were interested in how sensations and other elements could be described and organized.",
-            "Introspection was used as a method for examining conscious experience. However, concerns about subjective reporting, consistency, and the difficulty of independently verifying descriptions limited the approach."
-          ]
-        },
-        {
-          title: "2. Functionalism",
-          paragraphs: [
-            "Functionalism focused on what mental processes and behavior do, especially how they help organisms adapt to their environments. Rather than concentrating only on the components of experience, functionalists asked about the purpose and practical function of psychological processes.",
-            "Functionalist thinking was influenced by evolutionary ideas and encouraged attention to the relationship between organisms and their environments."
-          ]
-        },
-        {
-          title: "3. Comparing the approaches",
-          paragraphs: [
-            "Structuralism asked questions about the structure of conscious experience. Functionalism asked questions about the functions and adaptive significance of mental processes and behavior.",
-            "Neither historical school represents all of modern psychology. Their influence is best understood through the questions they introduced and the research traditions that developed afterward."
-          ]
-        }
-      ],
-      example: "Consider the experience of fear. A structuralist approach might investigate the components of the conscious experience. A functionalist approach might ask how fear influences attention, decision-making, and responses to potential danger.",
-      keyTakeaways: [
-        "Structuralism focused on the components of conscious experience.",
-        "Functionalism focused on the functions of mental processes and behavior.",
-        "Introspection was historically important but had methodological limitations.",
-        "These schools helped establish different ways of asking psychological questions."
-      ],
-      question: {
-        prompt: "Which question is most closely associated with functionalism?",
-        options: [
-          "What are the basic components of conscious experience?",
-          "How do mental processes help an organism adapt to its environment?",
-          "Can every psychological experience be reduced to one sensation?",
-          "Why should psychological research avoid observation?"
-        ],
-        answer: 1,
-        explanation: "Functionalism emphasized what psychological processes do and how they may contribute to adaptation."
-      }
-    },
-
-    "behaviorism": {
-      introduction: "Behaviorism became an influential approach that emphasized observable behavior and the ways environmental conditions influence learning. It helped establish systematic research traditions around conditioning, reinforcement, and the relationship between stimuli and responses.",
-      sections: [
-        {
-          title: "1. The behaviorist perspective",
-          paragraphs: [
-            "Behaviorism emphasized the scientific study of observable behavior. Early behaviorists argued that psychology should prioritize phenomena that could be publicly observed and measured rather than relying exclusively on descriptions of private mental experience.",
-            "Behaviorist approaches contributed to research on learning, environmental influences, and the conditions under which behavior changes."
-          ]
-        },
-        {
-          title: "2. Classical conditioning",
-          paragraphs: [
-            "Classical conditioning is a form of learning in which an organism develops an association between stimuli. A stimulus that initially does not produce a particular response may come to produce that response after being repeatedly associated with another stimulus.",
-            "The process is commonly used to explain some learned emotional and physiological responses. The strength and persistence of an association can depend on timing, context, and other learning conditions."
-          ]
-        },
-        {
-          title: "3. Operant conditioning",
-          paragraphs: [
-            "Operant conditioning concerns how consequences influence the future likelihood of behavior. Reinforcement increases the likelihood of a behavior occurring again. Punishment decreases the likelihood of a behavior occurring again.",
-            "Positive reinforcement involves adding a consequence that increases behavior. Negative reinforcement involves removing or reducing an unpleasant condition to increase behavior. Negative reinforcement is not the same as punishment."
-          ]
-        },
-        {
-          title: "4. Contributions and limitations",
-          paragraphs: [
-            "Behaviorist research produced influential methods for studying learning and behavior change. Its emphasis on observable outcomes helped make research procedures more systematic.",
-            "Behaviorism in its strictest historical forms gave less attention to internal mental processes. Contemporary psychology often integrates behavioral explanations with cognitive, biological, developmental, and social perspectives."
-          ]
-        }
-      ],
-      example: "A student completes a practice exercise and receives specific feedback. If the feedback increases the likelihood that the student completes similar exercises in the future, it may function as reinforcement. Whether something is reinforcement depends on its effect on behavior, not simply on whether it seems pleasant.",
-      keyTakeaways: [
-        "Behaviorism emphasizes observable behavior and environmental influences.",
-        "Classical conditioning involves learned associations between stimuli.",
-        "Operant conditioning examines how consequences influence behavior.",
-        "Reinforcement increases behavior; punishment decreases behavior.",
-        "Negative reinforcement is not punishment."
-      ],
-      question: {
-        prompt: "Which statement correctly describes negative reinforcement?",
-        options: [
-          "A behavior decreases because an unpleasant consequence is added.",
-          "A behavior increases because an unpleasant condition is removed or reduced.",
-          "A behavior is ignored until it disappears.",
-          "A behavior is always followed by a reward."
-        ],
-        answer: 1,
-        explanation: "Negative reinforcement increases the likelihood of behavior by removing or reducing an unpleasant condition."
-      }
-    },
-
-    "gestalt-psychoanalytic-humanistic": {
-      introduction: "Gestalt, psychoanalytic, and humanistic psychology represent different historical approaches to understanding human experience. They differ in their central assumptions, topics of interest, and explanatory frameworks. Understanding them requires distinguishing historical influence from the strength of current empirical support for particular claims.",
-      sections: [
-        {
-          title: "1. Gestalt psychology",
-          paragraphs: [
-            "Gestalt psychology emphasized that psychological experience is organized. Perception is not always a simple collection of separate sensory elements. People tend to perceive patterns, relationships, and organized wholes.",
-            "Gestalt principles have influenced research on visual perception, pattern recognition, and problem-solving. The approach encouraged psychologists to study how elements are organized into meaningful experiences."
-          ]
-        },
-        {
-          title: "2. Psychoanalytic psychology",
-          paragraphs: [
-            "Psychoanalytic theory, historically associated with Sigmund Freud, emphasized unconscious processes, internal conflict, and the influence of early experiences. It proposed that some influences on behavior occur outside conscious awareness.",
-            "Psychoanalytic ideas had a substantial historical influence on clinical thought and theories of personality. Specific classical claims vary in their empirical support and should be evaluated individually rather than accepted as a single package."
-          ]
-        },
-        {
-          title: "3. Humanistic psychology",
-          paragraphs: [
-            "Humanistic psychology developed partly in response to approaches that its founders viewed as overly limited. It emphasized subjective experience, personal meaning, agency, growth, and the capacity for development.",
-            "Self-actualization is commonly associated with the humanistic tradition and refers to the development or realization of a person's capacities. It is a theoretical concept, not a simple measurable endpoint shared identically by all people."
-          ]
-        },
-        {
-          title: "4. Comparing historical perspectives",
-          paragraphs: [
-            "Gestalt psychology emphasized organization in perception and experience. Psychoanalytic theory emphasized unconscious processes and internal conflict. Humanistic psychology emphasized meaning, agency, and personal growth.",
-            "These perspectives should be compared according to their assumptions, methods, historical contributions, and available evidence. A perspective's historical importance does not automatically mean every claim within it is scientifically established."
-          ]
-        }
-      ],
-      example: "A person looking at a complex picture may perceive a meaningful pattern rather than isolated lines. This illustrates a Gestalt interest in perceptual organization. A psychoanalytic explanation might ask whether unconscious influences shape an individual's interpretation. A humanistic explanation might explore the personal meaning the individual gives the experience.",
-      keyTakeaways: [
-        "Gestalt psychology emphasizes organized patterns and wholes.",
-        "Psychoanalytic theory historically emphasized unconscious processes and internal conflict.",
-        "Humanistic psychology emphasizes subjective experience, agency, and growth.",
-        "Historical influence and empirical support are separate questions."
-      ],
-      question: {
-        prompt: "Which perspective is most directly associated with the idea that organized wholes shape perception?",
-        options: [
-          "Behaviorism",
-          "Gestalt psychology",
-          "Structuralism",
-          "Psychoanalytic theory"
-        ],
-        answer: 1,
-        explanation: "Gestalt psychology emphasizes how elements are organized into meaningful patterns and wholes."
-      }
-    },
-
-    "cognitive-revolution": {
-      introduction: "The cognitive revolution involved renewed scientific attention to internal mental processes, including memory, attention, language, reasoning, and problem-solving. Researchers developed methods to investigate these processes through observable performance, carefully designed tasks, and theoretical models.",
-      sections: [
-        {
-          title: "1. Renewed interest in mental processes",
-          paragraphs: [
-            "Behavioral research provided valuable knowledge about learning and observable behavior. However, researchers increasingly sought explanations that could account for complex activities such as language, memory, planning, and reasoning.",
-            "The cognitive revolution helped establish the scientific study of mental processes as a central part of psychology."
-          ]
-        },
-        {
-          title: "2. Information-processing models",
-          paragraphs: [
-            "Information-processing approaches describe how information may be received, transformed, stored, retrieved, and used. These models often divide complex processes into stages or components that can be investigated separately.",
-            "A model is a simplified representation of a process. It can help researchers develop predictions, but it should not be mistaken for a complete description of everything occurring in the brain."
-          ]
-        },
-        {
-          title: "3. Studying processes indirectly",
-          paragraphs: [
-            "Researchers cannot directly observe every mental process. Instead, they infer processes from patterns in behavior, response times, errors, self-reports, and other measurements.",
-            "For example, a memory experiment may compare recall under different conditions. The results can help evaluate explanations of memory, although the interpretation depends on the task, measurement, and study design."
-          ]
-        },
-        {
-          title: "4. Cognitive psychology and neuroscience",
-          paragraphs: [
-            "Cognitive psychology investigates mental processes through behavioral and experimental methods. Cognitive neuroscience investigates relationships between cognitive processes and brain function.",
-            "These fields overlap, but they are not identical. Behavioral performance and neural measurements provide different kinds of evidence that can complement one another."
-          ]
-        }
-      ],
-      example: "A researcher asks whether people remember words better when they organize them into categories. Participants study word lists under different conditions, then complete a recall task. Differences in recall can help researchers evaluate explanations of encoding and retrieval.",
-      keyTakeaways: [
-        "The cognitive revolution renewed scientific investigation of internal mental processes.",
-        "Information-processing models represent stages or components of cognition.",
-        "Mental processes are often inferred from measurable patterns rather than directly observed.",
-        "Cognitive psychology and cognitive neuroscience use related but distinct approaches."
-      ],
-      question: {
-        prompt: "What is a central feature of information-processing models?",
-        options: [
-          "They describe how information may be received, transformed, stored, and retrieved.",
-          "They claim that mental processes cannot be investigated.",
-          "They explain all behavior using reinforcement alone.",
-          "They replace experimental methods with personal opinion."
-        ],
-        answer: 0,
-        explanation: "Information-processing models represent how information moves through and is transformed by cognitive systems."
-      }
-    },
-
-    "modern-perspectives": {
-      introduction: "Contemporary psychology includes multiple perspectives that investigate behavior and mental processes at different levels. These perspectives are not necessarily competing explanations. They can provide complementary information about the same research question.",
-      sections: [
-        {
-          title: "1. Biological perspective",
-          paragraphs: [
-            "The biological perspective investigates how nervous-system activity, genetics, hormones, and other physiological processes relate to behavior and mental processes.",
-            "Biological explanations can identify mechanisms and associations, but biological findings should be interpreted alongside psychological and environmental evidence."
-          ]
-        },
-        {
-          title: "2. Cognitive and behavioral perspectives",
-          paragraphs: [
-            "Cognitive psychology investigates processes such as attention, memory, language, reasoning, and decision-making. Behavioral approaches examine observable actions and the conditions that influence them.",
-            "Together, these approaches can help explain how people process information and how learning histories and environmental conditions relate to behavior."
-          ]
-        },
-        {
-          title: "3. Developmental, social, and cultural perspectives",
-          paragraphs: [
-            "Developmental psychology investigates change and continuity across the lifespan. Social psychology examines how people think, feel, and behave in social contexts.",
-            "Cultural psychology and related approaches investigate how cultural practices, meanings, institutions, and social environments relate to psychological processes. Researchers should avoid assuming that findings from one population automatically apply to every population."
-          ]
-        },
-        {
-          title: "4. Integrating perspectives",
-          paragraphs: [
-            "A biopsychosocial approach considers biological, psychological, and social influences together. It encourages researchers to avoid assuming that complex behavior has one isolated cause.",
-            "Integrating perspectives does not mean every study must measure everything. A well-designed study should define its question and select methods that appropriately address it."
-          ]
-        }
-      ],
-      example: "To investigate sleep and academic performance, a biological perspective might examine sleep physiology, a cognitive perspective might examine attention and memory, a behavioral perspective might examine study routines, and a social perspective might examine schedules and environmental demands.",
-      keyTakeaways: [
-        "Contemporary psychology contains multiple research perspectives.",
-        "Biological, cognitive, behavioral, developmental, social, and cultural approaches ask different questions.",
-        "A biopsychosocial approach considers interacting levels of influence.",
-        "Research conclusions should remain within the limits of the methods and populations studied."
-      ],
-      question: {
-        prompt: "What is the main purpose of a biopsychosocial approach?",
-        options: [
-          "To explain behavior through biology alone.",
-          "To combine biological, psychological, and social levels of explanation.",
-          "To avoid measuring environmental influences.",
-          "To replace research methods with clinical opinion."
-        ],
-        answer: 1,
-        explanation: "The biopsychosocial approach considers biological, psychological, and social influences together."
-      }
-    },
-
-    "levels-analysis": {
-      introduction: "Levels of analysis describe different ways of investigating a phenomenon. In psychology, researchers may examine biological mechanisms, individual psychological processes, interpersonal relationships, or broader social and cultural conditions. These levels can complement one another.",
-      sections: [
-        {
-          title: "1. Biological levels",
-          paragraphs: [
-            "Biological explanations may investigate genes, cells, neural circuits, brain systems, hormones, or physiological processes. The appropriate level depends on the research question.",
-            "A biological association does not automatically establish that a biological factor is the sole cause of a behavior. Researchers must consider design, alternative explanations, and evidence from other levels."
-          ]
-        },
-        {
-          title: "2. Psychological levels",
-          paragraphs: [
-            "Psychological explanations investigate processes such as learning, memory, attention, emotion, motivation, beliefs, and decision-making.",
-            "These processes may be measured through tasks, questionnaires, interviews, observations, or other methods. Every measure has strengths and limitations."
-          ]
-        },
-        {
-          title: "3. Social and cultural levels",
-          paragraphs: [
-            "Social explanations may examine family relationships, peer groups, institutions, communities, and social interactions. Cultural explanations may investigate shared practices, values, norms, and meanings.",
-            "Social and cultural conditions can shape opportunities, experiences, and behavior. They should be studied carefully rather than treated as fixed characteristics of every member of a group."
-          ]
-        },
-        {
-          title: "4. Reductionism and integration",
-          paragraphs: [
-            "Reductionism explains a complex phenomenon by focusing on a smaller or more basic level. This can be useful when investigating mechanisms, but it can also overlook important relationships between levels.",
-            "Multilevel analysis examines how processes at different levels relate to one another. A complete explanation may require more than one level, depending on the question."
-          ]
-        }
-      ],
-      example: "A study of learning could examine neural changes associated with memory, the cognitive strategies used by a student, the feedback provided by a teacher, and the broader learning environment. Each level contributes a different kind of information.",
-      keyTakeaways: [
-        "Biological, psychological, and social levels describe different kinds of explanations.",
-        "Reductionism can clarify mechanisms but may omit important context.",
-        "Multilevel analysis examines relationships across levels.",
-        "The best level of analysis depends on the research question."
-      ],
-      question: {
-        prompt: "What is a potential limitation of an exclusively reductionist explanation?",
-        options: [
-          "It may overlook interactions between different levels of influence.",
-          "It always includes too many variables.",
-          "It prevents researchers from measuring biological processes.",
-          "It makes every research question impossible to test."
-        ],
-        answer: 0,
-        explanation: "A narrow explanation may identify one mechanism while overlooking psychological, social, or environmental influences."
-      }
-    },
-
-    "ethics-replication": {
-      introduction: "Psychological research must meet ethical standards and use methods that allow findings to be critically evaluated. Ethical oversight protects participants, while transparent methods and replication help the research community assess the reliability and limits of scientific conclusions.",
-      sections: [
-        {
-          title: "1. Informed consent",
-          paragraphs: [
-            "Informed consent is a process through which participants receive relevant information about a study and voluntarily agree to participate. Information may include the study's procedures, foreseeable risks, benefits, confidentiality practices, and the right to withdraw.",
-            "Consent requirements depend on the research context and applicable ethical standards. Special protections may be required for people who cannot independently provide legally valid consent."
-          ]
-        },
-        {
-          title: "2. Confidentiality and privacy",
-          paragraphs: [
-            "Confidentiality concerns how researchers protect information that participants provide. Privacy concerns the appropriate collection and handling of personal information.",
-            "Researchers should collect only information necessary for the study, restrict access appropriately, and explain how data will be stored, used, and shared. De-identification can reduce privacy risks, although it does not eliminate every possibility of re-identification."
-          ]
-        },
-        {
-          title: "3. Ethical review",
-          paragraphs: [
-            "Research involving human participants may require review by an institutional ethics committee or review board. In the United States, Institutional Review Boards review covered research involving human participants.",
-            "Ethical review considers factors such as risks, benefits, participant selection, consent procedures, privacy protections, and additional safeguards for vulnerable populations."
-          ]
-        },
-        {
-          title: "4. Replication and reproducibility",
-          paragraphs: [
-            "Replication involves conducting a study again to evaluate whether a finding can be observed under repeated investigation. A replication may closely follow the original procedures or deliberately test the finding under different conditions.",
-            "Reproducibility often concerns whether the same data and analytical procedures produce the same results. Terminology can vary across disciplines, so researchers should state exactly what they mean.",
-            "A single study rarely settles a complex scientific question. Confidence grows through converging evidence, transparent methods, appropriate analysis, and critical evaluation."
-          ]
-        }
-      ],
-      example: "A research team publishes its methods, measurement tools, and analysis procedures. Another team evaluates whether the procedures can be followed and whether the findings are observed again. This process helps identify which conclusions are robust and which require further investigation.",
-      keyTakeaways: [
-        "Informed consent supports voluntary and informed participation.",
-        "Confidentiality and privacy protections are essential parts of responsible research.",
-        "Ethics review evaluates participant protections and research procedures.",
-        "Replication and reproducibility help researchers evaluate scientific findings.",
-        "Scientific conclusions should reflect the strength and limitations of available evidence."
-      ],
-      question: {
-        prompt: "What is the primary purpose of replication?",
-        options: [
-          "To guarantee that the original study was correct.",
-          "To evaluate whether a finding can be observed through repeated investigation.",
-          "To prevent other researchers from examining the methods.",
-          "To replace ethical review."
-        ],
-        answer: 1,
-        explanation: "Replication allows researchers to evaluate whether a finding can be observed again. It does not guarantee that the original result is correct."
-      }
-    }
-  };
+  /*
+   * APPLICATION STATE
+   *
+   * The original storage key is deliberately unchanged.
+   * Existing completed lesson IDs, notes, and quiz results
+   * remain available after this curriculum expansion.
+   */
 
   const state = {
     selectedCourse: "foundations-psychology",
@@ -799,8 +2132,29 @@
     })[character]);
   }
 
+  function getAllLessons() {
+    return courses.flatMap(course =>
+      course.modules.flatMap(module => module.lessons)
+    );
+  }
+
+  function getLesson(lessonId) {
+    for (const course of courses) {
+      for (const module of course.modules) {
+        const lesson = module.lessons.find(item => item.id === lessonId);
+
+        if (lesson) {
+          return { lesson, module, course };
+        }
+      }
+    }
+
+    return null;
+  }
+
   function getCourseProgress(course) {
     const lessons = course.modules.flatMap(module => module.lessons);
+
     const completed = lessons.filter(lesson =>
       state.completedLessons.has(lesson.id)
     ).length;
@@ -814,43 +2168,58 @@
     };
   }
 
-  function getAllLessons() {
-    return courses.flatMap(course =>
-      course.modules.flatMap(module => module.lessons)
-    );
+  function getAcademyProgress() {
+    const allLessons = getAllLessons();
+
+    const completed = allLessons.filter(lesson =>
+      state.completedLessons.has(lesson.id)
+    ).length;
+
+    return {
+      total: allLessons.length,
+      completed,
+      percent: allLessons.length
+        ? Math.round((completed / allLessons.length) * 100)
+        : 0
+    };
   }
 
-  function getLesson(lessonId) {
-    for (const course of courses) {
-      for (const module of course.modules) {
-        const lesson = module.lessons.find(item => item.id === lessonId);
-        if (lesson) return { lesson, module, course };
-      }
-    }
-
-    return null;
-  }
+  /*
+   * STYLES
+   */
 
   function addStyles() {
     if (document.getElementById("curriculum-module-styles")) return;
 
     const style = document.createElement("style");
     style.id = "curriculum-module-styles";
+
     style.textContent = `
-      .curriculum-app { color: var(--text-primary, #29231f); }
-      .curriculum-heading { margin-bottom: 24px; }
-      .curriculum-heading h2, .curriculum-detail-card h2,
-      .lesson-workspace h2, .lesson-workspace h3 {
+      .curriculum-app {
+        color: var(--text-primary, #29231f);
+      }
+
+      .curriculum-heading {
+        margin-bottom: 24px;
+      }
+
+      .curriculum-heading h2,
+      .curriculum-detail-card h2,
+      .lesson-workspace h2,
+      .lesson-workspace h3 {
         color: #4e0000;
         font-family: "Book Antiqua", Georgia, serif;
       }
+
       .curriculum-toolbar {
         display: grid;
         grid-template-columns: 1fr 220px;
         gap: 12px;
         margin: 22px 0;
       }
-      .curriculum-toolbar input, .curriculum-toolbar select,
+
+      .curriculum-toolbar input,
+      .curriculum-toolbar select,
       .lesson-notes textarea {
         width: 100%;
         padding: 12px;
@@ -860,45 +2229,62 @@
         color: #29231f;
         font: inherit;
       }
-      .curriculum-summary, .curriculum-course-card,
-      .curriculum-detail-card, .lesson-panel {
+
+      .curriculum-summary,
+      .curriculum-course-card,
+      .curriculum-detail-card,
+      .lesson-panel {
         background: #fffdf8;
         border: 1px solid #ded3c5;
         border-radius: 12px;
         padding: 20px;
         box-shadow: 0 3px 12px rgba(55,35,25,.05);
       }
-      .curriculum-summary { margin-bottom: 20px; }
+
+      .curriculum-summary {
+        margin-bottom: 20px;
+      }
+
       .curriculum-summary-grid {
         display: grid;
         grid-template-columns: repeat(3,1fr);
         gap: 12px;
       }
+
       .curriculum-stat strong {
         display: block;
         color: #4e0000;
         font-size: 1.5rem;
       }
+
       .curriculum-course-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
         gap: 16px;
       }
+
       .curriculum-course-card {
         display: flex;
         flex-direction: column;
         gap: 10px;
       }
-      .curriculum-course-card h3, .curriculum-detail-card h3 {
+
+      .curriculum-course-card h3,
+      .curriculum-detail-card h3 {
         color: #4e0000;
         font-family: "Book Antiqua", Georgia, serif;
         margin: 0;
       }
-      .curriculum-course-card p { line-height: 1.55; }
+
+      .curriculum-course-card p {
+        line-height: 1.6;
+      }
+
       .curriculum-meta {
         color: #766c63;
         font-size: .88rem;
       }
+
       .curriculum-progress-track {
         height: 9px;
         background: #eee6d9;
@@ -906,11 +2292,13 @@
         overflow: hidden;
         margin: 8px 0;
       }
+
       .curriculum-progress-fill {
         height: 100%;
         background: #4e0000;
         transition: width .2s ease;
       }
+
       .curriculum-button {
         border: 0;
         border-radius: 7px;
@@ -920,14 +2308,25 @@
         cursor: pointer;
         font: inherit;
       }
-      .curriculum-button:hover { background: #6a1717; }
+
+      .curriculum-button:hover {
+        background: #6a1717;
+      }
+
       .curriculum-button.secondary {
         background: #eee6d9;
         color: #4e0000;
         border: 1px solid #ded3c5;
       }
-      .curriculum-button.secondary:hover { background: #e5d8c8; }
-      .curriculum-back { margin-bottom: 18px; }
+
+      .curriculum-button.secondary:hover {
+        background: #e5d8c8;
+      }
+
+      .curriculum-back {
+        margin-bottom: 18px;
+      }
+
       .curriculum-module {
         margin: 16px 0;
         border: 1px solid #ded3c5;
@@ -935,18 +2334,24 @@
         background: #fffdf8;
         overflow: hidden;
       }
+
       .curriculum-module summary {
         padding: 16px;
         cursor: pointer;
         color: #4e0000;
         font-weight: 700;
       }
-      .curriculum-module-content { padding: 0 18px 18px; }
+
+      .curriculum-module-content {
+        padding: 0 18px 18px;
+      }
+
       .curriculum-objectives {
         background: #f5f0e6;
         border-radius: 8px;
         padding: 14px 18px;
       }
+
       .curriculum-lesson {
         display: grid;
         grid-template-columns: 24px 1fr;
@@ -954,36 +2359,55 @@
         padding: 14px 0;
         border-bottom: 1px solid #eee6d9;
       }
-      .curriculum-lesson:last-child { border-bottom: 0; }
+
+      .curriculum-lesson:last-child {
+        border-bottom: 0;
+      }
+
       .curriculum-lesson input {
         width: 17px;
         height: 17px;
         accent-color: #4e0000;
         margin-top: 4px;
       }
-      .curriculum-lesson label { cursor: pointer; }
-      .curriculum-lesson-title { font-weight: 700; }
+
+      .curriculum-lesson label {
+        cursor: pointer;
+      }
+
+      .curriculum-lesson-title {
+        font-weight: 700;
+      }
+
       .curriculum-lesson-description {
         color: #766c63;
         margin: 5px 0;
         line-height: 1.5;
       }
+
       .curriculum-tags {
         color: #766c63;
         font-size: .85rem;
+        margin: 8px 0;
       }
+
       .curriculum-empty {
         padding: 24px;
         background: #fffdf8;
         border: 1px dashed #ded3c5;
         border-radius: 10px;
       }
-      .lesson-workspace { margin-top: 8px; }
+
+      .lesson-workspace {
+        margin-top: 8px;
+      }
+
       .lesson-breadcrumb {
         color: #766c63;
         font-size: .9rem;
         margin-bottom: 12px;
       }
+
       .lesson-header {
         padding: 24px;
         border-radius: 12px;
@@ -991,31 +2415,53 @@
         border: 1px solid #ded3c5;
         margin-bottom: 18px;
       }
-      .lesson-header h2 { margin: 8px 0; }
-      .lesson-header p { line-height: 1.65; }
+
+      .lesson-header h2 {
+        margin: 8px 0;
+      }
+
+      .lesson-header p {
+        line-height: 1.65;
+      }
+
       .lesson-content-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 280px;
+        grid-template-columns: minmax(0,1fr) 280px;
         gap: 18px;
         align-items: start;
       }
-      .lesson-main, .lesson-sidebar {
+
+      .lesson-main,
+      .lesson-sidebar {
         display: grid;
         gap: 16px;
       }
-      .lesson-panel h3 { margin-top: 0; }
-      .lesson-panel p { line-height: 1.75; }
+
+      .lesson-panel h3 {
+        margin-top: 0;
+      }
+
+      .lesson-panel p {
+        line-height: 1.75;
+      }
+
       .lesson-section {
         padding-bottom: 14px;
         margin-bottom: 16px;
         border-bottom: 1px solid #eee6d9;
       }
+
       .lesson-section:last-child {
         border-bottom: 0;
         margin-bottom: 0;
         padding-bottom: 0;
       }
-      .lesson-section h4 { color: #4e0000; margin-bottom: 8px; }
+
+      .lesson-section h4 {
+        color: #4e0000;
+        margin-bottom: 8px;
+      }
+
       .lesson-example {
         background: #f5f0e6;
         border-left: 4px solid #4e0000;
@@ -1023,28 +2469,37 @@
         border-radius: 6px;
         line-height: 1.7;
       }
+
       .lesson-vocabulary {
         display: grid;
         gap: 10px;
       }
+
       .lesson-vocabulary-item {
         padding-bottom: 9px;
         border-bottom: 1px solid #eee6d9;
       }
-      .lesson-vocabulary-item:last-child { border-bottom: 0; }
+
+      .lesson-vocabulary-item:last-child {
+        border-bottom: 0;
+      }
+
       .lesson-vocabulary-item strong {
         display: block;
         color: #4e0000;
       }
+
       .lesson-notes textarea {
         min-height: 180px;
         resize: vertical;
       }
+
       .lesson-note-status {
         color: #766c63;
         font-size: .85rem;
         margin-top: 8px;
       }
+
       .lesson-quiz-option {
         display: flex;
         gap: 10px;
@@ -1055,11 +2510,16 @@
         border-radius: 8px;
         cursor: pointer;
       }
-      .lesson-quiz-option:hover { background: #f5f0e6; }
+
+      .lesson-quiz-option:hover {
+        background: #f5f0e6;
+      }
+
       .lesson-quiz-option input {
         margin-top: 4px;
         accent-color: #4e0000;
       }
+
       .lesson-quiz-feedback {
         padding: 14px;
         border-radius: 8px;
@@ -1067,21 +2527,28 @@
         margin-top: 14px;
         line-height: 1.6;
       }
+
       .lesson-completion {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
         align-items: center;
       }
+
       .lesson-status {
         color: #766c63;
         font-size: .9rem;
       }
+
       @media(max-width:800px) {
-        .lesson-content-grid { grid-template-columns: 1fr; }
+        .lesson-content-grid {
+          grid-template-columns: 1fr;
+        }
       }
+
       @media(max-width:650px) {
-        .curriculum-toolbar, .curriculum-summary-grid {
+        .curriculum-toolbar,
+        .curriculum-summary-grid {
           grid-template-columns: 1fr;
         }
       }
@@ -1090,12 +2557,18 @@
     document.head.appendChild(style);
   }
 
+  /*
+   * COURSE CATALOGUE
+   */
+
   function renderCatalogue(container) {
     state.selectedLesson = null;
 
     const filtered = courses.filter(course => {
       const matchesSearch = [
-        course.title, course.department, course.description
+        course.title,
+        course.department,
+        course.description
       ].join(" ").toLowerCase().includes(state.search.toLowerCase());
 
       const matchesLevel =
@@ -1104,48 +2577,68 @@
       return matchesSearch && matchesLevel;
     });
 
-    const totalLessons = getAllLessons().length;
-    const completed = state.completedLessons.size;
+    const academyProgress = getAcademyProgress();
 
     container.innerHTML = `
       <div class="curriculum-app">
         <div class="curriculum-heading">
           <h2>Curriculum Department</h2>
-          <p>Explore a structured academic programme across psychology, neuroscience, and scientific research.</p>
+          <p>
+            Explore a structured academic programme across psychology,
+            neuroscience, and scientific research.
+          </p>
         </div>
 
         <div class="curriculum-summary">
-          <h3>Curriculum Overview</h3>
+          <h3>Academy Curriculum Overview</h3>
+
           <div class="curriculum-summary-grid">
             <div class="curriculum-stat">
               <strong>${courses.length}</strong>
               <span>Course entries</span>
             </div>
+
             <div class="curriculum-stat">
-              <strong>${totalLessons}</strong>
-              <span>Available lessons</span>
+              <strong>${academyProgress.total}</strong>
+              <span>Structured lessons</span>
             </div>
+
             <div class="curriculum-stat">
-              <strong>${completed}</strong>
+              <strong>${academyProgress.completed}</strong>
               <span>Lessons completed</span>
             </div>
+          </div>
+
+          <div class="curriculum-progress-track">
+            <div class="curriculum-progress-fill"
+              style="width:${academyProgress.percent}%"></div>
+          </div>
+
+          <div class="curriculum-meta">
+            ${academyProgress.percent}% overall curriculum progress
           </div>
         </div>
 
         <div class="curriculum-toolbar">
-          <input id="curriculum-search" type="search"
+          <input id="curriculum-search"
+            type="search"
             placeholder="Search courses or subjects..."
             value="${escapeHTML(state.search)}"
             aria-label="Search courses">
 
-          <select id="curriculum-level" aria-label="Filter by academic level">
-            ${["All levels","Foundational","Intermediate","Advanced","Research-level"].map(level =>
-              `<option value="${level}" ${state.level === level ? "selected" : ""}>${level}</option>`
-            ).join("")}
+          <select id="curriculum-level"
+            aria-label="Filter by academic level">
+            ${["All levels","Foundational","Intermediate","Advanced","Research-level"].map(level => `
+              <option value="${level}"
+                ${state.level === level ? "selected" : ""}>
+                ${level}
+              </option>
+            `).join("")}
           </select>
         </div>
 
         <h3>Course Catalogue</h3>
+
         <div class="curriculum-course-grid">
           ${filtered.length ? filtered.map(course => {
             const progress = getCourseProgress(course);
@@ -1155,18 +2648,28 @@
                 <div class="curriculum-meta">
                   ${escapeHTML(course.department)} · ${escapeHTML(course.level)}
                 </div>
+
                 <h3>${escapeHTML(course.title)}</h3>
+
                 <p>${escapeHTML(course.description)}</p>
+
                 <div class="curriculum-meta">
                   ${course.modules.length
-                    ? `${progress.completed} of ${progress.total} lessons completed`
-                    : "Detailed lessons are scheduled for a future build step."}
+                    ? `${progress.total} structured lessons · ${progress.completed} completed`
+                    : "Course catalogue entry"}
                 </div>
+
                 <div class="curriculum-progress-track">
-                  <div class="curriculum-progress-fill" style="width:${progress.percent}%"></div>
+                  <div class="curriculum-progress-fill"
+                    style="width:${progress.percent}%"></div>
                 </div>
-                <div class="curriculum-meta">${progress.percent}% course progress</div>
-                <button class="curriculum-button" data-open-course="${course.id}">
+
+                <div class="curriculum-meta">
+                  ${progress.percent}% course progress
+                </div>
+
+                <button class="curriculum-button"
+                  data-open-course="${course.id}">
                   ${course.modules.length ? "Open course" : "View course entry"}
                 </button>
               </article>
@@ -1184,7 +2687,9 @@
 
     searchInput.addEventListener("input", event => {
       state.search = event.target.value;
+
       const cursorPosition = event.target.selectionStart;
+
       renderCatalogue(container);
 
       const updatedSearch = container.querySelector("#curriculum-search");
@@ -1205,26 +2710,49 @@
     });
   }
 
+  /*
+   * COURSE VIEW
+   */
+
   function renderCourse(container) {
     state.selectedLesson = null;
 
-    const course = courses.find(item => item.id === state.selectedCourse);
-    if (!course) return renderCatalogue(container);
+    const course = courses.find(item =>
+      item.id === state.selectedCourse
+    );
+
+    if (!course) {
+      renderCatalogue(container);
+      return;
+    }
 
     if (!course.modules.length) {
       container.innerHTML = `
         <div class="curriculum-app">
-          <button class="curriculum-button curriculum-back" id="curriculum-back">
+          <button class="curriculum-button curriculum-back"
+            id="curriculum-back">
             ← Course catalogue
           </button>
+
           <div class="curriculum-detail-card">
             <div class="curriculum-meta">
               ${escapeHTML(course.department)} · ${escapeHTML(course.level)}
             </div>
+
             <h2>${escapeHTML(course.title)}</h2>
+
             <p>${escapeHTML(course.description)}</p>
-            <p><strong>Course development status:</strong> Catalogue entry</p>
-            <p>This course is part of the planned academy curriculum. Its detailed modules, lessons, resources, and assessments will be developed in subsequent steps.</p>
+
+            <p>
+              <strong>Course development status:</strong>
+              Catalogue entry
+            </p>
+
+            <p>
+              This course is included in the academy curriculum.
+              Its detailed modules, lessons, resources, and assessments
+              will be developed in a later curriculum release.
+            </p>
           </div>
         </div>
       `;
@@ -1232,6 +2760,7 @@
       container.querySelector("#curriculum-back").addEventListener("click", () => {
         renderCatalogue(container);
       });
+
       return;
     }
 
@@ -1239,7 +2768,8 @@
 
     container.innerHTML = `
       <div class="curriculum-app">
-        <button class="curriculum-button curriculum-back" id="curriculum-back">
+        <button class="curriculum-button curriculum-back"
+          id="curriculum-back">
           ← Course catalogue
         </button>
 
@@ -1247,27 +2777,38 @@
           <div class="curriculum-meta">
             ${escapeHTML(course.department)} · ${escapeHTML(course.level)}
           </div>
+
           <h2>${escapeHTML(course.title)}</h2>
+
           <p>${escapeHTML(course.description)}</p>
+
           <h3>Course Progress</h3>
+
           <div class="curriculum-progress-track">
-            <div class="curriculum-progress-fill" style="width:${progress.percent}%"></div>
+            <div class="curriculum-progress-fill"
+              style="width:${progress.percent}%"></div>
           </div>
-          <p>${progress.completed} of ${progress.total} lessons completed · ${progress.percent}%</p>
+
+          <p>
+            ${progress.completed} of ${progress.total} lessons completed
+            · ${progress.percent}%
+          </p>
         </div>
 
         ${course.modules.map(module => `
           <details class="curriculum-module" open>
             <summary>${escapeHTML(module.title)}</summary>
+
             <div class="curriculum-module-content">
               <p>${escapeHTML(module.description)}</p>
 
               <div class="curriculum-objectives">
                 <strong>Module learning objectives</strong>
+
                 <ul>
-                  ${module.objectives.map(objective =>
-                    `<li>${escapeHTML(objective)}</li>`
-                  ).join("")}
+                  ${module.objectives.map(objective => `
+                    <li>${escapeHTML(objective)}</li>
+                  `).join("")}
                 </ul>
               </div>
 
@@ -1285,18 +2826,26 @@
                     <div class="curriculum-lesson-title">
                       ${escapeHTML(lesson.title)}
                     </div>
+
                     <p class="curriculum-lesson-description">
                       ${escapeHTML(lesson.description)}
                     </p>
-                    <div class="curriculum-meta">Learning objectives</div>
-                    <ul>
-                      ${lesson.objectives.map(objective =>
-                        `<li>${escapeHTML(objective)}</li>`
-                      ).join("")}
-                    </ul>
-                    <div class="curriculum-tags">
-                      Vocabulary: ${lesson.vocabulary.map(escapeHTML).join(" · ")}
+
+                    <div class="curriculum-meta">
+                      Learning objectives
                     </div>
+
+                    <ul>
+                      ${lesson.objectives.map(objective => `
+                        <li>${escapeHTML(objective)}</li>
+                      `).join("")}
+                    </ul>
+
+                    <div class="curriculum-tags">
+                      Vocabulary:
+                      ${lesson.vocabulary.map(escapeHTML).join(" · ")}
+                    </div>
+
                     <button class="curriculum-button"
                       data-open-lesson="${lesson.id}">
                       Open learning environment
@@ -1336,6 +2885,10 @@
     });
   }
 
+  /*
+   * LESSON LEARNING ENVIRONMENT
+   */
+
   function renderLesson(container, lessonId) {
     const record = getLesson(lessonId);
     const content = lessonContent[lessonId];
@@ -1348,28 +2901,43 @@
     state.selectedLesson = lessonId;
 
     const { lesson, module, course } = record;
+
     const savedAnswer = state.quizResults[lessonId];
     const savedNote = state.notes[lessonId] || "";
     const isComplete = state.completedLessons.has(lessonId);
 
     container.innerHTML = `
-      <div class="curriculum-app lesson-workspace">
-        <button class="curriculum-button curriculum-back" id="lesson-back">
+      <div class="curriculum-app lesson-workspace"
+        data-lesson-id="${escapeHTML(lesson.id)}"
+        data-course-id="${escapeHTML(course.id)}"
+        data-module-id="${escapeHTML(module.id)}">
+
+        <button class="curriculum-button curriculum-back"
+          id="lesson-back">
           ← Back to ${escapeHTML(course.title)}
         </button>
 
         <div class="lesson-header">
           <div class="lesson-breadcrumb">
-            ${escapeHTML(course.title)} / ${escapeHTML(module.title)}
+            ${escapeHTML(course.title)} /
+            ${escapeHTML(module.title)}
           </div>
-          <div class="curriculum-meta">LESSON · FOUNDATIONAL LEVEL</div>
+
+          <div class="curriculum-meta">
+            ${escapeHTML(course.level.toUpperCase())} LEVEL · LESSON
+          </div>
+
           <h2>${escapeHTML(lesson.title)}</h2>
+
           <p>${escapeHTML(lesson.description)}</p>
+
           <div class="lesson-completion">
             <span class="lesson-status">
               ${isComplete ? "Lesson marked complete" : "Lesson not yet completed"}
             </span>
-            <button class="curriculum-button" id="lesson-completion-toggle">
+
+            <button class="curriculum-button"
+              id="lesson-completion-toggle">
               ${isComplete ? "Mark as incomplete" : "Mark lesson complete"}
             </button>
           </div>
@@ -1384,18 +2952,21 @@
 
             <section class="lesson-panel">
               <h3>Instructional content</h3>
+
               ${content.sections.map(section => `
                 <div class="lesson-section">
                   <h4>${escapeHTML(section.title)}</h4>
-                  ${section.paragraphs.map(paragraph =>
-                    `<p>${escapeHTML(paragraph)}</p>`
-                  ).join("")}
+
+                  ${section.paragraphs.map(paragraph => `
+                    <p>${escapeHTML(paragraph)}</p>
+                  `).join("")}
                 </div>
               `).join("")}
             </section>
 
             <section class="lesson-panel">
               <h3>Applied example</h3>
+
               <div class="lesson-example">
                 ${escapeHTML(content.example)}
               </div>
@@ -1403,15 +2974,17 @@
 
             <section class="lesson-panel">
               <h3>Key takeaways</h3>
+
               <ul>
-                ${content.keyTakeaways.map(item =>
-                  `<li>${escapeHTML(item)}</li>`
-                ).join("")}
+                ${content.keyTakeaways.map(item => `
+                  <li>${escapeHTML(item)}</li>
+                `).join("")}
               </ul>
             </section>
 
             <section class="lesson-panel">
               <h3>Knowledge check</h3>
+
               <p>${escapeHTML(content.question.prompt)}</p>
 
               <form id="lesson-quiz">
@@ -1421,6 +2994,7 @@
                       name="lesson-answer"
                       value="${index}"
                       ${savedAnswer && Number(savedAnswer.answer) === index ? "checked" : ""}>
+
                     <span>${escapeHTML(option)}</span>
                   </label>
                 `).join("")}
@@ -1433,7 +3007,12 @@
               <div id="lesson-quiz-feedback" aria-live="polite">
                 ${savedAnswer ? `
                   <div class="lesson-quiz-feedback">
-                    <strong>${savedAnswer.correct ? "Correct." : "Not quite. Review the explanation."}</strong>
+                    <strong>
+                      ${savedAnswer.correct
+                        ? "Correct."
+                        : "Not quite. Review the explanation."}
+                    </strong>
+
                     <p>${escapeHTML(content.question.explanation)}</p>
                   </div>
                 ` : ""}
@@ -1444,15 +3023,17 @@
           <aside class="lesson-sidebar">
             <section class="lesson-panel">
               <h3>Learning objectives</h3>
+
               <ul>
-                ${lesson.objectives.map(objective =>
-                  `<li>${escapeHTML(objective)}</li>`
-                ).join("")}
+                ${lesson.objectives.map(objective => `
+                  <li>${escapeHTML(objective)}</li>
+                `).join("")}
               </ul>
             </section>
 
             <section class="lesson-panel">
               <h3>Key vocabulary</h3>
+
               <div class="lesson-vocabulary">
                 ${lesson.vocabulary.map(term => `
                   <div class="lesson-vocabulary-item">
@@ -1464,14 +3045,19 @@
 
             <section class="lesson-panel lesson-notes">
               <h3>My lesson notes</h3>
+
               <p class="curriculum-meta">
                 Your notes are saved in this browser.
               </p>
+
               <textarea id="lesson-notes"
                 placeholder="Write definitions, questions, connections, or anything you want to remember...">${escapeHTML(savedNote)}</textarea>
-              <div class="lesson-note-status" id="lesson-note-status">
+
+              <div class="lesson-note-status"
+                id="lesson-note-status">
                 ${savedNote ? "Saved notes loaded." : "No notes saved yet."}
               </div>
+
               <button class="curriculum-button secondary"
                 id="save-lesson-notes">
                 Save notes
@@ -1499,11 +3085,12 @@
 
     container.querySelector("#save-lesson-notes").addEventListener("click", () => {
       const noteValue = container.querySelector("#lesson-notes").value;
+
       state.notes[lessonId] = noteValue;
       saveProgress();
 
-      const status = container.querySelector("#lesson-note-status");
-      status.textContent = "Notes saved successfully.";
+      container.querySelector("#lesson-note-status").textContent =
+        "Notes saved successfully.";
     });
 
     container.querySelector("#lesson-quiz").addEventListener("submit", event => {
@@ -1537,18 +3124,29 @@
 
       feedback.innerHTML = `
         <div class="lesson-quiz-feedback">
-          <strong>${correct ? "Correct." : "Not quite. Review the explanation."}</strong>
+          <strong>
+            ${correct
+              ? "Correct."
+              : "Not quite. Review the explanation."}
+          </strong>
+
           <p>${escapeHTML(content.question.explanation)}</p>
         </div>
       `;
     });
   }
 
+  /*
+   * INITIALIZATION
+   */
+
   function initialize() {
     const container = document.getElementById("curriculum");
 
     if (!container) {
-      console.warn("Curriculum section not found. Module was not initialized.");
+      console.warn(
+        "Curriculum section not found. Module was not initialized."
+      );
       return;
     }
 
@@ -1556,20 +3154,57 @@
     addStyles();
     renderCatalogue(container);
 
-    console.info("Curriculum module initialized successfully.");
+    console.info(
+      "Curriculum Module v3.0.0 initialized.",
+      {
+        courses: courses.length,
+        lessons: getAllLessons().length
+      }
+    );
   }
+
+  /*
+   * PUBLIC API
+   *
+   * Other academy modules can use these methods to identify
+   * lessons, retrieve lesson content, and calculate progress.
+   */
 
   window.CurriculumModule = {
     initialize,
+
     getCourses: () => courses,
-    getCompletedLessons: () => [...state.completedLessons],
-    getProgress: () => ({
-      completedLessons: state.completedLessons.size,
-      totalLessons: getAllLessons().length
-    }),
+
+    getAllLessons: () => getAllLessons(),
+
+    getLesson: lessonId => getLesson(lessonId),
+
+    getCompletedLessons: () => [
+      ...state.completedLessons
+    ],
+
+    getProgress: () => {
+      const progress = getAcademyProgress();
+
+      return {
+        completedLessons: progress.completed,
+        totalLessons: progress.total,
+        percent: progress.percent
+      };
+    },
+
+    getCourseProgress: courseId => {
+      const course = courses.find(item => item.id === courseId);
+
+      return course ? getCourseProgress(course) : null;
+    },
+
     getNotes: () => ({ ...state.notes }),
+
     getQuizResults: () => ({ ...state.quizResults }),
-    getLessonContent: lessonId => lessonContent[lessonId] || null
+
+    getLessonContent: lessonId =>
+      lessonContent[lessonId] || null
   };
 
   if (document.readyState === "loading") {
