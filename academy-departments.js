@@ -224,6 +224,8 @@
     style.textContent += `
       body.pnra-dark-academia{--color-background:#211d1a;--color-surface:#2c2520;--color-surface-secondary:#382f28;--color-sidebar:#2b241f;--color-text:#eee5d8;--color-text-secondary:#c1b3a2;--color-heading:#e4c9a0;--color-border:#514338;--color-border-dark:#665646;--color-primary:#b98c73;--color-primary-hover:#a47761;--color-primary-light:#d0a58b;--shadow-subtle:0 2px 10px rgba(0,0,0,.18);--shadow-card:0 5px 18px rgba(0,0,0,.24)}
       body.pnra-dark-academia .pnra-suite-toolbar input,body.pnra-dark-academia .pnra-suite-toolbar select,body.pnra-dark-academia .pnra-suite-form input,body.pnra-dark-academia .pnra-suite-form textarea,body.pnra-dark-academia .pnra-suite-form select,body.pnra-dark-academia .pnra-suite-card textarea,body.pnra-dark-academia #academic-library-app textarea{background:#352d26;color:#eee5d8;border-color:#665646}
+      body.pnra-dark-academia input:not([type=checkbox]),body.pnra-dark-academia select,body.pnra-dark-academia textarea{background:#352d26!important;color:#eee5d8!important;border-color:#665646!important}
+      body.pnra-dark-academia .pnra-exam-field select,body.pnra-dark-academia .pnra-exam-option{background:#352d26;color:#eee5d8}
       body.pnra-dark-academia .pnra-atlas-map{background:#352d26}
       body.pnra-dark-academia .pnra-atlas-region{fill:#9b7966;stroke:#d0a58b}
       body.pnra-dark-academia .pnra-atlas-region:hover,body.pnra-dark-academia .pnra-atlas-region:focus{fill:#c39a7f}
