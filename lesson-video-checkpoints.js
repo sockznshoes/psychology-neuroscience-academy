@@ -287,6 +287,142 @@
     ]
   };
 
+
+    "qPix_X-9t7E": [
+      mc("ap8-01", 79, "Nervous System Organization",
+        "Which sequence best represents the basic flow of information through the nervous system?",
+        ["Sensory input, integration, motor output", "Motor output, digestion, sensory input", "Hormone release, filtration, integration", "Memory storage, muscle growth, sensory input"],
+        0, "The nervous system receives sensory information, integrates it, and can produce motor responses."),
+      mc("ap8-02", 208, "Glial Cells",
+        "Which statement best describes the role of glial cells?",
+        ["They support, protect, and help maintain neural function", "They are the only cells that generate behavior", "They carry oxygen through the bloodstream", "They replace every sensory receptor"],
+        0, "Glial cells provide support, insulation, protection, and other functions important for neural activity."),
+      wr("ap8-03", 467, "Neuron Structure and Function",
+        "Explain how dendrites, the cell body, and the axon contribute to communication within a neuron.",
+        "Describe the general direction in which information is received and transmitted.",
+        "Dendrites receive many inputs, the cell body integrates information, and the axon carries signals toward target cells.")
+    ],
+
+    "OZG8M_ldA1M": [
+      mc("ap9-01", 78, "The Body as a Battery",
+        "What creates the electrical potential across a neuron's membrane?",
+        ["Unequal distributions of ions across the membrane", "A continuous supply of oxygen inside the axon", "The physical movement of the skull", "The release of hormones from the pituitary gland"],
+        0, "Neural electrical potential depends on ion concentration differences and selective membrane permeability."),
+      mc("ap9-02", 347, "Action Potentials",
+        "What is an action potential?",
+        ["A brief, regenerative change in a neuron's membrane voltage", "A hormone released into the bloodstream", "A permanent change in a neuron's DNA", "A sensory receptor located in the skin"],
+        0, "An action potential is a rapid electrical signal produced by changes in membrane ion conductance."),
+      wr("ap9-03", 508, "Conduction Speed",
+        "Explain one way myelin can influence the speed of neural signal conduction.",
+        "Use the concepts of insulation or the nodes of Ranvier.",
+        "Myelin insulates the axon and allows action potentials to be regenerated at nodes, supporting faster saltatory conduction.")
+    ],
+
+    "VitFvNvRIIY": [
+      mc("ap10-01", 117, "Electrical Signaling",
+        "What is the role of an electrical signal arriving at an axon terminal?",
+        ["It can trigger processes that lead to neurotransmitter release", "It permanently joins two neurons together", "It converts the axon into a hormone-producing gland", "It blocks all communication with the next cell"],
+        0, "An arriving action potential initiates events that can cause synaptic vesicles to release neurotransmitter."),
+      mc("ap10-02", 239, "Chemical Synapses",
+        "What happens when neurotransmitters bind to receptors on a postsynaptic cell?",
+        ["They can change the activity of the receiving cell", "They become part of the receiving cell's chromosomes", "They stop all ion movement permanently", "They turn the synaptic cleft into a new neuron"],
+        0, "Neurotransmitter binding changes receptor activity and can influence the postsynaptic cell's electrical state."),
+      wr("ap10-03", 463, "Synapses and Medication",
+        "Explain how a substance that changes neurotransmitter release, receptor binding, or reuptake could alter communication at a synapse.",
+        "Choose one of those mechanisms and connect it to the signal received by the next cell.",
+        "Substances can alter synaptic signaling by changing neurotransmitter availability or receptor activity.")
+    ],
+
+    "q8NtmDrb_qo": [
+      mc("ap11-01", 109, "Central Nervous System",
+        "Which structures make up the central nervous system?",
+        ["The brain and spinal cord", "The cranial nerves and spinal nerves only", "The endocrine glands and muscles", "The sensory organs and peripheral nerves"],
+        0, "The central nervous system consists of the brain and spinal cord."),
+      mc("ap11-02", 201, "Brain Development",
+        "Which statement best describes the development of the human brain?",
+        ["It develops through coordinated processes that shape neural structures and connections", "It is fully mature before birth", "It stops changing once a person begins school", "All brain regions develop at exactly the same rate"],
+        0, "Brain development involves ongoing changes in neural structure and connectivity, with different systems following different developmental trajectories."),
+      wr("ap11-03", 553, "Integrating Brain and Spinal Cord",
+        "Explain why the brain and spinal cord are described as an integrated central nervous system rather than two unrelated structures.",
+        "Include how information can travel between the brain, spinal cord, and body.",
+        "The brain and spinal cord communicate through ascending and descending pathways to coordinate sensation, movement, and regulation.")
+    ],
+
+    "0IDgBlCHVsA": [
+      mc("ap14-01", 108, "Sympathetic Activation",
+        "Which situation most clearly illustrates sympathetic nervous system activation?",
+        ["A rapid adjustment that prepares the body to respond to a challenge", "The body gradually returning to a resting state after a meal", "The conscious recall of a vocabulary definition", "The formation of a long-term memory during sleep"],
+        0, "The sympathetic division helps coordinate physiological changes that prepare the body to respond to demanding situations."),
+      mc("ap14-02", 270, "Neural and Hormonal Signaling",
+        "Which statement best distinguishes neurotransmitters from hormones?",
+        ["Neurotransmitters act across synapses, while hormones travel through circulation to target tissues", "Neurotransmitters are always slower than hormones", "Hormones only act inside the brain", "The two terms describe exactly the same signaling process"],
+        0, "Neurotransmitters typically signal across synapses, while hormones are released into circulation and can act on distant targets."),
+      wr("ap14-03", 361, "Stress Response Pathways",
+        "Describe how neural signaling and adrenal hormone release can work together during a physiological stress response.",
+        "Include one role of the sympathetic nervous system and one role of the adrenal glands.",
+        "Sympathetic neural pathways and adrenal hormones coordinate complementary changes in target organs during a stress response.")
+    ],
+
+    "qqU-VjqjczE": [
+      mc("ap15-01", 101, "Parasympathetic Function",
+        "Which phrase best summarizes a common role of the parasympathetic division?",
+        ["Rest and digest", "Fight or flight only", "Voluntary skeletal movement only", "Visual processing and recognition"],
+        0, "The parasympathetic division supports restorative and maintenance functions, including digestion."),
+      mc("ap15-02", 243, "Cranial Nerves",
+        "Why are cranial nerves relevant to parasympathetic function?",
+        ["Some carry parasympathetic signals to organs in the head, thorax, and abdomen", "They are the only nerves in the spinal cord", "They control only skeletal muscle movement", "They prevent communication between the brain and organs"],
+        0, "Several cranial nerves carry parasympathetic outflow to target structures."),
+      wr("ap15-03", 400, "Autonomic Coordination",
+        "Explain why the sympathetic and parasympathetic divisions should be understood as interacting parts of an autonomic system.",
+        "Describe how their effects can help regulate internal conditions.",
+        "The divisions can have complementary or opposing effects that help regulate organ activity and maintain physiological balance.")
+    ],
+
+    "mFm3yA1nslE": [
+      mc("ap16-01", 133, "Olfaction",
+        "Which type of receptor detects the chemical molecules involved in smell?",
+        ["Chemoreceptors", "Photoreceptors", "Mechanoreceptors", "Thermoreceptors"],
+        0, "Olfactory receptors detect chemical molecules and convert their presence into neural signals."),
+      mc("ap16-02", 288, "Olfactory Processing",
+        "What is the role of the olfactory bulb's glomeruli?",
+        ["They organize incoming signals from olfactory sensory neurons", "They convert light into electrical signals", "They control voluntary muscle contraction", "They produce hormones for digestion"],
+        0, "Glomeruli are sites where olfactory sensory neuron inputs are organized and relayed to subsequent neural circuits."),
+      wr("ap16-03", 473, "Taste and Smell",
+        "Explain one way taste and smell contribute together to flavor perception.",
+        "Refer to the chemical nature of the senses and the brain's integration of sensory information.",
+        "Flavor perception reflects the integration of gustatory and olfactory information, along with other sensory cues.")
+    ],
+
+    "Ie2j7GpC4JU": [
+      mc("ap17-01", 78, "Sound Transmission",
+        "What is the first step in the process of hearing?",
+        ["Sound waves enter the outer ear and travel toward the tympanic membrane", "The cochlea sends signals directly to muscles", "The vestibular apparatus converts light into signals", "The auditory cortex produces sound waves"],
+        0, "Sound waves are collected by the outer ear and transmitted through the ear canal to the eardrum."),
+      mc("ap17-02", 393, "Cochlear Transduction",
+        "What is the role of the organ of Corti?",
+        ["It contains sensory hair cells involved in converting mechanical vibration into neural signals", "It maintains blood pressure during exercise", "It controls the release of digestive enzymes", "It connects the spinal cord to skeletal muscle"],
+        0, "Hair cells in the organ of Corti transduce mechanical movement into signals carried by auditory pathways."),
+      wr("ap17-03", 454, "Equilibrium",
+        "Explain how the vestibular apparatus contributes to balance and the perception of head movement.",
+        "Include the role of sensory structures in the inner ear.",
+        "Vestibular organs detect head motion and orientation, providing information used by the brain to coordinate posture and balance.")
+    ],
+
+    "o0DYP-u1rNM": [
+      mc("ap18-01", 151, "Eye Structure",
+        "Which structure regulates how much light enters the eye?",
+        ["The iris", "The optic nerve", "The sclera", "The vitreous humor"],
+        0, "The iris changes pupil diameter to regulate incoming light."),
+      mc("ap18-02", 296, "The Retina",
+        "Where are the photoreceptors that begin visual transduction located?",
+        ["The retina", "The cornea", "The lens", "The optic chiasm"],
+        0, "Photoreceptors in the retina convert light into neural signals."),
+      wr("ap18-03", 367, "Rods and Cones",
+        "Compare the main contributions of rods and cones to vision.",
+        "Mention light sensitivity, color, or visual detail.",
+        "Rods are especially sensitive in dim light, while cones support color vision and high-acuity detail.")
+    ]
+
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
   window.PNRA_VIDEO_CHECKPOINT_AUDIT = {
     bankCount: Object.keys(banks).length,
