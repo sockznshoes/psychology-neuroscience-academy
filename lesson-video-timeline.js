@@ -15,7 +15,7 @@
   const MODULE_ID = "pnra-video-timeline";
 
   if (window.AcademyVideoTimeline &&
-      window.AcademyVideoTimeline.version === "1.2.0") {
+      window.AcademyVideoTimeline.version === "1.3.0") {
     return;
   }
 
@@ -673,7 +673,7 @@
   window.AcademyVideoTimeline = {
     initialize,
     refresh,
-    version: "1.2.0"
+    version: "1.3.0"
   };
 
   if (document.readyState === "loading") {
