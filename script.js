@@ -734,9 +734,11 @@ const Academy = {
    13. START APPLICATION
    ------------------------------------------------------------ */
 
-document.addEventListener("DOMContentLoaded", () => {
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => Academy.initialize(), { once: true });
+} else {
   Academy.initialize();
-});
+}
 
 
 /* ============================================================
