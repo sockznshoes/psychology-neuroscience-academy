@@ -3447,6 +3447,385 @@
             "minimumLength": 35
         }
     ]
+,
+"MYMYXhR2Ppw": [
+        {
+            "id": "mit900-06-01",
+            "time": 875,
+            "type": "multiple-choice",
+            "title": "Object Recognition",
+            "question": "What does object agnosia demonstrate about visual processing?",
+            "answers": [
+                "A person can detect visual features but have difficulty recognizing or identifying an object",
+                "Visual perception depends only on the sharpness of the image",
+                "Every visual task is performed by the same single brain area",
+                "Object recognition occurs without any interpretation of sensory information"
+            ],
+            "correct": 0,
+            "explanation": "Agnosia illustrates that detecting visual information and recognizing what is seen are distinguishable processes."
+        },
+        {
+            "id": "mit900-06-02",
+            "time": 1930,
+            "type": "multiple-choice",
+            "title": "Prosopagnosia",
+            "question": "What is prosopagnosia?",
+            "answers": [
+                "A difficulty recognizing familiar faces despite otherwise sufficient visual input",
+                "A total loss of color vision",
+                "An inability to detect sound frequencies",
+                "A difficulty remembering motor sequences"
+            ],
+            "correct": 0,
+            "explanation": "Prosopagnosia is a face-recognition impairment and provides evidence that face processing has specialized components."
+        },
+        {
+            "id": "mit900-06-03",
+            "time": 2669,
+            "type": "written-response",
+            "title": "Specialized Visual Processing",
+            "question": "Explain how research on face recognition can help psychologists understand specialization within the visual system.",
+            "instruction": "Connect the recognition of faces with the broader idea that different types of visual information may rely on partly distinct processes.",
+            "explanation": "Face-recognition research suggests that some visual tasks use specialized processing, while still interacting with broader visual and cognitive networks.",
+            "minimumLength": 35
+        }
+    ],
+    "lBU64nfe8nM": [
+        {
+            "id": "mit900-07-01",
+            "time": 171,
+            "type": "multiple-choice",
+            "title": "Selective Attention",
+            "question": "What is selective attention?",
+            "answers": [
+                "Prioritizing some information for processing while other information receives less attention",
+                "Processing every stimulus with equal depth",
+                "Remembering all sensory information permanently",
+                "Preventing expectations from influencing perception"
+            ],
+            "correct": 0,
+            "explanation": "Selective attention prioritizes some information, which allows limited cognitive resources to be directed toward relevant stimuli."
+        },
+        {
+            "id": "mit900-07-02",
+            "time": 833,
+            "type": "multiple-choice",
+            "title": "Stroop Effect",
+            "question": "What does the Stroop effect demonstrate?",
+            "answers": [
+                "Automatic processing can interfere with a task that requires deliberate attention",
+                "A familiar response always becomes slower with practice",
+                "Attention is unlimited when a task is visual",
+                "People can consciously control every aspect of perception"
+            ],
+            "correct": 0,
+            "explanation": "The Stroop effect demonstrates interference between highly practiced automatic processing and a task requiring controlled attention."
+        },
+        {
+            "id": "mit900-07-03",
+            "time": 1637,
+            "type": "written-response",
+            "title": "Attentional Blink",
+            "question": "Explain what the attentional blink reveals about the limits of processing rapidly presented information.",
+            "instruction": "Describe why detecting one target can temporarily make a second target harder to notice.",
+            "explanation": "The attentional blink suggests that processing one target can temporarily limit access to a second target presented soon afterward.",
+            "minimumLength": 35
+        }
+    ],
+    "76O3rulk844": [
+        {
+            "id": "mit900-10-01",
+            "time": 703,
+            "type": "multiple-choice",
+            "title": "Short-Term Memory",
+            "question": "Which description best captures a common feature of short-term memory?",
+            "answers": [
+                "It maintains a limited amount of information for a relatively brief period",
+                "It stores all learned information permanently",
+                "It operates only during sleep",
+                "It records sensory information without any capacity limits"
+            ],
+            "correct": 0,
+            "explanation": "Short-term memory maintains a limited amount of information over a brief interval."
+        },
+        {
+            "id": "mit900-10-02",
+            "time": 1354,
+            "type": "multiple-choice",
+            "title": "Interference",
+            "question": "What is proactive interference?",
+            "answers": [
+                "Earlier learning makes it harder to remember newer information",
+                "Newer learning makes it harder to remember older information",
+                "A sensory stimulus becomes less noticeable over time",
+                "A person remembers an event more clearly after rehearsal"
+            ],
+            "correct": 0,
+            "explanation": "Proactive interference occurs when previously learned information disrupts recall of newer information."
+        },
+        {
+            "id": "mit900-10-03",
+            "time": 2257,
+            "type": "written-response",
+            "title": "Flashbulb Memories",
+            "question": "Explain why a vivid memory of an emotionally significant event can still contain inaccuracies.",
+            "instruction": "Distinguish confidence or vividness from the objective accuracy of every remembered detail.",
+            "explanation": "A memory can feel vivid and certain while still being reconstructive and influenced by later information, expectations, or repeated retelling.",
+            "minimumLength": 35
+        }
+    ],
+    "bihrpOS0qtY": [
+        {
+            "id": "mit900-14-01",
+            "time": 343,
+            "type": "multiple-choice",
+            "title": "Defining Intelligence",
+            "question": "Why do psychologists need to define intelligence carefully before trying to measure it?",
+            "answers": [
+                "A clear definition helps determine what a test is intended to measure and how scores should be interpreted",
+                "A definition guarantees that every person will receive the same score",
+                "Intelligence is measured without reference to any theory",
+                "A definition eliminates all possible cultural or environmental influences"
+            ],
+            "correct": 0,
+            "explanation": "Measurement depends on a clear construct; without one, it is difficult to evaluate what a score represents."
+        },
+        {
+            "id": "mit900-14-02",
+            "time": 1351,
+            "type": "multiple-choice",
+            "title": "Models of Intelligence",
+            "question": "Why do psychologists compare different models of intelligence?",
+            "answers": [
+                "Models emphasize different abilities and can lead to different ways of measuring cognitive performance",
+                "Every model is identical and uses the same test",
+                "The existence of different models means intelligence cannot be studied",
+                "Models are designed only to predict personality"
+            ],
+            "correct": 0,
+            "explanation": "Different models organize cognitive abilities in different ways, so comparing them helps researchers evaluate their strengths and limits."
+        },
+        {
+            "id": "mit900-14-03",
+            "time": 3246,
+            "type": "written-response",
+            "title": "Nature and Nurture",
+            "question": "Explain why differences in measured cognitive performance should not be attributed to genes or environment alone.",
+            "instruction": "Discuss the possibility that inherited variation and experiences can interact.",
+            "explanation": "Cognitive development reflects multiple interacting influences, including genetic variation, education, health, opportunity, and other environmental conditions.",
+            "minimumLength": 35
+        }
+    ],
+    "t73rjeOj0eY": [
+        {
+            "id": "mit900-15-01",
+            "time": 442,
+            "type": "multiple-choice",
+            "title": "Theories of Emotion",
+            "question": "What is one question that distinguishes major theories of emotion?",
+            "answers": [
+                "How physiological arousal, interpretation, and conscious feeling relate to one another",
+                "Whether emotions require any brain activity",
+                "Whether all emotions are identical across people",
+                "Whether motivation is unrelated to the body"
+            ],
+            "correct": 0,
+            "explanation": "Theories of emotion differ partly in how they explain the relationship among bodily responses, interpretation, and subjective feeling."
+        },
+        {
+            "id": "mit900-15-02",
+            "time": 1179,
+            "type": "multiple-choice",
+            "title": "Facial Feedback",
+            "question": "What does the facial-feedback idea propose?",
+            "answers": [
+                "Feedback from facial expression can contribute to emotional experience",
+                "Facial muscles are unrelated to emotion",
+                "A facial expression determines every aspect of a person's mood",
+                "Emotion is generated only by deliberate reasoning"
+            ],
+            "correct": 0,
+            "explanation": "Facial-feedback accounts propose that information from facial muscles can contribute to emotional experience, without being its sole determinant."
+        },
+        {
+            "id": "mit900-15-03",
+            "time": 1984,
+            "type": "written-response",
+            "title": "Emotion and the Brain",
+            "question": "Explain why emotional processing is better understood as a network of interacting systems than as the function of one isolated brain structure.",
+            "instruction": "Refer to interacting processes involved in detecting relevance, bodily response, memory, or regulation.",
+            "explanation": "Emotional experiences involve distributed and interacting systems that contribute to appraisal, bodily responses, memory, and regulation.",
+            "minimumLength": 35
+        }
+    ],
+    "yBYebcVw8Zk": [
+        {
+            "id": "mit900-17-01",
+            "time": 193,
+            "type": "multiple-choice",
+            "title": "Infant Learning",
+            "question": "Why do developmental researchers study how infants learn before they can communicate verbally?",
+            "answers": [
+                "Infant behavior can provide evidence about early perception, learning, and expectations",
+                "Infants cannot display any measurable behavior",
+                "Language is required for all learning to occur",
+                "Infant learning is identical to adult learning in every respect"
+            ],
+            "correct": 0,
+            "explanation": "Researchers use carefully designed behavioral measures to study abilities that infants cannot yet describe verbally."
+        },
+        {
+            "id": "mit900-17-02",
+            "time": 672,
+            "type": "multiple-choice",
+            "title": "Sensorimotor Development",
+            "question": "What is a key feature of Piaget's sensorimotor stage?",
+            "answers": [
+                "Infants learn about the world through perception and action",
+                "Children reason mainly with abstract hypothetical propositions",
+                "Children rely primarily on formal logical proofs",
+                "Language replaces all forms of exploration"
+            ],
+            "correct": 0,
+            "explanation": "The sensorimotor stage emphasizes learning through sensory experience and physical interaction with the environment."
+        },
+        {
+            "id": "mit900-17-03",
+            "time": 1238,
+            "type": "written-response",
+            "title": "Theory of Mind",
+            "question": "What does theory of mind refer to, and why is it important for social understanding?",
+            "instruction": "Explain how understanding that another person can hold a different belief or perspective supports social interaction.",
+            "explanation": "Theory of mind involves reasoning about other people's beliefs, desires, and knowledge, including the possibility that these differ from one's own.",
+            "minimumLength": 35
+        }
+    ],
+    "z9XQpjNgeBI": [
+        {
+            "id": "mit900-19-01",
+            "time": 537,
+            "type": "multiple-choice",
+            "title": "Stress Response",
+            "question": "Which statement best describes stress as a psychological and biological process?",
+            "answers": [
+                "It involves interactions among perceived demands, appraisal, and physiological responses",
+                "It is a single hormone and nothing more",
+                "It occurs only when a person is physically injured",
+                "It is identical for every person and situation"
+            ],
+            "correct": 0,
+            "explanation": "Stress involves multiple interacting processes, including appraisal, bodily responses, and the context of a demand."
+        },
+        {
+            "id": "mit900-19-02",
+            "time": 1724,
+            "type": "multiple-choice",
+            "title": "Physiological Stress",
+            "question": "Why can the same external demand produce different physiological responses in different people?",
+            "answers": [
+                "Appraisal, prior experience, and individual differences can influence the response",
+                "The body always responds identically to every demand",
+                "Physiological responses are unrelated to the brain",
+                "Only the length of the demand determines the response"
+            ],
+            "correct": 0,
+            "explanation": "Stress responses are influenced by how a situation is interpreted as well as by biological and individual factors."
+        },
+        {
+            "id": "mit900-19-03",
+            "time": 2786,
+            "type": "written-response",
+            "title": "Psychological Modifiers",
+            "question": "Explain how appraisal or perceived control can influence the way a person responds to a demanding situation.",
+            "instruction": "Describe how interpreting a situation as manageable or uncontrollable might change the response.",
+            "explanation": "Appraisal can affect perceived threat and available coping options, which can in turn influence emotional and physiological responses.",
+            "minimumLength": 35
+        }
+    ],
+    "SXzdOK_J-xE": [
+        {
+            "id": "mit900-20-01",
+            "time": 541,
+            "type": "multiple-choice",
+            "title": "Defining Psychological Disorders",
+            "question": "Why do psychologists consider distress, impairment, context, and patterns over time when evaluating psychological disorders?",
+            "answers": [
+                "Because a diagnosis requires more than a single unusual behavior or temporary feeling",
+                "Because every difference from the average is automatically a disorder",
+                "Because context is unrelated to clinical assessment",
+                "Because one observation always provides enough evidence"
+            ],
+            "correct": 0,
+            "explanation": "Assessment considers the broader pattern and its impact on functioning rather than relying on one isolated observation."
+        },
+        {
+            "id": "mit900-20-02",
+            "time": 1087,
+            "type": "multiple-choice",
+            "title": "Clinical Diagnosis",
+            "question": "What is one purpose of using consistent diagnostic criteria?",
+            "answers": [
+                "To support clearer communication and more systematic assessment",
+                "To guarantee that everyone with the same diagnosis has identical experiences",
+                "To replace consideration of individual context",
+                "To make further research unnecessary"
+            ],
+            "correct": 0,
+            "explanation": "Consistent criteria can support communication and assessment while still requiring attention to the individual."
+        },
+        {
+            "id": "mit900-20-03",
+            "time": 1659,
+            "type": "written-response",
+            "title": "Psychological Assessment",
+            "question": "Explain why a clinical assessment should consider several sources of information rather than relying on one test score or one observation.",
+            "instruction": "Mention the value of history, context, observed patterns, or multiple measures.",
+            "explanation": "Multiple sources help clinicians interpret findings in context, reduce overreliance on one measure, and consider alternative explanations.",
+            "minimumLength": 35
+        }
+    ],
+    "lanmHS0JwYI": [
+        {
+            "id": "mit900-22-01",
+            "time": 321,
+            "type": "multiple-choice",
+            "title": "Social Psychology",
+            "question": "What does social psychology study?",
+            "answers": [
+                "How people's thoughts, feelings, and behavior are influenced by other people and social situations",
+                "Only the biological structure of the nervous system",
+                "Only how individuals learn motor skills",
+                "The measurement of individual intelligence alone"
+            ],
+            "correct": 0,
+            "explanation": "Social psychology investigates how social contexts and other people influence individual thought, feeling, and behavior."
+        },
+        {
+            "id": "mit900-22-02",
+            "time": 940,
+            "type": "multiple-choice",
+            "title": "Fundamental Attribution Error",
+            "question": "What is the fundamental attribution error?",
+            "answers": [
+                "Overemphasizing personal characteristics and underestimating situational influences when explaining another person's behavior",
+                "Assuming that every behavior is determined by genetics",
+                "Explaining one's own behavior only through personality traits",
+                "Remembering events in the order they occurred"
+            ],
+            "correct": 0,
+            "explanation": "The fundamental attribution error describes a common tendency to give too much weight to dispositional explanations of other people's behavior."
+        },
+        {
+            "id": "mit900-22-03",
+            "time": 2880,
+            "type": "written-response",
+            "title": "Bystander Effect",
+            "question": "Explain how the presence of other observers can influence whether an individual offers help in an ambiguous situation.",
+            "instruction": "Refer to diffusion of responsibility or uncertainty about how others interpret the situation.",
+            "explanation": "When several observers are present, each person may feel less individual responsibility or look to others for cues, which can affect helping.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
