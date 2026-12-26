@@ -1696,132 +1696,62 @@
         }
     ],
     "CBezq1fFUEA": [
-        {
-            "id": "bio9-01",
-            "time": 43,
-            "type": "multiple-choice",
-            "title": "Heredity",
-            "question": "What is heredity?",
-            "answers": [
-                "The passing of genetic information and traits from parents to offspring",
-                "The process by which organisms learn through observation",
-                "The change in behavior caused by reinforcement",
-                "The movement of a population from one habitat to another"
-            ],
-            "correct": 0,
-            "explanation": "Heredity describes how genetic information is passed between generations."
-        },
-        {
-            "id": "bio9-02",
-            "time": 153,
-            "type": "multiple-choice",
-            "title": "Mendelian Inheritance",
-            "question": "What was an important contribution of Gregor Mendel's experiments?",
-            "answers": [
-                "They helped establish patterns by which inherited traits can be passed between generations",
-                "They showed that all traits are determined by the environment alone",
-                "They proved that genes blend permanently in every offspring",
-                "They demonstrated that chromosomes do not contain genetic information"
-            ],
-            "correct": 0,
-            "explanation": "Mendel's work helped establish principles of inheritance and the transmission of discrete hereditary factors."
-        },
-        {
-            "id": "bio9-03",
-            "time": 222,
-            "type": "written-response",
-            "title": "Polygenic Traits",
-            "question": "Explain why a trait influenced by many genes may show a wider range of variation than a trait mainly influenced by one gene.",
-            "instruction": "Use the idea that multiple genetic contributions can combine.",
-            "explanation": "Polygenic traits reflect the combined contributions of multiple genes, which can produce many possible combinations and a broad range of outcomes.",
-            "minimumLength": 35
-        }
+      {
+        "id": "bio9-01",
+        "time": 43,
+        "type": "multiple-choice",
+        "title": "Heredity",
+        "question": "What does heredity describe?",
+        "answers": [
+          "The passing of genetic traits from parents to offspring",
+          "The process by which organisms learn through observation",
+          "The change in behavior caused by reinforcement",
+          "The movement of a population from one habitat to another"
+        ],
+        "correct": 0,
+        "explanation": "Heredity describes the transmission of genetic information and traits between generations."
+      },
+      {
+        "id": "bio9-02",
+        "time": 281,
+        "type": "multiple-choice",
+        "title": "Dominant and Recessive Alleles",
+        "question": "In a simple dominant-recessive pattern, what does it mean for one allele to be dominant?",
+        "answers": [
+          "It can mask the expression of a recessive allele in a heterozygote",
+          "It is always more common in every population",
+          "It permanently changes the other allele",
+          "It must be inherited from both parents"
+        ],
+        "correct": 0,
+        "explanation": "Dominance describes how alleles influence a trait's expression. A dominant allele can determine the phenotype in a heterozygote, but dominance does not mean an allele is necessarily more common."
+      },
+      {
+        "id": "bio9-03",
+        "time": 413,
+        "type": "written-response",
+        "title": "Punnett Squares",
+        "question": "Explain how a Punnett square can be used to represent the possible allele combinations in offspring.",
+        "instruction": "Describe how parental alleles are arranged and what the resulting combinations represent.",
+        "explanation": "A Punnett square organizes possible gamete combinations from two parents. It illustrates possible offspring genotypes and their expected proportions under the stated inheritance model.",
+        "minimumLength": 35
+      },
+      {
+        "id": "bio9-04",
+        "time": 486,
+        "type": "multiple-choice",
+        "title": "Sex-Linked Inheritance",
+        "question": "What makes a trait sex-linked?",
+        "answers": [
+          "The gene associated with the trait is located on a sex chromosome",
+          "The trait is learned only through social interaction",
+          "The trait is controlled by a gene found only in mitochondria",
+          "The trait must be present in every member of one sex"
+        ],
+        "correct": 0,
+        "explanation": "Sex-linked inheritance involves genes located on sex chromosomes. The pattern of inheritance can differ depending on which sex chromosome carries the allele."
+      }
     ],
-    "WhFKPaRnTdQ": [
-        {
-            "id": "bio18-01",
-            "time": 65,
-            "type": "multiple-choice",
-            "title": "Population Genetics",
-            "question": "What does population genetics study?",
-            "answers": [
-                "How genetic variation and allele frequencies change within populations over time",
-                "How one individual learns a new behavior",
-                "How cells produce energy from glucose",
-                "How organisms are classified only by physical size"
-            ],
-            "correct": 0,
-            "explanation": "Population genetics examines genetic variation and changes in allele frequencies within populations."
-        },
-        {
-            "id": "bio18-02",
-            "time": 101,
-            "type": "multiple-choice",
-            "title": "Allele Frequency",
-            "question": "What is allele frequency?",
-            "answers": [
-                "How common a particular allele is within a population",
-                "The number of species in an ecosystem",
-                "The number of chromosomes in a single cell",
-                "The rate at which an individual learns a skill"
-            ],
-            "correct": 0,
-            "explanation": "Allele frequency describes the proportion of copies of a particular allele within a population."
-        },
-        {
-            "id": "bio18-03",
-            "time": 285,
-            "type": "written-response",
-            "title": "Hardy-Weinberg Equilibrium",
-            "question": "Explain what it means for a population to be in Hardy-Weinberg equilibrium and name one condition that can disrupt it.",
-            "instruction": "You may refer to mutation, migration, selection, genetic drift, or nonrandom mating.",
-            "explanation": "Hardy-Weinberg equilibrium describes stable allele frequencies under specific assumptions; evolutionary forces can shift those frequencies.",
-            "minimumLength": 35
-        }
-    ],
-    "8kK2zwjRV0M": [
-        {
-            "id": "bio10-01",
-            "time": 90,
-            "type": "multiple-choice",
-            "title": "Nucleic Acids",
-            "question": "Which two molecules are classified as nucleic acids?",
-            "answers": [
-                "DNA and RNA",
-                "Carbohydrates and lipids",
-                "Proteins and fats",
-                "Glucose and glycogen"
-            ],
-            "correct": 0,
-            "explanation": "DNA and RNA are nucleic acids that store, transmit, or help express genetic information."
-        },
-        {
-            "id": "bio10-02",
-            "time": 225,
-            "type": "multiple-choice",
-            "title": "DNA Base Pairing",
-            "question": "Which bases pair together in DNA?",
-            "answers": [
-                "Adenine with thymine, and cytosine with guanine",
-                "Adenine with cytosine, and thymine with guanine",
-                "Adenine with guanine, and cytosine with thymine",
-                "All four bases pair equally with one another"
-            ],
-            "correct": 0,
-            "explanation": "Complementary base pairing in DNA links adenine with thymine and cytosine with guanine."
-        },
-        {
-            "id": "bio10-03",
-            "time": 529,
-            "type": "written-response",
-            "title": "DNA Replication",
-            "question": "Explain why complementary base pairing allows DNA to be copied with a high degree of accuracy.",
-            "instruction": "Describe how each original strand can serve as a template for a new strand.",
-            "explanation": "Each DNA strand provides a template for a complementary strand, helping preserve genetic information during replication.",
-            "minimumLength": 35
-        }
-    ]
-,
 "fBOrzQP423A": [
         {
             "id": "bio12-01",
