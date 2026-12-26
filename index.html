@@ -18,6 +18,7 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="developer-dashboard.css">
 
   <!-- SUPABASE AUTHENTICATION BOOTSTRAP -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
@@ -80,6 +81,9 @@
           <a href="#planner" class="nav-link"><span>18</span> Study Planner</a>
           <a href="#analytics" class="nav-link"><span>19</span> Progress Analytics</a>
           <a href="#settings" class="nav-link"><span>20</span> Settings</a>
+
+          <div class="sidebar-heading" id="developer-admin-heading" hidden>DEVELOPER ADMINISTRATION</div>
+          <a href="#developer-dashboard" id="developer-dashboard-nav" class="nav-link" hidden><span>21</span> Developer Dashboard</a>
 
         </nav>
       </aside>
@@ -255,6 +259,13 @@
           <h1>Settings</h1>
           <p>Personal preferences, accessibility, data management, and application configuration.</p>
           <div id="settings-app" aria-live="polite"></div>
+        </section>
+
+        <section id="developer-dashboard" class="page-section" hidden>
+          <p class="eyebrow">21 / RESTRICTED ADMINISTRATION</p>
+          <h1>Developer Dashboard</h1>
+          <p>Manage the CorCon Academy platform, monitor its content systems, and access administrative tools.</p>
+          <div id="developer-dashboard-app" aria-live="polite"></div>
         </section>
 
       </main>
