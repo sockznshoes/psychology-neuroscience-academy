@@ -237,7 +237,7 @@
     root.append(toolbar,count,grid);update();
   }
 
-  function makeForm(fields, submitLabel, onSubmit) {
+  function makeForm(fields, submitLabel, onSubmit, initial = {}) {
     const form=document.createElement("form");form.className="pnra-suite-form";
     fields.forEach(field=>{
       const label=document.createElement("label");label.textContent=field.label;
@@ -246,7 +246,8 @@
       else if(field.type==="select"){input=document.createElement("select");(field.options||[]).forEach(option=>{const item=document.createElement("option");item.value=option.value;item.textContent=option.label;input.append(item);});}
       else {input=document.createElement("input");input.type=field.type||"text";}
       input.name=field.name;input.required=!!field.required;input.placeholder=field.placeholder||"";
-      if(field.type==="date") input.value=field.value||"";
+      if(initial[field.name]!==undefined)input.value=initial[field.name];
+      else if(field.type==="date")input.value=field.value||"";
       label.append(input);form.append(label);
     });
     const button=document.createElement("button");button.className="pnra-suite-button";button.type="submit";button.textContent=submitLabel;form.append(button);
@@ -266,9 +267,24 @@
     if(!list.length){const p=document.createElement("p");p.className="pnra-suite-empty";p.textContent="Nothing saved yet. Use the form above to create your first item.";listWrap.append(p);}
     list.slice().reverse().forEach(item=>{
       const row=document.createElement("div");row.className="pnra-suite-row";
-      const body=document.createElement("div");const h=document.createElement("strong");h.textContent=item.title||item.name||item.goal||"Untitled";const p=document.createElement("p");p.textContent=[item.category,item.date,item.description,item.notes].filter(Boolean).join(" · ");body.append(h,p);
-      const remove=document.createElement("button");remove.className="pnra-suite-button secondary";remove.type="button";remove.textContent="Delete";remove.addEventListener("click",()=>{save(key,load(key,[]).filter(x=>x.id!==item.id));renderWorkspace(id,title,description,key,fields);});
-      row.append(body,remove);listWrap.append(row);
+      const body=document.createElement("div");const h=document.createElement("strong");h.textContent=item.title||item.name||item.goal||"Untitled";const p=document.createElement("p");p.textContent=[item.category,item.date,item.description,item.notes,item.question].filter(Boolean).join(" · ");body.append(h,p);
+      const actions=document.createElement("div");actions.className="pnra-suite-atlas-buttons";
+      const edit=document.createElement("button");edit.className="pnra-suite-button secondary";edit.type="button";edit.textContent="Edit";
+      const remove=document.createElement("button");remove.className="pnra-suite-button secondary";remove.type="button";remove.textContent="Delete";
+      remove.addEventListener("click",()=>{save(key,load(key,[]).filter(x=>x.id!==item.id));renderWorkspace(id,title,description,key,fields);});
+      let editor=null;
+      edit.addEventListener("click",()=>{
+        if(editor){editor.remove();editor=null;edit.textContent="Edit";return;}
+        editor=makeForm(fields,"Save changes",data=>{
+          const all=load(key,[]),index=all.findIndex(x=>x.id===item.id);
+          if(index>=0)all[index]={...all[index],...data,updated:new Date().toISOString()};
+          save(key,all);renderWorkspace(id,title,description,key,fields);
+        },item);
+        const cancel=document.createElement("button");cancel.type="button";cancel.className="pnra-suite-button secondary";cancel.textContent="Cancel";
+        cancel.addEventListener("click",()=>{editor.remove();editor=null;edit.textContent="Edit";});
+        editor.append(cancel);row.after(editor);edit.textContent="Close editor";
+      });
+      actions.append(edit,remove);row.append(body,actions);listWrap.append(row);
     });
     root.append(form,listWrap);
   }
