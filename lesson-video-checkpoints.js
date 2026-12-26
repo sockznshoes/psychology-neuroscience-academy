@@ -553,6 +553,175 @@
         "Use the concept of framing and give a simple everyday example.",
         "Framing can alter judgments by changing which aspects of the same information are emphasized.")
     ]
+,
+"9hdSLiHaJz8": [
+        {
+            "id": "psych17-01",
+            "time": 157,
+            "type": "multiple-choice",
+            "title": "Drive-Reduction Theory",
+            "question": "What does drive-reduction theory propose about motivation?",
+            "answers": [
+                "People are motivated to reduce internal states of tension associated with unmet biological needs",
+                "People act only when rewards are guaranteed",
+                "Motivation is unrelated to bodily states",
+                "All motivated behavior is explained by conscious planning"
+            ],
+            "correct": 0,
+            "explanation": "Drive-reduction theory connects motivation with internal states that arise when biological needs require attention."
+        },
+        {
+            "id": "psych17-02",
+            "time": 289,
+            "type": "multiple-choice",
+            "title": "Maslow's Hierarchy",
+            "question": "In Maslow's hierarchy, which broad category is generally placed near the foundation?",
+            "answers": [
+                "Physiological needs",
+                "Self-actualization",
+                "Aesthetic appreciation",
+                "Cognitive curiosity"
+            ],
+            "correct": 0,
+            "explanation": "Maslow's model places basic physiological needs near its foundation."
+        },
+        {
+            "id": "psych17-03",
+            "time": 573,
+            "type": "written-response",
+            "title": "Social Motivation",
+            "question": "Explain how the need for social belonging can influence motivation and behavior.",
+            "instruction": "Describe a general example of a person choosing an action partly because of social connection.",
+            "explanation": "Social belonging can motivate people to seek relationships, maintain group membership, and participate in shared activities.",
+            "minimumLength": 35
+        }
+    ],
+    "8nz2dtv--ok": [
+        {
+            "id": "psych18-01",
+            "time": 159,
+            "type": "multiple-choice",
+            "title": "Piaget's Theory",
+            "question": "What did Piaget's theory propose about cognitive development?",
+            "answers": [
+                "Children's thinking changes in qualitatively different ways across developmental stages",
+                "Children and adults use identical reasoning from birth",
+                "Cognitive development is determined only by schooling",
+                "Development ends when a child learns to speak"
+            ],
+            "correct": 0,
+            "explanation": "Piaget proposed that children's reasoning changes through a sequence of developmental stages."
+        },
+        {
+            "id": "psych18-02",
+            "time": 183,
+            "type": "multiple-choice",
+            "title": "Schemas",
+            "question": "What is a schema in cognitive development?",
+            "answers": [
+                "An organized framework for interpreting and understanding information",
+                "A type of sensory receptor",
+                "A schedule for reinforcing behavior",
+                "A method for calculating a sample mean"
+            ],
+            "correct": 0,
+            "explanation": "Schemas are organized knowledge structures that help people interpret new experiences."
+        },
+        {
+            "id": "psych18-03",
+            "time": 468,
+            "type": "written-response",
+            "title": "Scaffolding",
+            "question": "Explain how scaffolding can help a learner perform a task they could not yet complete independently.",
+            "instruction": "Describe the role of guidance and how support can change as the learner gains skill.",
+            "explanation": "Scaffolding provides temporary, appropriately adjusted support that can be reduced as competence increases.",
+            "minimumLength": 35
+        }
+    ],
+    "PzyXGUCngoU": [
+        {
+            "id": "psych20-01",
+            "time": 171,
+            "type": "multiple-choice",
+            "title": "Identity Development",
+            "question": "In Erikson's psychosocial theory, which central issue is associated with adolescence?",
+            "answers": [
+                "Identity versus role confusion",
+                "Trust versus mistrust",
+                "Intimacy versus isolation",
+                "Integrity versus despair"
+            ],
+            "correct": 0,
+            "explanation": "Erikson associated adolescence with exploring identity and developing a more coherent sense of self."
+        },
+        {
+            "id": "psych20-02",
+            "time": 219,
+            "type": "multiple-choice",
+            "title": "Young Adulthood",
+            "question": "Which psychosocial issue did Erikson associate with young adulthood?",
+            "answers": [
+                "Intimacy versus isolation",
+                "Identity versus role confusion",
+                "Initiative versus guilt",
+                "Industry versus inferiority"
+            ],
+            "correct": 0,
+            "explanation": "Erikson described young adulthood as involving the challenge of forming close relationships while maintaining a sense of self."
+        },
+        {
+            "id": "psych20-03",
+            "time": 357,
+            "type": "written-response",
+            "title": "Development Across Adulthood",
+            "question": "Explain why developmental psychology studies change across the entire lifespan rather than ending its focus at adolescence.",
+            "instruction": "Include one example of a developmental change or task in adulthood.",
+            "explanation": "Development continues through adulthood, including changes in social roles, cognition, identity, and physical functioning.",
+            "minimumLength": 35
+        }
+    ],
+    "sUrV6oZ3zsk": [
+        {
+            "id": "psych22-01",
+            "time": 195,
+            "type": "multiple-choice",
+            "title": "Trait Theory",
+            "question": "What is the main idea behind a trait approach to personality?",
+            "answers": [
+                "People can be described by relatively enduring patterns of characteristics",
+                "Personality changes randomly from moment to moment",
+                "Personality is explained only by unconscious conflict",
+                "Traits are the same as temporary emotional states"
+            ],
+            "correct": 0,
+            "explanation": "Trait theories describe relatively enduring characteristics that help explain patterns of thought, feeling, and behavior."
+        },
+        {
+            "id": "psych22-02",
+            "time": 286,
+            "type": "multiple-choice",
+            "title": "The Big Five",
+            "question": "Which of the following is one of the Big Five personality dimensions?",
+            "answers": [
+                "Conscientiousness",
+                "Sensory adaptation",
+                "Working memory",
+                "Classical conditioning"
+            ],
+            "correct": 0,
+            "explanation": "The Big Five model includes openness, conscientiousness, extraversion, agreeableness, and neuroticism."
+        },
+        {
+            "id": "psych22-03",
+            "time": 451,
+            "type": "written-response",
+            "title": "Personality Assessment",
+            "question": "Why should psychologists consider reliability and validity when interpreting a personality assessment?",
+            "instruction": "Explain what each term tells a researcher or practitioner about a measure.",
+            "explanation": "Reliability concerns consistency, while validity concerns whether a measure supports the interpretation or use being made of its scores.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
