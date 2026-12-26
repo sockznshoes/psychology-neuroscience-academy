@@ -1255,9 +1255,5 @@
     refresh: scanLessons
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", observeLessons);
-  } else {
-    observeLessons();
-  }
+  document.addEventListener("corcon:academy-ready", observeLessons, { once: true });
 })();
