@@ -2965,6 +2965,49 @@
             "minimumLength": 35
         }
     ]
+,
+"ZyDUHHfPBZI": [
+        {
+            "id": "mit901-02-01",
+            "time": 354,
+            "type": "multiple-choice",
+            "title": "Stimulus-Response Models",
+            "question": "What does a stimulus-response model attempt to explain?",
+            "answers": [
+                "How a stimulus can lead to a response through processes in the nervous system",
+                "How the skull's shape determines personality",
+                "How memories are stored permanently in one brain region",
+                "How hormones are produced by sensory receptors"
+            ],
+            "correct": 0,
+            "explanation": "Stimulus-response models describe relationships between events in the environment and behavioral responses, mediated by the nervous system."
+        },
+        {
+            "id": "mit901-02-02",
+            "time": 843,
+            "type": "multiple-choice",
+            "title": "Phrenology and Evidence",
+            "question": "Why is phrenology considered an invalid scientific approach to explaining personality?",
+            "answers": [
+                "It relied on unsupported assumptions and anecdotal observations rather than reliable tests",
+                "It used controlled experiments with modern imaging",
+                "It demonstrated that all brain regions perform identical functions",
+                "It showed that brain structure has no relationship to behavior"
+            ],
+            "correct": 0,
+            "explanation": "Phrenology promoted claims about character from skull shape without adequate scientific evidence or reliable methods."
+        },
+        {
+            "id": "mit901-02-03",
+            "time": 1557,
+            "type": "written-response",
+            "title": "Somatotopic Maps",
+            "question": "Explain what a motor homunculus represents and why some body regions receive a larger cortical representation than others.",
+            "instruction": "Connect cortical representation with the amount and precision of motor control required.",
+            "explanation": "A motor homunculus is a map of body regions across motor cortex, with larger representations for regions requiring more detailed or precise control.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
