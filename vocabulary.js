@@ -798,9 +798,5 @@
     getStatistics
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialize, { once: true });
-  } else {
-    initialize();
-  }
+  document.addEventListener("corcon:academy-ready", initialize, { once: true });
 })();
