@@ -329,40 +329,97 @@
   }
 
   function renderAtlas(){
-    const root=$("#brain-atlas-app");if(!root)return;
-    const parts=[
-      ["Frontal lobe","Planning, working memory, voluntary movement, and aspects of language."],
-      ["Parietal lobe","Somatosensory processing, spatial attention, and sensory integration."],
-      ["Temporal lobe","Auditory processing, language comprehension, and memory-related functions."],
-      ["Occipital lobe","Visual processing, including primary visual cortex."],
-      ["Cerebellum","Movement coordination, timing, motor learning, and other cognitive contributions."],
-      ["Brainstem","Core pathways and nuclei involved in arousal, breathing, cardiovascular regulation, and reflexes."],
-      ["Hippocampus","Supports formation and organization of many new declarative memories and contributes to spatial mapping."],
-      ["Amygdala","Contributes to learning about emotional significance, salience, and relevant environmental cues."],
-      ["Thalamus","Relays and processes many sensory and motor signals and participates in attention and arousal."],
-      ["Hypothalamus","Coordinates homeostasis, endocrine regulation, hunger, temperature, and aspects of stress response."],
-      ["Basal ganglia","Interconnected nuclei involved in action selection, movement, habit learning, and reward-related processes."],
-      ["Corpus callosum","Major white-matter pathway connecting the cerebral hemispheres."],
-      ["Insula","Contributes to interoception, taste, salience processing, and integration of bodily information."],
-      ["Midbrain","Brainstem region containing structures involved in movement, orienting, reward, and sensory processing."],
-      ["Pons","Brainstem region involved in communication between brain regions, sleep, arousal, and aspects of breathing."],
-      ["Medulla oblongata","Lower brainstem region containing vital autonomic and reflex pathways."]
-    ];
+    const root=$("#brain-atlas-app");
+    if(!root)return;
     root.replaceChildren();
-    const layout=document.createElement("div");layout.className="pnra-atlas-layout";
-    const map=document.createElement("div");map.className="pnra-atlas-map";
-    map.innerHTML='<svg viewBox="0 0 640 390" role="img" aria-label="Schematic lateral view of major brain regions"><path d="M75 205 C45 150 78 75 165 62 C220 12 335 28 385 67 C478 57 555 111 548 191 C578 245 518 292 451 287 C417 342 334 339 292 305 C220 331 139 291 130 257 C96 250 76 232 75 205Z" fill="#eadbc7" stroke="#745b4d" stroke-width="5"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Frontal lobe" d="M84 196 C62 140 98 83 166 68 L205 160 L180 270 C130 268 95 241 84 196Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Parietal lobe" d="M205 65 C270 34 346 46 391 80 L365 178 L215 166Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Occipital lobe" d="M391 80 C478 58 548 116 540 185 L460 218 L365 178Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Temporal lobe" d="M181 208 L215 166 L365 178 L460 218 C432 272 349 290 270 276 L180 270Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Cerebellum" d="M420 270 C455 247 503 248 528 271 C520 320 461 330 423 302Z"/><path class="pnra-atlas-region" tabindex="0" role="button" data-part="Brainstem" d="M382 265 L420 270 L423 302 L400 345 L375 331Z"/></svg>';
-    const legend=document.createElement("div");legend.className="pnra-atlas-buttons";
-    parts.forEach(part=>{const button=document.createElement("button");button.type="button";button.className="pnra-suite-button secondary";button.textContent=part[0];button.addEventListener("click",()=>selectPart(part[0]));legend.append(button);});
-    const mapNote=document.createElement("p");mapNote.className="pnra-suite-count";mapNote.textContent="Schematic lateral view. Anterior (front) is to the left; posterior (back) is to the right. Select a region by shape or button.";
-    map.append(mapNote,legend);
-    const info=document.createElement("div");info.className="pnra-atlas-info";
-    const h=document.createElement("h2");h.textContent="Explore a brain region";
-    const p=document.createElement("p");p.textContent="Select a labelled region in the schematic to read a concise functional overview. This is a simplified educational diagram, not a clinical or surgical atlas.";
-    const related=document.createElement("p");related.className="pnra-suite-count";related.textContent="Choose a region to begin.";
-    info.append(h,p,related);layout.append(map,info);root.append(layout);
-    const selectPart=name=>{const part=parts.find(x=>x[0]===name);if(!part)return;h.textContent=part[0];p.textContent=part[1];related.textContent="Explore related topics in the Neuroscience Center: "+part[0]+", neural systems, and functional networks.";};
-    map.querySelectorAll("[data-part]").forEach(shape=>{shape.addEventListener("click",()=>selectPart(shape.dataset.part));shape.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectPart(shape.dataset.part);}});});
+
+    const intro=document.createElement("section");
+    intro.className="pnra-suite-panel";
+    const eyebrow=document.createElement("p");
+    eyebrow.className="pnra-suite-count";
+    eyebrow.textContent="INTERACTIVE 3D NEUROANATOMY";
+    const heading=document.createElement("h2");
+    heading.textContent="Explore the human brain in three dimensions";
+    const description=document.createElement("p");
+    description.textContent="Rotate the brain, zoom, search for anatomical structures, isolate systems, and fade the cortical surface to explore deeper structures. Select individual meshes to view their anatomical names and pathways.";
+    intro.append(eyebrow,heading,description);
+
+    const controls=document.createElement("div");
+    controls.className="pnra-suite-actions";
+    controls.style.display="flex";
+    controls.style.flexWrap="wrap";
+    controls.style.gap="10px";
+    controls.style.margin="14px 0";
+    const open=document.createElement("a");
+    open.href="https://itayinbarr.github.io/brainproject/";
+    open.target="_blank";
+    open.rel="noopener noreferrer";
+    open.className="pnra-suite-button";
+    open.textContent="Open full-screen 3D atlas";
+    open.style.display="inline-flex";
+    open.style.alignItems="center";
+    open.style.textDecoration="none";
+    const source=document.createElement("a");
+    source.href="https://github.com/itayinbarr/brainproject";
+    source.target="_blank";
+    source.rel="noopener noreferrer";
+    source.className="pnra-suite-button secondary";
+    source.textContent="View open-source project";
+    source.style.display="inline-flex";
+    source.style.alignItems="center";
+    controls.append(open,source);
+
+    const frameWrap=document.createElement("div");
+    frameWrap.style.position="relative";
+    frameWrap.style.width="100%";
+    frameWrap.style.height="min(78vh, 820px)";
+    frameWrap.style.minHeight="560px";
+    frameWrap.style.overflow="hidden";
+    frameWrap.style.border="1px solid var(--border, #c8bba8)";
+    frameWrap.style.borderRadius="14px";
+    frameWrap.style.background="#0c1018";
+    const frame=document.createElement("iframe");
+    frame.src="https://itayinbarr.github.io/brainproject/";
+    frame.title="Interactive three-dimensional human brain atlas";
+    frame.loading="lazy";
+    frame.referrerPolicy="strict-origin-when-cross-origin";
+    frame.allow="fullscreen";
+    frame.allowFullscreen=true;
+    frame.style.width="100%";
+    frame.style.height="100%";
+    frame.style.border="0";
+    frame.style.display="block";
+    frameWrap.append(frame);
+
+    const guide=document.createElement("section");
+    guide.className="pnra-suite-panel";
+    guide.style.marginTop="16px";
+    const guideHeading=document.createElement("h3");
+    guideHeading.textContent="How to explore";
+    const guideList=document.createElement("ul");
+    [
+      "Drag with the left mouse button to rotate the brain.",
+      "Scroll to zoom. Use the right mouse button or Ctrl/Cmd-drag to pan.",
+      "Search for a structure or expand a system in the layer panel.",
+      "Select a structure to inspect its name and anatomical pathway.",
+      "Adjust cortex opacity to reveal deeper structures and pathways.",
+      "Use the hemisphere controls to explore the left, right, or both sides."
+    ].forEach(line=>{const item=document.createElement("li");item.textContent=line;guideList.append(item);});
+    guide.append(guideHeading,guideList);
+
+    const credit=document.createElement("p");
+    credit.className="pnra-suite-count";
+    credit.style.marginTop="14px";
+    credit.textContent="External atlas: Brain Project by Itay Inbar. Viewer source code is licensed under Apache 2.0. The 3D anatomy assets and associated metadata are licensed CC BY-SA 4.0 and credited to Z-Anatomy contributors and BodyParts3D / DBCLS. This educational atlas is not intended for clinical diagnosis, measurement, or surgical planning.";
+    const creditsLink=document.createElement("a");
+    creditsLink.href="https://github.com/itayinbarr/brainproject#attribution--licence";
+    creditsLink.target="_blank";
+    creditsLink.rel="noopener noreferrer";
+    creditsLink.textContent="Read the full attribution and licence";
+    creditsLink.style.display="inline-block";
+    creditsLink.style.marginTop="6px";
+
+    root.append(intro,controls,frameWrap,guide,credit,creditsLink);
   }
 
   function renderStatistics(){
