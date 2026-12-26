@@ -176,16 +176,26 @@ if (!library || !banks) {
   const timelineSource = read("lesson-video-timeline.js");
   const indexSource = read("index.html");
 
-  const scriptOrder = [
+  const requiredVideoModules = [
     "lesson-video-catalog.js",
     "lesson-video-checkpoints.js",
     "lesson-video-checkpoints-expanded.js",
     "lesson-videos.js",
     "lesson-video-timeline.js"
-  ].map(file => indexSource.indexOf('<script src="' + file + '"'));
+  ];
+  const directScriptOrder = requiredVideoModules.map(file =>
+    indexSource.indexOf('<script src="' + file + '"')
+  );
+  const authLoaderSource = read("supabase-auth.js");
+  const deferredScriptOrder = requiredVideoModules.map(file =>
+    authLoaderSource.indexOf('"' + file + '"')
+  );
+  const scriptOrder = directScriptOrder.every(position => position >= 0)
+    ? directScriptOrder
+    : deferredScriptOrder;
 
   if (scriptOrder.some(position => position < 0)) {
-    fail("One or more video modules are not loaded by index.html.");
+    fail("One or more video modules are not loaded by index.html or the authenticated module loader.");
   } else if (scriptOrder.some((position, index) =>
     index > 0 && position <= scriptOrder[index - 1]
   )) {
