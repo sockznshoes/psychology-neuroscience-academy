@@ -608,6 +608,8 @@
       const keys=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"];
       const data=Object.fromEntries(keys.map(k=>[k,load(k,[])]));
       data.examination_center_history=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history_v1")||"[]");}catch(_){return [];}})();
+      const progressKeys=["pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data"];
+      data.academy_progress=Object.fromEntries(progressKeys.map(key=>[key,localStorage.getItem(key)]));
       data.case_analyses=Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).map(k=>({key:k,value:localStorage.getItem(k)}));
       const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});
       const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="pnra-workspace-backup.json";a.click();URL.revokeObjectURL(url);
@@ -622,6 +624,10 @@
         const allowed=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"];
         allowed.forEach(key=>{if(data[key]!==undefined&&(Array.isArray(data[key])||key==="preferences"))save(key,data[key]);});
         if(Array.isArray(data.examination_center_history))localStorage.setItem("pnra_examination_center_history_v1",JSON.stringify(data.examination_center_history));
+        if(data.academy_progress&&typeof data.academy_progress==="object"){
+          const allowedProgress=["pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data"];
+          allowedProgress.forEach(key=>{if(typeof data.academy_progress[key]==="string"){try{JSON.parse(data.academy_progress[key]);localStorage.setItem(key,data.academy_progress[key]);}catch(_){}}});
+        }
         if(Array.isArray(data.case_analyses))data.case_analyses.forEach(item=>{if(item&&typeof item.key==="string"&&item.key.startsWith("pnra_suite_case_response_")&&typeof item.value==="string")localStorage.setItem(item.key,item.value);});
         applyPreferences();status.textContent="Workspace backup imported. Reload the relevant department to refresh its display.";
       }catch(_){status.textContent="That file could not be read as a valid Academy backup.";}
@@ -629,10 +635,11 @@
     importLabel.append(file);
     const clear=document.createElement("button");clear.className="pnra-suite-button secondary";clear.textContent="Clear locally saved Academy workspace";
     clear.addEventListener("click",()=>{
-      if(!confirm("Delete locally saved notes, projects, maps, planner tasks, references, case analyses, exam history, and preferences from this browser? This cannot be undone."))return;
+      if(!confirm("Delete all locally saved Academy work and learning progress from this browser, including notes, projects, maps, planner tasks, references, video checkpoints, curriculum progress, flashcard progress, and exam history? This cannot be undone."))return;
       ["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"].forEach(k=>localStorage.removeItem("pnra_suite_"+k));
       Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).forEach(k=>localStorage.removeItem(k));
-      localStorage.removeItem("pnra_examination_center_history_v1");applyPreferences({theme:"light",largeText:false,reducedMotion:false});
+      ["pnra_examination_center_history_v1","pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data"].forEach(key=>localStorage.removeItem(key));
+      applyPreferences({theme:"light",largeText:false,reducedMotion:false});
       status.textContent="Local workspace data cleared.";
     });
     dataPanel.append(dh,p,exportButton,importLabel,clear,status);root.append(panel,dataPanel);
