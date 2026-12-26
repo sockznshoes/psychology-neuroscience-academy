@@ -129,6 +129,30 @@ if (database) {
     fail("The database did not safely reject a duplicate vocabulary entry.");
   }
 
+  const coreSource = read("script.js");
+  const practiceSource = read("vocabulary-practice.js");
+
+  if (!coreSource.includes('"vocabulary"') ||
+      !indexContainsVocabularyRoute()) {
+    fail("Vocabulary is not registered as an independent Academy route.");
+  }
+
+  function indexContainsVocabularyRoute() {
+    const page = read("index.html");
+    return page.includes('href="#vocabulary"') &&
+      page.includes('<section id="vocabulary" class="page-section" hidden>');
+  }
+
+  if (!indexContainsVocabularyRoute()) {
+    fail("The Vocabulary navigation link or independent page section is missing.");
+  }
+
+  if (practiceSource.includes('getElementById("curriculum")') ||
+      !practiceSource.includes('getElementById("vocabulary")') ||
+      !practiceSource.includes("vocabularyPage.append(panel)")) {
+    fail("Vocabulary Practice Lab is not mounted inside the separate Vocabulary page.");
+  }
+
   const explorerSource = read("vocabulary-explorer.js");
   if (!explorerSource.includes('pageSize: 24') ||
       !explorerSource.includes('id="ve-pagination"') ||
@@ -136,6 +160,20 @@ if (database) {
       !explorerSource.includes('data-page-action="next"') ||
       !explorerSource.includes('a.term.localeCompare(b.term)')) {
     fail("Vocabulary Explorer is missing alphabetical pagination or navigation controls.");
+  }
+
+  if (explorerSource.includes('getElementById("curriculum")') ||
+      !explorerSource.includes('getElementById("vocabulary")')) {
+    fail("Vocabulary Explorer is still attached to the curriculum instead of its own page.");
+  }
+
+  const searchPosition = explorerSource.indexOf('id="ve-search"');
+  const statisticsPosition = explorerSource.indexOf('id="ve-total"');
+  const resultsPosition = explorerSource.indexOf('id="ve-results"');
+  if (searchPosition < 0 || statisticsPosition < 0 ||
+      resultsPosition < 0 ||
+      !(searchPosition < statisticsPosition && statisticsPosition < resultsPosition)) {
+    fail("Vocabulary search controls must appear above the catalogue statistics and terms.");
   }
 
   const index = read("index.html");
