@@ -560,7 +560,7 @@
     const videosCompleted=videoEntries.filter(x=>x.completed).length;
     const checkpointAnswers=window.AcademyLessonVideos?.getAnswers?.()||{};
     const checkpointCount=Object.values(checkpointAnswers).reduce((n,bank)=>n+Object.keys(bank||{}).length,0);
-    const dashboard=window.DashboardModule?.getData?.()||{totalStudyMinutes:0};
+    const dashboard=typeof DashboardModule!=="undefined"?DashboardModule.getData():{totalStudyMinutes:0};
     const stats=[
       ["Structured lessons",curriculum.completedLessons+" / "+curriculum.totalLessons],
       ["Curriculum progress",curriculum.percent+"%"],
