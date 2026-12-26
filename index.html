@@ -17,41 +17,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
 
-  <!-- APPLICATION CORE -->
-  <script src="script.js" defer></script>
-
-  <!-- ACADEMY MODULES -->
-  <script src="dashboard.js" defer></script>
-  <script src="curriculum.js" defer></script>
-
-  <!-- LESSON EXPERIENCE -->
-  <script src="lesson-experience.js" defer></script>
-  <script src="lesson-application.js" defer></script>
-  <script src="lesson-video-catalog.js" defer></script>
-  <script src="learning-library.js" defer></script>
-  <script src="lesson-video-checkpoints.js" defer></script>
-  <script src="lesson-video-checkpoints-expanded.js" defer></script>
-  <script src="lesson-videos.js" defer></script>
-  <script src="lesson-video-timeline.js" defer></script>
-  <script src="lesson-flashcards.js" defer></script>
-  <script src="lesson-quizzes.js" defer></script>
-  <script src="examination-center.js" defer></script>
-
-  <!-- VOCABULARY SYSTEM -->
-  <script src="vocabulary.js" defer></script>
-  <script src="vocabulary-expanded.js" defer></script>
-  <script src="vocabulary-explorer.js" defer></script>
-  <script src="vocabulary-practice.js" defer></script>
-  <script src="https://unpkg.com/three@0.137.0/build/three.min.js" defer></script>
-  <script src="https://unpkg.com/three@0.137.0/examples/js/loaders/GLTFLoader.js" defer></script>
-  <script src="https://unpkg.com/three@0.137.0/examples/js/loaders/DRACOLoader.js" defer></script>
-  <script src="brain-atlas-companion.js" defer></script>
-  <script src="academy-departments.js" defer></script>
+  <!-- SUPABASE AUTHENTICATION BOOTSTRAP -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-auth.js" defer></script>
 </head>
 
 <body>
-  <div id="app">
+  <div id="auth-shell" aria-live="polite"></div>
+
+  <div id="app" hidden>
 
     <header class="app-header">
       <a class="brand" href="#dashboard">
