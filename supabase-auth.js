@@ -34,7 +34,7 @@
     "https://unpkg.com/three@0.137.0/build/three.min.js",
     "https://unpkg.com/three@0.137.0/examples/js/loaders/GLTFLoader.js",
     "https://unpkg.com/three@0.137.0/examples/js/loaders/DRACOLoader.js",
-    "brain-atlas-companion.js?v=hip-expression-map-20261226",
+    "brain-atlas-companion.js?v=hip-expression-map-20261226b",
     "academy-departments.js"
   ];
 
