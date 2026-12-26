@@ -1948,6 +1948,175 @@
             "minimumLength": 35
         }
     ]
+,
+"QY9NTVh-Awo": [
+        {
+            "id": "ap12-01",
+            "time": 56,
+            "type": "multiple-choice",
+            "title": "Sensory Receptors",
+            "question": "What is the role of a sensory receptor in the peripheral nervous system?",
+            "answers": [
+                "To detect a stimulus and begin converting it into a neural signal",
+                "To interpret every sensory experience in the cerebral cortex",
+                "To produce hormones for distant organs",
+                "To store memories of previous sensations"
+            ],
+            "correct": 0,
+            "explanation": "Sensory receptors detect forms of energy or chemical signals and begin sensory transduction."
+        },
+        {
+            "id": "ap12-02",
+            "time": 342,
+            "type": "multiple-choice",
+            "title": "Afferent and Efferent Pathways",
+            "question": "Which statement correctly distinguishes afferent and efferent pathways?",
+            "answers": [
+                "Afferent pathways carry information toward the central nervous system; efferent pathways carry commands away from it",
+                "Afferent pathways carry commands away from the brain; efferent pathways carry information toward it",
+                "Both terms refer only to hormone transport",
+                "The terms describe two kinds of memory"
+            ],
+            "correct": 0,
+            "explanation": "Afferent pathways carry sensory information toward the central nervous system, while efferent pathways carry signals toward effectors."
+        },
+        {
+            "id": "ap12-03",
+            "time": 398,
+            "type": "written-response",
+            "title": "Reflex Arcs",
+            "question": "Explain why a reflex arc can produce a rapid response without requiring a person to consciously plan the movement first.",
+            "instruction": "Describe the role of sensory input, neural integration, and motor output.",
+            "explanation": "A reflex arc uses a neural pathway that links sensory input to motor output, enabling a rapid response before conscious processing is complete.",
+            "minimumLength": 35
+        }
+    ],
+    "eWHH9je2zG4": [
+        {
+            "id": "ap23-01",
+            "time": 108,
+            "type": "multiple-choice",
+            "title": "Endocrine Signaling",
+            "question": "How do hormones typically travel from an endocrine gland to a target tissue?",
+            "answers": [
+                "They are released into the bloodstream and carried to cells with appropriate receptors",
+                "They move only across the synaptic cleft between adjacent neurons",
+                "They travel through the spinal cord as action potentials",
+                "They diffuse through bone tissue without entering circulation"
+            ],
+            "correct": 0,
+            "explanation": "Endocrine glands release hormones into circulation, where they can reach target cells that express matching receptors."
+        },
+        {
+            "id": "ap23-02",
+            "time": 213,
+            "type": "multiple-choice",
+            "title": "Target Cells",
+            "question": "Why does a hormone affect some cells but not others?",
+            "answers": [
+                "Only cells with suitable receptors can respond to that hormone",
+                "Every cell responds identically to every hormone",
+                "Hormones act only on the cells that release them",
+                "A hormone's effect depends only on the size of the target cell"
+            ],
+            "correct": 0,
+            "explanation": "A target cell must have the appropriate receptor and signaling machinery to respond to a hormone."
+        },
+        {
+            "id": "ap23-03",
+            "time": 390,
+            "type": "written-response",
+            "title": "Hypothalamic-Pituitary-Adrenal Axis",
+            "question": "Describe the general role of the hypothalamic-pituitary-adrenal axis in coordinating an endocrine response to stress.",
+            "instruction": "Identify the sequence of major structures and explain that hormonal signaling can regulate activity across the pathway.",
+            "explanation": "The HPA axis coordinates signaling among the hypothalamus, pituitary gland, and adrenal cortex, helping regulate the body's response to stress.",
+            "minimumLength": 35
+        }
+    ],
+    "SCV_m91mN-Q": [
+        {
+            "id": "ap24-01",
+            "time": 155,
+            "type": "multiple-choice",
+            "title": "Hormone Cascades",
+            "question": "What is a hormone cascade?",
+            "answers": [
+                "A sequence in which one hormonal signal stimulates further hormone release along a pathway",
+                "A single hormone acting without receptors",
+                "The electrical signal that travels along a motor neuron",
+                "The process by which cells divide"
+            ],
+            "correct": 0,
+            "explanation": "Hormone cascades involve sequential signaling among glands and target tissues."
+        },
+        {
+            "id": "ap24-02",
+            "time": 205,
+            "type": "multiple-choice",
+            "title": "Negative Feedback",
+            "question": "What is the main role of negative feedback in endocrine regulation?",
+            "answers": [
+                "To reduce a signal when the regulated condition or hormone level has moved toward its target range",
+                "To increase hormone release without limit",
+                "To prevent endocrine glands from communicating",
+                "To convert hormones into neurotransmitters"
+            ],
+            "correct": 0,
+            "explanation": "Negative feedback helps regulate hormone levels by reducing further signaling as the system approaches its regulated range."
+        },
+        {
+            "id": "ap24-03",
+            "time": 397,
+            "type": "written-response",
+            "title": "Endocrine Regulation",
+            "question": "Explain how feedback helps maintain relatively stable levels of hormones in the body.",
+            "instruction": "Describe how a change in hormone level can influence later signaling in the same pathway.",
+            "explanation": "Feedback allows endocrine pathways to adjust further hormone release in response to current conditions and target levels.",
+            "minimumLength": 35
+        }
+    ],
+    "uBGl2BujkPQ": [
+        {
+            "id": "ap1-01",
+            "time": 154,
+            "type": "multiple-choice",
+            "title": "Anatomy and Physiology",
+            "question": "Which statement best distinguishes anatomy from physiology?",
+            "answers": [
+                "Anatomy studies structure, while physiology studies function",
+                "Anatomy studies only behavior, while physiology studies only genes",
+                "Anatomy and physiology are unrelated fields",
+                "Anatomy studies cells, while physiology studies only ecosystems"
+            ],
+            "correct": 0,
+            "explanation": "Anatomy focuses on biological structures, while physiology examines how those structures function."
+        },
+        {
+            "id": "ap1-02",
+            "time": 228,
+            "type": "multiple-choice",
+            "title": "Structure and Function",
+            "question": "What does the principle of structure-function complementarity mean?",
+            "answers": [
+                "A biological structure's form is related to the function it performs",
+                "All structures have the same function",
+                "Function is unrelated to physical organization",
+                "Structures cannot change across development"
+            ],
+            "correct": 0,
+            "explanation": "Biological form and function are closely related, so structural features often support particular roles."
+        },
+        {
+            "id": "ap1-03",
+            "time": 260,
+            "type": "written-response",
+            "title": "Levels of Organization",
+            "question": "Describe how biological organization can be considered across several levels, from cells to organ systems.",
+            "instruction": "Give one example of how a smaller level contributes to the function of a larger level.",
+            "explanation": "Cells form tissues, tissues form organs, and organs work together in systems, with each level contributing to the organization and function of the whole organism.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
