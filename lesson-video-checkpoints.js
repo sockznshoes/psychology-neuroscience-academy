@@ -1398,6 +1398,49 @@
             "minimumLength": 35
         }
     ]
+,
+"OyddY7DlV58": [
+        {
+            "id": "stats13-01",
+            "time": 120,
+            "type": "multiple-choice",
+            "title": "Empirical and Theoretical Probability",
+            "question": "What is the difference between empirical and theoretical probability?",
+            "answers": [
+                "Empirical probability is estimated from observed data, while theoretical probability is derived from a model of possible outcomes",
+                "Empirical probability is always exact, while theoretical probability is always uncertain",
+                "Empirical probability applies only to experiments, while theoretical probability applies only to surveys",
+                "The two terms mean the same thing"
+            ],
+            "correct": 0,
+            "explanation": "Empirical probability uses observed outcomes, while theoretical probability follows from a model of the possible outcomes."
+        },
+        {
+            "id": "stats13-02",
+            "time": 240,
+            "type": "multiple-choice",
+            "title": "The Addition Rule",
+            "question": "When two events are mutually exclusive, how can the probability that either event occurs be calculated?",
+            "answers": [
+                "Add the probabilities of the two events",
+                "Multiply the probabilities and subtract their overlap",
+                "Divide the larger probability by the smaller one",
+                "Subtract both probabilities from one"
+            ],
+            "correct": 0,
+            "explanation": "For mutually exclusive events, the probability of either event is the sum of their separate probabilities because the events cannot occur together."
+        },
+        {
+            "id": "stats13-03",
+            "time": 480,
+            "type": "written-response",
+            "title": "Conditional Probability",
+            "question": "Explain what conditional probability represents and why the probability of A given B is not necessarily the same as the probability of B given A.",
+            "instruction": "Use a general example involving two events and describe how the condition changes the group being considered.",
+            "explanation": "Conditional probability recalculates a probability within a restricted group; changing which event is the condition can change the relevant denominator and result.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
