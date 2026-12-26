@@ -3100,14 +3100,14 @@
             <p>${escapeHTML(course.description)}</p>
 
             <p>
-              <strong>Course development status:</strong>
-              Catalogue entry
+              <strong>Course entry:</strong>
+              Catalogue record without structured lessons
             </p>
 
             <p>
-              This course is included in the academy curriculum.
-              Its detailed modules, lessons, resources, and assessments
-              will be developed in a later curriculum release.
+              This entry contains a course description but no modules or
+              lessons to open. Return to the catalogue and choose one of
+              the structured courses to continue studying.
             </p>
           </div>
         </div>
