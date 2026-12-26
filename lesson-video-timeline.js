@@ -3,27 +3,21 @@
 
 /*
  * Psychology & Neuroscience Research Academy
- * Interactive Video Timeline Extension
- * Version: 2.0.0
+ * Dynamic Interactive Video Timeline
+ * Version: 1.2.0
  *
- * Curriculum-wide dynamic checkpoint navigation.
- *
- * FEATURES
- * - Dynamically discovers curriculum lesson IDs
- * - Prioritizes the currently open lesson
- * - Maps YouTube IDs to Academy video IDs
- * - Clickable checkpoint navigation
- * - Saved-response review
- * - Completed checkpoint indicators
- * - Written-response indicators
- * - Responsive timeline
- * - Dynamic video duration detection
- * - Backward compatibility with existing lessons
+ * Supports dynamically discovered curriculum lessons.
+ * Preserves checkpoint navigation, saved-answer review,
+ * YouTube seeking, and existing progress data.
  */
 
 (() => {
   const MODULE_ID = "pnra-video-timeline";
-  const STYLE_ID = "pnra-video-timeline-styles";
+
+  if (window.AcademyVideoTimeline &&
+      window.AcademyVideoTimeline.version === "1.2.0") {
+    return;
+  }
 
   const LEGACY_LESSON_IDS = [
     "origins",
@@ -46,76 +40,62 @@
     "crash-course-perception": 646
   };
 
-  let observer = null;
+  const STYLE_ID = "pnra-video-timeline-styles";
+
   let refreshQueued = false;
-
-  function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    })[character]);
-  }
-
-  function formatTime(seconds) {
-    const total = Math.max(0, Math.floor(Number(seconds) || 0));
-    const minutes = Math.floor(total / 60);
-    const remainder = total % 60;
-
-    return `${minutes}:${String(remainder).padStart(2, "0")}`;
-  }
 
   function getAcademyAPI() {
     return window.AcademyLessonVideos || null;
   }
 
-  /*
-   * Read the duration from metadata such as:
-   * "10:54", "49 minutes", or "71 min".
-   */
-  function parseDuration(value) {
-    if (typeof value === "number" && value > 0) {
-      return value;
-    }
+  function getLessonIds(workspace) {
+    const ids = [];
 
-    if (!value) return 0;
-
-    const text = String(value).trim();
-
-    const clockMatch = text.match(
-      /^(\d+):(\d{1,2})(?::(\d{1,2}))?$/
-    );
-
-    if (clockMatch) {
-      if (clockMatch[3] !== undefined) {
-        return (
-          Number(clockMatch[1]) * 3600 +
-          Number(clockMatch[2]) * 60 +
-          Number(clockMatch[3])
-        );
+    function add(id) {
+      if (typeof id === "string" && id.trim() && !ids.includes(id)) {
+        ids.push(id);
       }
-
-      return (
-        Number(clockMatch[1]) * 60 +
-        Number(clockMatch[2])
-      );
     }
 
-    const minuteMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:minutes|min)\b/i);
+    // Always prioritize the lesson currently being viewed.
+    add(workspace?.dataset?.lessonId);
 
-    if (minuteMatch) {
-      return Math.round(Number(minuteMatch[1]) * 60);
+    // Discover lessons through the lesson experience module.
+    const experience = window.AcademyLessonExperience;
+
+    if (experience &&
+        typeof experience.getCurriculumLessons === "function") {
+      try {
+        experience.getCurriculumLessons().forEach(lesson => {
+          add(lesson.id);
+        });
+      } catch (error) {
+        console.warn("Could not discover lesson experience lessons.", error);
+      }
     }
 
-    const hourMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:hours|hour|hr)\b/i);
+    // Discover lessons directly from the curriculum.
+    const curriculum = window.CurriculumModule;
 
-    if (hourMatch) {
-      return Math.round(Number(hourMatch[1]) * 3600);
+    if (curriculum &&
+        typeof curriculum.getCourses === "function") {
+      try {
+        curriculum.getCourses().forEach(course => {
+          (course.modules || []).forEach(module => {
+            (module.lessons || []).forEach(lesson => {
+              add(lesson.id);
+            });
+          });
+        });
+      } catch (error) {
+        console.warn("Could not discover curriculum lessons.", error);
+      }
     }
 
-    return 0;
+    // Retain compatibility with the original lesson collection.
+    LEGACY_LESSON_IDS.forEach(add);
+
+    return ids;
   }
 
   function getCurrentYouTubeId(workspace) {
@@ -123,133 +103,39 @@
       ".pnra-video-frame iframe"
     );
 
-    if (!iframe) return null;
+    if (!iframe || !iframe.src) return null;
 
-    const source = iframe.getAttribute("src") || "";
+    try {
+      const url = new URL(iframe.src);
+      const parts = url.pathname.split("/").filter(Boolean);
+      const embedIndex = parts.indexOf("embed");
 
-    const match = source.match(
-      /youtube(?:-nocookie)?\.com\/embed\/([^?&/]+)/
-    );
+      if (embedIndex !== -1 && parts[embedIndex + 1]) {
+        return parts[embedIndex + 1];
+      }
 
-    return match ? match[1] : null;
+      return url.searchParams.get("v");
+    } catch {
+      const match = iframe.src.match(
+        /(?:youtube\.com\/embed\/|youtube-nocookie\.com\/embed\/)([^?&/]+)/
+      );
+
+      return match ? match[1] : null;
+    }
   }
-
-  /*
-   * DYNAMIC CURRICULUM DISCOVERY
-   *
-   * Sources:
-   * 1. The current lesson workspace.
-   * 2. AcademyLessonExperience curriculum data.
-   * 3. CurriculumModule course data.
-   * 4. Legacy lesson IDs as a compatibility fallback.
-   */
-
-  function getCurriculumLessonIds(workspace) {
-    const ids = [];
-    const seen = new Set();
-
-    function add(id) {
-      if (!id || typeof id !== "string" || seen.has(id)) {
-        return;
-      }
-
-      seen.add(id);
-      ids.push(id);
-    }
-
-    // Always prioritize the lesson currently being viewed.
-    if (workspace && workspace.dataset.lessonId) {
-      add(workspace.dataset.lessonId);
-    }
-
-    // Discover lessons through the lesson experience module.
-    const experience = window.AcademyLessonExperience;
-
-    if (
-      experience &&
-      typeof experience.getCurriculumLessons === "function"
-    ) {
-      try {
-        const lessons = experience.getCurriculumLessons();
-
-        if (Array.isArray(lessons)) {
-          lessons.forEach(lesson => add(lesson.id));
-        }
-      } catch (error) {
-        console.warn(
-          `[${MODULE_ID}] Lesson experience discovery failed`,
-          error
-        );
-      }
-    }
-
-    // Discover lessons directly through the curriculum module.
-    const curriculum = window.CurriculumModule;
-
-    if (
-      curriculum &&
-      typeof curriculum.getCourses === "function"
-    ) {
-      try {
-        const courses = curriculum.getCourses();
-
-        if (Array.isArray(courses)) {
-          courses.forEach(course => {
-            (course.modules || []).forEach(module => {
-              (module.lessons || []).forEach(lesson => {
-                add(lesson.id);
-              });
-            });
-          });
-        }
-      } catch (error) {
-        console.warn(
-          `[${MODULE_ID}] Curriculum discovery failed`,
-          error
-        );
-      }
-    }
-
-    // Discover lesson IDs already present in the page.
-    document.querySelectorAll(
-      ".lesson-workspace[data-lesson-id]"
-    ).forEach(item => {
-      add(item.dataset.lessonId);
-    });
-
-    // Preserve compatibility with the original ten lessons.
-    LEGACY_LESSON_IDS.forEach(add);
-
-    return ids;
-  }
-
-  /*
-   * IMPORTANT:
-   * A YouTube ID is not the Academy video ID.
-   *
-   * Resolve the current YouTube ID against the current lesson
-   * first, then search the remaining curriculum.
-   */
 
   function findVideoContext(workspace, api) {
     const youtubeId = getCurrentYouTubeId(workspace);
 
     if (!youtubeId) return null;
 
-    const lessonIds = getCurriculumLessonIds(workspace);
+    const lessonIds = getLessonIds(workspace);
 
     for (const lessonId of lessonIds) {
-      const videos = api.getLessonVideos(lessonId);
-
-      if (!Array.isArray(videos)) continue;
+      const videos = api.getLessonVideos(lessonId) || [];
 
       for (const video of videos) {
-        if (video.videoId !== youtubeId) continue;
-        if (!video.id) continue;
-
-        const checkpoints = api.getCheckpoints(video.id);
-
-        if (!Array.isArray(checkpoints) || !checkpoints.length) {
+        if (video.videoId !== youtubeId || !video.id) {
           continue;
         }
 
@@ -258,7 +144,7 @@
           youtubeId,
           videoId: video.id,
           video,
-          checkpoints
+          checkpoints: api.getCheckpoints(video.id) || []
         };
       }
     }
@@ -267,7 +153,7 @@
   }
 
   function getDuration(context, api) {
-    const progress = api.getProgress() || {};
+    const progress = api.getProgress?.() || {};
     const saved = progress[context.videoId];
 
     if (saved && Number(saved.duration) > 0) {
@@ -278,38 +164,31 @@
       return VIDEO_DURATIONS[context.videoId];
     }
 
-    const metadataDuration = parseDuration(
-      context.video.duration
-    );
+    const videoDuration = context.video.duration;
 
-    if (metadataDuration > 0) {
-      return metadataDuration;
+    if (typeof videoDuration === "number" && videoDuration > 0) {
+      return videoDuration;
     }
 
-    /*
-     * A temporary scale allows a timeline to render when
-     * checkpoints exist but the full duration is unknown.
-     *
-     * It is explicitly labeled approximate.
-     */
-    const latestCheckpoint = Math.max(
-      ...context.checkpoints.map(item => Number(item.time) || 0)
-    );
+    if (typeof videoDuration === "string") {
+      const parts = videoDuration.split(":").map(Number);
 
-    return latestCheckpoint > 0
-      ? latestCheckpoint + 60
-      : 0;
+      if (parts.length === 2 && parts.every(Number.isFinite)) {
+        return parts[0] * 60 + parts[1];
+      }
+
+      if (parts.length === 3 && parts.every(Number.isFinite)) {
+        return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      }
+    }
+
+    // Do not invent a video duration when no reliable value exists.
+    return null;
   }
 
-  function isApproximateDuration(context, api) {
-    const progress = api.getProgress() || {};
-    const saved = progress[context.videoId];
-
-    return !(
-      (saved && Number(saved.duration) > 0) ||
-      VIDEO_DURATIONS[context.videoId] ||
-      parseDuration(context.video.duration)
-    );
+  function getAnswers(api, videoId) {
+    const allAnswers = api.getAnswers?.() || {};
+    return allAnswers[videoId] || {};
   }
 
   function sendPlayerCommand(workspace, command, args = []) {
@@ -317,9 +196,7 @@
       ".pnra-video-frame iframe"
     );
 
-    if (!iframe || !iframe.contentWindow) {
-      return false;
-    }
+    if (!iframe || !iframe.contentWindow) return;
 
     iframe.contentWindow.postMessage(
       JSON.stringify({
@@ -329,30 +206,14 @@
       }),
       "*"
     );
-
-    return true;
   }
 
-  function pauseVideo(workspace) {
-    sendPlayerCommand(workspace, "pauseVideo");
-  }
+  function formatTime(seconds) {
+    const value = Math.max(0, Math.floor(seconds));
+    const minutes = Math.floor(value / 60);
+    const remaining = value % 60;
 
-  function resumeVideo(workspace) {
-    sendPlayerCommand(workspace, "playVideo");
-  }
-
-  function seekToCheckpoint(workspace, checkpoint) {
-    const sent = sendPlayerCommand(
-      workspace,
-      "seekTo",
-      [Number(checkpoint.time), true]
-    );
-
-    if (!sent) return;
-
-    window.setTimeout(() => {
-      sendPlayerCommand(workspace, "playVideo");
-    }, 350);
+    return `${minutes}:${String(remaining).padStart(2, "0")}`;
   }
 
   function createStyles() {
@@ -362,433 +223,353 @@
     style.id = STYLE_ID;
 
     style.textContent = `
-      .pnra-timeline-shell {
-        display: grid;
-        gap: 12px;
-        padding: 18px;
-        border: 1px solid #ded3c3;
-        border-radius: 11px;
-        background: #fffdf8;
+      .pnra-dynamic-timeline {
+        margin: 18px 0;
+        padding: 16px;
+        background: #f8f3e9;
+        border: 1px solid #dfd2bd;
+        border-radius: 12px;
+        color: #3b2925;
       }
 
-      .pnra-timeline-rail {
+      .pnra-dynamic-timeline-title {
+        font-family: Georgia, serif;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+
+      .pnra-dynamic-timeline-track {
         position: relative;
-        height: 42px;
-        margin: 8px 9px 22px;
-        border-bottom: 5px solid #e5dacb;
-        isolation: isolate;
+        height: 12px;
+        margin: 25px 8px 18px;
+        background: #ded4c6;
+        border-radius: 20px;
       }
 
-      .pnra-timeline-marker {
+      .pnra-dynamic-timeline-marker {
         position: absolute;
         top: 50%;
-        display: grid;
-        width: 34px;
-        height: 34px;
-        padding: 0;
-        place-items: center;
         transform: translate(-50%, -50%);
-        border: 2px solid #a99a86;
+        width: 23px;
+        height: 23px;
+        padding: 0;
+        border: 3px solid #fffaf1;
         border-radius: 50%;
-        background: #fffdf8;
-        color: #4e0000;
+        background: #790d19;
         cursor: pointer;
-        font: inherit;
-        font-size: .78rem;
-        font-weight: 700;
-        transition:
-          background .15s ease,
-          border-color .15s ease,
-          transform .15s ease;
-        z-index: 5;
-        pointer-events: auto;
-        touch-action: manipulation;
+        box-shadow: 0 1px 4px rgba(0,0,0,.2);
       }
 
-      .pnra-timeline-marker:hover,
-      .pnra-timeline-marker:focus-visible {
-        border-color: #4e0000;
-        outline: 3px solid rgba(78,0,0,.15);
-        transform: translate(-50%, -50%) scale(1.12);
+      .pnra-dynamic-timeline-marker:hover,
+      .pnra-dynamic-timeline-marker:focus-visible {
+        outline: 3px solid #b98b58;
+        outline-offset: 3px;
       }
 
-      .pnra-timeline-marker.is-complete {
-        border-color: #668363;
-        background: #eaf1e6;
-        color: #355333;
+      .pnra-dynamic-timeline-marker.is-complete {
+        background: #416b50;
       }
 
-      .pnra-timeline-marker.is-written::after {
-        content: "W";
-        position: absolute;
-        right: -5px;
-        bottom: -7px;
-        display: grid;
-        width: 15px;
-        height: 15px;
-        place-items: center;
-        border: 1px solid #cbbda9;
-        border-radius: 50%;
-        background: #f1e9dc;
-        color: #4e0000;
-        font-size: 9px;
+      .pnra-dynamic-timeline-marker.is-written {
+        border-radius: 5px;
+        transform: translate(-50%, -50%) rotate(45deg);
       }
 
-      .pnra-timeline-labels {
+      .pnra-dynamic-timeline-labels {
         display: flex;
         justify-content: space-between;
-        gap: 10px;
-        color: #766b5e;
-        font-size: .76rem;
+        font-size: 12px;
+        color: #76675b;
       }
 
-      .pnra-timeline-legend {
+      .pnra-dynamic-timeline-legend {
         display: flex;
         flex-wrap: wrap;
         gap: 14px;
-        color: #62584d;
-        font-size: .8rem;
+        margin-top: 14px;
+        font-size: 12px;
+        color: #65574d;
       }
 
-      .pnra-timeline-legend span {
+      .pnra-dynamic-timeline-legend span {
         display: inline-flex;
         align-items: center;
         gap: 6px;
       }
 
-      .pnra-legend-dot {
+      .pnra-dynamic-timeline-dot {
+        display: inline-block;
         width: 10px;
         height: 10px;
-        border: 1px solid #a99a86;
         border-radius: 50%;
-        background: #fffdf8;
+        background: #790d19;
       }
 
-      .pnra-legend-dot.complete {
-        border-color: #668363;
-        background: #eaf1e6;
+      .pnra-dynamic-timeline-dot.complete {
+        background: #416b50;
       }
 
-      .pnra-legend-dot.written {
-        border-color: #cbbda9;
-        background: #f1e9dc;
+      .pnra-dynamic-timeline-review {
+        margin-top: 14px;
+        padding: 14px;
+        background: #fffaf1;
+        border: 1px solid #dfd2bd;
+        border-radius: 9px;
       }
 
-      .pnra-timeline-review {
-        display: grid;
-        gap: 12px;
-        padding: 19px;
-        border: 1px solid #cbbda9;
-        border-radius: 10px;
-        background: #f5f0e6;
-      }
-
-      .pnra-timeline-review h4 {
-        margin: 0;
-        color: #4e0000;
-        font-family: Georgia, serif;
-      }
-
-      .pnra-timeline-review p {
-        margin: 0;
-        color: #40372e;
-        line-height: 1.65;
-        overflow-wrap: anywhere;
-      }
-
-      .pnra-timeline-review-answer {
-        display: grid;
-        gap: 7px;
-        padding: 12px;
-        border: 1px solid #ded3c3;
-        border-radius: 8px;
-        background: #fffdf8;
-      }
-
-      .pnra-timeline-review-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 9px;
-      }
-
-      .pnra-timeline-review button {
-        padding: 10px 14px;
-        border: 1px solid #4e0000;
-        border-radius: 7px;
-        background: #4e0000;
-        color: #fffdf8;
+      .pnra-dynamic-timeline-review button {
+        margin: 8px 8px 0 0;
+        padding: 8px 13px;
+        border: 0;
+        border-radius: 6px;
+        background: #790d19;
+        color: white;
         cursor: pointer;
-        font: inherit;
       }
 
-      .pnra-timeline-review button.secondary {
-        background: #fffdf8;
-        color: #4e0000;
-      }
-
-      .pnra-timeline-marker:focus-visible,
-      .pnra-timeline-review button:focus-visible {
-        outline: 3px solid rgba(78,0,0,.25);
-        outline-offset: 3px;
-      }
-
-      @media(max-width:600px) {
-        .pnra-timeline-shell {
-          padding: 12px;
-        }
-
-        .pnra-timeline-marker {
-          width: 29px;
-          height: 29px;
-          font-size: .7rem;
-        }
-
-        .pnra-timeline-rail {
-          margin-left: 5px;
-          margin-right: 5px;
-        }
+      .pnra-dynamic-timeline-message {
+        margin-top: 12px;
+        font-size: 13px;
+        color: #65574d;
       }
     `;
 
     document.head.appendChild(style);
   }
 
-  function renderReview(workspace, checkpoint, answer) {
-    const area = workspace.querySelector(
-      ".pnra-checkpoint-area"
+  function renderReview(workspace, checkpoint, answer, videoId) {
+    const timeline = workspace.querySelector(
+      ".pnra-dynamic-timeline"
     );
 
-    if (!area) return;
+    if (!timeline) return;
 
-    pauseVideo(workspace);
+    let review = timeline.querySelector(
+      ".pnra-dynamic-timeline-review"
+    );
 
-    const box = document.createElement("section");
-    box.className = "pnra-timeline-review";
+    if (!review) {
+      review = document.createElement("div");
+      review.className = "pnra-dynamic-timeline-review";
+      timeline.appendChild(review);
+    }
 
-    const correctLabel = answer.type === "multiple-choice"
-      ? answer.correct
-        ? "Correct"
-        : "Incorrect"
-      : "Written response saved";
+    const response = answer.response ??
+      answer.answer ??
+      answer.selectedAnswer ??
+      "Response recorded.";
 
-    box.innerHTML = `
-      <span class="pnra-video-tag">CHECKPOINT REVIEW</span>
+    const explanation = checkpoint.explanation || "";
 
-      <p class="pnra-video-status">
-        ${formatTime(checkpoint.time)}
-      </p>
+    review.replaceChildren();
 
-      <h4>${escapeHTML(checkpoint.title)}</h4>
+    const heading = document.createElement("strong");
+    heading.textContent = "Checkpoint review";
 
-      <p><strong>${escapeHTML(checkpoint.question)}</strong></p>
+    const question = document.createElement("p");
+    question.textContent = checkpoint.question || "Checkpoint";
 
-      <div class="pnra-timeline-review-answer">
-        <p><strong>Your saved response</strong></p>
-        <p>${escapeHTML(answer.answer)}</p>
-        <p><strong>Result:</strong> ${correctLabel}</p>
-      </div>
+    const responseLabel = document.createElement("strong");
+    responseLabel.textContent = "Your saved response";
 
-      <div class="pnra-timeline-review-answer">
-        <p><strong>Explanation</strong></p>
-        <p>${escapeHTML(checkpoint.explanation)}</p>
-      </div>
+    const responseText = document.createElement("p");
+    responseText.textContent = typeof response === "string"
+      ? response
+      : JSON.stringify(response);
 
-      <div class="pnra-timeline-review-actions">
-        <button type="button" data-timeline-resume>
-          Resume video
-        </button>
+    review.append(heading, question, responseLabel, responseText);
 
-        <button type="button"
-          class="secondary"
-          data-timeline-close>
-          Close review
-        </button>
-      </div>
-    `;
+    if (explanation) {
+      const explanationText = document.createElement("p");
+      explanationText.textContent = explanation;
+      review.appendChild(explanationText);
+    }
 
-    area.replaceChildren(box);
-
-    box.querySelector("[data-timeline-resume]")
-      .addEventListener("click", () => {
-        box.remove();
-        resumeVideo(workspace);
-      });
-
-    box.querySelector("[data-timeline-close]")
-      .addEventListener("click", () => {
-        box.remove();
-      });
-
-    box.scrollIntoView({
-      behavior: "smooth",
-      block: "nearest"
+    const resume = document.createElement("button");
+    resume.textContent = "Resume video";
+    resume.addEventListener("click", () => {
+      review.remove();
+      sendPlayerCommand(workspace, "playVideo");
     });
+
+    const close = document.createElement("button");
+    close.textContent = "Close review";
+    close.addEventListener("click", () => review.remove());
+
+    review.append(resume, close);
   }
 
-  function handleMarkerClick(workspace, videoId, checkpoint) {
-    const api = getAcademyAPI();
+  function handleMarkerClick(workspace, checkpoint, context, api) {
+    const answers = getAnswers(api, context.videoId);
+    const answer = answers[checkpoint.id];
 
-    if (!api) return;
-
-    const allAnswers = api.getAnswers() || {};
-    const answers = allAnswers[videoId] || {};
-    const savedAnswer = answers[checkpoint.id];
-
-    if (savedAnswer) {
-      renderReview(workspace, checkpoint, savedAnswer);
+    if (answer) {
+      renderReview(
+        workspace,
+        checkpoint,
+        answer,
+        context.videoId
+      );
       return;
     }
 
-    const area = workspace.querySelector(
-      ".pnra-checkpoint-area"
+    const timeline = workspace.querySelector(
+      ".pnra-dynamic-timeline"
     );
 
-    if (area) {
-      area.innerHTML = `
-        <div class="pnra-video-empty">
-          Jumping to ${formatTime(checkpoint.time)}.
-          The checkpoint will appear when the video reaches its timestamp.
-        </div>
-      `;
+    const message = timeline?.querySelector(
+      ".pnra-dynamic-timeline-message"
+    );
+
+    if (message) {
+      message.textContent =
+        `Jumping to checkpoint at ${formatTime(checkpoint.time)}...`;
     }
 
-    pauseVideo(workspace);
-    seekToCheckpoint(workspace, checkpoint);
+    sendPlayerCommand(workspace, "pauseVideo");
+    sendPlayerCommand(workspace, "seekTo", [
+      checkpoint.time,
+      true
+    ]);
+
+    window.setTimeout(() => {
+      sendPlayerCommand(workspace, "playVideo");
+    }, 350);
   }
 
-  function renderTimeline(workspace, context, timeline) {
-    const api = getAcademyAPI();
-
-    if (!api) return;
-
-    const answersByVideo = api.getAnswers() || {};
-    const answers = answersByVideo[context.videoId] || {};
+  function renderTimeline(workspace, context, api) {
     const duration = getDuration(context, api);
 
-    if (!duration) return;
-
-    const approximate = isApproximateDuration(context, api);
-
-    const signature = [
-      context.lessonId,
-      context.videoId,
-      duration,
-      ...context.checkpoints.map(checkpoint =>
-        `${checkpoint.id}:${Boolean(answers[checkpoint.id])}`
-      )
-    ].join("|");
-
-    if (
-      timeline.dataset.timelineSignature === signature &&
-      timeline.querySelector(".pnra-timeline-marker")
-    ) {
+    if (!duration || duration <= 0 || !context.checkpoints.length) {
       return;
     }
 
-    const shell = document.createElement("div");
-    shell.className = "pnra-timeline-shell";
-
-    const description = document.createElement("p");
-    description.className = "pnra-video-status";
-    description.textContent = approximate
-      ? "Select a checkpoint to jump to its question or review a completed response. The timeline scale is approximate until the video duration is recorded."
-      : "Select a checkpoint to jump to its question or review a completed response.";
-
-    const rail = document.createElement("div");
-    rail.className = "pnra-timeline-rail";
-    rail.setAttribute("role", "group");
-    rail.setAttribute(
-      "aria-label",
-      "Interactive video checkpoint timeline"
+    const player = workspace.querySelector(
+      ".pnra-video-library.pnra-video-player"
     );
 
-    context.checkpoints.forEach((checkpoint, index) => {
-      const button = document.createElement("button");
-      const isComplete = Boolean(answers[checkpoint.id]);
+    if (!player) return;
 
-      button.type = "button";
-      button.className = "pnra-timeline-marker";
+    let timeline = player.querySelector(
+      ".pnra-dynamic-timeline"
+    );
 
-      if (isComplete) {
-        button.classList.add("is-complete");
-      }
+    if (!timeline) {
+      timeline = document.createElement("div");
+      timeline.className = "pnra-dynamic-timeline";
 
-      if (
-        checkpoint.type === "written-response" ||
-        checkpoint.type === "free-response"
-      ) {
-        button.classList.add("is-written");
-      }
-
-      const percentage = Math.max(
-        0,
-        Math.min(100, Number(checkpoint.time) / duration * 100)
+      const existingTimeline = player.querySelector(
+        ".pnra-checkpoint-timeline"
       );
 
-      button.style.left = `${percentage}%`;
-      button.textContent = isComplete ? "✓" : String(index + 1);
+      if (existingTimeline) {
+        existingTimeline.insertAdjacentElement("afterend", timeline);
+      } else {
+        player.appendChild(timeline);
+      }
+    }
 
-      button.setAttribute(
+    const answers = getAnswers(api, context.videoId);
+
+    const signature = JSON.stringify({
+      videoId: context.videoId,
+      duration,
+      checkpoints: context.checkpoints.map(checkpoint => ({
+        id: checkpoint.id,
+        time: checkpoint.time,
+        answered: Boolean(answers[checkpoint.id])
+      }))
+    });
+
+    if (timeline.dataset.signature === signature) return;
+
+    timeline.dataset.signature = signature;
+    timeline.replaceChildren();
+
+    const title = document.createElement("div");
+    title.className = "pnra-dynamic-timeline-title";
+    title.textContent = "Interactive video timeline";
+
+    const track = document.createElement("div");
+    track.className = "pnra-dynamic-timeline-track";
+
+    context.checkpoints.forEach(checkpoint => {
+      if (typeof checkpoint.time !== "number" ||
+          checkpoint.time < 0 ||
+          checkpoint.time > duration) {
+        return;
+      }
+
+      const marker = document.createElement("button");
+      const answer = answers[checkpoint.id];
+      const isWritten =
+        checkpoint.type === "written" ||
+        checkpoint.type === "free-response" ||
+        checkpoint.type === "text";
+
+      marker.type = "button";
+      marker.className = "pnra-dynamic-timeline-marker";
+
+      if (answer) {
+        marker.classList.add("is-complete");
+      }
+
+      if (isWritten) {
+        marker.classList.add("is-written");
+      }
+
+      marker.style.left =
+        `${(checkpoint.time / duration) * 100}%`;
+
+      marker.title =
+        `${formatTime(checkpoint.time)}: ${checkpoint.question || "Checkpoint"}`;
+
+      marker.setAttribute(
         "aria-label",
-        `Checkpoint ${index + 1}: ${checkpoint.title}, at ${formatTime(checkpoint.time)}. ${isComplete ? "Completed. Review saved response." : "Not completed. Jump to checkpoint."}`
+        `Checkpoint at ${formatTime(checkpoint.time)}${answer ? ", completed" : ""}`
       );
 
-      button.title =
-        `${checkpoint.title} · ${formatTime(checkpoint.time)}`;
-
-      button.addEventListener("click", event => {
-        event.preventDefault();
-        event.stopPropagation();
-
+      marker.addEventListener("click", () => {
         handleMarkerClick(
           workspace,
-          context.videoId,
-          checkpoint
+          checkpoint,
+          context,
+          api
         );
       });
 
-      rail.appendChild(button);
+      track.appendChild(marker);
     });
 
     const labels = document.createElement("div");
-    labels.className = "pnra-timeline-labels";
-    labels.innerHTML = `
-      <span>0:00</span>
-      <span>${formatTime(duration)}${approximate ? " approx." : ""}</span>
-    `;
+    labels.className = "pnra-dynamic-timeline-labels";
+
+    const start = document.createElement("span");
+    start.textContent = "0:00";
+
+    const end = document.createElement("span");
+    end.textContent = formatTime(duration);
+
+    labels.append(start, end);
 
     const legend = document.createElement("div");
-    legend.className = "pnra-timeline-legend";
+    legend.className = "pnra-dynamic-timeline-legend";
+
     legend.innerHTML = `
-      <span>
-        <i class="pnra-legend-dot"></i>
-        Not completed
-      </span>
-      <span>
-        <i class="pnra-legend-dot complete"></i>
-        Completed
-      </span>
-      <span>
-        <i class="pnra-legend-dot written"></i>
-        Written response
-      </span>
+      <span><i class="pnra-dynamic-timeline-dot"></i> Upcoming checkpoint</span>
+      <span><i class="pnra-dynamic-timeline-dot complete"></i> Completed checkpoint</span>
+      <span>◆ Written response</span>
     `;
 
-    shell.append(
-      description,
-      rail,
-      labels,
-      legend
-    );
+    const message = document.createElement("div");
+    message.className = "pnra-dynamic-timeline-message";
+    message.textContent =
+      "Select a marker to jump to that checkpoint or review a saved response.";
 
-    timeline.replaceChildren(shell);
-    timeline.dataset.timelineSignature = signature;
-    timeline.dataset.timelineEnhanced = "true";
+    timeline.append(title, track, labels, legend, message);
   }
 
   function enhanceWorkspace(workspace) {
-    if (!workspace || !workspace.isConnected) return;
-
     const api = getAcademyAPI();
 
     if (!api) return;
@@ -799,23 +580,24 @@
 
     if (!iframe) return;
 
-    const timeline = workspace.querySelector(
-      ".pnra-checkpoint-timeline"
-    );
-
-    if (!timeline) return;
-
     const context = findVideoContext(workspace, api);
 
     if (!context) return;
 
-    renderTimeline(workspace, context, timeline);
+    createStyles();
+    renderTimeline(workspace, context, api);
   }
 
   function refresh() {
     document.querySelectorAll(
       ".pnra-video-library.pnra-video-player"
-    ).forEach(enhanceWorkspace);
+    ).forEach(player => {
+      const workspace = player.closest(".lesson-workspace");
+
+      if (workspace) {
+        enhanceWorkspace(workspace);
+      }
+    });
   }
 
   function queueRefresh() {
@@ -833,31 +615,30 @@
     createStyles();
     refresh();
 
-    observer = new MutationObserver(queueRefresh);
+    if (window.MutationObserver) {
+      const observer = new MutationObserver(queueRefresh);
 
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
-
-    window.AcademyVideoTimeline = {
-      refresh,
-      getCurriculumLessonIds,
-      findVideoContext,
-      version: "2.0.0"
-    };
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["src"]
+      });
+    }
 
     console.info(
-      `[${MODULE_ID}] Curriculum-wide timeline extension initialized.`
+      `[${MODULE_ID}] Dynamic video timeline initialized.`
     );
   }
 
+  window.AcademyVideoTimeline = {
+    initialize,
+    refresh,
+    version: "1.2.0"
+  };
+
   if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      initialize,
-      { once: true }
-    );
+    document.addEventListener("DOMContentLoaded", initialize);
   } else {
     initialize();
   }
