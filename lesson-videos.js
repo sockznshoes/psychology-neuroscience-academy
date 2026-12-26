@@ -2606,7 +2606,7 @@
                </div>
              </section>`
           : `<div class="pnra-video-empty">
-               The video library for this lesson is being developed.
+               No lesson-specific videos are currently mapped to this lesson. Use the Academy Learning Library to find related recordings while this lesson's video links are reviewed.
              </div>`
       }
 
