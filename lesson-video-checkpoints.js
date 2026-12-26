@@ -722,6 +722,259 @@
             "minimumLength": 35
         }
     ]
+,
+"9xTz3QjcloI": [
+        {
+            "id": "psych23-01",
+            "time": 153,
+            "type": "multiple-choice",
+            "title": "Psychometrics",
+            "question": "What does psychometrics study?",
+            "answers": [
+                "The theory and practice of psychological measurement",
+                "Only the anatomy of sensory organs",
+                "How people learn through imitation",
+                "How hormones travel through the bloodstream"
+            ],
+            "correct": 0,
+            "explanation": "Psychometrics concerns the measurement of psychological attributes and the quality of those measures."
+        },
+        {
+            "id": "psych23-02",
+            "time": 191,
+            "type": "multiple-choice",
+            "title": "Multiple Intelligences",
+            "question": "What is one reason psychologists compare different models of intelligence?",
+            "answers": [
+                "Different models emphasize different abilities and ways of explaining cognitive performance",
+                "Every model measures exactly the same thing",
+                "Intelligence cannot be studied with evidence",
+                "A single score captures every human ability"
+            ],
+            "correct": 0,
+            "explanation": "Theories differ in how they organize abilities and how they interpret evidence about cognitive performance."
+        },
+        {
+            "id": "psych23-03",
+            "time": 546,
+            "type": "written-response",
+            "title": "Interpreting Intelligence Tests",
+            "question": "Why should an intelligence-test score be interpreted in context rather than treated as a complete description of a person?",
+            "instruction": "Mention measurement limits, the abilities assessed, or environmental influences.",
+            "explanation": "A test score provides limited information and should be interpreted in light of validity, context, and the specific abilities measured.",
+            "minimumLength": 35
+        }
+    ],
+    "4KbSRXP0wik": [
+        {
+            "id": "psych26-01",
+            "time": 209,
+            "type": "multiple-choice",
+            "title": "Emotion Models",
+            "question": "What does a dimensional approach to emotion attempt to describe?",
+            "answers": [
+                "Patterns of emotional experience using dimensions such as valence and arousal",
+                "The exact location of every emotion in one isolated brain structure",
+                "The number of memories a person can store",
+                "The sequence of stages in language development"
+            ],
+            "correct": 0,
+            "explanation": "Dimensional models describe emotional experience along broad dimensions such as pleasantness and activation."
+        },
+        {
+            "id": "psych26-02",
+            "time": 292,
+            "type": "multiple-choice",
+            "title": "Stress",
+            "question": "Which statement best describes stress in psychological research?",
+            "answers": [
+                "A process involving how a person appraises and responds to demands",
+                "A single emotion that is identical for everyone",
+                "A process that occurs only during physical exercise",
+                "A condition unrelated to the nervous system"
+            ],
+            "correct": 0,
+            "explanation": "Stress involves interactions among demands, appraisal, and physiological and behavioral responses."
+        },
+        {
+            "id": "psych26-03",
+            "time": 396,
+            "type": "written-response",
+            "title": "Chronic Stress",
+            "question": "Explain one way chronic stress can influence the autonomic nervous system and health.",
+            "instruction": "Describe a general pathway rather than assuming every person has the same response.",
+            "explanation": "Chronic stress can affect physiological regulation over time, and its effects depend on context and individual differences.",
+            "minimumLength": 35
+        }
+    ],
+    "aX7jnVXXG5o": [
+        {
+            "id": "psych29-01",
+            "time": 115,
+            "type": "multiple-choice",
+            "title": "Anxiety Disorders",
+            "question": "Why does clinical assessment consider distress, impairment, duration, and context when evaluating anxiety-related difficulties?",
+            "answers": [
+                "Because a diagnosis requires more than noticing ordinary worry or a single reaction",
+                "Because all anxiety is automatically a disorder",
+                "Because context is unrelated to psychological functioning",
+                "Because one behavior is always sufficient for diagnosis"
+            ],
+            "correct": 0,
+            "explanation": "Clinical assessment considers multiple aspects of a person's experience and functioning rather than relying on one isolated observation."
+        },
+        {
+            "id": "psych29-02",
+            "time": 366,
+            "type": "multiple-choice",
+            "title": "Phobias and Avoidance",
+            "question": "In learning-based explanations, how can avoidance maintain a fear response?",
+            "answers": [
+                "Avoidance may prevent a person from learning that a feared situation can be manageable",
+                "Avoidance always removes fear permanently",
+                "Avoidance changes a person's genes",
+                "Avoidance prevents any learning from occurring"
+            ],
+            "correct": 0,
+            "explanation": "Avoidance can be negatively reinforced when it temporarily reduces distress, making the avoidance response more likely to recur."
+        },
+        {
+            "id": "psych29-03",
+            "time": 554,
+            "type": "written-response",
+            "title": "Multiple Explanatory Perspectives",
+            "question": "Explain why psychologists use more than one perspective when studying anxiety-related disorders.",
+            "instruction": "Compare learning-based and biological explanations at a broad level.",
+            "explanation": "Different perspectives can illuminate different contributing processes, and no single explanation is sufficient for every person.",
+            "minimumLength": 35
+        }
+    ],
+    "ZwMlHkWKDwM": [
+        {
+            "id": "psych30-01",
+            "time": 170,
+            "type": "multiple-choice",
+            "title": "Depressive Disorders",
+            "question": "Why is it important to distinguish a temporary mood from a persistent pattern of symptoms that affects functioning?",
+            "answers": [
+                "Because assessment considers duration, pattern, context, and impairment",
+                "Because every low mood is a disorder",
+                "Because mood is unrelated to behavior",
+                "Because a single feeling determines a diagnosis"
+            ],
+            "correct": 0,
+            "explanation": "Clinical assessment looks at patterns over time and their effects on functioning, not one momentary emotion."
+        },
+        {
+            "id": "psych30-02",
+            "time": 348,
+            "type": "multiple-choice",
+            "title": "Biological and Genetic Factors",
+            "question": "Which statement best reflects contemporary explanations of mood disorders?",
+            "answers": [
+                "Multiple biological, psychological, and environmental factors may interact",
+                "One gene determines every person's experience",
+                "Life experiences have no influence",
+                "Mood disorders have only one universal cause"
+            ],
+            "correct": 0,
+            "explanation": "Current models recognize interacting influences rather than one simple cause."
+        },
+        {
+            "id": "psych30-03",
+            "time": 478,
+            "type": "written-response",
+            "title": "Integrating Perspectives",
+            "question": "Explain how biological and social-cognitive perspectives can contribute different information to the study of mood disorders.",
+            "instruction": "Describe one kind of question each perspective might investigate.",
+            "explanation": "Integrative explanations consider interacting biological processes, thought patterns, learning histories, and social contexts.",
+            "minimumLength": 35
+        }
+    ],
+    "uxktavpRdzU": [
+        {
+            "id": "psych32-01",
+            "time": 91,
+            "type": "multiple-choice",
+            "title": "Classification and Spectrum",
+            "question": "What does a spectrum approach to psychological classification recognize?",
+            "answers": [
+                "That experiences and presentations can vary across people and may not fit a single simple category",
+                "That every person has exactly the same symptoms",
+                "That classification never changes with new evidence",
+                "That diagnosis can be made without assessment"
+            ],
+            "correct": 0,
+            "explanation": "Spectrum approaches recognize variation and complexity within broad diagnostic groupings."
+        },
+        {
+            "id": "psych32-02",
+            "time": 409,
+            "type": "multiple-choice",
+            "title": "Diathesis-Stress Model",
+            "question": "What does the diathesis-stress model propose?",
+            "answers": [
+                "A predisposition may interact with stressors or experiences in contributing to an outcome",
+                "Stress alone explains every psychological condition",
+                "A predisposition guarantees that a condition will develop",
+                "Biological and environmental factors cannot interact"
+            ],
+            "correct": 0,
+            "explanation": "The model describes how predispositions and environmental stressors may combine, without making outcomes inevitable."
+        },
+        {
+            "id": "psych32-03",
+            "time": 485,
+            "type": "written-response",
+            "title": "Differentiating Explanations",
+            "question": "Why is it important for researchers and clinicians to distinguish different categories of psychological experience rather than assume they are interchangeable?",
+            "instruction": "Refer to assessment, evidence, and the possibility of different contributing processes.",
+            "explanation": "Careful distinctions support appropriate assessment and prevent broad labels from obscuring meaningful differences.",
+            "minimumLength": 35
+        }
+    ],
+    "4E1JiDFxFGk": [
+        {
+            "id": "psych34-01",
+            "time": 123,
+            "type": "multiple-choice",
+            "title": "Classification Systems",
+            "question": "What is one purpose of a classification system for personality disorders?",
+            "answers": [
+                "To organize recurring patterns in a way that supports communication and research",
+                "To predict every action a person will take",
+                "To describe a person's entire identity with one label",
+                "To remove the need for individual assessment"
+            ],
+            "correct": 0,
+            "explanation": "Classification can help organize evidence and communication, but it cannot capture every aspect of an individual."
+        },
+        {
+            "id": "psych34-02",
+            "time": 215,
+            "type": "multiple-choice",
+            "title": "Dimensional Models",
+            "question": "What does a dimensional model of personality-related difficulties emphasize?",
+            "answers": [
+                "Traits can vary by degree rather than fitting only into separate all-or-none categories",
+                "Every person belongs to one permanent category",
+                "Personality traits never overlap",
+                "Assessment should ignore patterns across time"
+            ],
+            "correct": 0,
+            "explanation": "Dimensional approaches describe traits and difficulties along continua, which can better represent variation and overlap."
+        },
+        {
+            "id": "psych34-03",
+            "time": 478,
+            "type": "written-response",
+            "title": "Integrating Evidence",
+            "question": "Why might researchers consider biological, psychological, and social information together when studying personality-related difficulties?",
+            "instruction": "Explain how each level can add a different kind of evidence.",
+            "explanation": "A broader account recognizes that complex patterns can involve interacting biological, psychological, and social influences.",
+            "minimumLength": 35
+        }
+    ]
   };
 
   window.PNRA_VIDEO_CHECKPOINT_BANKS = banks;
