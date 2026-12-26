@@ -20,7 +20,6 @@ const APP_CONFIG = Object.freeze({
   departments: [
     "dashboard",
     "curriculum",
-    "vocabulary",
     "library",
     "encyclopedia",
     "neuroscience",
