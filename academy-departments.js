@@ -221,7 +221,23 @@
       @media(max-width:850px){.pnra-suite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pnra-atlas-layout{grid-template-columns:1fr}}
       @media(max-width:580px){.pnra-suite-grid{grid-template-columns:1fr}.pnra-suite-toolbar{display:grid}.pnra-suite-toolbar input{min-width:0}}
     `;
+    style.textContent += `
+      body.pnra-dark-academia{--color-background:#211d1a;--color-surface:#2c2520;--color-surface-secondary:#382f28;--color-sidebar:#2b241f;--color-text:#eee5d8;--color-text-secondary:#c1b3a2;--color-heading:#e4c9a0;--color-border:#514338;--color-border-dark:#665646;--color-primary:#b98c73;--color-primary-hover:#a47761;--color-primary-light:#d0a58b;--shadow-subtle:0 2px 10px rgba(0,0,0,.18);--shadow-card:0 5px 18px rgba(0,0,0,.24)}
+      body.pnra-dark-academia .pnra-suite-toolbar input,body.pnra-dark-academia .pnra-suite-toolbar select,body.pnra-dark-academia .pnra-suite-form input,body.pnra-dark-academia .pnra-suite-form textarea,body.pnra-dark-academia .pnra-suite-form select,body.pnra-dark-academia .pnra-suite-card textarea,body.pnra-dark-academia #academic-library-app textarea{background:#352d26;color:#eee5d8;border-color:#665646}
+      body.pnra-dark-academia .pnra-atlas-map{background:#352d26}
+      body.pnra-dark-academia .pnra-atlas-region{fill:#9b7966;stroke:#d0a58b}
+      body.pnra-dark-academia .pnra-atlas-region:hover,body.pnra-dark-academia .pnra-atlas-region:focus{fill:#c39a7f}
+      body.pnra-large-text{font-size:16px}
+      body.pnra-large-text .pnra-suite-card p,body.pnra-large-text .pnra-suite-row p,body.pnra-large-text .pnra-suite-count,body.pnra-large-text .pnra-suite-form label{font-size:14px}
+      body.pnra-reduced-motion *,body.pnra-reduced-motion *::before,body.pnra-reduced-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    `;
     document.head.appendChild(style);
+  }
+
+  function applyPreferences(prefs=load("preferences",{theme:"light",largeText:false,reducedMotion:false})){
+    document.body.classList.toggle("pnra-dark-academia",prefs.theme==="dark");
+    document.body.classList.toggle("pnra-large-text",!!prefs.largeText);
+    document.body.classList.toggle("pnra-reduced-motion",!!prefs.reducedMotion);
   }
 
   function renderCatalogue(id, config) {
@@ -546,11 +562,23 @@
 
   function renderSettings(){
     const root=$("#settings-app");if(!root)return;root.replaceChildren();
-    const panel=document.createElement("div");panel.className="pnra-suite-panel";const h=document.createElement("h2");h.textContent="Local data and preferences";
-    const p=document.createElement("p");p.textContent="Your notes, planner tasks, projects, maps, case analyses, and research outlines are stored in this browser. Export backups regularly if you want to move your work to another device.";
+    const panel=document.createElement("div");panel.className="pnra-suite-panel";const h=document.createElement("h2");h.textContent="Appearance and accessibility";
+    const prefs=load("preferences",{theme:"light",largeText:false,reducedMotion:false});
+    const themeLabel=document.createElement("label");themeLabel.className="pnra-suite-form";themeLabel.textContent="Academy appearance";
+    const theme=document.createElement("select");[["light","Light academia"],["dark","Dark academia"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;theme.append(o);});theme.value=prefs.theme||"light";themeLabel.append(theme);
+    const largeLabel=document.createElement("label");largeLabel.className="pnra-suite-check";const large=document.createElement("input");large.type="checkbox";large.checked=!!prefs.largeText;largeLabel.append(large,document.createTextNode("Use larger text"));
+    const motionLabel=document.createElement("label");motionLabel.className="pnra-suite-check";const motion=document.createElement("input");motion.type="checkbox";motion.checked=!!prefs.reducedMotion;motionLabel.append(motion,document.createTextNode("Reduce animations and transitions"));
+    const updatePrefs=()=>{const next={theme:theme.value,largeText:large.checked,reducedMotion:motion.checked};save("preferences",next);applyPreferences(next);};
+    theme.addEventListener("change",updatePrefs);large.addEventListener("change",updatePrefs);motion.addEventListener("change",updatePrefs);
+    const prefNote=document.createElement("p");prefNote.className="pnra-suite-count";prefNote.textContent="Appearance and accessibility preferences are saved in this browser.";
+    panel.append(h,themeLabel,largeLabel,motionLabel,prefNote);
+    const dataPanel=document.createElement("div");dataPanel.className="pnra-suite-panel";dataPanel.style.marginTop="16px";
+    const dh=document.createElement("h2");dh.textContent="Workspace data management";
+    const p=document.createElement("p");p.textContent="Your notes, planner tasks, projects, maps, case analyses, references, and research outlines are stored in this browser. Export backups regularly if you want to move your work to another device.";
     const exportButton=document.createElement("button");exportButton.className="pnra-suite-button";exportButton.textContent="Export Academy workspace";
+    const status=document.createElement("p");status.className="pnra-suite-count";status.setAttribute("aria-live","polite");
     exportButton.addEventListener("click",()=>{
-      const keys=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations"];
+      const keys=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"];
       const data=Object.fromEntries(keys.map(k=>[k,load(k,[])]));
       data.examination_center_history=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history_v1")||"[]");}catch(_){return [];}})();
       data.case_analyses=Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).map(k=>({key:k,value:localStorage.getItem(k)}));
@@ -564,28 +592,28 @@
       const f=file.files&&file.files[0];if(!f)return;
       try{
         const parsed=JSON.parse(await f.text()),data=parsed.data||parsed;
-        const allowed=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations"];
-        allowed.forEach(key=>{if(Array.isArray(data[key]))save(key,data[key]);});
+        const allowed=["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"];
+        allowed.forEach(key=>{if(data[key]!==undefined&&(Array.isArray(data[key])||key==="preferences"))save(key,data[key]);});
         if(Array.isArray(data.examination_center_history))localStorage.setItem("pnra_examination_center_history_v1",JSON.stringify(data.examination_center_history));
         if(Array.isArray(data.case_analyses))data.case_analyses.forEach(item=>{if(item&&typeof item.key==="string"&&item.key.startsWith("pnra_suite_case_response_")&&typeof item.value==="string")localStorage.setItem(item.key,item.value);});
-        status.textContent="Workspace backup imported. Reload the relevant department to refresh its display.";
+        applyPreferences();status.textContent="Workspace backup imported. Reload the relevant department to refresh its display.";
       }catch(_){status.textContent="That file could not be read as a valid Academy backup.";}
     });
     importLabel.append(file);
-    const status=document.createElement("p");status.className="pnra-suite-count";status.setAttribute("aria-live","polite");
     const clear=document.createElement("button");clear.className="pnra-suite-button secondary";clear.textContent="Clear locally saved Academy workspace";
     clear.addEventListener("click",()=>{
-      if(!confirm("Delete locally saved notes, projects, maps, planner tasks, case analyses, and exam history from this browser? This cannot be undone."))return;
-      ["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations"].forEach(k=>localStorage.removeItem("pnra_suite_"+k));
+      if(!confirm("Delete locally saved notes, projects, maps, planner tasks, references, case analyses, exam history, and preferences from this browser? This cannot be undone."))return;
+      ["research_projects","research_designs","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"].forEach(k=>localStorage.removeItem("pnra_suite_"+k));
       Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).forEach(k=>localStorage.removeItem(k));
-      localStorage.removeItem("pnra_examination_center_history_v1");
+      localStorage.removeItem("pnra_examination_center_history_v1");applyPreferences({theme:"light",largeText:false,reducedMotion:false});
       status.textContent="Local workspace data cleared.";
     });
-    panel.append(h,p,exportButton,importLabel,clear,status);root.append(panel);
+    dataPanel.append(dh,p,exportButton,importLabel,clear,status);root.append(panel,dataPanel);
   }
 
   function initialize(){
     addStyles();
+    applyPreferences();
     Object.entries(configs).forEach(([id,config])=>renderCatalogue(id,config));
     renderCitationBuilder();
     renderAtlas();renderStatistics();renderResearch();renderMaps();renderPlanner();renderAnalytics();renderSettings();
