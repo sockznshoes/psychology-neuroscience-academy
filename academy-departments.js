@@ -332,94 +332,24 @@
     const root=$("#brain-atlas-app");
     if(!root)return;
     root.replaceChildren();
-
     const intro=document.createElement("section");
     intro.className="pnra-suite-panel";
-    const eyebrow=document.createElement("p");
-    eyebrow.className="pnra-suite-count";
-    eyebrow.textContent="INTERACTIVE 3D NEUROANATOMY";
-    const heading=document.createElement("h2");
-    heading.textContent="Explore the human brain in three dimensions";
-    const description=document.createElement("p");
-    description.textContent="Rotate the brain, zoom, search for anatomical structures, isolate systems, and fade the cortical surface to explore deeper structures. Select individual meshes to view their anatomical names and pathways.";
+    const eyebrow=document.createElement("p");eyebrow.className="pnra-suite-count";eyebrow.textContent="INTERACTIVE 3D NEUROANATOMY";
+    const heading=document.createElement("h2");heading.textContent="Explore the human brain with Hippo(Campus)";
+    const description=document.createElement("p");description.textContent="Rotate the detailed 3D brain and select an individual structure. Hippo(Campus), the Academy's book-loving hippocampus mascot, will introduce its function, anatomical context, and relevance to psychology.";
     intro.append(eyebrow,heading,description);
-
-    const controls=document.createElement("div");
-    controls.className="pnra-suite-actions";
-    controls.style.display="flex";
-    controls.style.flexWrap="wrap";
-    controls.style.gap="10px";
-    controls.style.margin="14px 0";
-    const open=document.createElement("a");
-    open.href="https://itayinbarr.github.io/brainproject/";
-    open.target="_blank";
-    open.rel="noopener noreferrer";
-    open.className="pnra-suite-button";
-    open.textContent="Open full-screen 3D atlas";
-    open.style.display="inline-flex";
-    open.style.alignItems="center";
-    open.style.textDecoration="none";
-    const source=document.createElement("a");
-    source.href="https://github.com/itayinbarr/brainproject";
-    source.target="_blank";
-    source.rel="noopener noreferrer";
-    source.className="pnra-suite-button secondary";
-    source.textContent="View open-source project";
-    source.style.display="inline-flex";
-    source.style.alignItems="center";
+    const controls=document.createElement("div");controls.className="pnra-suite-actions";controls.style.display="flex";controls.style.gap="10px";controls.style.flexWrap="wrap";controls.style.margin="12px 0";
+    const open=document.createElement("a");open.href="https://itayinbarr.github.io/brainproject/";open.target="_blank";open.rel="noopener noreferrer";open.className="pnra-suite-button";open.textContent="Open full-screen 3D atlas";open.style.textDecoration="none";
+    const source=document.createElement("a");source.href="https://github.com/itayinbarr/brainproject";source.target="_blank";source.rel="noopener noreferrer";source.className="pnra-suite-button secondary";source.textContent="View original project";source.style.textDecoration="none";
     controls.append(open,source);
-
-    const frameWrap=document.createElement("div");
-    frameWrap.style.position="relative";
-    frameWrap.style.width="100%";
-    frameWrap.style.height="min(78vh, 820px)";
-    frameWrap.style.minHeight="560px";
-    frameWrap.style.overflow="hidden";
-    frameWrap.style.border="1px solid var(--border, #c8bba8)";
-    frameWrap.style.borderRadius="14px";
-    frameWrap.style.background="#0c1018";
-    const frame=document.createElement("iframe");
-    frame.src="https://itayinbarr.github.io/brainproject/";
-    frame.title="Interactive three-dimensional human brain atlas";
-    frame.loading="lazy";
-    frame.referrerPolicy="strict-origin-when-cross-origin";
-    frame.allow="fullscreen";
-    frame.allowFullscreen=true;
-    frame.style.width="100%";
-    frame.style.height="100%";
-    frame.style.border="0";
-    frame.style.display="block";
-    frameWrap.append(frame);
-
-    const guide=document.createElement("section");
-    guide.className="pnra-suite-panel";
-    guide.style.marginTop="16px";
-    const guideHeading=document.createElement("h3");
-    guideHeading.textContent="How to explore";
-    const guideList=document.createElement("ul");
-    [
-      "Drag with the left mouse button to rotate the brain.",
-      "Scroll to zoom. Use the right mouse button or Ctrl/Cmd-drag to pan.",
-      "Search for a structure or expand a system in the layer panel.",
-      "Select a structure to inspect its name and anatomical pathway.",
-      "Adjust cortex opacity to reveal deeper structures and pathways.",
-      "Use the hemisphere controls to explore the left, right, or both sides."
-    ].forEach(line=>{const item=document.createElement("li");item.textContent=line;guideList.append(item);});
-    guide.append(guideHeading,guideList);
-
-    const credit=document.createElement("p");
-    credit.className="pnra-suite-count";
-    credit.style.marginTop="14px";
-    credit.textContent="External atlas: Brain Project by Itay Inbar. Viewer source code is licensed under Apache 2.0. The 3D anatomy assets and associated metadata are licensed CC BY-SA 4.0 and credited to Z-Anatomy contributors and BodyParts3D / DBCLS. This educational atlas is not intended for clinical diagnosis, measurement, or surgical planning.";
-    const creditsLink=document.createElement("a");
-    creditsLink.href="https://github.com/itayinbarr/brainproject#attribution--licence";
-    creditsLink.target="_blank";
-    creditsLink.rel="noopener noreferrer";
-    creditsLink.textContent="Read the full attribution and licence";
-    creditsLink.style.display="inline-block";
-    creditsLink.style.marginTop="6px";
-
-    root.append(intro,controls,frameWrap,guide,credit,creditsLink);
+    const viewer=document.createElement("div");viewer.id="pnra-brain-3d-viewer";
+    const guide=document.createElement("section");guide.className="pnra-suite-panel";guide.style.marginTop="14px";
+    const gh=document.createElement("h3");gh.textContent="How to explore";const ul=document.createElement("ul");
+    ["Drag on the brain to rotate it.","Scroll to zoom in and out.","Click a visible anatomical structure to open its Hippo(Campus) explanation.","Use Reset view to return to the starting orientation.","The model is for learning anatomy, not clinical diagnosis or surgical planning."].forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.append(li);});
+    guide.append(gh,ul);
+    root.append(intro,controls,viewer,guide);
+    if(window.PNRA3DBrain)window.PNRA3DBrain.mount(viewer);
+    else{const note=document.createElement("p");note.textContent="The interactive 3D viewer is still loading. Refresh the page if it does not appear.";viewer.append(note);}
   }
 
   function renderStatistics(){
