@@ -81,7 +81,7 @@
       .corcon-entry-page{min-height:100vh;display:grid;place-items:center;padding:34px 20px;background:radial-gradient(circle at 12% 12%,rgba(169,130,76,.13),transparent 32%),linear-gradient(135deg,#f4ecdf,#eee2d5 58%,#e9d8ce);color:#39272a}
       .corcon-entry-wrap{width:min(1040px,100%);margin:auto}
       .corcon-entry-brand{text-align:center;margin:0 auto 34px}
-      .corcon-entry-mark{display:inline-grid;place-items:center;width:62px;height:62px;border:1px solid #a9824c;border-radius:50%;color:#581b24;font:700 18px Georgia,serif;letter-spacing:-2px;background:rgba(255,250,242,.7)}
+      .corcon-entry-logo{display:block;width:min(190px,42vw);max-height:190px;height:auto;object-fit:contain;margin:0 auto 17px;filter:drop-shadow(0 8px 15px rgba(66,39,35,.12))}
       .corcon-entry-eyebrow{margin:15px 0 8px;color:#987344;font:700 10px/1.5 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase}
       .corcon-entry-brand h1{margin:0;color:#581b24;font:700 clamp(28px,5vw,46px)/1.2 Georgia,serif}
       .corcon-entry-brand p:last-child{margin:12px 0 0;color:#725f5b;font:13px/1.7 system-ui,sans-serif}
@@ -122,9 +122,9 @@
       <main class="corcon-entry-page">
         <div class="corcon-entry-wrap">
           <header class="corcon-entry-brand">
-            <span class="corcon-entry-mark" aria-hidden="true">C/C</span>
-            <p class="corcon-entry-eyebrow">Cortex / Context · CorCon Academy</p>
-            <h1>Welcome to CorCon Academy</h1>
+            <img class="corcon-entry-logo" src="corcon-cognitive-prism.webp?v=3" alt="Official Cortex / Context CorCon Cognitive Prism logo">
+            <p class="corcon-entry-eyebrow">ACADEMIC RESEARCH ACADEMY</p>
+            <h1>Welcome to Cortex / Context (CorCon) Academy</h1>
             <p>Psychology, neuroscience, and the science of learning.</p>
           </header>
           <section class="corcon-entry-options" aria-label="Choose your CorCon experience">
