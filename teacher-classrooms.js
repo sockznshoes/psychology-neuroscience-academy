@@ -439,8 +439,52 @@
   }
 
   document.addEventListener("corcon:academy-ready",render,{once:true});
+  async function navigateTo(destination){
+    const manager=document.getElementById("corcon-classroom-manager");
+    const tiles=document.getElementById("corcon-classroom-tiles");
+    const detail=document.getElementById("corcon-classroom-detail");
+    if(!manager||!tiles||!detail)return;
+    if(destination==="classrooms"){
+      selectedClassroomId=null;
+      detail.hidden=true;
+      tiles.hidden=false;
+      manager.scrollIntoView({behavior:"smooth",block:"start"});
+      return;
+    }
+    try{
+      const rooms=await fetchClassrooms();
+      const active=rooms.filter(room=>!room.archived_at);
+      if(!active.length){
+        selectedClassroomId=null;
+        detail.hidden=true;
+        tiles.hidden=false;
+        const form=document.getElementById("corcon-classroom-create-form");
+        if(form){
+          form.classList.add("is-open");
+          form.scrollIntoView({behavior:"smooth",block:"center"});
+          form.querySelector("input[name=name")?.focus();
+        }else{
+          manager.scrollIntoView({behavior:"smooth",block:"start"});
+        }
+        return;
+      }
+      await openClassroom(active[0]);
+      const allowed=new Set(["overview","students","roster","assignments"]);
+      showView(allowed.has(destination)?destination:"overview");
+      detail.scrollIntoView({behavior:"smooth",block:"start"});
+    }catch(error){
+      const target=document.getElementById("corcon-classroom-tiles");
+      if(target){
+        target.hidden=false;
+        target.innerHTML='<p class="corcon-classroom-status" data-kind="error">Unable to open this classroom section: '+escape(error.message)+'</p>';
+        target.scrollIntoView({behavior:"smooth",block:"start"});
+      }
+    }
+  }
+
   window.CorConTeacherClassrooms=Object.freeze({
     refresh:()=>renderTiles(),
+    navigateTo,
     open:async id=>{const rooms=await fetchClassrooms();const room=rooms.find(item=>item.id===id);if(room)await openClassroom(room);}
   });
 })();
