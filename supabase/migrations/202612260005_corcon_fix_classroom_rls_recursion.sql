@@ -1,5 +1,5 @@
 -- CorCon Academy: break the classrooms <-> classroom_memberships RLS recursion.
--- Apply after migrations 002 and 003. Safe to rerun.
+-- Apply after migrations 002, 003 and 004. Safe to rerun. For a single consolidated setup, use migration 007 instead.
 begin;
 
 -- These SECURITY DEFINER helpers are owned by the migration owner (normally postgres)
