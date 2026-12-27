@@ -137,3 +137,17 @@ The external-only group includes the six Forensic Psychology lessons plus additi
 ## Statistics Laboratory update (December 27, 2026)
 
 The Statistics Laboratory now includes validated numeric input, descriptive summaries, sample/population variance conventions, quartiles and IQR, frequency tables, 1.5×IQR screening, Pearson correlation for paired observations, Cohen's d for two independent groups, and a 95% confidence interval for the sample mean. The confidence interval uses two-sided t critical values through 30 degrees of freedom and a clearly disclosed large-sample approximation above 30. Results include interpretation cautions and do not present correlation as causation or outlier flags as automatic deletion instructions.
+
+## Structural platform audit
+
+The JavaScript validation workflow also runs `scripts/validate-platform-structure.cjs`. This audit checks that:
+
+- Sidebar destinations and in-page fragment links resolve to existing elements.
+- HTML element IDs are unique.
+- Every local JavaScript and stylesheet referenced by the bootstrap or page exists in the repository.
+- Application mount points are contained inside page sections.
+- SQL migration filenames use unique 12-digit version prefixes.
+- The main content landmark and primary navigation have accessible structural markers.
+- Browser-loaded authentication code uses the publishable-key configuration and does not contain a service-role key marker.
+
+This is a static repository consistency check. It does not execute the website in a browser, verify Supabase's live RLS policies, prove that migrations have been applied, or replace end-to-end authorization tests.
