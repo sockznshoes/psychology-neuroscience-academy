@@ -185,7 +185,7 @@ async function reviewAttempt(button,attemptId){
  const box=button.parentElement.querySelector("[data-attempt-review]");
  if(box.dataset.loaded==="yes"){box.hidden=!box.hidden;return;}
  box.hidden=false;box.innerHTML="Loading submitted answers…";
- const {data,error}=await db().from("corcon_assessment_answers").select("id,attempt_id,question_id,response,awarded_points,is_correct,teacher_feedback,graded_at,corcon_assessment_questions(prompt,question_type,points,options,explanation)").eq("attempt_id",attemptId).order("created_at");
+ const {data,error}=await db().from("corcon_assessment_answers").select("id,attempt_id,question_id,response,awarded_points,is_correct,teacher_feedback,graded_at,corcon_assessment_questions(prompt,question_type,points,options,explanation)").eq("attempt_id",attemptId);
  if(error){box.innerHTML='<p class="corcon-assessment-status" data-kind="error">'+esc(error.message)+'</p>';return;}
  const answers=data||[];
  box.innerHTML=answers.map(a=>{
