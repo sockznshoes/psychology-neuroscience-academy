@@ -687,7 +687,7 @@
       if(values.some(value=>!Number.isFinite(value))){showError("Every entry must be a valid number. Check for stray words or separators.");return;}
       const sorted=values.slice().sort((a,b)=>a-b),n=values.length,mean=values.reduce((sum,value)=>sum+value,0)/n;
       const medianValue=median(sorted),lower=sorted.slice(0,Math.floor(n/2)),upper=sorted.slice(Math.ceil(n/2));
-      const q1=median(lower),q3=median(upper),iqr=q3-q1,min=sorted[0],max=sorted[n-1],range=max-min;
+      const min=sorted[0],max=sorted[n-1],q1=lower.length?median(lower):min,q3=upper.length?median(upper):max,iqr=q3-q1,range=max-min;
       const squared=values.reduce((sum,value)=>sum+(value-mean)**2,0),denominator=varianceMode.value==="sample"?n-1:n;
       const variance=squared/denominator,sd=Math.sqrt(variance),sem=varianceMode.value==="sample"?sd/Math.sqrt(n):null;
       const frequencies=new Map();values.forEach(value=>frequencies.set(value,(frequencies.get(value)||0)+1));
