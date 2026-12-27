@@ -131,3 +131,8 @@ The Forensic Psychology course also has a curated set of external OpenLearn and 
 - The remaining 12 lessons are intentionally external-resource-only rather than being given guessed video IDs or invented checkpoint timestamps. These include the six Forensic Psychology lessons and additional social, personality, and clinical research resources.
 - The player reports individual-video coverage separately from external-only coverage and lessons with no curated resource.
 - Automated checks enforce unique video IDs, lesson coverage, checkpoint linkage, question structure, and resource labeling. They do not independently prove playback availability or replace educator review.
+
+
+## Statistics Laboratory update (December 27, 2026)
+
+The Statistics Laboratory now includes validated numeric input, descriptive summaries, sample/population variance conventions, quartiles and IQR, frequency tables, 1.5×IQR screening, Pearson correlation for paired observations, Cohen's d for two independent groups, and a 95% confidence interval for the sample mean. The confidence interval uses two-sided t critical values through 30 degrees of freedom and a clearly disclosed large-sample approximation above 30. Results include interpretation cautions and do not present correlation as causation or outlier flags as automatic deletion instructions.
