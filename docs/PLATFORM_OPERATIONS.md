@@ -120,3 +120,14 @@ The Forensic Psychology course also has a curated set of external OpenLearn and 
 - Preserve working routes and existing data keys.
 - Do not label a feature complete until its structural checks pass and its required database migration has been applied.
 - Do not use placeholder analytics or fabricated assessment results.
+
+
+## Curriculum resource coverage update (December 27, 2026)
+
+- The individual-video catalogue now targets 58 of the 70 structured curriculum lessons.
+- Newly integrated checkpointed lessons cover attitudes and persuasion, personality traits and the person-situation interaction, and clinical classification.
+- Each new recording has four spaced checkpoints: three multiple-choice questions and one written-response prompt.
+- Published chapter-marker checkpoints are distinguished from transcript-sequence estimates. Estimated anchors are explicitly labeled in the player.
+- The remaining 12 lessons are intentionally external-resource-only rather than being given guessed video IDs or invented checkpoint timestamps. These include the six Forensic Psychology lessons and additional social, personality, and clinical research resources.
+- The player reports individual-video coverage separately from external-only coverage and lessons with no curated resource.
+- Automated checks enforce unique video IDs, lesson coverage, checkpoint linkage, question structure, and resource labeling. They do not independently prove playback availability or replace educator review.
