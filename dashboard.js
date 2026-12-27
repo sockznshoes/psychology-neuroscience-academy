@@ -150,7 +150,7 @@ const DashboardModule = (() => {
       ),
       createStatCard(
         "COMPLETED LESSONS",
-        data.completedLessons,
+        window.CurriculumModule?.getProgress?.().completedLessons ?? data.completedLessons,
         "Lessons marked complete"
       ),
       createStatCard(
@@ -262,6 +262,92 @@ const DashboardModule = (() => {
     });
   }
 
+  function renderLearningOverview() {
+    const root = elements.learningOverview;
+    if (!root) return;
+    root.replaceChildren();
+
+    const curriculum = window.CurriculumModule;
+    if (!curriculum?.getCourses || !curriculum?.getProgress) {
+      root.append(element("p", "dashboard-empty-message", "Course progress will appear when the curriculum is ready."));
+      return;
+    }
+
+    const progress = curriculum.getProgress();
+    const completed = new Set(curriculum.getCompletedLessons?.() || []);
+    const courses = curriculum.getCourses();
+    const nextLesson = courses.flatMap(course => course.modules.flatMap(module =>
+      module.lessons.map(lesson => ({ course, module, lesson }))
+    )).find(item => !completed.has(item.lesson.id));
+
+    const summary = element("section", "dashboard-feature-panel");
+    summary.append(
+      sectionHeading("ACADEMIC PATH", "Course progress", "Track lesson completion across the structured academy curriculum.")
+    );
+    const progressLabel = element("strong", "dashboard-goal-value",
+      progress.completedLessons + " of " + progress.totalLessons + " lessons · " + progress.percent + "%");
+    const track = element("div", "dashboard-progress-track");
+    const fill = element("div", "dashboard-progress-fill");
+    fill.style.width = progress.percent + "%";
+    track.append(fill);
+    summary.append(progressLabel, track);
+
+    if (nextLesson) {
+      const next = element("div", "dashboard-feature-panel");
+      next.style.marginTop = "14px";
+      next.append(
+        element("p", "eyebrow", "CONTINUE LEARNING"),
+        element("h3", "", nextLesson.lesson.title),
+        element("p", "dashboard-section-description",
+          nextLesson.course.title + " · " + nextLesson.module.title)
+      );
+      next.append(makeButton("Open curriculum", () => {
+        document.querySelector('a[href="#curriculum"]')?.click();
+      }));
+      summary.append(next);
+    } else {
+      summary.append(element("p", "dashboard-empty-message", "You have marked every structured lesson complete. Revisit lessons and use assessments to check retention."));
+    }
+
+    const courseGrid = element("div", "dashboard-statistics-grid");
+    courses.forEach(course => {
+      const courseProgress = curriculum.getCourseProgress(course.id);
+      const card = element("article", "dashboard-stat-card");
+      card.append(
+        element("p", "eyebrow", course.department || "ACADEMIC COURSE"),
+        element("strong", "dashboard-stat-value", courseProgress.percent + "%"),
+        element("p", "dashboard-stat-description",
+          course.title + " · " + courseProgress.completed + " / " + courseProgress.total + " lessons")
+      );
+      courseGrid.append(card);
+    });
+    root.append(summary, sectionHeading("YOUR COURSE CATALOGUE", "Courses in progress", "Completion is an activity measure, not a grade or a mastery certification."), courseGrid);
+
+    const insights = window.AcademyExaminationCenter?.getQuestionInsights?.() || [];
+    const reviewPanel = element("section", "dashboard-feature-panel");
+    reviewPanel.style.marginTop = "16px";
+    reviewPanel.append(
+      sectionHeading("PERSONALIZED REVIEW", "Recommended practice", "Suggestions are based on questions missed in your previous practice examinations.")
+    );
+    if (insights.length) {
+      insights.slice(0, 3).forEach(item => {
+        const row = element("div", "dashboard-activity-item");
+        row.append(
+          element("strong", "", item.lessonTitle),
+          element("p", "dashboard-section-description",
+            item.courseTitle + " · " + item.accuracy + "% accuracy across " + item.attempts + " recorded questions")
+        );
+        reviewPanel.append(row);
+      });
+      reviewPanel.append(makeButton("Open adaptive practice", () => {
+        document.querySelector('a[href="#examinations"]')?.click();
+      }, true));
+    } else {
+      reviewPanel.append(element("p", "dashboard-empty-message", "Complete a practice examination to generate personalized review suggestions."));
+    }
+    root.append(reviewPanel);
+  }
+
   function renderAll() {
     renderStatistics();
     renderGoal();
@@ -295,6 +381,9 @@ const DashboardModule = (() => {
 
     elements.statistics = element("div", "dashboard-statistics-grid");
     container.append(elements.statistics);
+
+    elements.learningOverview = element("div", "dashboard-learning-overview");
+    container.append(elements.learningOverview);
 
     /* DAILY STUDY GOAL */
 
@@ -527,6 +616,9 @@ const DashboardModule = (() => {
     loadData();
     buildInterface();
     renderAll();
+    window.addEventListener("corcon:progress-changed", renderLearningOverview);
+    window.addEventListener("corcon:exam-completed", renderLearningOverview);
+    window.setTimeout(renderLearningOverview, 0);
 
     console.info("Dashboard module initialized successfully.");
   }
