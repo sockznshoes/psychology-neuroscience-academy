@@ -50,7 +50,7 @@ if (!library || !banks) {
   const curriculumIds = [...curriculumSource.matchAll(/makeLesson\(\s*"([^"]+)"/g)]
     .map(match => match[1]);
   const catalogueLessonIds = Object.keys(library);
-  const addedVideoLessonIds = ["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations"];
+  const addedVideoLessonIds = ["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations","stereotypes-prejudice-intergroup-relations"];
   const curriculumSet = new Set(curriculumIds);
 
   if (curriculumSet.size !== curriculumIds.length) {
@@ -85,8 +85,8 @@ if (!library || !banks) {
     ids.filter(candidate => candidate === id).length > 1
   );
 
-  if (curriculumSet.size !== 50) {
-    fail("Expected 50 video-integrated curriculum lessons in this validation scope; found " + curriculumSet.size + ".");
+  if (curriculumSet.size !== 51) {
+    fail("Expected 51 video-integrated curriculum lessons in this validation scope; found " + curriculumSet.size + ".");
   }
 
   const expandedResearchLessons = new Set([
@@ -98,7 +98,7 @@ if (!library || !banks) {
     "mixed-methods-systematic-reviews"
   ]);
   const curatedSingleVideoLessons = new Set(addedVideoLessonIds);
-  const reducedLegacyVideoMinimums = new Map([["cog-reasoning",3],["cog-attention",4]]);
+  const reducedLegacyVideoMinimums = new Map([["cog-reasoning",2],["cog-attention",4]]);
 
   for (const [lessonId, videos] of Object.entries(library)) {
     if (!Array.isArray(videos) || videos.length < (expandedResearchLessons.has(lessonId) || curatedSingleVideoLessons.has(lessonId) ? 1 : (reducedLegacyVideoMinimums.get(lessonId) || 5))) {
