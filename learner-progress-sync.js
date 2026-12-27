@@ -140,6 +140,12 @@
   }
 
   document.addEventListener("corcon:academy-ready", initialize, { once: true });
+  window.addEventListener("corcon:progress-cleared", () => {
+    clearTimeout(timer);
+    timer = null;
+    pendingSnapshot = null;
+  });
+
   window.addEventListener("corcon:progress-changed", event => {
     if (!account || !account.isIndividualLearner?.()) return;
     queueSnapshot(event.detail || currentSnapshot());
