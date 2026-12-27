@@ -34,17 +34,17 @@ const cssRefs = [...html.matchAll(/<link\b[^>]*\bhref=["']([^"']+\.css(?:\?[^"']
 const localStyles = new Set(cssRefs.map(localPath).filter(Boolean));
 for (const file of localStyles) if (!exists(file)) errors.push("Referenced local stylesheet is missing: " + file);
 const sections = [...html.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi)];
-const sectionIds = new Set();
-for (const [, attrs] of sections) {
+const sectionMounts = [];
+for (const [, attrs, body] of sections) {
   const id = attrs.match(/\bid=["']([^"']+)["']/i)?.[1];
   if (!id) errors.push("Page section is missing an id.");
-  else sectionIds.add(id);
+  sectionMounts.push(...[...body.matchAll(/\bid=["']([^"']+-app)["']/gi)].map(match => match[1]));
 }
 const mounts = [...html.matchAll(/\bid=["']([^"']+-app)["']/gi)].map(match => match[1]);
 for (const mount of mounts) {
-  const expectedSection = mount.slice(0, -4);
-  if (!sectionIds.has(expectedSection)) errors.push("Application mount has no matching page section: #" + mount);
+  if (!sectionMounts.includes(mount)) errors.push("Application mount is not contained in a page section: #" + mount);
 }
+if (new Set(mounts).size !== mounts.length) errors.push("Duplicate application mount IDs were found.");
 const migrationFiles = fs.readdirSync(path.join(root, "supabase/migrations")).filter(file => file.endsWith(".sql")).sort();
 const versions = new Set();
 for (const file of migrationFiles) {
