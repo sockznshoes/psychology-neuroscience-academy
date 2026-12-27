@@ -31,7 +31,7 @@
     "vocabulary.js",
     "vocabulary-expanded.js",
     "vocabulary-explorer.js",
-    "vocabulary-practice.js?v=spaced-repetition-2-20261227",
+    "vocabulary-practice.js?v=accessible-session-progress-20261227",
     "https://unpkg.com/three@0.137.0/build/three.min.js",
     "https://unpkg.com/three@0.137.0/examples/js/loaders/GLTFLoader.js",
     "https://unpkg.com/three@0.137.0/examples/js/loaders/DRACOLoader.js",
