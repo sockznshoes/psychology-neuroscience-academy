@@ -55,6 +55,7 @@
     .corcon-classroom-code-label{color:var(--color-text-secondary);font:700 8px var(--font-interface,system-ui);letter-spacing:.14em}
     .corcon-classroom-code-value{display:block;margin:6px 0;color:var(--color-heading);font:700 25px/1.2 ui-monospace,monospace;letter-spacing:.17em;overflow-wrap:anywhere}
     .corcon-classroom-qr{width:142px;height:142px;object-fit:contain;padding:6px;background:white;border:1px solid var(--color-border);border-radius:7px}
+    .corcon-classroom-actions button:hover,.corcon-classroom-actions button:focus-visible{transform:translateY(-2px) scale(1.045);box-shadow:0 5px 13px rgba(41,35,31,.14);}
     .corcon-classroom-tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--color-border);padding-bottom:9px}
     .corcon-classroom-tab[aria-pressed="true"]{background:var(--color-primary);color:white}
     .corcon-classroom-view{display:none;padding-top:3px}
@@ -81,6 +82,29 @@
     .corcon-classroom-archived{opacity:.72}
     @media(max-width:700px){.corcon-classroom-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.corcon-classroom-access{grid-template-columns:1fr}.corcon-classroom-qr{width:125px;height:125px}.corcon-classroom-form{grid-template-columns:1fr}.corcon-classroom-form .wide{grid-column:auto}}
   `;
+
+  async function copyText(value){
+    const text=String(value??"");
+    if(!text)throw new Error("There is nothing to copy.");
+    if(navigator.clipboard?.writeText && window.isSecureContext){
+      try{await navigator.clipboard.writeText(text);return;}
+      catch(_){}
+    }
+    const field=document.createElement("textarea");
+    field.value=text;
+    field.setAttribute("readonly","");
+    field.style.position="fixed";
+    field.style.opacity="0";
+    field.style.pointerEvents="none";
+    document.body.append(field);
+    field.focus();
+    field.select();
+    field.setSelectionRange(0,field.value.length);
+    let copied=false;
+    try{copied=document.execCommand("copy");}
+    finally{field.remove();}
+    if(!copied)throw new Error("Your browser blocked clipboard access. Please copy the value manually.");
+  }
 
   function setStatus(node,message,kind="info"){
     if(!node)return;
@@ -305,7 +329,7 @@
           <div class="corcon-classroom-actions"><button type="button" class="corcon-classroom-secondary" data-back-classrooms>← All classrooms</button><button type="button" class="corcon-classroom-secondary" data-edit-room>Edit details</button><button type="button" class="corcon-classroom-secondary" data-archive-room>Archive classroom</button></div>
         </div>
         <section class="corcon-classroom-access">
-          <div><span class="corcon-classroom-code-label">UNIQUE CLASSROOM JOIN CODE</span><strong class="corcon-classroom-code-value">${escape(room.join_code)}</strong><div class="corcon-classroom-actions"><button type="button" class="corcon-classroom-primary" data-copy-join-code>Copy join code</button><button type="button" class="corcon-classroom-secondary" data-copy-qr-link>Copy QR image link</button></div><p class="corcon-classroom-muted">Students sign in to their CorCon student accounts and enter this code to enroll. The QR code contains the same unique classroom code.</p></div>
+          <div><span class="corcon-classroom-code-label">UNIQUE CLASSROOM JOIN CODE</span><strong class="corcon-classroom-code-value">${escape(room.join_code)}</strong><div class="corcon-classroom-actions"><button type="button" class="corcon-classroom-primary" data-copy-join-code>Copy join code</button><button type="button" class="corcon-classroom-secondary" data-copy-qr-link>Copy QR image link</button></div><p class="corcon-classroom-muted">Students sign in to their CorCon student accounts and enter this code to enroll. The QR code contains the same unique classroom code.</p><p class="corcon-classroom-status" data-classroom-copy-status role="status" aria-live="polite"></p></div>
           <img class="corcon-classroom-qr" src="${qrUrl}" alt="QR code for classroom join code ${escape(room.join_code)}" loading="lazy">
         </section>
         <form class="corcon-classroom-edit" data-edit-room-form>
@@ -349,12 +373,32 @@
     });
     detail.querySelector(".corcon-classroom-tabs").addEventListener("click",event=>{const button=event.target.closest("[data-classroom-tab]");if(button)showView(button.dataset.classroomTab);});
     detail.querySelector("[data-copy-join-code]").addEventListener("click",async event=>{
-      try{await navigator.clipboard.writeText(room.join_code);event.currentTarget.textContent="Copied";}
-      catch(_){event.currentTarget.textContent=room.join_code;}
+      const button=event.currentTarget;
+      const originalLabel="Copy join code";
+      button.disabled=true;
+      try{
+        await copyText(room.join_code);
+        button.textContent="Copied!";
+      }catch(error){
+        button.textContent="Copy failed";
+        setStatus(detail.querySelector("[data-classroom-copy-status]"),error.message,"error");
+      }finally{
+        window.setTimeout(()=>{button.textContent=originalLabel;button.disabled=false;},1800);
+      }
     });
     detail.querySelector("[data-copy-qr-link]").addEventListener("click",async event=>{
-      try{await navigator.clipboard.writeText(qrUrl);event.currentTarget.textContent="Link copied";}
-      catch(_){event.currentTarget.textContent="Copy unavailable";}
+      const button=event.currentTarget;
+      const originalLabel="Copy QR image link";
+      button.disabled=true;
+      try{
+        await copyText(qrUrl);
+        button.textContent="Link copied!";
+      }catch(error){
+        button.textContent="Copy failed";
+        setStatus(detail.querySelector("[data-classroom-copy-status]"),error.message,"error");
+      }finally{
+        window.setTimeout(()=>{button.textContent=originalLabel;button.disabled=false;},1800);
+      }
     });
     detail.querySelector("[data-edit-room]").addEventListener("click",()=>{
       detail.querySelector("[data-edit-room-form]").classList.toggle("is-open");
