@@ -995,28 +995,59 @@
   function renderPlanner(){
     const root=$("#planner-app");if(!root)return;root.replaceChildren();
     root.append(makeForm([{name:"title",label:"Task or goal",required:true},{name:"date",label:"Target date",type:"date"},{name:"category",label:"Subject or project"},{name:"priority",label:"Priority",type:"select",options:[{value:"Normal",label:"Normal"},{value:"High",label:"High"},{value:"Low",label:"Low"}]},{name:"description",label:"Details",type:"textarea"}],"Add to planner",data=>{
-      const tasks=load("planner_tasks",[]);tasks.push({id:Date.now(),...data,done:false});save("planner_tasks",tasks);renderPlanner();
+      const tasks=load("planner_tasks",[]);tasks.push({id:Date.now()+"-"+Math.random().toString(36).slice(2),...data,done:false,createdAt:new Date().toISOString()});save("planner_tasks",tasks);renderPlanner();
     }));
-    const tasks=load("planner_tasks",[]);const panel=document.createElement("div");panel.className="pnra-suite-panel";panel.append(Object.assign(document.createElement("h2"),{textContent:"Your tasks"}));
-    const doneCount=tasks.filter(x=>x.done).length;
-    const summary=document.createElement("p");summary.className="pnra-suite-count";summary.textContent=tasks.length+" total · "+doneCount+" completed · "+(tasks.length-doneCount)+" remaining";panel.append(summary);
+    const tasks=load("planner_tasks",[]);const panel=document.createElement("section");panel.className="pnra-suite-panel";
+    const heading=document.createElement("h2");heading.textContent="Your academic tasks";
+    const today=new Date();today.setHours(0,0,0,0);
+    const todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+    const soon=new Date(today);soon.setDate(soon.getDate()+7);
+    const soonKey=[soon.getFullYear(),String(soon.getMonth()+1).padStart(2,"0"),String(soon.getDate()).padStart(2,"0")].join("-");
+    const overdue=tasks.filter(task=>!task.done&&task.date&&task.date<todayKey).length;
+    const dueSoon=tasks.filter(task=>!task.done&&task.date&&task.date>=todayKey&&task.date<=soonKey).length;
+    const doneCount=tasks.filter(task=>task.done).length;
+    const metrics=document.createElement("div");metrics.className="pnra-suite-grid";
+    [[tasks.length,"Total tasks"],[doneCount,"Completed"],[overdue,"Overdue"],[dueSoon,"Due in 7 days"]].forEach(([value,label])=>{const card=document.createElement("article");card.className="pnra-suite-card";const number=document.createElement("strong");number.textContent=value;const caption=document.createElement("p");caption.textContent=label;card.append(number,caption);metrics.append(card);});
+    const toolbar=document.createElement("div");toolbar.className="pnra-suite-form";
+    const searchLabel=document.createElement("label");searchLabel.textContent="Search tasks";
+    const search=document.createElement("input");search.type="search";search.placeholder="Search title, subject, or details";search.setAttribute("aria-label","Search academic tasks");searchLabel.append(search);
+    const filterLabel=document.createElement("label");filterLabel.textContent="Task view";
     const filter=document.createElement("select");filter.setAttribute("aria-label","Filter planner tasks");
-    [["all","All tasks"],["open","Incomplete"],["done","Completed"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;filter.append(o);});
-    panel.append(filter);
-    if(!tasks.length){const p=document.createElement("p");p.className="pnra-suite-empty";p.textContent="Your study tasks and goals will appear here.";panel.append(p);}
-    const taskList=document.createElement("div");panel.append(taskList);
+    [["all","All tasks"],["open","Incomplete"],["done","Completed"],["overdue","Overdue"],["soon","Due in 7 days"],["high","High priority"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;filter.append(option);});
+    filterLabel.append(filter);toolbar.append(searchLabel,filterLabel);
+    const list=document.createElement("div");list.className="pnra-suite-panel";
+    const resultCount=document.createElement("p");resultCount.className="pnra-suite-count";resultCount.setAttribute("aria-live","polite");
     function drawTasks(){
-      taskList.replaceChildren();
-      const visible=tasks.filter(t=>filter.value==="all"||(filter.value==="done"?t.done:!t.done)).slice().sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999"));
-      if(!visible.length){const empty=document.createElement("p");empty.className="pnra-suite-empty";empty.textContent="No tasks in this view.";taskList.append(empty);}
+      list.replaceChildren();const query=search.value.trim().toLowerCase();
+      const visible=tasks.filter(task=>{
+        const matchesQuery=!query||[task.title,task.category,task.description].filter(Boolean).join(" ").toLowerCase().includes(query);
+        const isOverdue=!task.done&&task.date&&task.date<todayKey;
+        const isSoon=!task.done&&task.date&&task.date>=todayKey&&task.date<=soonKey;
+        const matchesFilter=filter.value==="all"||(filter.value==="done"?task.done:filter.value==="open"?!task.done:filter.value==="overdue"?isOverdue:filter.value==="soon"?isSoon:filter.value==="high"?task.priority==="High":true);
+        return matchesQuery&&matchesFilter;
+      }).slice().sort((a,b)=>{
+        if(a.done!==b.done)return a.done?1:-1;
+        const dateA=a.date||"9999-12-31",dateB=b.date||"9999-12-31";
+        if(dateA!==dateB)return dateA.localeCompare(dateB);
+        const rank={High:0,Normal:1,Low:2};return (rank[a.priority]??1)-(rank[b.priority]??1);
+      });
+      resultCount.textContent=visible.length+" of "+tasks.length+" tasks shown.";
+      if(!visible.length){const empty=document.createElement("p");empty.className="pnra-suite-empty";empty.textContent=tasks.length?"No tasks match this search and filter.":"Your study tasks and goals will appear here.";list.append(empty);}
       visible.forEach(task=>{
-      const row=document.createElement("div");row.className="pnra-suite-row";const label=document.createElement("label");label.className="pnra-suite-check";const check=document.createElement("input");check.type="checkbox";check.checked=task.done;check.addEventListener("change",()=>{const all=load("planner_tasks",[]);const item=all.find(x=>x.id===task.id);if(item)item.done=check.checked;save("planner_tasks",all);renderPlanner();});const span=document.createElement("span");span.textContent=task.title+(task.date?" · "+task.date:"");label.append(check,span);
-      const del=document.createElement("button");del.className="pnra-suite-button secondary";del.textContent="Delete";del.addEventListener("click",()=>{save("planner_tasks",load("planner_tasks",[]).filter(x=>x.id!==task.id));renderPlanner();});row.append(label,del);
-      const meta=document.createElement("p");meta.textContent=[task.priority||"Normal priority",task.category,task.description].filter(Boolean).join(" · ");meta.className="pnra-suite-count";row.append(meta);taskList.append(row);
+        const row=document.createElement("article");row.className="pnra-suite-row";
+        const main=document.createElement("div");main.style.flex="1";
+        const label=document.createElement("label");label.className="pnra-suite-check";
+        const check=document.createElement("input");check.type="checkbox";check.checked=Boolean(task.done);check.setAttribute("aria-label","Mark "+task.title+" complete");
+        check.addEventListener("change",()=>{const all=load("planner_tasks",[]);const item=all.find(x=>x.id===task.id);if(item)item.done=check.checked;save("planner_tasks",all);renderPlanner();});
+        const title=document.createElement("span");title.textContent=task.title;label.append(check,title);main.append(label);
+        const dateText=task.date?(task.done?"Due "+task.date:task.date<todayKey?"Overdue · "+task.date:task.date<=soonKey?"Due soon · "+task.date:"Due "+task.date):"No target date";
+        const meta=document.createElement("p");meta.className="pnra-suite-count";meta.textContent=[dateText,task.priority||"Normal",task.category,task.description].filter(Boolean).join(" · ");main.append(meta);
+        const del=document.createElement("button");del.type="button";del.className="pnra-suite-button secondary";del.textContent="Delete";del.addEventListener("click",()=>{save("planner_tasks",load("planner_tasks",[]).filter(x=>x.id!==task.id));renderPlanner();});
+        row.append(main,del);list.append(row);
       });
     }
-    filter.addEventListener("change",drawTasks);drawTasks();
-    root.append(panel);
+    search.addEventListener("input",drawTasks);filter.addEventListener("change",drawTasks);
+    panel.append(heading,metrics,toolbar,resultCount,list);root.append(panel);drawTasks();
   }
 
   function renderAnalytics(){
