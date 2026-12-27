@@ -441,6 +441,7 @@
 
   document.addEventListener("corcon:academy-ready",render,{once:true});
   async function navigateTo(destination){
+    if(!document.getElementById("corcon-classroom-manager"))render();
     const manager=document.getElementById("corcon-classroom-manager");
     const tiles=document.getElementById("corcon-classroom-tiles");
     const detail=document.getElementById("corcon-classroom-detail");
@@ -485,6 +486,7 @@
 
   window.CorConTeacherClassrooms=Object.freeze({
     refresh:()=>renderTiles(),
+    render,
     navigateTo,
     open:async id=>{const rooms=await fetchClassrooms();const room=rooms.find(item=>item.id===id);if(room)await openClassroom(room);}
   });
