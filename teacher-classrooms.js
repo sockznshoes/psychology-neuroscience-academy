@@ -309,7 +309,9 @@
         <p>Manage active and archived classrooms, copy enrollment codes, and review classroom rosters.</p>
         <div id="corcon-classroom-list" class="corcon-classroom-list"></div>
       </section>`;
-    section.appendChild(manager);
+    const existingGrid=section.querySelector(".corcon-teacher-grid");
+    if(existingGrid) section.insertBefore(manager,existingGrid);
+    else section.appendChild(manager);
 
     manager.querySelector("#corcon-create-classroom").addEventListener("submit",async event=>{
       event.preventDefault();
