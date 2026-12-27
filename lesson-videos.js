@@ -631,7 +631,7 @@
   }
 
   function makeExpandedCollection(id, title, creator, source, level, description, externalUrl) {
-    return { id, title, creator, source, level, type: (video.type === "External course resource" ? "External course resource" : "Video collection"), description, externalUrl };
+    return { id, title, creator, source, level, type: (video.type === "External course resource" ? "External course resource" : (video.externalUrl ? "External course resource" : "Video collection")), description, externalUrl };
   }
 
   /*
@@ -2551,6 +2551,8 @@
     const progress = getVideoProgress(video.id);
     const checkpoints = getCheckpoints(video.id);
     const answers = getAnswers()[video.id] || {};
+    const timingBasis = window.PNRA_VIDEO_CHECKPOINT_TIMING_BASIS?.[video.videoId] || "";
+    const approximateTiming = /estimated|approximate/i.test(timingBasis);
     const completedQuestions = checkpoints.filter(
       checkpoint => answers[checkpoint.id]
     ).length;
@@ -2573,7 +2575,7 @@
           <span class="pnra-video-tag">
             ${video.videoId
               ? (checkpoints.length
-                  ? "Video with checkpoints"
+                  ? (approximateTiming ? "Video with checkpoints · approximate timing" : "Video with checkpoints")
                   : "Video · checkpoints pending")
               : "Video collection"}
           </span>
@@ -2642,19 +2644,21 @@
     ).length;
     const totalResources = videos.length + moduleVideos.length;
     const academyAudit = validateVideoLibrary();
-    const academyCheckpointedCount = academyAudit.videoRecordsWithCheckpoints;
-    const academyVideoCount = academyAudit.totalIndividualVideoPlacements;
+    const academyCheckpointedCount = academyAudit.checkpointedUniqueRecordings;
+    const academyVideoCount = academyAudit.uniqueRecordings;
     const academyPendingCount = academyAudit.recordingsMissingCheckpoints;
+    const curriculumLessons = window.CurriculumModule?.getAllLessons?.() || [];
+    const academyLessonCoverage = Object.keys(window.PNRA_UNIQUE_VIDEO_LIBRARY || {}).length;
+    const academyLessonTotal = curriculumLessons.length || academyAudit.lessonCount;
+    const lessonsWithoutVideos = Math.max(0, academyLessonTotal - academyLessonCoverage);
+    const timingBasisEntries = Object.values(window.PNRA_VIDEO_CHECKPOINT_TIMING_BASIS || {});
+    const approximateTimingCount = timingBasisEntries.filter(value => /estimated|approximate/i.test(value)).length;
 
     container.innerHTML = `
       <section>
         <h3 class="pnra-video-heading">Interactive Video Learning</h3>
         <p class="pnra-video-intro">
-          Every lesson contains at least five distinct, playable videos.
-          Module collections are supplementary and do not count toward
-          the individual-video minimum. Checkpoint questions appear on
-          videos with a verified question bank.
-          Your progress, answers, and lecture notes save on this device.
+          This lesson's individual recordings are listed separately from supplementary module collections and external course resources. Some curriculum lessons still need curated recordings. Checkpoint questions appear where a question bank is attached. Checkpoint positions use published chapter markers or source-content sequencing; approximate transcript-aligned positions are explicitly labeled. Progress, answers, and lecture notes are saved to your signed-in account and cached on this device.
         </p>
 
         <div class="pnra-video-stat-row">
@@ -2671,12 +2675,24 @@
             <span>Lesson + module resources</span>
           </div>
           <div class="pnra-video-stat">
+            <strong>${academyLessonCoverage} / ${academyLessonTotal}</strong>
+            <span>Curriculum lessons with individual videos</span>
+          </div>
+          <div class="pnra-video-stat">
             <strong>${academyCheckpointedCount} / ${academyVideoCount}</strong>
-            <span>Academy-wide videos with checkpoints</span>
+            <span>Unique recordings with checkpoints</span>
           </div>
           <div class="pnra-video-stat">
             <strong>${academyPendingCount}</strong>
-            <span>Videos still awaiting checkpoint questions</span>
+            <span>Unique recordings awaiting checkpoints</span>
+          </div>
+          <div class="pnra-video-stat">
+            <strong>${lessonsWithoutVideos}</strong>
+            <span>Lessons still needing curated recordings</span>
+          </div>
+          <div class="pnra-video-stat">
+            <strong>${approximateTimingCount}</strong>
+            <span>Recordings with approximate checkpoint timing</span>
           </div>
         </div>
       </section>
@@ -2823,7 +2839,7 @@
                 </span>
               `).join("")
               : `<span class="pnra-video-status">
-                   No verified timed checkpoints are available for this video yet.
+                   No timed checkpoint bank is attached to this video yet.
                  </span>`
           }
         </div>
@@ -3081,6 +3097,8 @@
 
   function renderCheckpoint(checkpoint, container, checkpoints) {
     const area = container.querySelector(".pnra-checkpoint-area");
+    const timingBasis = window.PNRA_VIDEO_CHECKPOINT_TIMING_BASIS?.[activeVideo?.videoId] || "";
+    const approximateTiming = checkpoint.timingBasis === "estimated" || /estimated|approximate/i.test(timingBasis);
 
     const box = document.createElement("div");
     box.className = "pnra-checkpoint-overlay";
@@ -3095,7 +3113,7 @@
       <div class="pnra-checkpoint-counter">
         QUESTION ${checkpointIndex + 1} OF ${checkpoints.length}
         · ${formatTime(checkpoint.time)}
-        ${checkpoint.timingBasis === "estimated" ? " · APPROXIMATE TRANSCRIPT-ALIGNED POSITION" : ""}
+        ${approximateTiming ? " · APPROXIMATE SOURCE-ALIGNED POSITION" : ""}
       </div>
 
       <h4>${escapeHTML(checkpoint.title || "Knowledge Check")}</h4>
