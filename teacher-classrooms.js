@@ -462,7 +462,7 @@
         if(form){
           form.classList.add("is-open");
           form.scrollIntoView({behavior:"smooth",block:"center"});
-          form.querySelector("input[name=name")?.focus();
+          form.querySelector('input[name="name"]')?.focus();
         }else{
           manager.scrollIntoView({behavior:"smooth",block:"start"});
         }
