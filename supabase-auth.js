@@ -36,7 +36,7 @@
     "https://unpkg.com/three@0.137.0/examples/js/loaders/GLTFLoader.js",
     "https://unpkg.com/three@0.137.0/examples/js/loaders/DRACOLoader.js",
     "brain-atlas-companion.js?v=hip-expression-map-20261226b",
-    "academy-departments.js?v=portfolio-backup-20261226",
+    "academy-departments.js?v=portfolio-final-20261226",
     "developer-dashboard.js?v=account-management-20261226",
     "teacher-application.js?v=teacher-destination-pages-20261226",
     "teacher-classrooms.js?v=student-curriculum-progress-20261226",
