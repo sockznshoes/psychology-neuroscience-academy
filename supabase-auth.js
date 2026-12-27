@@ -46,6 +46,8 @@
   let client;
   let activeUser = null;
   let activeRole = "student";
+  let activePortal = "individual";
+  let pendingSession = null;
   let appLoaded = false;
   let signingOut = false;
   const pendingWrites = new Map();
@@ -67,17 +69,107 @@
     node.hidden = !message;
   }
 
+  function installPortalStyles() {
+    if (document.getElementById("corcon-portal-styles")) return;
+    const style = document.createElement("style");
+    style.id = "corcon-portal-styles";
+    style.textContent = `
+      .corcon-entry-page{min-height:100vh;display:grid;place-items:center;padding:34px 20px;background:radial-gradient(circle at 12% 12%,rgba(169,130,76,.13),transparent 32%),linear-gradient(135deg,#f4ecdf,#eee2d5 58%,#e9d8ce);color:#39272a}
+      .corcon-entry-wrap{width:min(1040px,100%);margin:auto}
+      .corcon-entry-brand{text-align:center;margin:0 auto 34px}
+      .corcon-entry-mark{display:inline-grid;place-items:center;width:62px;height:62px;border:1px solid #a9824c;border-radius:50%;color:#581b24;font:700 18px Georgia,serif;letter-spacing:-2px;background:rgba(255,250,242,.7)}
+      .corcon-entry-eyebrow{margin:15px 0 8px;color:#987344;font:700 10px/1.5 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+      .corcon-entry-brand h1{margin:0;color:#581b24;font:700 clamp(28px,5vw,46px)/1.2 Georgia,serif}
+      .corcon-entry-brand p:last-child{margin:12px 0 0;color:#725f5b;font:13px/1.7 system-ui,sans-serif}
+      .corcon-entry-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+      .corcon-entry-option{min-height:250px;padding:30px 27px;border:1px solid rgba(169,130,76,.55);border-radius:15px;background:rgba(255,251,245,.88);box-shadow:0 12px 34px rgba(66,39,35,.08);text-align:left;color:#39272a;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+      .corcon-entry-option:hover{transform:scale(1.035);border-color:#8c6237;box-shadow:0 19px 44px rgba(66,39,35,.15)}
+      .corcon-entry-option:focus-visible{outline:3px solid #a9824c;outline-offset:4px}
+      .corcon-entry-number{display:block;color:#a9824c;font:700 10px system-ui,sans-serif;letter-spacing:.16em}
+      .corcon-entry-option h2{margin:19px 0 10px;color:#581b24;font:700 25px/1.25 Georgia,serif}
+      .corcon-entry-option p{margin:0;color:#725f5b;font:13px/1.8 system-ui,sans-serif}
+      .corcon-entry-action{display:inline-block;margin-top:25px;color:#743747;font:700 11px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+      .corcon-entry-footer{text-align:center;margin:27px 0 0;color:#8a7770;font:9px system-ui,sans-serif;letter-spacing:.13em}
+      .corcon-portal-back{display:inline-flex;margin:0 0 15px;padding:8px 0;border:0;background:none;color:#743747;font:600 11px system-ui,sans-serif;cursor:pointer}
+      .corcon-auth-portal-label{margin:0 0 15px;color:#987344;font:700 9px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+      .corcon-student-home{display:grid;gap:18px;margin-top:20px}
+      .corcon-student-welcome{padding:22px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:10px}
+      .corcon-student-welcome h2{margin:0;color:var(--color-heading);font:700 23px Georgia,serif}
+      .corcon-student-welcome p,.corcon-student-classroom p{color:var(--color-text-secondary);font:12px/1.7 system-ui,sans-serif}
+      .corcon-student-join-form{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+      .corcon-student-join-form input{flex:1 1 210px;min-width:0;padding:12px;border:1px solid var(--color-border-dark);border-radius:6px;background:var(--color-background);color:var(--color-text);font:13px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+      .corcon-student-join-form button{padding:12px 17px;border:0;border-radius:6px;background:var(--color-primary);color:white;font:700 11px system-ui,sans-serif;cursor:pointer}
+      .corcon-student-join-form button:disabled{opacity:.55;cursor:wait}
+      .corcon-student-message{margin:10px 0 0;color:var(--color-text-secondary);font:11px/1.6 system-ui,sans-serif}
+      .corcon-student-classroom-list{display:grid;gap:10px}
+      .corcon-student-classroom{padding:15px;border:1px solid var(--color-border);border-radius:7px}
+      .corcon-student-classroom h3{margin:0;color:var(--color-heading);font:700 16px Georgia,serif}
+      @media(max-width:680px){.corcon-entry-options{grid-template-columns:1fr}.corcon-entry-option{min-height:210px;padding:24px}.corcon-entry-brand{margin-bottom:25px}}
+      @media(prefers-reduced-motion:reduce){.corcon-entry-option{transition:none}.corcon-entry-option:hover{transform:none}}
+    `;
+    document.head.appendChild(style);
+  }
+
+  function renderLanding() {
+    app.hidden = true;
+    shell.hidden = false;
+    installPortalStyles();
+    shell.innerHTML = `
+      <main class="corcon-entry-page">
+        <div class="corcon-entry-wrap">
+          <header class="corcon-entry-brand">
+            <span class="corcon-entry-mark" aria-hidden="true">C/C</span>
+            <p class="corcon-entry-eyebrow">Cortex / Context · CorCon Academy</p>
+            <h1>Welcome to CorCon Academy</h1>
+            <p>Psychology, neuroscience, and the science of learning.</p>
+          </header>
+          <section class="corcon-entry-options" aria-label="Choose your CorCon experience">
+            <button type="button" class="corcon-entry-option" data-portal="individual">
+              <span class="corcon-entry-number">01 / SELF-DIRECTED LEARNING</span>
+              <h2>Independent Learners</h2>
+              <p>Explore the full academy, follow your curiosity, study at your own pace, and build your own academic path.</p>
+              <span class="corcon-entry-action">Enter independent learning →</span>
+            </button>
+            <button type="button" class="corcon-entry-option" data-portal="classroom">
+              <span class="corcon-entry-number">02 / CLASSROOM LEARNING</span>
+              <h2>Students &amp; Educators</h2>
+              <p>Join a classroom, complete assigned learning, or access teaching tools and manage your students.</p>
+              <span class="corcon-entry-action">Enter the classroom portal →</span>
+            </button>
+          </section>
+          <p class="corcon-entry-footer">CORTEX / CONTEXT · CORCON ACADEMY</p>
+        </div>
+      </main>`;
+    shell.querySelectorAll("[data-portal]").forEach(button => {
+      button.addEventListener("click", () => {
+        activePortal = button.dataset.portal;
+        if (pendingSession) {
+          enterAcademy(pendingSession).catch(error => {
+            renderAuth("signin");
+            setMessage(error.message, "error");
+          });
+        } else {
+          renderAuth("signin");
+        }
+      });
+    });
+  }
+
   function renderAuth(mode = "signin") {
     app.hidden = true;
     shell.hidden = false;
+    installPortalStyles();
+    const portalLabel = activePortal === "individual" ? "INDEPENDENT LEARNER PORTAL" : "STUDENT & EDUCATOR PORTAL";
     shell.innerHTML = `
       <main class="corcon-auth-page">
         <section class="corcon-auth-card" aria-labelledby="corcon-auth-title">
+          <button type="button" class="corcon-portal-back" id="corcon-portal-back">← Choose a different CorCon experience</button>
           <div class="corcon-auth-brand">
             <span class="corcon-auth-monogram">C / C</span>
             <p class="corcon-auth-eyebrow">CORTEX / CONTEXT</p>
             <h1 id="corcon-auth-title">CorCon Academy</h1>
             <p class="corcon-auth-subtitle">Psychology &amp; Neuroscience Research</p>
+            <p class="corcon-auth-portal-label">${portalLabel}</p>
           </div>
           <div class="corcon-auth-tabs" role="tablist" aria-label="Account access">
             <button type="button" class="corcon-auth-tab ${mode === "signin" ? "is-active" : ""}" data-mode="signin">Sign in</button>
@@ -87,23 +179,22 @@
             <label for="corcon-auth-email">Email address</label>
             <input id="corcon-auth-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
             <label for="corcon-auth-password">Password</label>
-            <input id="corcon-auth-password" name="password" type="password" autocomplete="${mode === "signup" ? "new-password" : "current-password"}" required minlength="8" placeholder="Create a password" spellcheck="false">
-            ${mode === "signup" ? '<div class="corcon-password-guide" aria-live="polite"><p class="corcon-password-guide-title">Password requirements</p><ul class="corcon-password-rules"><li data-password-rule="length"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>At least 8 characters</li><li data-password-rule="lower"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>One lowercase letter (a–z)</li><li data-password-rule="upper"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>One uppercase letter (A–Z)</li><li data-password-rule="number"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>One number (0–9)</li><li data-password-rule="symbol"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>One symbol (such as !, #, or %)</li></ul></div><p class="corcon-auth-hint">Choose a password you do not use on another website. New accounts begin with student access.</p>' : ""}
-            <button class="corcon-auth-submit" type="submit">${mode === "signup" ? "Create student account" : "Sign in to CorCon"}</button>
+            <input id="corcon-auth-password" name="password" type="password" autocomplete="${mode === "signup" ? "new-password" : "current-password"}" required minlength="8" placeholder="${mode === "signup" ? "Create a password" : "Enter your password"}" spellcheck="false">
+            ${mode === "signup" ? '<div class="corcon-password-guide" aria-live="polite"><p class="corcon-password-guide-title">Password requirements</p><ul class="corcon-password-rules"><li data-password-rule="length"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>At least 8 characters</li><li data-password-rule="lower"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>One lowercase letter (a–z)</li><li data-password-rule="upper"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>One uppercase letter (A–Z)</li><li data-password-rule="number"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>One number (0–9)</li><li data-password-rule="symbol"><span class="corcon-password-rule-icon" aria-hidden="true">○</span>One symbol (such as !, #, or %)</li></ul></div><p class="corcon-auth-hint">New accounts begin with learner access. Educator permissions require approval.</p>' : ""}
+            <button class="corcon-auth-submit" type="submit">${mode === "signup" ? "Create account" : "Sign in"}</button>
           </form>
           <button type="button" class="corcon-auth-reset" id="corcon-auth-reset">Forgot your password?</button>
           <p id="corcon-auth-message" class="corcon-auth-message" role="status" hidden></p>
-          <p class="corcon-auth-privacy">Your learning records are saved to your account and are not shared with other students.</p>
+          <p class="corcon-auth-privacy">Your learning records are saved privately to your account.</p>
         </section>
       </main>`;
 
+    document.getElementById("corcon-portal-back").addEventListener("click", renderLanding);
     shell.querySelectorAll("[data-mode]").forEach(button => {
       button.addEventListener("click", () => renderAuth(button.dataset.mode));
     });
-
     document.getElementById("corcon-auth-form").addEventListener("submit", submitAuth);
     document.getElementById("corcon-auth-reset").addEventListener("click", resetPassword);
-
     if (mode === "signup") {
       const passwordInput = document.getElementById("corcon-auth-password");
       passwordInput.addEventListener("input", updatePasswordChecklist);
@@ -348,6 +439,63 @@
     });
   }
 
+  async function renderStudentClassroomHome() {
+    const main = document.getElementById("main-content");
+    const dashboard = document.getElementById("dashboard");
+    const nav = document.querySelector(".sidebar-navigation");
+    if (!main || !dashboard || !nav) return;
+    nav.querySelectorAll("a").forEach(link => { link.hidden = link.getAttribute("href") !== "#dashboard"; });
+    nav.querySelectorAll(".sidebar-heading").forEach(heading => { heading.hidden = true; });
+    main.querySelectorAll(".page-section").forEach(section => { section.hidden = section.id !== "dashboard"; });
+    dashboard.innerHTML = `
+      <p class="eyebrow">STUDENT LEARNING PORTAL</p>
+      <h1>Welcome to your classroom.</h1>
+      <p class="welcome-description">Your teacher will share the learning activities, lessons, and assignments for your class here. Start by entering your classroom code.</p>
+      <div class="corcon-student-home">
+        <section class="corcon-student-welcome">
+          <p class="eyebrow">JOIN A CLASSROOM</p><h2>Enter your classroom code</h2>
+          <p>Ask your teacher for the eight-character code. You can use this space to access the classrooms you have joined.</p>
+          <form id="corcon-student-join-form" class="corcon-student-join-form">
+            <label class="sr-only" for="corcon-student-join-code">Classroom code</label>
+            <input id="corcon-student-join-code" name="join_code" type="text" inputmode="text" autocomplete="off" maxlength="8" minlength="8" placeholder="ENTER CODE" required>
+            <button type="submit">Join classroom</button>
+          </form>
+          <p id="corcon-student-join-message" class="corcon-student-message" role="status" aria-live="polite"></p>
+        </section>
+        <section class="corcon-student-welcome">
+          <p class="eyebrow">YOUR LEARNING</p><h2>My Classrooms</h2>
+          <div id="corcon-student-classrooms" class="corcon-student-classroom-list"><p class="corcon-student-message">Loading your classrooms…</p></div>
+        </section>
+      </div>`;
+    const form=document.getElementById("corcon-student-join-form");
+    const input=document.getElementById("corcon-student-join-code");
+    const message=document.getElementById("corcon-student-join-message");
+    const list=document.getElementById("corcon-student-classrooms");
+    async function loadClassrooms(){
+      const {data,error}=await client.from("classroom_memberships")
+        .select("classroom_id, classrooms(name, subject, academic_level)")
+        .order("joined_at",{ascending:false});
+      if(error){list.innerHTML='<p class="corcon-student-message">Classroom services are not available yet. Please try again after the classroom database setup is complete.</p>';return;}
+      if(!data||data.length===0){list.innerHTML='<p class="corcon-student-message">You have not joined a classroom yet. Your teacher can give you a join code.</p>';return;}
+      list.innerHTML=data.map(item=>{
+        const c=item.classrooms;if(!c)return "";
+        return '<article class="corcon-student-classroom"><h3>'+escapeHtml(c.name)+'</h3><p>'+escapeHtml([c.subject,c.academic_level].filter(Boolean).join(" · ")||"CorCon classroom")+'</p></article>';
+      }).join("")||'<p class="corcon-student-message">No active classrooms were found.</p>';
+    }
+    form.addEventListener("submit",async event=>{
+      event.preventDefault();
+      const code=input.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
+      const button=form.querySelector("button");
+      if(code.length!==8){message.textContent="Enter the eight-character code your teacher gave you.";return;}
+      button.disabled=true;button.textContent="Joining…";message.textContent="";
+      const {error}=await client.rpc("corcon_join_classroom",{p_join_code:code});
+      if(error){message.textContent=error.message||"We couldn't join that classroom. Check the code and try again.";}
+      else{message.textContent="You joined the classroom successfully.";input.value="";await loadClassrooms();}
+      button.disabled=false;button.textContent="Join classroom";
+    });
+    await loadClassrooms();
+  }
+
   function loadScript(src) {
     return new Promise((resolve, reject) => {
       const script = document.createElement("script");
@@ -369,6 +517,7 @@
     try {
       for (const src of APP_SCRIPTS) await loadScript(src);
       document.dispatchEvent(new Event("corcon:academy-ready"));
+      if (activeRole === "student" && activePortal === "classroom") await renderStudentClassroomHome();
     } catch (error) {
       appLoaded = false;
       app.hidden = true;
@@ -394,8 +543,16 @@
     }
     const storedRole = String(roleRecord.role || "student").toLowerCase();
     activeRole = ["student", "teacher", "developer"].includes(storedRole) ? storedRole : "student";
+    if (activePortal === "individual" && activeRole !== "student") {
+      activeUser = null;
+      throw new Error("Teacher and developer accounts must enter through Students & Educators.");
+    }
     window.CorConAccount = Object.freeze({
       getRole: () => activeUser ? activeRole : "unauthenticated",
+      getPortal: () => activeUser ? activePortal : null,
+      isIndividualLearner: () => Boolean(activeUser) && activePortal === "individual" && activeRole === "student",
+      isClassroomStudent: () => Boolean(activeUser) && activePortal === "classroom" && activeRole === "student",
+      isTeacher: () => Boolean(activeUser) && activeRole === "teacher",
       isDeveloper: () => Boolean(activeUser) && activeRole === "developer",
       getUser: () => activeUser ? {
         id: activeUser.id,
@@ -439,20 +596,13 @@
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
 
-    renderAuth();
+    renderLanding();
     const { data, error } = await client.auth.getSession();
     if (error) {
       setMessage("We couldn't check your sign-in session: " + error.message, "error");
       return;
     }
-    if (data.session) {
-      try {
-        await enterAcademy(data.session);
-      } catch (bootError) {
-        renderAuth("signin");
-        setMessage(bootError.message, "error");
-      }
-    }
+    pendingSession = data.session || null;
 
     client.auth.onAuthStateChange((event) => {
       if (event === "SIGNED_OUT" && !signingOut) {
