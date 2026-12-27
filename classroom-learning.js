@@ -53,6 +53,7 @@ async function loadStudentAssignments(){
  const [ar,sr]=await Promise.all([
   db().from("classroom_assignments").select("id,title,instructions,resource_url,due_at,created_at,classroom_id,classrooms(name)").eq("published",true).order("due_at",{ascending:true}),
   db().from("assignment_submissions").select("assignment_id,response_text,submitted_at,grade,feedback,graded_at")
+   .eq("student_id",account().getUser().id)
  ]);
  if(ar.error){root.innerHTML='<p class="corcon-classroom-status" data-kind="error">'+esc("Assignments are unavailable. "+ar.error.message)+'</p>';return;}
  if(sr.error){root.innerHTML='<p class="corcon-classroom-status" data-kind="error">'+esc("Submission history is unavailable. "+sr.error.message)+'</p>';return;}
@@ -147,7 +148,7 @@ async function studentRender(){
   const results=l.querySelector("[data-lesson-results]");
   const count=l.querySelector("[data-lesson-count]");
   count.textContent="Showing "+visible.length+" of "+lessons.length+" lessons.";
-  results.innerHTML=visible.length?visible.map(item=>{
+  results.innerHTML=lr.error?'<p class="corcon-classroom-status" data-kind="error">'+esc("Published lessons could not be loaded. "+lr.error.message+" Check that classroom lesson migrations 004, 007, and 011 have been applied.")+'</p>':visible.length?visible.map(item=>{
    const state=progress.get(item.id)?.status||"not_started";
    const next=state==="completed"?"in_progress":state==="in_progress"?"completed":"in_progress";
    const action=state==="completed"?"Reopen lesson":state==="in_progress"?"Mark complete":"Start lesson";
