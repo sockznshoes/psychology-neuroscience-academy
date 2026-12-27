@@ -539,7 +539,91 @@
         externalUrl: "https://ocw.mit.edu/courses/9-01-neuroscience-and-behavior-fall-2003/"
       }
     ]
-  };
+  ,
+
+    "forensic-foundations-law": [
+      {
+        id: "openlearn-forensic-foundations",
+        title: "Forensic Psychology: Free OpenLearn Course",
+        creator: "The Open University",
+        source: "OpenLearn",
+        level: "Introductory",
+        type: "External course resource",
+        description: "A free eight-week course with video introductions, transcripts, and activities on eyewitness evidence, human cognition, and investigative procedures.",
+        externalUrl: "https://www.open.edu/openlearn/health-sports-psychology/forensic-psychology"
+      }
+    ],
+    "eyewitness-memory-identification": [
+      {
+        id: "openlearn-visual-identification",
+        title: "Visual Identification: Forensic Psychology, Week 6",
+        creator: "The Open University",
+        source: "OpenLearn",
+        level: "Introductory",
+        type: "External course resource",
+        description: "A course section on face recognition and eyewitness identification procedures, including a video introduction and transcript.",
+        externalUrl: "https://www.open.edu/openlearn/mod/oucontent/view.php?id=88410&section=__introduction6"
+      },
+      {
+        id: "openlearn-eyewitness-memory",
+        title: "Remembering Different Aspects of an Event",
+        creator: "The Open University",
+        source: "OpenLearn",
+        level: "Introductory",
+        type: "External course resource",
+        description: "A research-based section explaining how attention, observation, and memory affect eyewitness accounts.",
+        externalUrl: "https://www.open.edu/openlearn/mod/oucontent/view.php?id=88410&section=_unit3.1"
+      }
+    ],
+    "investigative-interviewing-confessions": [
+      {
+        id: "openlearn-investigative-interviewing",
+        title: "Investigating a Case with Forensic Psychology",
+        creator: "The Open University Centre for Policing Research and Learning",
+        source: "OpenLearn",
+        level: "Introductory",
+        type: "External course resource",
+        description: "A free course on rapport, interview planning, cognitive bias, and the psychology of confessions, developed with the Open University's forensic cognition researchers.",
+        externalUrl: "https://www.open.edu/openlearn/health-sports-psychology/investigating-murder-forensic-psychology"
+      }
+    ],
+    "forensic-assessment-expert-evidence": [
+      {
+        id: "calsouthern-forensic-expert-evidence",
+        title: "Introduction to Forensic Psychology, Part II: Expert Testimony and Assessment",
+        creator: "Dr. Nhung Phan, PsyD",
+        source: "California Southern University",
+        level: "University",
+        type: "External course resource",
+        description: "A university lecture on forensic psychologists' roles in court, psychological testing in expert testimony, and assessment in legal and clinical settings. This is an external resource, not an interactive checkpoint video.",
+        externalUrl: "https://www.youtube.com/watch?v=84IGHav7nWM"
+      }
+    ],
+    "risk-assessment-rehabilitation": [
+      {
+        id: "openlearn-forensic-practice-rehabilitation",
+        title: "The Work of Forensic Psychologists: OpenLearn, Week 8",
+        creator: "The Open University",
+        source: "OpenLearn",
+        level: "Introductory",
+        type: "External course resource",
+        description: "A course section introducing the wider work of forensic psychologists, including work with offenders, rehabilitation, and reducing recidivism.",
+        externalUrl: "https://www.open.edu/openlearn/mod/oucontent/view.php?id=88410&section=__introduction8"
+      }
+    ],
+    "victimology-prevention-ethics": [
+      {
+        id: "openlearn-forensic-research-ethics",
+        title: "Research and Ethics in Forensic Psychology: OpenLearn, Week 8",
+        creator: "The Open University",
+        source: "OpenLearn",
+        level: "Introductory",
+        type: "External course resource",
+        description: "A course section on new eyewitness research and the ethical responsibilities of researchers, including informed consent and participant welfare.",
+        externalUrl: "https://www.open.edu/openlearn/mod/oucontent/view.php?id=88410&section=__introduction8"
+      }
+    ],
+};
 
 
   function makeExpandedVideo(id, title, creator, source, level, description, videoId) {
@@ -547,7 +631,7 @@
   }
 
   function makeExpandedCollection(id, title, creator, source, level, description, externalUrl) {
-    return { id, title, creator, source, level, type: "Video collection", description, externalUrl };
+    return { id, title, creator, source, level, type: (video.type === "External course resource" ? "External course resource" : "Video collection"), description, externalUrl };
   }
 
   /*
