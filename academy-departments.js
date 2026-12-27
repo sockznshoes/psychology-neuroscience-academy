@@ -880,7 +880,62 @@
       card.append(title,citation,question,findings,details,remove);evidenceList.append(card);
     });
     evidencePanel.append(evidenceHeading,evidenceIntro,evidenceForm,evidenceList);
-    toolkit.append(h,intro,guide,ethics,designForm,designList,evidencePanel);root.append(toolkit);
+    const projects=load("research_projects",[]);
+    const journalPanel=document.createElement("section");journalPanel.className="pnra-suite-panel";journalPanel.style.marginTop="16px";
+    const journalHeading=document.createElement("h2");journalHeading.textContent="Research journal";
+    const journalIntro=document.createElement("p");journalIntro.className="pnra-suite-count";journalIntro.textContent="Keep a dated record of decisions, questions, literature insights, methodological changes, and reflections. Entries remain part of your private workspace.";
+    const journalForm=makeForm([
+      {name:"projectId",label:"Related research project",type:"select",options:[{value:"",label:"General research note"},...projects.map(p=>({value:String(p.id),label:p.title||"Untitled project"}))]},
+      {name:"date",label:"Entry date",type:"date",value:new Date().toISOString().slice(0,10)},
+      {name:"kind",label:"Entry type",type:"select",options:[{value:"Research question",label:"Research question"},{value:"Literature insight",label:"Literature insight"},{value:"Method decision",label:"Method decision"},{value:"Reflection",label:"Reflection"},{value:"Next step",label:"Next step"}]},
+      {name:"entry",label:"Journal entry",type:"textarea",required:true,placeholder:"What did you learn, decide, question, or change? Record the reasoning and any sources."}
+    ],"Save journal entry",data=>{
+      const items=load("research_journal",[]);items.push({id:Date.now()+"-"+Math.random().toString(36).slice(2),...data,createdAt:new Date().toISOString()});save("research_journal",items);renderResearch();
+    });
+    const journalList=document.createElement("div");journalList.className="pnra-suite-grid";
+    const journalItems=load("research_journal",[]);
+    if(!journalItems.length){const empty=document.createElement("p");empty.className="pnra-suite-empty";empty.textContent="Your research journal is ready for its first entry.";journalList.append(empty);}
+    journalItems.slice().reverse().forEach(item=>{
+      const card=document.createElement("article");card.className="pnra-suite-card";
+      const meta=document.createElement("p");meta.className="pnra-suite-tag";meta.textContent=[item.date,item.kind].filter(Boolean).join(" · ");
+      const project=projects.find(p=>String(p.id)===String(item.projectId));
+      const title=document.createElement("h3");title.textContent=project?.title||"General research note";
+      const body=document.createElement("p");body.textContent=item.entry;
+      const remove=document.createElement("button");remove.type="button";remove.className="pnra-suite-button secondary";remove.textContent="Delete entry";
+      remove.addEventListener("click",()=>{save("research_journal",load("research_journal",[]).filter(x=>x.id!==item.id));renderResearch();});
+      card.append(meta,title,body,remove);journalList.append(card);
+    });
+    journalPanel.append(journalHeading,journalIntro,journalForm,journalList);
+    const milestonePanel=document.createElement("section");milestonePanel.className="pnra-suite-panel";milestonePanel.style.marginTop="16px";
+    const milestoneHeading=document.createElement("h2");milestoneHeading.textContent="Research milestones";
+    const milestoneIntro=document.createElement("p");milestoneIntro.className="pnra-suite-count";milestoneIntro.textContent="Break a project into manageable checkpoints. Dates are planning targets, not deadlines imposed by the Academy.";
+    const milestoneForm=makeForm([
+      {name:"projectId",label:"Related research project",type:"select",options:[{value:"",label:"General milestone"},...projects.map(p=>({value:String(p.id),label:p.title||"Untitled project"}))]},
+      {name:"title",label:"Milestone",required:true,placeholder:"e.g., Complete preliminary literature search"},
+      {name:"dueDate",label:"Target date",type:"date"},
+      {name:"status",label:"Status",type:"select",options:[{value:"Planned",label:"Planned"},{value:"In progress",label:"In progress"},{value:"Completed",label:"Completed"}]}
+    ],"Add milestone",data=>{
+      const items=load("research_milestones",[]);items.push({id:Date.now()+"-"+Math.random().toString(36).slice(2),...data,createdAt:new Date().toISOString()});save("research_milestones",items);renderResearch();
+    });
+    const milestoneList=document.createElement("div");milestoneList.className="pnra-suite-panel";
+    const milestones=load("research_milestones",[]);
+    if(!milestones.length){const empty=document.createElement("p");empty.className="pnra-suite-empty";empty.textContent="No milestones yet. Add a first checkpoint above.";milestoneList.append(empty);}
+    milestones.slice().sort((a,b)=>(a.dueDate||"9999").localeCompare(b.dueDate||"9999")).forEach(item=>{
+      const row=document.createElement("div");row.className="pnra-suite-row";
+      const body=document.createElement("div");const title=document.createElement("strong");title.textContent=item.title;
+      const project=projects.find(p=>String(p.id)===String(item.projectId));
+      const meta=document.createElement("p");meta.textContent=[project?.title||"General",item.dueDate||"No target date",item.status||"Planned"].join(" · ");
+      body.append(title,meta);
+      const controls=document.createElement("div");controls.style.display="flex";controls.style.gap="6px";controls.style.flexWrap="wrap";
+      const status=document.createElement("select");status.setAttribute("aria-label","Milestone status for "+item.title);
+      ["Planned","In progress","Completed"].forEach(value=>{const option=document.createElement("option");option.value=value;option.textContent=value;option.selected=(item.status||"Planned")===value;status.append(option);});
+      status.addEventListener("change",()=>{const all=load("research_milestones",[]),target=all.find(x=>x.id===item.id);if(target)target.status=status.value;save("research_milestones",all);renderResearch();});
+      const remove=document.createElement("button");remove.type="button";remove.className="pnra-suite-button secondary";remove.textContent="Delete";
+      remove.addEventListener("click",()=>{save("research_milestones",load("research_milestones",[]).filter(x=>x.id!==item.id));renderResearch();});
+      controls.append(status,remove);row.append(body,controls);milestoneList.append(row);
+    });
+    milestonePanel.append(milestoneHeading,milestoneIntro,milestoneForm,milestoneList);
+    toolkit.append(h,intro,guide,ethics,designForm,designList,evidencePanel,journalPanel,milestonePanel);root.append(toolkit);
   }
 
   function renderMaps(){
@@ -1131,7 +1186,7 @@
     const exportButton=document.createElement("button");exportButton.className="pnra-suite-button";exportButton.textContent="Export Academy workspace";
     const status=document.createElement("p");status.className="pnra-suite-count";status.setAttribute("aria-live","polite");
     exportButton.addEventListener("click",()=>{
-      const keys=["research_projects","research_designs","research_evidence","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences","portfolio_profile","portfolio_entries"];
+      const keys=["research_projects","research_designs","research_evidence","research_journal","research_milestones","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences","portfolio_profile","portfolio_entries"];
       const data=Object.fromEntries(keys.map(k=>[k,load(k,k==="portfolio_profile"?{}:[])]));
       data.examination_center_history=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history_v1")||"[]");}catch(_){return [];}})();
       const progressKeys=["pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data","pnra_library_watchlist_v1","pnra_lesson_applications_v1"];
@@ -1147,7 +1202,7 @@
       const f=file.files&&file.files[0];if(!f)return;
       try{
         const parsed=JSON.parse(await f.text()),data=parsed.data||parsed;
-        const allowed=["research_projects","research_designs","research_evidence","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences","portfolio_profile","portfolio_entries"];
+        const allowed=["research_projects","research_designs","research_evidence","research_journal","research_milestones","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences","portfolio_profile","portfolio_entries"];
         allowed.forEach(key=>{if(data[key]!==undefined&&(Array.isArray(data[key])||key==="preferences"||key==="portfolio_profile"))save(key,data[key]);});
         if(Array.isArray(data.examination_center_history))localStorage.setItem("pnra_examination_center_history_v1",JSON.stringify(data.examination_center_history));
         if(data.academy_progress&&typeof data.academy_progress==="object"){
