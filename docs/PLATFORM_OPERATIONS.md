@@ -152,3 +152,6 @@ The JavaScript validation workflow also runs `scripts/validate-platform-structur
 
 This is a static repository consistency check. It does not execute the website in a browser, verify Supabase's live RLS policies, prove that migrations have been applied, or replace end-to-end authorization tests.
 The workflow also runs `scripts/validate-supabase-security-source.cjs`, which checks migration source for RLS enablement on created tables, fixed search paths and explicit execution grants for SECURITY DEFINER functions, unconditional permissive policies, and explicit RLS-disable statements. These checks are deliberately static: they cannot inspect the live Supabase catalog, inherited grants, deployed function definitions, or effective policy combinations. Those require authenticated tests against the actual project.
+## Live Supabase security verification
+
+For the live project, run `docs/SUPABASE_LIVE_SECURITY_AUDIT.sql` in the Supabase SQL Editor. It is read-only and inventories CorCon table RLS status, effective policy definitions, and SECURITY DEFINER function settings and ACLs. Review the output for unexpected public or anonymous grants. This inventory still needs to be followed by cross-account authorization tests using separate student, teacher, and developer test accounts; source inspection and catalog inspection alone cannot prove isolation.
