@@ -39,7 +39,7 @@
     "academy-departments.js?v=portfolio-final-20261226",
     "developer-dashboard.js?v=account-management-20261226",
     "teacher-application.js?v=teacher-destination-pages-20261226",
-    "teacher-classrooms.js?v=student-curriculum-progress-20261226",
+    "teacher-classrooms.js?v=classroom-learning-analytics-20261227",
     "classroom-assessments.js?v=student-assessment-review-20261227",
     "classroom-learning.js?v=student-learning-snapshot-20261227"
   ];
