@@ -189,7 +189,7 @@ begin
   on conflict (assignment_id, student_id) do update
     set response_text = excluded.response_text,
         submitted_at = now()
-    where public.assignment_submissions.grade is null
+    where assignment_submissions.grade is null
   returning id into submission_id;
 
   if submission_id is null then
@@ -218,7 +218,7 @@ begin
     raise exception 'Teacher authorization is required to grade work.';
   end if;
 
-  if p_grade < 0 or p_grade > 100 then
+  if p_grade is null or p_grade < 0 or p_grade > 100 then
     raise exception 'Enter a grade between 0 and 100.';
   end if;
 
