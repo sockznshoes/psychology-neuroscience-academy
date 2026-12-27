@@ -38,7 +38,8 @@
     "academy-departments.js",
     "developer-dashboard.js?v=account-management-20261226",
     "teacher-application.js?v=teacher-workspace-first-20261226",
-    "teacher-classrooms.js?v=classroom-hubs-analytics-20261226"
+    "teacher-classrooms.js?v=classroom-hubs-analytics-20261226",
+    "classroom-learning.js?v=lesson-studio-announcements-discussions-20261226"
   ];
 
   const nativeSet = Storage.prototype.setItem;
@@ -546,6 +547,7 @@
     });
     await loadClassrooms();
     await loadAssignments();
+    await window.CorConClassroomLearning?.renderStudent?.();
   }
 
   function loadScript(src) {
@@ -570,7 +572,7 @@
       // Classroom students receive the restricted student shell only.
       // Independent learners, teachers, and developers receive the full academy.
       const scriptsToLoad = activeRole === "student" && activePortal === "classroom"
-        ? [APP_SCRIPTS[0]]
+        ? [APP_SCRIPTS[0], "classroom-learning.js?v=lesson-studio-announcements-discussions-20261226"]
         : APP_SCRIPTS;
       for (const src of scriptsToLoad) await loadScript(src);
       document.dispatchEvent(new Event("corcon:academy-ready"));
