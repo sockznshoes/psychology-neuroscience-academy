@@ -144,6 +144,20 @@ if (database) {
   if (!practiceSource.includes("dueTerms: getDueTerms()")) {
     fail("Vocabulary practice must expose due-term status for learning analytics.");
   }
+  if (!practiceSource.includes('setAttribute("aria-pressed", String(revealed))') ||
+      !practiceSource.includes('setAttribute("aria-keyshortcuts", "Enter Space")') ||
+      !practiceSource.includes('setAttribute("aria-live", "polite")')) {
+    fail("Vocabulary flashcards must expose their flip state and status updates to assistive technology.");
+  }
+  if (!practiceSource.includes("pnra-practice-progress") ||
+      !practiceSource.includes("aria-valuetext") ||
+      !practiceSource.includes("This session")) {
+    fail("Vocabulary practice must provide an accessible session progress indicator.");
+  }
+  if (!practiceSource.includes("No terms are due right now.") ||
+      !practiceSource.includes("Study all terms")) {
+    fail("An empty due queue must explain its state and offer a useful next action.");
+  }
 
   if (coreSource.includes('"vocabulary"') ||
       indexPage.includes('href="#vocabulary"') ||
