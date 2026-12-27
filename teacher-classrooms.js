@@ -179,7 +179,7 @@
       '<p class="corcon-classroom-muted">Counts reflect explicit student progress actions. Comprehension response text is private and is not included in teacher analytics.</p>';
   }
 
-  function renderFollowUpOpportunities(members,lessons,progress,assignments,submissions){
+  function renderFollowUpOpportunities(members,lessons,progress,assignments,submissions,profileMap=new Map()){
     if(!members.length)return '<p class="corcon-classroom-muted">Follow-up indicators will appear after students enroll.</p>';
     const now=Date.now();
     const overdue=assignments.filter(item=>item.due_at&&new Date(item.due_at).getTime()<now);
@@ -194,7 +194,7 @@
       if(noLessonActivity)signals.push("No lesson progress recorded");
       if(missingOverdue)signals.push(missingOverdue+" overdue assignment(s) not submitted");
       if(!signals.length)return "";
-      return '<tr><td>'+escape(member.student_id.slice(0,8))+'</td><td>'+completed+' completed · '+active+' in progress</td><td>'+escape(signals.join("; "))+'</td></tr>';
+      return '<tr><td>'+escape(profileMap.get(member.student_id)||("Student "+(index+1)))+'</td><td>'+completed+' completed · '+active+' in progress</td><td>'+escape(signals.join("; "))+'</td></tr>';
     }).filter(Boolean).join("");
     return rows
       ? '<div class="corcon-classroom-table-wrap"><table class="corcon-classroom-table"><thead><tr><th>Student account</th><th>Lesson activity</th><th>Possible follow-up</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="corcon-classroom-muted">These are activity indicators, not judgments about ability or effort. Check in with students to understand their circumstances.</p>'
@@ -218,6 +218,16 @@
       const percent=members.length?Math.round(work.length/members.length*100):0;
       return `<tr><td>${escape(assignment.title)}</td><td>${work.length} / ${members.length}</td><td>${members.length?percent+"%":"N/A"}</td><td>${scored.length}</td><td>${mean===null?"N/A":mean+"/100"}</td></tr>`;
     }).join("");
+    const profileMap=new Map();
+    if(members.length){
+      const profileResult=await client().from("corcon_user_profiles")
+        .select("user_id,display_name")
+        .in("user_id",members.map(member=>member.student_id));
+      if(!profileResult.error){
+        (profileResult.data||[]).forEach(profile=>profileMap.set(profile.user_id,profile.display_name));
+      }
+    }
+
     classroom.innerHTML=`
       <div class="corcon-classroom-metrics">
         ${metric("Enrolled students",members.length)}
@@ -237,18 +247,9 @@
       <h3>Classroom lesson engagement</h3>
       ${renderLessonAnalytics(lessons,lessonProgress,members)}
       <h3>Follow-up opportunities</h3>
-      ${renderFollowUpOpportunities(members,lessons,lessonProgress,published,submissions)}
+      ${renderFollowUpOpportunities(members,lessons,lessonProgress,published,submissions,profileMap)}
     `;
 
-    const profileMap=new Map();
-    if(members.length){
-      const profileResult=await client().from("corcon_user_profiles")
-        .select("user_id,display_name")
-        .in("user_id",members.map(member=>member.student_id));
-      if(!profileResult.error){
-        (profileResult.data||[]).forEach(profile=>profileMap.set(profile.user_id,profile.display_name));
-      }
-    }
     const progressMap=new Map();
     const curriculumApi=window.CurriculumModule;
     const courseDefinitions=curriculumApi?.getCourses?.()||[];
