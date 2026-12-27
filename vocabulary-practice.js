@@ -103,9 +103,48 @@
       .pnra-practice-session-controls .pnra-practice-button{flex:1 1 150px}
       .pnra-practice-stats {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 12px;
         margin: 18px 0;
+      }
+
+      .pnra-practice-progress-wrap {
+        margin: 16px 0 22px;
+        padding: 13px 15px;
+        border: 1px solid #ded3c5;
+        border-radius: 7px;
+        background: #fffdf8;
+      }
+
+      .pnra-practice-progress-heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+        color: #4e0000;
+        font: 700 11px/1.5 system-ui, sans-serif;
+      }
+
+      .pnra-practice-progress {
+        display: block;
+        width: 100%;
+        height: 10px;
+        accent-color: #6e2938;
+      }
+
+      .pnra-practice-progress::-webkit-progress-bar {
+        border-radius: 99px;
+        background: #e9dfd2;
+      }
+
+      .pnra-practice-progress::-webkit-progress-value {
+        border-radius: 99px;
+        background: #6e2938;
+      }
+
+      .pnra-practice-progress::-moz-progress-bar {
+        border-radius: 99px;
+        background: #6e2938;
       }
 
       .pnra-practice-stat {
@@ -297,7 +336,7 @@
 
       @media (max-width: 560px) {
         .pnra-practice-stats {
-          grid-template-columns: 1fr;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .pnra-practice-panel {
@@ -338,10 +377,29 @@
     if (!stats) return;
 
     stats.replaceChildren(
-      createStat("Mastered", progress.mastered.length),
-      createStat("Due today", getDueTerms().length),
+      createStat("Self-marked", progress.mastered.length),
+      createStat("Due now", getDueTerms().length),
+      createStat("This session", sessionTerms.length
+        ? Math.min(currentIndex, sessionTerms.length) + " / " + sessionTerms.length
+        : "0 / 0"),
       createStat("Total terms", terms.length)
     );
+
+    const progressBar = container.querySelector(".pnra-practice-progress");
+    const progressLabel = container.querySelector(".pnra-practice-progress-label");
+    if (progressBar && progressLabel) {
+      const total = sessionTerms.length;
+      const completed = total ? Math.min(currentIndex, total) : 0;
+      progressBar.max = Math.max(total, 1);
+      progressBar.value = completed;
+      progressBar.setAttribute(
+        "aria-valuetext",
+        total ? completed + " of " + total + " terms completed" : "No terms in this session"
+      );
+      progressLabel.textContent = total
+        ? completed + " of " + total
+        : "No terms queued";
+    }
   }
 
   function createButton(label, callback, secondary = false) {
@@ -371,6 +429,7 @@
     if (!flipCardElement || !scene) return;
 
     flipCardElement.classList.toggle("is-flipped", revealed);
+    scene.setAttribute("aria-pressed", String(revealed));
 
     scene.setAttribute(
       "aria-label",
@@ -416,25 +475,34 @@
     message.textContent = "";
 
     if (!sessionTerms.length || currentIndex >= sessionTerms.length) {
+      const heading = createElement(
+        "h3",
+        "",
+        sessionTerms.length
+          ? "You've reached the end of this practice session."
+          : "No terms are due right now."
+      );
+      heading.tabIndex = -1;
+
       card.append(
-        createElement("p", "pnra-practice-label", "SESSION COMPLETE"),
-        createElement(
-          "h3",
-          "",
-          "You've reached the end of this practice session."
-        ),
+        createElement("p", "pnra-practice-label", sessionTerms.length ? "SESSION COMPLETE" : "REVIEW SCHEDULE"),
+        heading,
         createElement(
           "p",
           "",
-          "Your review progress has been saved. Your next review dates are scheduled automatically."
+          sessionTerms.length
+            ? "Your review progress has been saved. Your next review dates are scheduled automatically."
+            : "Your scheduled review queue is clear. You can start a recommended session or study the full vocabulary deck."
         )
       );
 
       container.querySelector(".pnra-practice-actions").replaceChildren(
-        createButton("Start recommended session", () => startSession(container, "recommended"))
+        createButton("Start recommended session", () => startSession(container, "recommended")),
+        createButton("Study all terms", () => startSession(container, "all"), true)
       );
 
       updateStats(container);
+      if (document.contains(heading)) heading.focus();
       return;
     }
 
@@ -466,6 +534,9 @@
       "aria-label",
       "Vocabulary card showing the question. Activate to reveal the answer."
     );
+    scene.setAttribute("aria-pressed", "false");
+    scene.setAttribute("aria-keyshortcuts", "Enter Space");
+    scene.setAttribute("aria-describedby", "pnra-practice-instructions");
 
     const flipCardElement = createElement("div", "pnra-flip-card");
 
@@ -526,6 +597,7 @@
 
     renderActions(container);
     updateStats(container);
+    if (document.contains(scene) && currentIndex > 0) scene.focus();
   }
 
   function markTerm(category, container) {
@@ -561,6 +633,12 @@
     revealed = false;
 
     renderCard(container);
+    const message = container.querySelector(".pnra-practice-message");
+    if (message) {
+      message.textContent = category === "mastered"
+        ? term + " marked as self-mastered. Your next review is scheduled in " + intervalDays + " day" + (intervalDays === 1 ? "" : "s") + "."
+        : term + " added to your review queue. It will be due tomorrow.";
+    }
   }
 
   function getDueTerms(now = Date.now()) {
@@ -596,16 +674,42 @@
         "pnra-practice-description",
         "Practice the Academy glossary through active recall, applied examples, and structured review."
       ),
-      createElement(
-        "p",
-        "pnra-practice-instructions",
-        "Try to define each term from memory, then flip the card to reveal its definition, example, and related concepts."
-      ),
+      (() => {
+        const instructions = createElement(
+          "p",
+          "pnra-practice-instructions",
+          "Try to define each term from memory, then flip the card to reveal its definition, example, and related concepts."
+        );
+        instructions.id = "pnra-practice-instructions";
+        return instructions;
+      })(),
       createElement("div", "pnra-practice-stats"),
+      (() => {
+        const wrap = createElement("div", "pnra-practice-progress-wrap");
+        const heading = createElement("div", "pnra-practice-progress-heading");
+        heading.append(
+          createElement("span", "", "Session progress"),
+          createElement("span", "pnra-practice-progress-label", "0 of 0")
+        );
+        const progressBar = document.createElement("progress");
+        progressBar.className = "pnra-practice-progress";
+        progressBar.max = 1;
+        progressBar.value = 0;
+        progressBar.setAttribute("aria-label", "Vocabulary practice session progress");
+        progressBar.setAttribute("aria-valuetext", "No terms in this session");
+        wrap.append(heading, progressBar);
+        return wrap;
+      })(),
       createElement("div", "pnra-practice-session-controls"),
       createElement("div", "pnra-practice-card"),
       createElement("div", "pnra-practice-actions"),
-      createElement("p", "pnra-practice-message")
+      (() => {
+        const message = createElement("p", "pnra-practice-message");
+        message.setAttribute("role", "status");
+        message.setAttribute("aria-live", "polite");
+        message.setAttribute("aria-atomic", "true");
+        return message;
+      })()
     );
 
     const controls = panel.querySelector(".pnra-practice-session-controls");
