@@ -323,7 +323,7 @@ const DashboardModule = (() => {
     });
     root.append(summary, sectionHeading("YOUR COURSE CATALOGUE", "Courses in progress", "Completion is an activity measure, not a grade or a mastery certification."), courseGrid);
 
-    const insights = window.AcademyExaminationCenter?.getQuestionInsights?.() || [];
+    const insights = (window.AcademyExaminationCenter?.getQuestionInsights?.() || []).filter(item => item.incorrect > 0);
     const reviewPanel = element("section", "dashboard-feature-panel");
     reviewPanel.style.marginTop = "16px";
     reviewPanel.append(
@@ -616,7 +616,7 @@ const DashboardModule = (() => {
     loadData();
     buildInterface();
     renderAll();
-    window.addEventListener("corcon:progress-changed", renderLearningOverview);
+    window.addEventListener("corcon:progress-changed", () => { renderStatistics(); renderLearningOverview(); });
     window.addEventListener("corcon:exam-completed", renderLearningOverview);
     window.setTimeout(renderLearningOverview, 0);
 
