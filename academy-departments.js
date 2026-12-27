@@ -4,7 +4,7 @@
  * PNRA Department Suite
  * Functional applications for the Academy's remaining departments.
  * Content is educational, concise, and expandable. User-created work is
- * stored locally in this browser and is not sent to a server.
+ * stored in the browser and synchronized to the signed-in account through the private account bridge.
  */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -1131,7 +1131,7 @@
     const exportButton=document.createElement("button");exportButton.className="pnra-suite-button";exportButton.textContent="Export Academy workspace";
     const status=document.createElement("p");status.className="pnra-suite-count";status.setAttribute("aria-live","polite");
     exportButton.addEventListener("click",()=>{
-      const keys=["research_projects","research_designs","research_evidence","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"];
+      const keys=["research_projects","research_designs","research_evidence","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences","portfolio_profile","portfolio_entries"];
       const data=Object.fromEntries(keys.map(k=>[k,load(k,[])]));
       data.examination_center_history=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history_v1")||"[]");}catch(_){return [];}})();
       const progressKeys=["pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data","pnra_library_watchlist_v1","pnra_lesson_applications_v1"];
@@ -1147,8 +1147,8 @@
       const f=file.files&&file.files[0];if(!f)return;
       try{
         const parsed=JSON.parse(await f.text()),data=parsed.data||parsed;
-        const allowed=["research_projects","research_designs","research_evidence","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"];
-        allowed.forEach(key=>{if(data[key]!==undefined&&(Array.isArray(data[key])||key==="preferences"))save(key,data[key]);});
+        const allowed=["research_projects","research_designs","research_evidence","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences","portfolio_profile","portfolio_entries"];
+        allowed.forEach(key=>{if(data[key]!==undefined&&(Array.isArray(data[key])||key==="preferences"||key==="portfolio_profile"))save(key,data[key]);});
         if(Array.isArray(data.examination_center_history))localStorage.setItem("pnra_examination_center_history_v1",JSON.stringify(data.examination_center_history));
         if(data.academy_progress&&typeof data.academy_progress==="object"){
           const allowedProgress=["pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data","pnra_library_watchlist_v1","pnra_lesson_applications_v1"];
