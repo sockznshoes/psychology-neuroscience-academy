@@ -467,6 +467,10 @@
           <p class="eyebrow">YOUR LEARNING</p><h2>My Classrooms</h2>
           <div id="corcon-student-classrooms" class="corcon-student-classroom-list"><p class="corcon-student-message">Loading your classrooms…</p></div>
         </section>
+        <section class="corcon-student-welcome">
+          <p class="eyebrow">WORK FROM YOUR TEACHERS</p><h2>My Assignments</h2>
+          <div id="corcon-student-assignments" class="corcon-student-classroom-list"><p class="corcon-student-message">Loading assignments…</p></div>
+        </section>
       </div>`;
     const form=document.getElementById("corcon-student-join-form");
     const input=document.getElementById("corcon-student-join-code");
@@ -483,6 +487,52 @@
         return '<article class="corcon-student-classroom"><h3>'+escapeHtml(c.name)+'</h3><p>'+escapeHtml([c.subject,c.academic_level].filter(Boolean).join(" · ")||"CorCon classroom")+'</p></article>';
       }).join("")||'<p class="corcon-student-message">No active classrooms were found.</p>';
     }
+    async function loadAssignments(){
+      const target=document.getElementById("corcon-student-assignments");
+      const {data,error}=await client.from("classroom_assignments")
+        .select("id,title,instructions,resource_url,due_at,classroom_id,classrooms(name)")
+        .eq("published",true).order("due_at",{ascending:true});
+      if(error){target.innerHTML='<p class="corcon-student-message">Assignments will appear here once classroom assignments are enabled.</p>';return;}
+      if(!data||data.length===0){target.innerHTML='<p class="corcon-student-message">No assignments have been published to your classrooms yet.</p>';return;}
+      const items=[];
+      for(const assignment of data){
+        const {data:submissions}=await client.from("assignment_submissions")
+          .select("id,submitted_at,grade,feedback")
+          .eq("assignment_id",assignment.id).limit(1);
+        const submission=submissions?.[0];
+        items.push(`
+          <article class="corcon-student-classroom" data-student-assignment="${escapeHtml(assignment.id)}">
+            <h3>${escapeHtml(assignment.title)}</h3>
+            <p>${escapeHtml(assignment.classrooms?.name||"Your classroom")}${assignment.due_at?" · Due "+escapeHtml(new Date(assignment.due_at).toLocaleString()):""}</p>
+            <p>${escapeHtml(assignment.instructions)}</p>
+            ${assignment.resource_url?'<p><a href="'+escapeHtml(assignment.resource_url)+'" target="_blank" rel="noopener noreferrer">Open assigned resource</a></p>':""}
+            ${submission?.grade!==null&&submission?.grade!==undefined?'<p><strong>Graded: '+escapeHtml(submission.grade)+'/100</strong></p><p>'+escapeHtml(submission.feedback||"")+'</p>':submission?'<p>Submitted. Awaiting teacher feedback.</p>':`
+              <form class="corcon-student-submit-form">
+                <label>Your response<textarea name="response_text" rows="4" maxlength="20000" placeholder="Write your response here…"></textarea></label>
+                <button type="submit">Submit assignment</button>
+                <p class="corcon-student-message" role="status"></p>
+              </form>`}
+          </article>`);
+      }
+      target.innerHTML=items.join("");
+      target.querySelectorAll(".corcon-student-submit-form").forEach(form=>{
+        form.addEventListener("submit",async event=>{
+          event.preventDefault();
+          const card=form.closest("[data-student-assignment]");
+          const button=form.querySelector("button");
+          const feedback=form.querySelector(".corcon-student-message");
+          const response=form.elements.response_text.value;
+          button.disabled=true;button.textContent="Submitting…";
+          const {error}=await client.rpc("corcon_submit_assignment",{
+            p_assignment_id:card.dataset.studentAssignment,
+            p_response_text:response
+          });
+          if(error){feedback.textContent=error.message;button.disabled=false;button.textContent="Submit assignment";return;}
+          feedback.textContent="Your assignment has been submitted.";
+          await loadAssignments();
+        });
+      });
+    }
     form.addEventListener("submit",async event=>{
       event.preventDefault();
       const code=input.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
@@ -495,6 +545,7 @@
       button.disabled=false;button.textContent="Join classroom";
     });
     await loadClassrooms();
+    await loadAssignments();
   }
 
   function loadScript(src) {
