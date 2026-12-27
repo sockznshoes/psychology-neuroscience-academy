@@ -341,6 +341,7 @@
       await refreshSelectedClassroom();
     });
     await refreshSelectedClassroom();
+    document.dispatchEvent(new CustomEvent("corcon:classroom-opened",{detail:{classroom:room}}));
   }
 
   async function renderTiles(){
