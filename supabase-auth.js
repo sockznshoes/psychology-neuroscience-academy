@@ -567,9 +567,16 @@
     addAccountControls();
 
     try {
-      for (const src of APP_SCRIPTS) await loadScript(src);
+      // Classroom students receive the restricted student shell only.
+      // Independent learners, teachers, and developers receive the full academy.
+      const scriptsToLoad = activeRole === "student" && activePortal === "classroom"
+        ? [APP_SCRIPTS[0]]
+        : APP_SCRIPTS;
+      for (const src of scriptsToLoad) await loadScript(src);
       document.dispatchEvent(new Event("corcon:academy-ready"));
-      if (activeRole === "student" && activePortal === "classroom") await renderStudentClassroomHome();
+      if (activeRole === "student" && activePortal === "classroom") {
+        await renderStudentClassroomHome();
+      }
     } catch (error) {
       appLoaded = false;
       app.hidden = true;
