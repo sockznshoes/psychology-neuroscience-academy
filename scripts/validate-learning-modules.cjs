@@ -54,6 +54,8 @@ check(classroomSource.includes("CorConAssessmentUI"), "Classroom learning is not
 check(assessmentSource.includes("async function renderStudent"), "Student assessment experience is missing.");
 check(assessmentSource.includes("correct_answer"), "Assessment review does not expose the teacher answer-key workflow.");
 check(loader.includes('.eq("student_id",activeUser.id)') && loader.includes("submissionError") && loader.includes("Your existing work has not been changed"), "Student assignment lookup must explicitly scope submissions to the signed-in student and handle lookup failures safely.");
+check(classroomSource.includes('.eq("student_id",account().getUser().id)'), "Student assignment history query must explicitly filter to the signed-in student.");
+check(classroomSource.includes("Published lessons could not be loaded.") && classroomSource.includes("lr.error.message"), "Student lesson loading must report database errors instead of presenting an empty classroom.");
 check(librarySource.includes("window.AcademyLearningLibrary"), "Learning Library public API is missing.");
 check(examSource.includes("window.AcademyExaminationCenter"), "Examination Center public API is missing.");
 check(examSource.includes("getQuestionInsights") && examSource.includes("Practice missed topics") && examSource.includes("questionResults"), "Adaptive practice and question-level learning insights are incomplete.");
