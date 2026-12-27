@@ -133,6 +133,18 @@ if (database) {
   const practiceSource = read("vocabulary-practice.js");
   const indexPage = read("index.html");
 
+  if (!practiceSource.includes("function getDueTerms") ||
+      !practiceSource.includes("intervals = [1, 3, 7, 14, 30, 60, 90]") ||
+      !practiceSource.includes('createButton("Study due terms"') ||
+      !practiceSource.includes('createButton("Recommended session"') ||
+      !practiceSource.includes('createButton("Study all terms"') ||
+      !practiceSource.includes("dueAt: dueAt.toISOString()")) {
+    fail("Vocabulary practice must provide persisted spaced-repetition schedules and due/recommended/all study modes.");
+  }
+  if (!practiceSource.includes("dueTerms: getDueTerms()")) {
+    fail("Vocabulary practice must expose due-term status for learning analytics.");
+  }
+
   if (coreSource.includes('"vocabulary"') ||
       indexPage.includes('href="#vocabulary"') ||
       indexPage.includes('<section id="vocabulary"')) {
