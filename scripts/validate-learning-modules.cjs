@@ -22,6 +22,7 @@ const assessmentSource = read("classroom-assessments.js");
 const progressSyncSource = read("learner-progress-sync.js");
 const departmentsSource = read("academy-departments.js");
 const teacherClassroomsSource = read("teacher-classrooms.js");
+const dashboardSource = read("dashboard.js");
 const classroomSource = read("classroom-learning.js");
 const librarySource = read("learning-library.js");
 const examSource = read("examination-center.js");
@@ -55,6 +56,8 @@ check(assessmentSource.includes("correct_answer"), "Assessment review does not e
 check(librarySource.includes("window.AcademyLearningLibrary"), "Learning Library public API is missing.");
 check(examSource.includes("window.AcademyExaminationCenter"), "Examination Center public API is missing.");
 check(examSource.includes("getQuestionInsights") && examSource.includes("Practice missed topics") && examSource.includes("questionResults"), "Adaptive practice and question-level learning insights are incomplete.");
+check(examSource.includes("pnra-exam-course") && examSource.includes("pnra-exam-difficulty"), "Examination Center course and academic-level filters are missing.");
+check(dashboardSource.includes("renderLearningOverview") && dashboardSource.includes("Recommended practice") && dashboardSource.includes("corcon:exam-completed"), "Learner dashboard is missing live course progress or adaptive review recommendations.");
 check(quizSource.includes("getQuestionBanks: getAllQuestionBanks"), "Lesson question-bank API is missing.");
 check(flashcardSource.includes("buildSupplementalCards"), "Curriculum-linked vocabulary flashcard generation is missing.");
 check(experienceSource.includes("AcademyLessonApplications.render(lessonId)"), "Lesson application activities are not connected to the lesson experience.");
