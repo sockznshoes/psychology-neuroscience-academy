@@ -3081,7 +3081,7 @@
           <div class="curriculum-summary-grid">
             <div class="curriculum-stat">
               <strong>${courses.length}</strong>
-              <span>Course entries</span>
+              <span>Structured courses</span>
             </div>
 
             <div class="curriculum-stat">
@@ -3142,7 +3142,7 @@
                 <div class="curriculum-meta">
                   ${course.modules.length
                     ? `${progress.total} structured lessons · ${progress.completed} completed`
-                    : "Course catalogue entry"}
+                    : "Course information"}
                 </div>
 
                 <div class="curriculum-progress-track">
