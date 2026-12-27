@@ -50,7 +50,7 @@ if (!library || !banks) {
   const curriculumIds = [...curriculumSource.matchAll(/makeLesson\(\s*"([^"]+)"/g)]
     .map(match => match[1]);
   const catalogueLessonIds = Object.keys(library);
-  const addedVideoLessonIds = ["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations","stereotypes-prejudice-intergroup-relations","major-personality-theories"];
+  const addedVideoLessonIds = ["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations","stereotypes-prejudice-intergroup-relations","major-personality-theories","attitudes-and-behavior","persuasion-and-attitude-change","personality-concepts-and-traits","big-five-trait-model","person-situation-interaction","classification-and-diagnosis"];
   const curriculumSet = new Set(curriculumIds);
 
   if (curriculumSet.size !== curriculumIds.length) {
@@ -85,8 +85,8 @@ if (!library || !banks) {
     ids.filter(candidate => candidate === id).length > 1
   );
 
-  if (curriculumSet.size !== 52) {
-    fail("Expected 52 video-integrated curriculum lessons in this validation scope; found " + curriculumSet.size + ".");
+  if (curriculumSet.size !== 58) {
+    fail("Expected 58 video-integrated curriculum lessons in this validation scope; found " + curriculumSet.size + ".");
   }
 
   const expandedResearchLessons = new Set([
