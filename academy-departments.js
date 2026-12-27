@@ -978,7 +978,7 @@
     const masteryPercent=vocabTotal?Math.min(100,Math.round(flashcards.mastered.length/vocabTotal*100)):0;
     [[ "Curriculum",curriculum.percent||0,curriculum.completedLessons+" of "+curriculum.totalLessons+" lessons"],
      ["Video completion",videoPercent,videosCompleted+" of "+videos+" catalogue videos"],
-     ["Vocabulary mastery",masteryPercent,flashcards.mastered.length+" of "+vocabTotal+" terms marked mastered"],
+     ["Vocabulary terms marked mastered",masteryPercent,flashcards.mastered.length+" of "+vocabTotal+" terms self-marked as mastered"],
      ["Planner completion",plannerPercent,done+" of "+tasks.length+" tasks completed"]].forEach(([label,value,detail])=>{
       const row=document.createElement("div");row.style.margin="14px 0";
       const top=document.createElement("div");top.className="pnra-suite-row";const name=document.createElement("strong");name.textContent=label;const percent=document.createElement("span");percent.textContent=value+"%";top.append(name,percent);
@@ -1132,7 +1132,7 @@
     const status=document.createElement("p");status.className="pnra-suite-count";status.setAttribute("aria-live","polite");
     exportButton.addEventListener("click",()=>{
       const keys=["research_projects","research_designs","research_evidence","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences","portfolio_profile","portfolio_entries"];
-      const data=Object.fromEntries(keys.map(k=>[k,load(k,[])]));
+      const data=Object.fromEntries(keys.map(k=>[k,load(k,k==="portfolio_profile"?{}:[])]));
       data.examination_center_history=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history_v1")||"[]");}catch(_){return [];}})();
       const progressKeys=["pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data","pnra_library_watchlist_v1","pnra_lesson_applications_v1"];
       data.academy_progress=Object.fromEntries(progressKeys.map(key=>[key,localStorage.getItem(key)]));
