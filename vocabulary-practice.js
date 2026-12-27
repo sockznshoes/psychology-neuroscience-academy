@@ -566,7 +566,7 @@
   function getDueTerms(now = Date.now()) {
     return terms.filter(term => {
       const item = progress.schedule[term];
-      return !item || !Number.isFinite(Date.parse(item.dueAt)) || Date.parse(item.dueAt) <= now;
+      return Boolean(item) && (!Number.isFinite(Date.parse(item.dueAt)) || Date.parse(item.dueAt) <= now);
     });
   }
 
