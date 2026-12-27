@@ -32,7 +32,9 @@
     const defaults = {
       mastered: [],
       review: [],
-      reviewed: 0
+      reviewed: 0,
+      schedule: {},
+      lastReviewedAt: null
     };
 
     try {
@@ -41,7 +43,9 @@
       return {
         mastered: Array.isArray(saved?.mastered) ? saved.mastered : [],
         review: Array.isArray(saved?.review) ? saved.review : [],
-        reviewed: Number.isFinite(saved?.reviewed) ? saved.reviewed : 0
+        reviewed: Number.isFinite(saved?.reviewed) ? saved.reviewed : 0,
+        schedule: saved?.schedule && typeof saved.schedule === "object" && !Array.isArray(saved.schedule) ? saved.schedule : {},
+        lastReviewedAt: typeof saved?.lastReviewedAt === "string" ? saved.lastReviewedAt : null
       };
     } catch {
       return defaults;
@@ -95,6 +99,8 @@
         line-height: 1.6;
       }
 
+      .pnra-practice-session-controls{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+      .pnra-practice-session-controls .pnra-practice-button{flex:1 1 150px}
       .pnra-practice-stats {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -333,7 +339,7 @@
 
     stats.replaceChildren(
       createStat("Mastered", progress.mastered.length),
-      createStat("Review again", progress.review.length),
+      createStat("Due today", getDueTerms().length),
       createStat("Total terms", terms.length)
     );
   }
@@ -420,12 +426,12 @@
         createElement(
           "p",
           "",
-          "Your review progress has been saved. You can start another session whenever you're ready."
+          "Your review progress has been saved. Your next review dates are scheduled automatically."
         )
       );
 
       container.querySelector(".pnra-practice-actions").replaceChildren(
-        createButton("Start another session", () => startSession(container))
+        createButton("Start recommended session", () => startSession(container, "recommended"))
       );
 
       updateStats(container);
@@ -527,15 +533,26 @@
 
     if (!term) return;
 
+    const previous = progress.schedule[term] || {};
+    const repetitions = category === "mastered" ? Math.max(0, Number(previous.repetitions) || 0) + 1 : 0;
+    const intervals = [1, 3, 7, 14, 30, 60, 90];
+    const intervalDays = category === "mastered" ? intervals[Math.min(repetitions - 1, intervals.length - 1)] : 1;
+    const reviewedAt = new Date();
+    const dueAt = new Date(reviewedAt.getTime() + intervalDays * 24 * 60 * 60 * 1000);
+
     progress.mastered = progress.mastered.filter(item => item !== term);
     progress.review = progress.review.filter(item => item !== term);
+    if (category === "mastered") progress.mastered.push(term);
+    else progress.review.push(term);
 
-    if (category === "mastered") {
-      progress.mastered.push(term);
-    } else {
-      progress.review.push(term);
-    }
-
+    progress.schedule[term] = {
+      repetitions,
+      intervalDays,
+      lastReviewedAt: reviewedAt.toISOString(),
+      dueAt: dueAt.toISOString(),
+      status: category === "mastered" ? "learning" : "review"
+    };
+    progress.lastReviewedAt = reviewedAt.toISOString();
     progress.reviewed += 1;
 
     saveProgress();
@@ -546,28 +563,25 @@
     renderCard(container);
   }
 
-  function startSession(container) {
-    const reviewTerms = terms.filter(term =>
-      progress.review.includes(term)
-    );
+  function getDueTerms(now = Date.now()) {
+    return terms.filter(term => {
+      const item = progress.schedule[term];
+      return !item || !Number.isFinite(Date.parse(item.dueAt)) || Date.parse(item.dueAt) <= now;
+    });
+  }
 
-    const unmasteredTerms = terms.filter(term =>
-      !progress.mastered.includes(term)
-    );
+  function startSession(container, mode = "recommended") {
+    const dueTerms = getDueTerms();
+    const unmasteredTerms = terms.filter(term => !progress.mastered.includes(term));
+    let selectedTerms = terms;
+    if (mode === "due") selectedTerms = dueTerms;
+    else if (mode === "recommended") selectedTerms = [...dueTerms, ...unmasteredTerms.filter(term => !dueTerms.includes(term))];
 
-    const selectedTerms = reviewTerms.length
-      ? [
-          ...reviewTerms,
-          ...unmasteredTerms.filter(term => !reviewTerms.includes(term))
-        ]
-      : unmasteredTerms;
-
-    sessionTerms = shuffle(selectedTerms.length ? selectedTerms : terms);
-
+    sessionTerms = shuffle(selectedTerms.length ? selectedTerms : (mode === "due" ? [] : terms));
     currentIndex = 0;
     revealed = false;
-
     renderCard(container);
+    updateStats(container);
   }
 
   function createPanel() {
@@ -588,12 +602,19 @@
         "Try to define each term from memory, then flip the card to reveal its definition, example, and related concepts."
       ),
       createElement("div", "pnra-practice-stats"),
+      createElement("div", "pnra-practice-session-controls"),
       createElement("div", "pnra-practice-card"),
       createElement("div", "pnra-practice-actions"),
       createElement("p", "pnra-practice-message")
     );
 
-    startSession(panel);
+    const controls = panel.querySelector(".pnra-practice-session-controls");
+    controls.append(
+      createButton("Study due terms", () => startSession(panel, "due")),
+      createButton("Recommended session", () => startSession(panel, "recommended"), true),
+      createButton("Study all terms", () => startSession(panel, "all"), true)
+    );
+    startSession(panel, "recommended");
     updateStats(panel);
 
     return panel;
@@ -661,8 +682,12 @@
     getProgress: () => ({
       mastered: [...progress.mastered],
       review: [...progress.review],
-      reviewed: progress.reviewed
-    })
+      reviewed: progress.reviewed,
+      dueTerms: getDueTerms(),
+      schedule: { ...progress.schedule },
+      lastReviewedAt: progress.lastReviewedAt
+    }),
+    getDueTerms
   };
 
   document.addEventListener("corcon:academy-ready", initialize, { once: true });
