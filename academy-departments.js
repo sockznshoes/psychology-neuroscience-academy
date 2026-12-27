@@ -1056,6 +1056,12 @@
     const watchlist=window.AcademyLearningLibrary?.getWatchlist?.().length||0;
     const exams=window.AcademyExaminationCenter?.getHistory?.().length||0;
     const tasks=load("planner_tasks",[]),done=tasks.filter(x=>x.done).length;
+    const localToday=new Date();localToday.setHours(0,0,0,0);
+    const todayKey=[localToday.getFullYear(),String(localToday.getMonth()+1).padStart(2,"0"),String(localToday.getDate()).padStart(2,"0")].join("-");
+    const nextWeek=new Date(localToday);nextWeek.setDate(nextWeek.getDate()+7);
+    const nextWeekKey=[nextWeek.getFullYear(),String(nextWeek.getMonth()+1).padStart(2,"0"),String(nextWeek.getDate()).padStart(2,"0")].join("-");
+    const overdueTasks=tasks.filter(task=>!task.done&&task.date&&task.date<todayKey).length;
+    const upcomingTasks=tasks.filter(task=>!task.done&&task.date&&task.date>=todayKey&&task.date<=nextWeekKey).length;
     const notes=load("notebook_entries",[]).length,projects=load("research_projects",[]).length;
     const designs=load("research_designs",[]).length,maps=load("concept_maps",[]).length,citations=load("saved_citations",[]).length;
     const caseNotes=Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")&&localStorage.getItem(k)).length;
@@ -1082,6 +1088,8 @@
       ["Practice exams",exams],
       ["Study time recorded",dashboard.totalStudyMinutes+" minutes"],
       ["Planner tasks completed",done+" / "+tasks.length],
+      ["Planner tasks overdue",overdueTasks],
+      ["Planner tasks due in 7 days",upcomingTasks],
       ["Notebook entries",notes],
       ["Research projects",projects],
       ["Literature review sources",load("research_evidence",[]).length],
