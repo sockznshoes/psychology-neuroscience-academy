@@ -70,8 +70,10 @@
    * Embedded videos use individual YouTube video IDs.
    * External resources are clearly identified as external.
    *
-   * Video IDs in this initial expansion are individually
-   * identified Crash Course and MIT resources.
+   * Individual recordings are drawn from identified university,
+   * public research, and educational publisher sources. Each video
+   * record is unique and must have a linked checkpoint bank.
+   * External course resources are links, not interactive video records.
    */
 
   const VIDEO_LIBRARY = {
@@ -2691,7 +2693,7 @@
       <section>
         <h3 class="pnra-video-heading">Interactive Video Learning</h3>
         <p class="pnra-video-intro">
-          This lesson's individual recordings are listed separately from supplementary module collections and external course resources. Some curriculum lessons still need curated recordings. Checkpoint questions appear where a question bank is attached. Checkpoint positions use published chapter markers or source-content sequencing; approximate transcript-aligned positions are explicitly labeled. Progress, answers, and lecture notes are saved to your signed-in account and cached on this device.
+          This lesson's individual recordings are listed separately from supplementary module collections and external course resources. Some lessons are supported by external academic resources rather than an embedded video with interactive checkpoints. The coverage panel distinguishes the two. Checkpoint questions appear where a question bank is attached. Checkpoint positions use published chapter markers or source-content sequencing; approximate transcript-aligned positions are explicitly labeled. Progress, answers, and lecture notes are saved to your signed-in account and cached on this device.
         </p>
 
         <div class="pnra-video-stat-row">
