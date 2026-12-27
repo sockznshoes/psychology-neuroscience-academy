@@ -151,3 +151,4 @@ The JavaScript validation workflow also runs `scripts/validate-platform-structur
 - Browser-loaded authentication code uses the publishable-key configuration and does not contain a service-role key marker.
 
 This is a static repository consistency check. It does not execute the website in a browser, verify Supabase's live RLS policies, prove that migrations have been applied, or replace end-to-end authorization tests.
+The workflow also runs `scripts/validate-supabase-security-source.cjs`, which checks migration source for RLS enablement on created tables, fixed search paths and explicit execution grants for SECURITY DEFINER functions, unconditional permissive policies, and explicit RLS-disable statements. These checks are deliberately static: they cannot inspect the live Supabase catalog, inherited grants, deployed function definitions, or effective policy combinations. Those require authenticated tests against the actual project.
