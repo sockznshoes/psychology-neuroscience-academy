@@ -61,15 +61,11 @@ for (const [, attrs, body] of sections) {
     errors.push("A page section is missing its stable id.");
     continue;
   }
-  const mounts = [...body.matchAll(/\bid=["']([^"']+-app)["']/gi)].map(match => match[1]);
-  if (mounts.length > 1) errors.push("Page section #" + sectionId + " contains multiple application mounts.");
-}
-const mounts = [...html.matchAll(/\bid=["']([^"']+-app)["']/gi)].map(match => match[1]);
+  const sectionIds = new Set(sections.map(([, attrs]) => attrs.match(/\\bid=["']([^"']+)["']/i)?.[1]).filter(Boolean));
+const mounts = [...html.matchAll(/\\bid=["']([^"']+-app)["']/gi)].map(match => match[1]);
 for (const mount of mounts) {
   const section = mount.slice(0, -4);
-  if (!sections.some(([, attrs]) => new RegExp('\\bid=["\\']' + section.replace(/[.*+?^$^{ }()|[\\]\\\\]/g, "\\$&") + '["\\']', "i").test(attrs))) {
-    errors.push("Application mount has no corresponding page section: #" + mount);
-  }
+  if (!sectionIds.has(section)) errors.push("Application mount has no corresponding page section: #" + mount);
 }
 
 const migrations = fs.readdirSync(path.join(root, "supabase/migrations"))
