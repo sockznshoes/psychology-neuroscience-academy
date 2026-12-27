@@ -197,7 +197,7 @@ if (!library || !banks) {
   );
   const authLoaderSource = read("supabase-auth.js");
   const deferredScriptOrder = requiredVideoModules.map(file =>
-    authLoaderSource.indexOf('"' + file + '"')
+    authLoaderSource.indexOf('"' + file)
   );
   const scriptOrder = directScriptOrder.every(position => position >= 0)
     ? directScriptOrder
