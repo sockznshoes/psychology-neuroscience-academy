@@ -22,17 +22,25 @@
 
   async function writeSnapshot(snapshot) {
     if (!snapshot || !client || !userId) return;
-    const { error } = await client
+    const timestamp = new Date().toISOString();
+    const progressResult = await client
       .from("corcon_learner_progress")
       .upsert({
         user_id: userId,
         completed_lessons: Array.isArray(snapshot.completedLessons) ? snapshot.completedLessons : [],
-        notes: snapshot.notes && typeof snapshot.notes === "object" ? snapshot.notes : {},
         quiz_results: snapshot.quizResults && typeof snapshot.quizResults === "object" ? snapshot.quizResults : {},
-        updated_at: new Date().toISOString()
+        updated_at: timestamp
       }, { onConflict: "user_id" });
+    if (progressResult.error) throw progressResult.error;
 
-    if (error) throw error;
+    const notesResult = await client
+      .from("corcon_learner_notes")
+      .upsert({
+        user_id: userId,
+        notes: snapshot.notes && typeof snapshot.notes === "object" ? snapshot.notes : {},
+        updated_at: timestamp
+      }, { onConflict: "user_id" });
+    if (notesResult.error) throw notesResult.error;
   }
 
   async function flushQueue() {
@@ -90,20 +98,32 @@
 
     try {
       publishStatus("syncing", "Checking your saved learning progress.");
-      const { data, error } = await client
-        .from("corcon_learner_progress")
-        .select("completed_lessons, notes, quiz_results, updated_at")
-        .eq("user_id", userId)
-        .maybeSingle();
+      const [progressResult, notesResult] = await Promise.all([
+        client
+          .from("corcon_learner_progress")
+          .select("completed_lessons, quiz_results, updated_at")
+          .eq("user_id", userId)
+          .maybeSingle(),
+        client
+          .from("corcon_learner_notes")
+          .select("notes, updated_at")
+          .eq("user_id", userId)
+          .maybeSingle()
+      ]);
 
-      if (error) throw error;
+      if (progressResult.error) throw progressResult.error;
+      if (notesResult.error) throw notesResult.error;
 
-      if (data) {
+      const progress = progressResult.data;
+      const privateNotes = notesResult.data;
+      if (progress || privateNotes) {
+        const timestamps = [progress?.updated_at, privateNotes?.updated_at].filter(Boolean);
+        const latestTimestamp = timestamps.sort().at(-1) || null;
         curriculum.importProgress({
-          completedLessons: data.completed_lessons || [],
-          notes: data.notes || {},
-          quizResults: data.quiz_results || {},
-          updatedAt: data.updated_at || null
+          completedLessons: progress?.completed_lessons || [],
+          notes: privateNotes?.notes || {},
+          quizResults: progress?.quiz_results || {},
+          updatedAt: latestTimestamp
         });
       }
 
