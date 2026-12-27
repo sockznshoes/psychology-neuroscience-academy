@@ -16,6 +16,7 @@
     "script.js?v=teacher-destination-routes-20261226",
     "dashboard.js",
     "curriculum.js?v=clinical-psychology-expansion-20261226",
+    "learner-progress-sync.js?v=account-progress-sync-20261226",
     "lesson-experience.js",
     "lesson-application.js",
     "lesson-video-catalog.js?v=research-methods-video-catalog-20261226",
