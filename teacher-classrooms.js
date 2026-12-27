@@ -12,6 +12,7 @@
   const client = () => account()?.getSupabase?.();
   const user = () => account()?.getUser?.();
   let selectedClassroomId = null;
+  let activeDestination = "classrooms";
 
   const escape = value => String(value ?? "").replace(/[&<>"']/g, character => ({
     "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
@@ -376,7 +377,17 @@
         '<button type="button" class="corcon-classroom-tile corcon-classroom-tile-create" data-open-create><span><span class="corcon-classroom-create-symbol">+</span><strong>Create Classroom</strong><small>Set up another course or class</small></span></button>'+
         (archived.length?'<p class="corcon-classroom-muted" style="grid-column:1/-1">Archived classrooms: '+archived.map(room=>'<button type="button" class="corcon-classroom-secondary" data-restore-classroom="'+escape(room.id)+'">'+escape(room.name)+' · Restore</button>').join(" ")+'</p>':"");
       tiles.querySelectorAll("[data-open-classroom]").forEach(button=>{
-        button.addEventListener("click",()=>openClassroom(rooms.find(room=>room.id===button.dataset.openClassroom)));
+        button.addEventListener("click",async()=>{
+          const room=rooms.find(item=>item.id===button.dataset.openClassroom);
+          if(!room)return;
+          try{
+            await openClassroom(room);
+            if(activeDestination!=="classrooms")showView(activeDestination);
+          }catch(error){
+            tiles.hidden=false;
+            setStatus(tiles,"Unable to open this classroom: "+error.message,"error");
+          }
+        });
       });
       tiles.querySelector("[data-open-create]").addEventListener("click",()=>{
         const form=document.getElementById("corcon-classroom-create-form");
@@ -472,20 +483,37 @@
     const tiles=document.getElementById("corcon-classroom-tiles");
     const detail=document.getElementById("corcon-classroom-detail");
     if(!manager||!tiles||!detail)return;
-    if(destination==="classrooms"){
-      selectedClassroomId=null;
-      detail.hidden=true;
-      tiles.hidden=false;
+
+    const allowed=new Set(["classrooms","overview","students","roster","assignments","grading","lessons","announcements","discussions"]);
+    activeDestination=allowed.has(destination)?destination:"classrooms";
+
+    const intro=manager.querySelector(".corcon-classroom-overview p");
+    const destinationNames={
+      classrooms:"Select a classroom to manage its settings, join code, QR code, and enrollment.",
+      roster:"Choose the classroom whose student roster you want to review.",
+      assignments:"Choose the classroom where you want to create assignments and review submission status.",
+      grading:"Choose the classroom whose student work you want to grade.",
+      overview:"Choose a classroom to review its overall learning and assignment analytics.",
+      students:"Choose a classroom to review individual student analytics.",
+      lessons:"Choose a classroom where you want to create and publish lessons.",
+      announcements:"Choose a classroom where you want to publish announcements.",
+      discussions:"Choose a classroom where you want to manage academic discussions."
+    };
+    if(intro)intro.textContent=destinationNames[activeDestination];
+
+    selectedClassroomId=null;
+    detail.hidden=true;
+    tiles.hidden=false;
+
+    if(activeDestination==="classrooms"){
       manager.scrollIntoView({behavior:"smooth",block:"start"});
       return;
     }
+
     try{
       const rooms=await fetchClassrooms();
       const active=rooms.filter(room=>!room.archived_at);
       if(!active.length){
-        selectedClassroomId=null;
-        detail.hidden=true;
-        tiles.hidden=false;
         const form=document.getElementById("corcon-classroom-create-form");
         if(form){
           form.classList.add("is-open");
@@ -496,19 +524,41 @@
         }
         return;
       }
-      await openClassroom(active[0]);
-      const allowed=new Set(["overview","students","roster","assignments","grading","lessons","announcements","discussions"]);
-      showView(allowed.has(destination)?destination:"overview");
-      detail.scrollIntoView({behavior:"smooth",block:"start"});
-    }catch(error){
-      const target=document.getElementById("corcon-classroom-tiles");
-      if(target){
-        target.hidden=false;
-        target.innerHTML='<p class="corcon-classroom-status" data-kind="error">Unable to open this classroom section: '+escape(error.message)+'</p>';
-        target.scrollIntoView({behavior:"smooth",block:"start"});
+
+      if(active.length===1){
+        await openClassroom(active[0]);
+        showView(activeDestination);
+        detail.scrollIntoView({behavior:"smooth",block:"start"});
+      }else{
+        tiles.scrollIntoView({behavior:"smooth",block:"start"});
       }
+    }catch(error){
+      tiles.hidden=false;
+      tiles.innerHTML='<p class="corcon-classroom-status" data-kind="error">Unable to load your classrooms: '+escape(error.message)+'</p>';
+      tiles.scrollIntoView({behavior:"smooth",block:"start"});
     }
   }
+
+  window.addEventListener("hashchange",()=>{
+    const destination=routeDestinations[window.location.hash.slice(1)];
+    if(!destination)return;
+    activeDestination=destination;
+    render();
+    const manager=document.getElementById("corcon-classroom-manager");
+    const tiles=document.getElementById("corcon-classroom-tiles");
+    const detail=document.getElementById("corcon-classroom-detail");
+    if(!manager||!tiles||!detail)return;
+    if(destination==="classrooms"){
+      selectedClassroomId=null;
+      detail.hidden=true;
+      tiles.hidden=false;
+    }else if(selectedClassroomId){
+      showView(destination);
+    }else{
+      detail.hidden=true;
+      tiles.hidden=false;
+    }
+  });
 
   window.CorConTeacherClassrooms=Object.freeze({
     refresh:()=>renderTiles(),
