@@ -1262,7 +1262,7 @@
     panel.append(h,intro,galleryHeading,grid,themeStatus,accessHeading,largeLabel,motionLabel,prefNote);
     const dataPanel=document.createElement("div");dataPanel.className="pnra-suite-panel";dataPanel.style.marginTop="16px";
     const dh=document.createElement("h2");dh.textContent="Workspace data management";
-    const p=document.createElement("p");p.textContent="Your notes, planner tasks, projects, maps, case analyses, references, and research outlines are saved to your CorCon account and synchronized across signed-in devices when online. Export a backup for additional protection or transfer.";
+    const p=document.createElement("p");p.textContent="Your notes, planner tasks, projects, maps, case analyses, references, research journals, data summaries, scholarly resources, symposium drafts, and learning progress are saved to your CorCon account and synchronized across signed-in devices when online. Export a backup for additional protection or transfer.";
     const exportButton=document.createElement("button");exportButton.className="pnra-suite-button";exportButton.textContent="Export Academy workspace";
     const status=document.createElement("p");status.className="pnra-suite-count";status.setAttribute("aria-live","polite");
     exportButton.addEventListener("click",()=>{
