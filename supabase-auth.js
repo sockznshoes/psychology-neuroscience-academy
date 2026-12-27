@@ -548,6 +548,17 @@
       activeUser = null;
       throw new Error("Teacher and developer accounts must enter through Students & Educators.");
     }
+    if (activeRole === "student") {
+      const selectedLearningMode = activePortal === "individual" ? "individual" : "student";
+      const { error: profileError } = await client.from("user_learning_profiles").upsert({
+        user_id: activeUser.id,
+        learning_mode: selectedLearningMode
+      }, { onConflict: "user_id" });
+      if (profileError) {
+        activeUser = null;
+        throw new Error("CorCon could not verify this account's learning portal. Please make sure the learning-mode database migrations have been applied. " + profileError.message);
+      }
+    }
     window.CorConAccount = Object.freeze({
       getRole: () => activeUser ? activeRole : "unauthenticated",
       getPortal: () => activeUser ? activePortal : null,
