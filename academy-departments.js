@@ -663,74 +663,131 @@
 
   function renderStatistics(){
     const root=$("#statistics-app");if(!root)return;root.replaceChildren();
-    const panel=document.createElement("div");panel.className="pnra-suite-panel";
-    const p=document.createElement("p");p.textContent="Enter a small set of numeric observations separated by commas. The calculator reports descriptive statistics only; it does not infer causation or replace a planned statistical analysis.";
-    const input=document.createElement("textarea");input.placeholder="Example: 4, 7, 7, 9, 12";input.setAttribute("aria-label","Numeric observations");
-    const result=document.createElement("div");result.className="pnra-stat-result";result.setAttribute("aria-live","polite");
-    const button=document.createElement("button");button.className="pnra-suite-button";button.textContent="Calculate descriptive statistics";
-    button.addEventListener("click",()=>{
-      const values=input.value.split(/[,s]+/).filter(Boolean).map(Number);
-      if(values.length<2||values.some(x=>!Number.isFinite(x))){result.textContent="Enter at least two valid numbers.";return;}
-      const sorted=values.slice().sort((a,b)=>a-b),mean=values.reduce((a,b)=>a+b,0)/values.length;
-      const median=sorted.length%2?sorted[(sorted.length-1)/2]:(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2;
-      const variance=values.reduce((s,x)=>s+(x-mean)**2,0)/(values.length-1);
-      const frequencies=new Map();values.forEach(x=>frequencies.set(x,(frequencies.get(x)||0)+1));
-      const maxFreq=Math.max(...frequencies.values()),modes=[...frequencies].filter(x=>x[1]===maxFreq).map(x=>x[0]);
-      const mid=Math.floor(sorted.length/2),lower=sorted.slice(0,mid),upper=sorted.slice(Math.ceil(sorted.length/2));
-      const med=arr=>arr.length%2?arr[(arr.length-1)/2]:(arr.length?((arr[arr.length/2-1]+arr[arr.length/2])/2):median);
-      const q1=med(lower),q3=med(upper),sd=Math.sqrt(variance);
-      result.textContent="n = "+values.length+" | Mean = "+mean.toFixed(3)+" | Median = "+median+" | Mode = "+(maxFreq===1?"No repeated mode":modes.join(", "))+" | Sample variance = "+variance.toFixed(3)+" | Sample SD = "+sd.toFixed(3)+" | SEM = "+(sd/Math.sqrt(values.length)).toFixed(3)+" | Q1 = "+q1+" | Q3 = "+q3+" | IQR = "+(q3-q1)+" | Range = "+(sorted[sorted.length-1]-sorted[0]);
-    });
-    panel.append(p,input,button,result);root.append(panel);
+    const panel=document.createElement("section");panel.className="pnra-suite-panel";
+    const heading=document.createElement("h2");heading.textContent="Descriptive statistics workbench";
+    const intro=document.createElement("p");intro.textContent="Enter numeric observations separated by commas, semicolons, spaces, or line breaks. Choose whether the data represent a sample or a complete population. Quartiles use the median-of-halves method.";
+    const inputLabel=document.createElement("label");inputLabel.textContent="Numeric observations";
+    const input=document.createElement("textarea");input.rows=5;input.placeholder="Example:\n4, 7, 7, 9, 12";input.setAttribute("aria-label","Numeric observations");inputLabel.append(input);
+    const options=document.createElement("div");options.className="pnra-suite-form";
+    const varianceLabel=document.createElement("label");varianceLabel.textContent="Variance and standard deviation";
+    const varianceMode=document.createElement("select");varianceMode.setAttribute("aria-label","Choose sample or population statistics");
+    [["sample","Sample statistics (n − 1)"],["population","Population statistics (N)"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;varianceMode.append(option);});
+    varianceLabel.append(varianceMode);options.append(varianceLabel);
+    const calculateButton=document.createElement("button");calculateButton.type="button";calculateButton.className="pnra-suite-button";calculateButton.textContent="Calculate descriptive statistics";
+    const results=document.createElement("div");results.className="pnra-stat-result";results.setAttribute("aria-live","polite");results.setAttribute("aria-atomic","true");
+    const format=value=>Number.isFinite(value)?(Math.abs(value)>=100000||Math.abs(value)>0&&Math.abs(value)<0.0001?value.toExponential(3):Number(value.toFixed(4)).toString()):"Not defined";
+    const parse=raw=>raw.trim()?raw.trim().split(/[,;\s]+/).filter(Boolean).map(Number):[];
+    const median=values=>{if(!values.length)return null;const middle=Math.floor(values.length/2);return values.length%2?values[middle]:(values[middle-1]+values[middle])/2;};
+    function metric(label,value){const card=document.createElement("article");card.className="pnra-suite-card";const name=document.createElement("p");name.className="pnra-suite-count";name.textContent=label;const number=document.createElement("strong");number.textContent=value;number.style.display="block";number.style.fontSize="20px";number.style.color="var(--color-heading)";card.append(name,number);return card;}
+    function showError(message){results.replaceChildren();const note=document.createElement("p");note.textContent=message;note.setAttribute("role","alert");results.append(note);}
+    function calculateDescriptives(){
+      const values=parse(input.value);
+      if(values.length<2){showError("Enter at least two numeric observations.");return;}
+      if(values.length>5000){showError("For this browser-based workbench, use 5,000 observations or fewer at a time.");return;}
+      if(values.some(value=>!Number.isFinite(value))){showError("Every entry must be a valid number. Check for stray words or separators.");return;}
+      const sorted=values.slice().sort((a,b)=>a-b),n=values.length,mean=values.reduce((sum,value)=>sum+value,0)/n;
+      const medianValue=median(sorted),lower=sorted.slice(0,Math.floor(n/2)),upper=sorted.slice(Math.ceil(n/2));
+      const q1=median(lower),q3=median(upper),iqr=q3-q1,min=sorted[0],max=sorted[n-1],range=max-min;
+      const squared=values.reduce((sum,value)=>sum+(value-mean)**2,0),denominator=varianceMode.value==="sample"?n-1:n;
+      const variance=squared/denominator,sd=Math.sqrt(variance),sem=varianceMode.value==="sample"?sd/Math.sqrt(n):null;
+      const frequencies=new Map();values.forEach(value=>frequencies.set(value,(frequencies.get(value)||0)+1));
+      const maxFrequency=Math.max(...frequencies.values()),modes=[...frequencies.entries()].filter(([,count])=>count===maxFrequency).map(([value])=>value);
+      const modeText=maxFrequency===1?"No repeated mode":modes.map(format).join(", ");
+      const lowerFence=q1-1.5*iqr,upperFence=q3+1.5*iqr,outliers=sorted.filter(value=>value<lowerFence||value>upperFence);
+      const cv=mean>0?(sd/mean)*100:null;
+      results.replaceChildren();
+      const summary=document.createElement("p");summary.textContent="n = "+n+" · "+(varianceMode.value==="sample"?"Sample":"Population")+" variance convention";results.append(summary);
+      const grid=document.createElement("div");grid.className="pnra-suite-grid";
+      [
+        ["Mean",format(mean)],["Median",format(medianValue)],["Mode",modeText],["Minimum",format(min)],["Maximum",format(max)],["Range",format(range)],
+        ["First quartile (Q1)",format(q1)],["Third quartile (Q3)",format(q3)],["Interquartile range",format(iqr)],
+        [varianceMode.value==="sample"?"Sample variance":"Population variance",format(variance)],
+        [varianceMode.value==="sample"?"Sample standard deviation":"Population standard deviation",format(sd)],
+        ["Standard error of the mean",sem===null?"Not shown in population mode":format(sem)],
+        ["Coefficient of variation",cv===null?"Not meaningful here":format(cv)+"%"]
+      ].forEach(([label,value])=>grid.append(metric(label,value)));
+      results.append(grid);
+      const outlierPanel=document.createElement("div");outlierPanel.className="pnra-suite-card";outlierPanel.style.marginTop="12px";
+      const outlierHeading=document.createElement("strong");outlierHeading.textContent="1.5 × IQR screening";
+      const outlierText=document.createElement("p");outlierText.textContent="Lower fence: "+format(lowerFence)+" · Upper fence: "+format(upperFence)+" · Observations outside the fences: "+(outliers.length?outliers.map(format).join(", "):"None");
+      const outlierCaveat=document.createElement("p");outlierCaveat.textContent="This rule flags values for investigation; it does not prove that an observation is erroneous or should be removed.";
+      outlierPanel.append(outlierHeading,outlierText,outlierCaveat);results.append(outlierPanel);
+      const distribution=document.createElement("div");distribution.className="pnra-suite-card";distribution.style.marginTop="12px";
+      const distributionHeading=document.createElement("h3");distributionHeading.textContent="Frequency distribution";
+      const frequencyTable=document.createElement("table");frequencyTable.className="pnra-stat-frequency";
+      const head=document.createElement("thead"),headerRow=document.createElement("tr");
+      ["Interval","Frequency","Relative frequency"].forEach(label=>{const th=document.createElement("th");th.textContent=label;headerRow.append(th);});head.append(headerRow);frequencyTable.append(head);
+      const body=document.createElement("tbody");
+      const binCount=min===max?1:Math.min(10,Math.max(3,Math.ceil(Math.log2(n)+1)));
+      const width=min===max?1:(max-min)/binCount,counts=Array(binCount).fill(0);
+      sorted.forEach(value=>{const index=min===max?0:Math.min(binCount-1,Math.floor((value-min)/width));counts[index]++;});
+      counts.forEach((count,index)=>{
+        if(!count)return;
+        const lowerBound=min+index*width,upperBound=min===max?max:min+(index+1)*width;
+        const row=document.createElement("tr"),interval=document.createElement("td"),frequency=document.createElement("td"),relative=document.createElement("td");
+        interval.textContent=min===max?format(min):format(lowerBound)+" to "+format(upperBound)+(index===binCount-1?" (inclusive)":"");
+        frequency.textContent=String(count);relative.textContent=(count/n*100).toFixed(1)+"%";
+        row.append(interval,frequency,relative);body.append(row);
+      });
+      frequencyTable.append(body);distribution.append(distributionHeading,frequencyTable);results.append(distribution);
+      const method=document.createElement("p");method.className="pnra-suite-count";method.textContent="Quartiles are calculated by splitting the ordered observations into lower and upper halves and taking each half's median. Different software packages may use different quartile conventions.";
+      results.append(method);
+    }
+    calculateButton.addEventListener("click",calculateDescriptives);
+    panel.append(heading,intro,inputLabel,options,calculateButton,results);root.append(panel);
 
     const advanced=document.createElement("section");advanced.className="pnra-suite-panel";advanced.style.marginTop="16px";
-    const ah=document.createElement("h2");ah.textContent="Additional statistical tools";advanced.append(ah);
+    const advancedHeading=document.createElement("h2");advancedHeading.textContent="Association and group-difference tools";
     const mode=document.createElement("select");mode.setAttribute("aria-label","Choose statistical tool");
-    [["correlation","Pearson correlation"],["effect","Cohen's d effect size"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;mode.append(o);});
+    [["correlation","Pearson correlation"],["effect","Cohen's d effect size"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;mode.append(option);});
     const help=document.createElement("p");help.className="pnra-suite-count";
-    const a=document.createElement("textarea"),b=document.createElement("textarea");
-    a.placeholder="Dataset A: 2, 4, 5, 7, 9";b.placeholder="Dataset B: 3, 5, 6, 8, 10";
-    const calculate=document.createElement("button");calculate.className="pnra-suite-button";calculate.textContent="Calculate";
+    const firstLabel=document.createElement("label");firstLabel.textContent="Dataset X or Group 1";
+    const first=document.createElement("textarea");first.rows=3;first.placeholder="2, 4, 5, 7, 9";firstLabel.append(first);
+    const secondLabel=document.createElement("label");secondLabel.textContent="Dataset Y or Group 2";
+    const second=document.createElement("textarea");second.rows=3;second.placeholder="3, 5, 6, 8, 10";secondLabel.append(second);
+    const advancedButton=document.createElement("button");advancedButton.type="button";advancedButton.className="pnra-suite-button";advancedButton.textContent="Calculate";
     const output=document.createElement("p");output.className="pnra-stat-result";output.setAttribute("aria-live","polite");
-    function setMode(){const corr=mode.value==="correlation";b.hidden=!corr;a.placeholder=corr?"Dataset X: 2, 4, 5, 7, 9":"Group 1: 12, 14, 15, 16";help.textContent=corr?"Enter paired observations in matching order. Pearson r describes the strength and direction of a linear association.":"Enter two independent groups. Cohen's d expresses the difference between group means in pooled standard-deviation units.";output.textContent=""; }
+    const parseField=field=>parse(field.value);
+    function setMode(){const correlation=mode.value==="correlation";secondLabel.hidden=!correlation;first.placeholder=correlation?"Dataset X: 2, 4, 5, 7, 9":"Group 1: 12, 14, 15, 16";help.textContent=correlation?"Enter paired observations in matching order, with at least three pairs. Pearson r describes linear association, not causation.":"Enter two independent groups with at least two observations each. Cohen's d expresses the mean difference in pooled-standard-deviation units.";output.textContent="";}
     mode.addEventListener("change",setMode);
-    const parse=field=>field.value.split(/[,;\s]+/).filter(Boolean).map(Number);
-    calculate.addEventListener("click",()=>{
-      const x=parse(a),y=parse(b);
-      if(x.length<2||x.some(v=>!Number.isFinite(v))){output.textContent="Enter at least two valid numbers in the first dataset.";return;}
+    advancedButton.addEventListener("click",()=>{
+      const x=parseField(first),y=parseField(second);
+      if(x.length<2||x.length>5000||x.some(value=>!Number.isFinite(value))){output.textContent="Enter between 2 and 5,000 valid observations in the first dataset.";return;}
       if(mode.value==="correlation"){
-        if(y.length!==x.length||y.length<3||y.some(v=>!Number.isFinite(v))){output.textContent="Enter two valid datasets with the same number of at least three paired observations.";return;}
-        const mx=x.reduce((s,v)=>s+v,0)/x.length,my=y.reduce((s,v)=>s+v,0)/y.length;
-        const numerator=x.reduce((s,v,i)=>s+(v-mx)*(y[i]-my),0);
-        const dx=Math.sqrt(x.reduce((s,v)=>s+(v-mx)**2,0)),dy=Math.sqrt(y.reduce((s,v)=>s+(v-my)**2,0));
-        if(!dx||!dy){output.textContent="Correlation is undefined when either dataset has no variation.";return;}
-        const r=numerator/(dx*dy);output.textContent="Pearson r = "+r.toFixed(4)+" · n = "+x.length+" · "+(r>0?"Positive":r<0?"Negative":"No")+" linear association";
+        if(y.length!==x.length||y.length<3||y.some(value=>!Number.isFinite(value))){output.textContent="Enter two valid datasets with the same number of at least three paired observations.";return;}
+        const mx=x.reduce((sum,value)=>sum+value,0)/x.length,my=y.reduce((sum,value)=>sum+value,0)/y.length;
+        const numerator=x.reduce((sum,value,index)=>sum+(value-mx)*(y[index]-my),0);
+        const dx=Math.sqrt(x.reduce((sum,value)=>sum+(value-mx)**2,0)),dy=Math.sqrt(y.reduce((sum,value)=>sum+(value-my)**2,0));
+        if(!dx||!dy){output.textContent="Pearson correlation is undefined when either dataset has no variation.";return;}
+        const r=Math.max(-1,Math.min(1,numerator/(dx*dy)));
+        output.textContent="Pearson r = "+r.toFixed(4)+" · paired n = "+x.length+" · "+(r>0?"Positive":r<0?"Negative":"No")+" linear association.";
       }else{
-        if(y.length<2||y.some(v=>!Number.isFinite(v))){output.textContent="Enter at least two valid numbers in the second group.";return;}
-        const mean=arr=>arr.reduce((s,v)=>s+v,0)/arr.length;
-        const variance=arr=>arr.reduce((s,v)=>s+(v-mean(arr))**2,0)/(arr.length-1);
-        const pooled=Math.sqrt(((x.length-1)*variance(x)+(y.length-1)*variance(y))/(x.length+y.length-2));
+        if(y.length<2||y.length>5000||y.some(value=>!Number.isFinite(value))){output.textContent="Enter between 2 and 5,000 valid observations in the second group.";return;}
+        const mean=values=>values.reduce((sum,value)=>sum+value,0)/values.length;
+        const sampleVariance=values=>values.reduce((sum,value)=>sum+(value-mean(values))**2,0)/(values.length-1);
+        const pooled=Math.sqrt(((x.length-1)*sampleVariance(x)+(y.length-1)*sampleVariance(y))/(x.length+y.length-2));
         if(!pooled){output.textContent="Cohen's d is undefined when both groups have zero pooled variation.";return;}
-        const d=(mean(x)-mean(y))/pooled;output.textContent="Cohen's d = "+d.toFixed(4)+" · Group 1 mean = "+mean(x).toFixed(3)+" · Group 2 mean = "+mean(y).toFixed(3);
+        const d=(mean(x)-mean(y))/pooled;
+        output.textContent="Cohen's d = "+d.toFixed(4)+" · Group 1 mean = "+mean(x).toFixed(3)+" · Group 2 mean = "+mean(y).toFixed(3)+". Positive values indicate a higher Group 1 mean.";
       }
     });
-    advanced.append(mode,help,a,b,calculate,output);
-    const caveat=document.createElement("p");caveat.className="pnra-suite-count";caveat.textContent="These are exploratory calculations, not hypothesis tests. Interpret results in context, inspect assumptions and data quality, and do not infer causation from correlation.";
-    advanced.append(caveat);root.append(advanced);
+    const caution=document.createElement("p");caution.className="pnra-suite-count";caution.textContent="These tools do not perform hypothesis tests or establish causation. Check measurement quality, independence, distributional assumptions, outliers, and study design before interpreting a result.";
+    advanced.append(advancedHeading,mode,help,firstLabel,secondLabel,advancedButton,output,caution);root.append(advanced);
+
     const guide=document.createElement("section");guide.className="pnra-suite-panel";guide.style.marginTop="16px";
-    const gh=document.createElement("h2");gh.textContent="Statistical interpretation guide";
+    const guideHeading=document.createElement("h2");guideHeading.textContent="Statistical interpretation guide";
     const concepts=[
-      ["Mean","The arithmetic average. It can be influenced by extreme values."],
-      ["Median","The middle ordered value. It is often more robust than the mean for skewed distributions."],
-      ["Standard deviation","Describes spread around the mean in the original measurement units."],
-      ["Standard error","Describes the estimated variability of a sample statistic across repeated samples under a model."],
-      ["Pearson correlation","Describes the direction and strength of a linear association. It is sensitive to outliers and does not establish causation."],
-      ["Cohen's d","A standardized mean difference. Its interpretation depends on context, measurement quality, and study design."],
-      ["Confidence interval","A range produced by a method that, under its assumptions, has a stated long-run coverage rate. It is not a probability statement about a fixed parameter after observing the data."]
+      ["Mean and median","The mean is the arithmetic average. The median is the middle ordered value and is less affected by extreme observations."],
+      ["Variance and standard deviation","Variance measures squared dispersion. Standard deviation expresses spread in the original measurement units."],
+      ["Standard error","The standard error describes the estimated sampling variability of a statistic under a sampling model. It is not the same as the standard deviation of individual observations."],
+      ["Quartiles and IQR","Quartiles divide ordered data into sections. The interquartile range measures the spread of the middle half of observations."],
+      ["Pearson correlation","Pearson r summarizes linear association. It can be sensitive to outliers and does not establish causation."],
+      ["Cohen's d","Cohen's d is a standardized mean difference. Its practical meaning depends on context, measurement, and study design."],
+      ["Confidence intervals","A confidence interval procedure has a stated long-run coverage rate under its assumptions. It is not a probability statement about a fixed parameter after observing one interval."]
     ];
     const guideGrid=document.createElement("div");guideGrid.className="pnra-suite-grid";
-    concepts.forEach(([name,desc])=>{const item=document.createElement("article");item.className="pnra-suite-card";const title=document.createElement("h3");title.textContent=name;const textNode=document.createElement("p");textNode.textContent=desc;item.append(title,textNode);guideGrid.append(item);});
-    guide.append(gh,guideGrid);root.append(guide);setMode();
+    concepts.forEach(([name,description])=>{const card=document.createElement("article");card.className="pnra-suite-card";const title=document.createElement("h3");title.textContent=name;const detail=document.createElement("p");detail.textContent=description;card.append(title,detail);guideGrid.append(card);});
+    guide.append(guideHeading,guideGrid);root.append(guide);setMode();
   }
 
   function renderCitationBuilder(){
