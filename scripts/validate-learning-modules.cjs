@@ -19,6 +19,7 @@ const quizSource = read("lesson-quizzes.js");
 const flashcardSource = read("lesson-flashcards.js");
 const experienceSource = read("lesson-experience.js");
 const assessmentSource = read("classroom-assessments.js");
+const progressSyncSource = read("learner-progress-sync.js");
 const classroomSource = read("classroom-learning.js");
 const librarySource = read("learning-library.js");
 const examSource = read("examination-center.js");
@@ -42,6 +43,7 @@ const curriculumRef = loader.match(/curriculum\.js\?v=([^"]+)/);
 check(Boolean(curriculumRef), "Curriculum loader must use a versioned cache-busting reference.");
 check(loader.includes('"classroom-assessments.js'), "Shared classroom assessment engine is not loaded.");
 check(loader.includes('"classroom-learning.js'), "Classroom learning engine is not loaded.");
+check(loader.includes('"learner-progress-sync.js'), "Account-linked learner progress sync is not loaded.");
 check(loader.includes('"examination-center.js'), "Independent learner Examination Center is not loaded.");
 check(loader.includes('"learning-library.js'), "Academic Learning Library is not loaded.");
 check(classroomSource.includes("CorConAssessmentUI"), "Classroom learning is not integrated with the shared assessment UI.");
@@ -71,6 +73,9 @@ try {
 }
 
 const api = curriculumWindow.CurriculumModule;
+check(curriculumSource.includes("getProgressSnapshot") && curriculumSource.includes("importProgress"), "Curriculum progress sync API is missing.");
+check(progressSyncSource.includes("corcon_learner_progress") && progressSyncSource.includes("corcon_learner_notes"), "Account progress sync does not separate teacher-visible progress from private notes.");
+check(progressSyncSource.includes("isIndividualLearner") && progressSyncSource.includes("corcon:progress-changed"), "Account progress sync is not scoped to independent learners and progress events.");
 check(Boolean(api && typeof api.getCourses === "function" && typeof api.getAllLessons === "function"),
   "Curriculum public API is incomplete.");
 
@@ -130,6 +135,7 @@ const migrationFiles = fs.existsSync(path.join(root, "supabase/migrations"))
   : [];
 check(migrationFiles.length >= 8, "Expected the eight foundational Supabase migrations; found " + migrationFiles.length + ".");
 check(migrationFiles.some(file => file.includes("shared_assessment_system")), "Shared assessment database migration is missing.");
+check(migrationFiles.some(file => file.includes("learner_progress_sync")), "Account-linked learner progress migration is missing.");
 
 if (errors.length) {
   errors.forEach(message => console.error("[corcon-quality] FAIL: " + message));
