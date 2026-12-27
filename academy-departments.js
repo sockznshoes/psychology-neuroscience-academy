@@ -690,6 +690,10 @@
       const min=sorted[0],max=sorted[n-1],q1=lower.length?median(lower):min,q3=upper.length?median(upper):max,iqr=q3-q1,range=max-min;
       const squared=values.reduce((sum,value)=>sum+(value-mean)**2,0),denominator=varianceMode.value==="sample"?n-1:n;
       const variance=squared/denominator,sd=Math.sqrt(variance),sem=varianceMode.value==="sample"?sd/Math.sqrt(n):null;
+      const tCritical95=[12.706,4.303,3.182,2.776,2.571,2.447,2.365,2.306,2.262,2.228,2.201,2.179,2.160,2.145,2.131,2.120,2.110,2.101,2.093,2.086,2.080,2.074,2.069,2.064,2.060,2.056,2.052,2.048,2.045,2.042];
+      const critical=varianceMode.value==="sample"?(n-1<=30?tCritical95[n-2]:1.96):null;
+      const ciMargin=sem===null?null:critical*sem;
+      const ciText=ciMargin===null?"Not available in population mode":format(mean-ciMargin)+" to "+format(mean+ciMargin);
       const frequencies=new Map();values.forEach(value=>frequencies.set(value,(frequencies.get(value)||0)+1));
       const maxFrequency=Math.max(...frequencies.values()),modes=[...frequencies.entries()].filter(([,count])=>count===maxFrequency).map(([value])=>value);
       const modeText=maxFrequency===1?"No repeated mode":modes.map(format).join(", ");
@@ -704,6 +708,7 @@
         [varianceMode.value==="sample"?"Sample variance":"Population variance",format(variance)],
         [varianceMode.value==="sample"?"Sample standard deviation":"Population standard deviation",format(sd)],
         ["Standard error of the mean",sem===null?"Not shown in population mode":format(sem)],
+        ["95% confidence interval for the mean",ciText],
         ["Coefficient of variation",cv===null?"Not meaningful here":format(cv)+"%"]
       ].forEach(([label,value])=>grid.append(metric(label,value)));
       results.append(grid);
@@ -730,7 +735,7 @@
         row.append(interval,frequency,relative);body.append(row);
       });
       frequencyTable.append(body);distribution.append(distributionHeading,frequencyTable);results.append(distribution);
-      const method=document.createElement("p");method.className="pnra-suite-count";method.textContent="Quartiles are calculated by splitting the ordered observations into lower and upper halves and taking each half's median. Different software packages may use different quartile conventions.";
+      const method=document.createElement("p");method.className="pnra-suite-count";method.textContent="Quartiles use the median-of-halves convention. The sample 95% confidence interval uses two-sided t critical values through 30 degrees of freedom and a 1.96 large-sample approximation above that. Interpret intervals only when the sampling design and model assumptions are reasonable; an interval is not a probability statement about a fixed parameter.";
       results.append(method);
     }
     calculateButton.addEventListener("click",calculateDescriptives);
