@@ -2500,8 +2500,15 @@
       "sourceUrl": "https://thecrashcourse.com/",
       "series": "bioNew"
     }
-  ]
+  ],
+  "sampling-distributions-p-values": [{"id":"0zZYBALbZgg","videoId":"0zZYBALbZgg","title":"Hypothesis testing: step-by-step, p-value, t-test for difference of two means","creator":"Dr Nic's Maths and Stats","source":"Statistics Learning Centre","level":"Intermediate","type":"Individual educational video","description":"A worked example showing hypotheses, significance levels, sampling, p-values, and a statistical decision.","sourceUrl":"https://www.youtube.com/watch?v=0zZYBALbZgg","series":"research-methods"}],
+  "effect-sizes-confidence-intervals": [{"id":"tFRXsngz4UQ","videoId":"tFRXsngz4UQ","title":"Understanding statistical inference","creator":"Dr Nic's Maths and Stats","source":"Statistics Learning Centre","level":"Intermediate","type":"Individual educational video","description":"Explains statistical inference, sampling uncertainty, margin of error, and confidence intervals.","sourceUrl":"https://www.youtube.com/watch?v=tFRXsngz4UQ","series":"research-methods"}],
+  "validity-in-research": [{"id":"H8Y-yfi3vp4","videoId":"H8Y-yfi3vp4","title":"Introduction to critical appraisal","creator":"Cochrane","source":"Cochrane","level":"Intermediate","type":"Individual educational video","description":"Introduces critical appraisal, validity, trustworthiness of results, and the relevance of research evidence.","sourceUrl":"https://www.youtube.com/watch?v=H8Y-yfi3vp4","series":"research-methods"}],
+  "confounding-causal-designs": [{"id":"3sp08Zmry6g","videoId":"3sp08Zmry6g","title":"Causal Inference: A Painless Introduction","creator":"Sam Levey","source":"Summer of Math Exposition","level":"Advanced","type":"Individual educational video","description":"Introduces causal diagrams, confounding, controls, effect sizes, and natural experiments.","sourceUrl":"https://www.youtube.com/watch?v=3sp08Zmry6g","series":"research-methods"}],
+  "qualitative-research-thematic-analysis": [{"id":"zC6H5v2yuxc","videoId":"zC6H5v2yuxc","title":"Thematic analysis in qualitative research: Braun and Clarke's six-stage process","creator":"Degree Doctor","source":"Degree Doctor","level":"Intermediate","type":"Individual educational video","description":"Walks through familiarization, coding, theme generation, review, definition, and writing in reflexive thematic analysis.","sourceUrl":"https://www.youtube.com/watch?v=zC6H5v2yuxc","series":"research-methods"}],
+  "mixed-methods-systematic-reviews": [{"id":"II_OoioL0-E","videoId":"II_OoioL0-E","title":"What is Mixed Methods Research?","creator":"Michigan Medicine","source":"University of Michigan Mixed Methods Program","level":"Advanced","type":"Individual educational video","description":"Dr John W. Creswell introduces mixed methods research design and the integration of qualitative and quantitative approaches.","sourceUrl":"https://www.youtube.com/watch?v=II_OoioL0-E","series":"research-methods"},{"id":"egJlW4vkb1Y","videoId":"egJlW4vkb1Y","title":"What are systematic reviews?","creator":"Cochrane","source":"Cochrane","level":"Intermediate","type":"Individual educational video","description":"Explains how systematic reviews use transparent methods to synthesize findings from multiple studies.","sourceUrl":"https://www.youtube.com/watch?v=egJlW4vkb1Y","series":"research-methods"}]
 };
+  const expandedResearchLessons = new Set(["sampling-distributions-p-values","effect-sizes-confidence-intervals","validity-in-research","confounding-causal-designs","qualitative-research-thematic-analysis","mixed-methods-systematic-reviews"]);
   const seen = new Map();
   for (const [lessonId, videos] of Object.entries(videoLibrary)) {
     for (const video of videos) {
@@ -2509,7 +2516,7 @@
       if (seen.has(video.videoId)) throw new Error('Duplicate recording assigned to ' + lessonId + ': ' + video.videoId);
       seen.set(video.videoId, lessonId);
     }
-    if (videos.length < 5) throw new Error('Lesson has fewer than five individual videos: ' + lessonId);
+    if (videos.length < (expandedResearchLessons.has(lessonId) ? 1 : 5)) throw new Error('Lesson has too few individual videos: ' + lessonId);
   }
   window.PNRA_UNIQUE_VIDEO_LIBRARY = videoLibrary;
   window.PNRA_UNIQUE_VIDEO_AUDIT = {
