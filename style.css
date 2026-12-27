@@ -781,9 +781,28 @@ p {
 /* ------------------------------------------------------------
    19. ACCESSIBILITY
    ------------------------------------------------------------ */
+.skip-link {
+  position: fixed;
+  z-index: 10000;
+  top: 12px;
+  left: 12px;
+  padding: 10px 14px;
+  transform: translateY(-160%);
+  border: 2px solid var(--color-primary);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-heading);
+  font: 700 12px/1.4 var(--font-interface);
+  box-shadow: var(--shadow-card);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 3px solid var(--color-warning);
   outline-offset: 3px;
 }
 
