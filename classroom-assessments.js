@@ -217,7 +217,7 @@ async function renderStudent(){
  }).join("");
  root.querySelectorAll("[data-student-assignment]").forEach(card=>{
   const id=card.dataset.studentAssignment,button=card.querySelector("[data-start-assessment]");
-  if(attempts.length>=a.max_attempts){button.disabled=true;button.textContent="All attempts used";}
+  if(Number(card.dataset.usedAttempts)>=Number(card.dataset.maxAttempts)){button.disabled=true;button.textContent="All attempts used";}
   button.addEventListener("click",async()=>{
    button.disabled=true;status(card.querySelector("[data-student-assessment-status]"),"Opening assessment…");
    const {data,error}=await db().rpc("corcon_start_assessment",{p_assignment_id:id});
