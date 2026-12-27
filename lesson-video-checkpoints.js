@@ -16,6 +16,14 @@
   });
 
   const banks = {
+
+    "mUELAiHbCxc": [
+      mc("personality-theory-01",173,"Psychoanalytic Theory","Which idea is central to the psychoanalytic perspective presented in the video?",["Unconscious processes can influence personality and behavior","Personality is determined only by current social roles","Traits cannot be measured","All behavior is fully conscious and deliberate"],0,"Psychoanalytic theory emphasizes unconscious processes and their possible influence on personality and behavior."),
+      mc("personality-theory-02",227,"Id, Ego, and Superego","Which description best matches the roles of the id, ego, and superego in Freud's model?",["The id seeks immediate gratification, the ego responds to reality, and the superego represents internalized standards","The id stores memories, the ego controls reflexes, and the superego regulates sleep","The three terms are names for the Big Five dimensions","The ego seeks immediate gratification while the id follows social rules"],0,"In Freud's model, the id follows the pleasure principle, the ego mediates with reality, and the superego represents internalized standards."),
+      mc("personality-theory-03",477,"Neo-Freudian Perspectives","What is one broad way later psychoanalytic thinkers expanded or challenged Freud's original account?",["They gave greater attention to social, cultural, and interpersonal influences","They rejected the idea that personality could be studied","They replaced every personality theory with the Big Five","They argued that development stops in early childhood"],0,"Neo-Freudian thinkers developed psychoanalytic ideas in different directions, including greater attention to social and cultural influences."),
+      wr("personality-theory-04",624,"Humanistic Perspectives","Compare one idea associated with Maslow's humanistic approach and one idea associated with Rogers' person-centered perspective.","Explain how each approach understands growth, self-concept, or personal development.","Maslow emphasized needs and self-actualization; Rogers emphasized self-concept, acceptance, and conditions that support personal growth.")
+    ],
+
     "P3FKHH2RzjI": [
       mc("yale1-01", 220, "Psychology's Scope",
         "Which description best captures psychology as presented in the course introduction?",
@@ -4593,6 +4601,7 @@
   };
 
   window.PNRA_VIDEO_CHECKPOINT_SOURCES = {
+    "mUELAiHbCxc": "https://nerdfighteria.info/v/mUELAiHbCxc/",
     "7P0iP2Zm6a4": "https://nerdfighteria.info/v/7P0iP2Zm6a4/",
     "h6HLDV0T5Q8": "https://nerdfighteria.info/v/h6HLDV0T5Q8/",
     "UGxGDdQnC1Y": "https://nerdfighteria.info/v/UGxGDdQnC1Y/",
