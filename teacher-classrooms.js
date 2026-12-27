@@ -122,7 +122,7 @@
     return {members:membersResult.data||[],assignments,submissions};
   }
 
-  function renderAnalytics(data){
+  async function renderAnalytics(data){
     const {members,assignments,submissions}=data;
     const published=assignments.filter(item=>item.published);
     const expected=members.length*published.length;
@@ -147,18 +147,28 @@
       </div>
       <p class="corcon-classroom-muted">${expected?"Completion is calculated from published assignments and current enrollment.":"Classroom completion becomes available after students enroll and assignments are published."} Only recorded submissions and grades are included.</p>`;
 
+    const profileMap=new Map();
+    if(members.length){
+      const profileResult=await client().from("corcon_user_profiles")
+        .select("user_id,display_name")
+        .in("user_id",members.map(member=>member.student_id));
+      if(!profileResult.error){
+        (profileResult.data||[]).forEach(profile=>profileMap.set(profile.user_id,profile.display_name));
+      }
+    }
+    const studentName=(member,index)=>profileMap.get(member.student_id)||("Student "+(index+1));
     const byStudent=members.map((member,index)=>{
       const work=submissions.filter(item=>item.student_id===member.student_id && published.some(a=>a.id===item.assignment_id));
       const scored=work.filter(item=>item.grade!==null);
       const avg=scored.length?Math.round(scored.reduce((sum,item)=>sum+Number(item.grade),0)/scored.length*10)/10:null;
-      return {member,index,work,scored,avg};
+      return {member,index,work,scored,avg,name:studentName(member,index)};
     });
     const studentTarget=document.getElementById("corcon-student-analytics");
     studentTarget.innerHTML=byStudent.length?`
       <div class="corcon-classroom-table-wrap"><table class="corcon-classroom-table">
         <thead><tr><th>Student</th><th>Joined</th><th>Submitted</th><th>Graded</th><th>Average grade</th></tr></thead>
         <tbody>${byStudent.map(item=>`<tr>
-          <td>Student ${item.index+1}<br><span class="corcon-classroom-muted">Account · ${escape(item.member.student_id.slice(0,8))}</span></td>
+          <td>${escape(item.name)}<br><span class="corcon-classroom-muted">Account · ${escape(item.member.student_id.slice(0,8))}</span></td>
           <td>${escape(new Date(item.member.joined_at).toLocaleDateString())}</td>
           <td>${item.work.length} / ${published.length}</td>
           <td>${item.scored.length}</td>
@@ -170,18 +180,28 @@
     roster.innerHTML=members.length?`
       <div class="corcon-classroom-table-wrap"><table class="corcon-classroom-table">
         <thead><tr><th>Student</th><th>Account reference</th><th>Enrollment date</th></tr></thead>
-        <tbody>${members.map((member,index)=>`<tr><td>Student ${index+1}</td><td>${escape(member.student_id.slice(0,8))}</td><td>${escape(new Date(member.joined_at).toLocaleDateString())}</td></tr>`).join("")}</tbody>
+        <tbody>${members.map((member,index)=>`<tr><td>${escape(studentName(member,index))}</td><td>${escape(member.student_id.slice(0,8))}</td><td>${escape(new Date(member.joined_at).toLocaleDateString())}</td></tr>`).join("")}</tbody>
       </table></div>`:'<p class="corcon-classroom-muted">No students have joined this classroom yet.</p>';
 
     const assignmentOverview=document.getElementById("corcon-classroom-assignment-overview");
     assignmentOverview.innerHTML=assignments.length?assignments.map(assignment=>{
       const work=submissions.filter(item=>item.assignment_id===assignment.id);
       const awaiting=work.filter(item=>item.grade===null).length;
+      const submissionRows=work.length?work.map(submission=>{
+        const studentIndex=members.findIndex(member=>member.student_id===submission.student_id);
+        const name=studentName({student_id:submission.student_id},Math.max(0,studentIndex));
+        return `<div class="corcon-assignment-submission">
+          <strong>${escape(name)} · ${escape(new Date(submission.submitted_at).toLocaleString())}</strong>
+          <p>${escape(submission.response_text||"No written response.")}</p>
+          <p class="corcon-classroom-muted">${submission.grade===null?"Awaiting grading":"Graded · "+escape(submission.grade)+"/100"}</p>
+        </div>`;
+      }).join(""):'<p class="corcon-classroom-muted">No student submissions have been received yet.</p>';
       return `<article class="corcon-assignment-item">
         <h3>${escape(assignment.title)}</h3>
         <p class="corcon-classroom-muted">${assignment.published?"Published":"Draft"}${assignment.due_at?" · Due "+escape(new Date(assignment.due_at).toLocaleString()):""} · ${work.length} submission(s) · ${awaiting} awaiting grading</p>
         <p class="corcon-classroom-muted">${escape(assignment.instructions)}</p>
         ${assignment.resource_url?'<p><a href="'+escape(assignment.resource_url)+'" target="_blank" rel="noopener noreferrer">Open learning resource</a></p>':""}
+        <h4>Student submissions</h4>${submissionRows}
       </article>`;
     }).join(""):'<p class="corcon-classroom-muted">No assignments have been created for this classroom yet.</p>';
 
@@ -195,7 +215,11 @@
           <div class="corcon-assignment-submission">
             <strong>Student ${Math.max(1,members.findIndex(member=>member.student_id===submission.student_id)+1)} · ${escape(new Date(submission.submitted_at).toLocaleString())}</strong>
             <p>${escape(submission.response_text||"No written response.")}</p>
-            ${submission.grade===null?`<form class="corcon-grade-form" data-grade-form><input name="grade" type="number" min="0" max="100" step="0.5" placeholder="Grade / 100" required><input name="feedback" type="text" maxlength="10000" placeholder="Feedback"><button class="corcon-classroom-secondary" type="submit">Save grade</button></form>`:'<p><strong>Grade: '+escape(submission.grade)+'/100</strong><br>'+escape(submission.feedback)+'</p>'}
+            <form class="corcon-grade-form" data-grade-form>
+              <input name="grade" type="number" min="0" max="100" step="0.5" placeholder="Grade / 100" value="${submission.grade===null?"":escape(submission.grade)}" required>
+              <input name="feedback" type="text" maxlength="10000" placeholder="Feedback" value="${escape(submission.feedback||"")}">
+              <button class="corcon-classroom-secondary" type="submit">${submission.grade===null?"Save grade":"Update grade"}</button>
+            </form>
             <p class="corcon-classroom-status" data-grade-status></p><span hidden data-submission-id="${escape(submission.id)}"></span>
           </div>`).join(""):'<p class="corcon-classroom-muted">No submissions yet for this assignment.</p>'}
       </article>`;
@@ -403,7 +427,11 @@
         });
       });
     }catch(error){
-      tiles.innerHTML='<p class="corcon-classroom-status" data-kind="error">Classrooms could not be loaded: '+escape(error.message)+'</p>';
+      const recursive=/infinite recursion detected in policy for relation ["']classrooms["']/i.test(error.message||"");
+      const message=recursive
+        ? "The Supabase classroom security policies are still recursive. Apply migration 202612260005_corcon_fix_classroom_rls_recursion.sql in the Supabase SQL Editor, then reload CorCon."
+        : "Classrooms could not be loaded: "+error.message;
+      tiles.innerHTML='<p class="corcon-classroom-status" data-kind="error">'+escape(message)+'</p>';
     }
   }
 
