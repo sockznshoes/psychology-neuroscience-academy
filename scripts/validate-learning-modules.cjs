@@ -155,6 +155,7 @@ check(migrationFiles.some(file => file.includes("shared_assessment_system")), "S
 check(migrationFiles.some(file => file.includes("learner_progress_sync")), "Account-linked learner progress migration is missing.");
 check(migrationFiles.some(file => file.includes("202612270014_corcon_assessment_answer_release_guard")), "Assessment answer-release security migration 014 is missing.");
 check(migrationFiles.some(file => file.includes("202612270015_corcon_nonempty_assignment_submission")), "Assignment submission validation migration 015 is missing.");
+check(migrationFiles.some(file => file.includes("202612270016_corcon_assessment_attempt_concurrency_and_expiry")), "Assessment attempt concurrency and expiry migration 016 is missing.");
 
 if (errors.length) {
   errors.forEach(message => console.error("[corcon-quality] FAIL: " + message));
