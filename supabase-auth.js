@@ -38,7 +38,7 @@
     "academy-departments.js",
     "developer-dashboard.js?v=account-management-20261226",
     "teacher-application.js?v=teacher-workspace-first-20261226",
-    "teacher-classrooms.js?v=classrooms-20261226"
+    "teacher-classrooms.js?v=classroom-hubs-analytics-20261226"
   ];
 
   const nativeSet = Storage.prototype.setItem;
