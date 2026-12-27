@@ -34,8 +34,8 @@ for (const { file, source } of sources) {
     if (!new RegExp("revoke\\s+all\\s+on\\s+function\\s+public\\." + name + "\\s*\\(", "i").test(source)) {
       fail(file + ": SECURITY DEFINER function lacks an explicit PUBLIC privilege revocation: " + name);
     }
-    if (!new RegExp("grant\\s+execute\\s+on\\s+function\\s+public\\." + name + "\\s*\\(.*?\\)\\s+to\\s+authenticated", "is").test(source)) {
-      fail(file + ": SECURITY DEFINER function lacks an authenticated EXECUTE grant: " + name);
+    if (!new RegExp("grant\\s+execute\\s+on\\s+function\\s+public\\." + name + "\\s*\\(.*?\\)\\s+to\\s+(?:authenticated|service_role)", "is").test(source)) {
+      fail(file + ": SECURITY DEFINER function lacks an explicit trusted-role EXECUTE grant: " + name);
     }
   }
 }
