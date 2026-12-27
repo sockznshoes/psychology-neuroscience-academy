@@ -1,0 +1,262 @@
+(() => {
+"use strict";
+const account=()=>window.CorConAccount;
+const db=()=>account()?.getSupabase?.();
+const user=()=>account()?.getUser?.();
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const css=`
+.corcon-assessment-layout{display:grid;gap:14px;margin-top:12px}
+.corcon-assessment-panel{padding:14px;background:var(--color-background);border:1px solid var(--color-border);border-radius:8px}
+.corcon-assessment-panel h4{margin:0 0 8px;color:var(--color-heading);font:700 15px var(--font-heading,Georgia,serif)}
+.corcon-assessment-form{display:grid;gap:9px}
+.corcon-assessment-form label{display:grid;gap:5px;color:var(--color-text);font:600 10px/1.5 var(--font-interface,system-ui)}
+.corcon-assessment-form input,.corcon-assessment-form select,.corcon-assessment-form textarea{width:100%;padding:9px 10px;border:1px solid var(--color-border-dark);border-radius:6px;background:var(--color-surface);color:var(--color-text);font:11px/1.5 var(--font-interface,system-ui)}
+.corcon-assessment-form textarea{min-height:75px;resize:vertical}
+.corcon-assessment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.corcon-assessment-question{padding:12px;border:1px solid var(--color-border);border-radius:7px;background:var(--color-surface);display:grid;gap:8px}
+.corcon-assessment-question h5{margin:0;font:700 12px var(--font-heading,Georgia,serif)}
+.corcon-assessment-actions{display:flex;gap:7px;flex-wrap:wrap}
+.corcon-assessment-status{min-height:16px;color:var(--color-text-secondary);font:10px/1.6 var(--font-interface,system-ui)}
+.corcon-assessment-status[data-kind="error"]{color:#a33b36}
+.corcon-assessment-status[data-kind="success"]{color:#4f7548}
+.corcon-assessment-item{padding:12px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-surface);display:grid;gap:8px}
+.corcon-assessment-item h5{margin:0;color:var(--color-heading);font:700 14px var(--font-heading,Georgia,serif)}
+.corcon-assessment-muted{color:var(--color-text-secondary);font:10px/1.6 var(--font-interface,system-ui)}
+.corcon-assessment-question label{display:flex;align-items:flex-start;gap:7px;font:11px/1.5 var(--font-interface,system-ui)}
+.corcon-assessment-question input[type=radio],.corcon-assessment-question input[type=checkbox]{width:auto;margin-top:2px}
+@media(max-width:650px){.corcon-assessment-grid{grid-template-columns:1fr}}
+`;
+function styles(){if(document.getElementById("corcon-assessment-styles"))return;const s=document.createElement("style");s.id="corcon-assessment-styles";s.textContent=css;document.head.append(s);}
+function status(node,message,kind="info"){if(node){node.textContent=message;node.dataset.kind=kind;}}
+function lessonCatalog(){
+ const banks=window.AcademyLessonQuizzes?.getQuestionBanks?.()||{};
+ const lessons=window.CurriculumModule?.getAllLessons?.()||[];
+ return Object.entries(banks).filter(([,qs])=>Array.isArray(qs)&&qs.length).map(([id,qs])=>{
+  const record=window.CurriculumModule?.getLesson?.(id);
+  const lesson=record?.lesson||lessons.find(x=>x.id===id)||{};
+  const course=record?.course||{};
+  const module=record?.module||{};
+  return {lesson_id:id,title:lesson.title||id,description:lesson.description||"",subject:course.department||"Psychology",topic:module.title||lesson.title||id,academic_level:course.level||"All levels",
+   questions:qs.map(q=>({question:q.question||q.prompt||"",answers:Array.isArray(q.answers)?q.answers:[],correct:Number(q.correct??0),explanation:q.explanation||""}))};
+ });
+}
+async function syncCatalog(root){
+ const target=root.querySelector("[data-assessment-sync-status]");
+ status(target,"Preparing the Independent Learner question bank…");
+ const catalog=lessonCatalog();
+ if(!catalog.length){status(target,"The lesson question bank is not available yet. Reload the academy and try again.","error");return;}
+ const {data,error}=await db().rpc("corcon_sync_academy_assessments",{p_catalog:catalog});
+ if(error){status(target,"Library sync failed: "+error.message,"error");return;}
+ status(target,"Academy library synchronized: "+data+" lesson assessment(s) are available.","success");
+ await loadTeacher(root,root.dataset.classroomId);
+}
+function mountTeacher(detail,room){
+ if(!detail||!room||detail.querySelector('[data-classroom-tab="assessments"]'))return;
+ styles();
+ const nav=detail.querySelector(".corcon-classroom-tabs");
+ const host=detail.querySelector(".corcon-classroom-detail");
+ if(!nav||!host)return;
+ nav.insertAdjacentHTML("beforeend",'<button class="corcon-classroom-secondary corcon-classroom-tab" data-classroom-tab="assessments" aria-pressed="false" type="button">Assessments</button>');
+ host.insertAdjacentHTML("beforeend",`
+ <section class="corcon-classroom-view" data-classroom-view="assessments">
+  <h3>Quizzes & Tests</h3>
+  <p class="corcon-classroom-muted">Assign a premade Academy assessment or build your own quiz, unit test, or comprehensive exam.</p>
+  <div class="corcon-assessment-layout">
+   <section class="corcon-assessment-panel">
+    <h4>Academy assessment library</h4>
+    <p class="corcon-assessment-muted">Synchronize the current Independent Learner lesson question banks to make them available to this classroom.</p>
+    <div class="corcon-assessment-actions"><button type="button" class="corcon-classroom-primary" data-assessment-sync>Sync Academy question bank</button><button type="button" class="corcon-classroom-secondary" data-assessment-reload>Refresh library</button></div>
+    <p class="corcon-assessment-status" data-assessment-sync-status role="status"></p>
+    <div data-assessment-library>Loading assessment library…</div>
+   </section>
+   <section class="corcon-assessment-panel">
+    <h4>Create your own assessment</h4>
+    <form class="corcon-assessment-form" data-assessment-create>
+     <div class="corcon-assessment-grid">
+      <label>Assessment title<input name="title" required minlength="2" maxlength="220" placeholder="e.g. Research Methods Unit Test"></label>
+      <label>Assessment type<select name="assessment_type"><option value="quiz">Quiz</option><option value="unit_test">Unit test</option><option value="comprehensive_exam">Comprehensive exam</option></select></label>
+      <label>Subject<input name="subject" required maxlength="120" placeholder="Psychology"></label>
+      <label>Topic / unit<input name="topic" maxlength="180" placeholder="Research methods"></label>
+      <label>Academic level<input name="academic_level" maxlength="120" placeholder="AP / introductory / advanced"></label>
+      <label>Difficulty<select name="difficulty"><option value="introductory">Introductory</option><option value="intermediate" selected>Intermediate</option><option value="advanced">Advanced</option></select></label>
+     </div>
+     <label>Description<textarea name="description" maxlength="4000" placeholder="Learning objectives and assessment scope"></textarea></label>
+     <div data-question-builder>
+      <div class="corcon-assessment-question" data-builder-question>
+       <h5>Question 1</h5>
+       <label>Question type<select name="question_type"><option value="multiple_choice">Multiple choice</option><option value="multiple_select">Select all that apply</option><option value="true_false">True / false</option><option value="short_response">Short response</option><option value="essay">Written response / essay</option></select></label>
+       <label>Prompt<textarea name="prompt" required maxlength="10000"></textarea></label>
+       <div data-options-editor>
+        <label>Answer options, one per line<textarea name="options" required placeholder="Option A&#10;Option B&#10;Option C&#10;Option D"></textarea></label>
+        <label>Correct option number (start at 1)<input name="correct" type="number" min="1" value="1"></label>
+       </div>
+       <label>Points<input name="points" type="number" min="0.01" max="1000" step="0.5" value="1" required></label>
+       <label>Explanation / marking guidance<textarea name="explanation" maxlength="5000"></textarea></label>
+      </div>
+     </div>
+     <div class="corcon-assessment-actions"><button type="button" class="corcon-classroom-secondary" data-add-question>+ Add question</button><button type="submit" class="corcon-classroom-primary">Save assessment</button></div>
+     <p class="corcon-assessment-status" data-create-status role="status"></p>
+    </form>
+   </section>
+   <section class="corcon-assessment-panel">
+    <h4>Assigned assessments and attempts</h4>
+    <div data-assessment-assigned>Loading assigned assessments…</div>
+   </section>
+  </div>
+ </section>`);
+ const section=host.querySelector('[data-classroom-view="assessments"]');
+ section.dataset.classroomId=room.id;
+ section.querySelector("[data-assessment-sync]").addEventListener("click",()=>syncCatalog(section));
+ section.querySelector("[data-assessment-reload]").addEventListener("click",()=>loadTeacher(section,room.id));
+ section.querySelector("[data-add-question]").addEventListener("click",()=>{
+  const n=section.querySelectorAll("[data-builder-question]").length+1;
+  section.querySelector("[data-question-builder]").insertAdjacentHTML("beforeend",builderQuestion(n));
+ });
+ section.querySelector("[data-question-builder]").addEventListener("change",e=>{
+  if(e.target.name==="question_type")updateQuestionEditor(e.target.closest("[data-builder-question]"));
+ });
+ section.querySelector("[data-assessment-create]").addEventListener("submit",e=>createAssessment(e,section));
+ loadTeacher(section,room.id);
+}
+function builderQuestion(n){return `<div class="corcon-assessment-question" data-builder-question><h5>Question ${n}</h5><label>Question type<select name="question_type"><option value="multiple_choice">Multiple choice</option><option value="multiple_select">Select all that apply</option><option value="true_false">True / false</option><option value="short_response">Short response</option><option value="essay">Written response / essay</option></select></label><label>Prompt<textarea name="prompt" required maxlength="10000"></textarea></label><div data-options-editor><label>Answer options, one per line<textarea name="options" required placeholder="Option A&#10;Option B&#10;Option C&#10;Option D"></textarea></label><label>Correct option number (start at 1)<input name="correct" type="number" min="1" value="1"></label></div><label>Points<input name="points" type="number" min="0.01" max="1000" step="0.5" value="1" required></label><label>Explanation / marking guidance<textarea name="explanation" maxlength="5000"></textarea></label></div>`;}
+function updateQuestionEditor(card){
+ const type=card.querySelector('[name="question_type"]').value,box=card.querySelector("[data-options-editor]");
+ if(type==="true_false"){box.innerHTML='<label>Correct answer<select name="correct_bool"><option value="true">True</option><option value="false">False</option></select></label>';}
+ else if(type==="short_response"||type==="essay"){box.innerHTML='<p class="corcon-assessment-muted">This response will be manually graded by the teacher.</p>';}
+ else{box.innerHTML='<label>Answer options, one per line<textarea name="options" required placeholder="Option A&#10;Option B&#10;Option C&#10;Option D"></textarea></label><label>Correct option number(s), starting at 1<input name="correct" type="text" value="1" placeholder="1 or 1,3"></label>';}
+}
+async function createAssessment(e,root){
+ e.preventDefault();const form=e.currentTarget,button=form.querySelector('[type="submit"]'),f=new FormData(form),questions=[];
+ for(const card of form.querySelectorAll("[data-builder-question]")){
+  const type=card.querySelector('[name="question_type"]').value,prompt=card.querySelector('[name="prompt"]').value.trim(),points=Number(card.querySelector('[name="points"]').value);
+  if(!prompt||!Number.isFinite(points)||points<=0){status(form.querySelector("[data-create-status]"),"Every question needs a prompt and a positive point value.","error");return;}
+  let options=[],correct=null;
+  if(type==="true_false"){correct=card.querySelector('[name="correct_bool"]').value==="true";}
+  else if(type==="multiple_choice"||type==="multiple_select"){
+   const labels=card.querySelector('[name="options"]').value.split("\n").map(x=>x.trim()).filter(Boolean);
+   if(labels.length<2){status(form.querySelector("[data-create-status]"),"Each choice question needs at least two answer options.","error");return;}
+   options=labels.map((label,index)=>({value:index,label}));
+   const indices=String(card.querySelector('[name="correct"]').value||"1").split(",").map(x=>Number(x.trim())-1);
+   if(indices.some(i=>!Number.isInteger(i)||i<0||i>=labels.length)){status(form.querySelector("[data-create-status]"),"Correct option numbers must match the listed options.","error");return;}
+   correct=type==="multiple_select"?indices:indices[0];
+  }
+  questions.push({question_type:type,prompt,options,correct_answer:correct,points,explanation:card.querySelector('[name="explanation"]').value.trim()});
+ }
+ button.disabled=true;status(form.querySelector("[data-create-status]"),"Saving assessment…");
+ const payload={title:String(f.get("title")).trim(),description:String(f.get("description")||""),subject:String(f.get("subject")).trim(),topic:String(f.get("topic")||""),academic_level:String(f.get("academic_level")||""),difficulty:String(f.get("difficulty")),assessment_type:String(f.get("assessment_type")),questions};
+ const {data,error}=await db().rpc("corcon_create_assessment",{p_assessment:payload});
+ if(error){status(form.querySelector("[data-create-status]"),"Assessment could not be saved: "+error.message,"error");button.disabled=false;return;}
+ status(form.querySelector("[data-create-status]"),"Assessment saved. You can now assign it to this classroom.","success");
+ form.reset();form.querySelector("[data-question-builder]").innerHTML=builderQuestion(1);button.disabled=false;
+ await loadTeacher(root,root.dataset.classroomId);
+}
+async function loadTeacher(root,classroomId){
+ if(!root)return;
+ const library=root.querySelector("[data-assessment-library]"),assigned=root.querySelector("[data-assessment-assigned]");
+ const [libraryResult,assignmentResult]=await Promise.all([
+  db().from("corcon_assessments").select("id,title,description,subject,topic,academic_level,difficulty,assessment_type,source").eq("status","published").order("subject").order("title"),
+  db().from("classroom_assessment_assignments").select("id,title,instructions,due_at,time_limit_minutes,max_attempts,published,assessment_id,created_at").eq("classroom_id",classroomId).order("created_at",{ascending:false})
+ ]);
+ if(libraryResult.error){library.innerHTML='<p class="corcon-assessment-status" data-kind="error">'+esc(libraryResult.error.message)+'</p>';}
+ else{
+  const list=libraryResult.data||[];
+  library.innerHTML=list.length?list.map(a=>`<article class="corcon-assessment-item"><strong>${esc(a.title)}</strong><p class="corcon-assessment-muted">${esc([a.subject,a.topic,a.academic_level,a.difficulty,a.assessment_type.replaceAll("_"," ")].filter(Boolean).join(" · "))} · ${a.source==="academy"?"Academy library":"Teacher-created"}</p><p class="corcon-assessment-muted">${esc(a.description)}</p><form class="corcon-assessment-form" data-assign-assessment data-assessment-id="${esc(a.id)}"><label>Instructions<textarea name="instructions" maxlength="10000" placeholder="What should students focus on?"></textarea></label><div class="corcon-assessment-grid"><label>Due date<input name="due_at" type="datetime-local"></label><label>Time limit (minutes)<input name="time_limit" type="number" min="1" max="600" placeholder="No limit"></label><label>Allowed attempts<input name="attempts" type="number" min="1" max="20" value="1"></label></div><button class="corcon-classroom-primary" type="submit">Assign to this classroom</button><p class="corcon-assessment-status" data-assign-status></p></form></article>`).join(""):'<p class="corcon-assessment-muted">The library is empty. Use “Sync Academy question bank” above or create your own assessment.</p>';
+  library.querySelectorAll("[data-assign-assessment]").forEach(form=>form.addEventListener("submit",async e=>{
+   e.preventDefault();const f=new FormData(form),b=form.querySelector("button"),due=String(f.get("due_at")||"");b.disabled=true;status(form.querySelector("[data-assign-status]"),"Assigning assessment…");
+   const {data,error}=await db().rpc("corcon_assign_assessment",{p_classroom_id:classroomId,p_assessment_id:form.dataset.assessmentId,p_title:null,p_instructions:String(f.get("instructions")||""),p_due_at:due?new Date(due).toISOString():null,p_time_limit_minutes:f.get("time_limit")?Number(f.get("time_limit")):null,p_max_attempts:Number(f.get("attempts")||1)});
+   if(error){status(form.querySelector("[data-assign-status]"),error.message,"error");b.disabled=false;return;}
+   status(form.querySelector("[data-assign-status]"),"Assessment assigned to this classroom.","success");b.disabled=false;await loadTeacher(root,classroomId);
+  }));
+ }
+ if(assignmentResult.error){assigned.innerHTML='<p class="corcon-assessment-status" data-kind="error">'+esc(assignmentResult.error.message)+'</p>';return;}
+ const assignments=assignmentResult.data||[];
+ if(!assignments.length){assigned.innerHTML='<p class="corcon-assessment-muted">No quizzes or tests have been assigned yet.</p>';return;}
+ const attemptResult=await db().from("corcon_assessment_attempts").select("id,assignment_id,student_id,attempt_number,status,started_at,submitted_at,score,total_points,percentage,manual_grading_pending").in("assignment_id",assignments.map(x=>x.id)).order("submitted_at",{ascending:false});
+ const attempts=attemptResult.data||[];
+ const profileIds=[...new Set(attempts.map(x=>x.student_id))];let names=new Map();
+ if(profileIds.length){const pr=await db().from("corcon_user_profiles").select("user_id,display_name").in("user_id",profileIds);if(!pr.error)(pr.data||[]).forEach(x=>names.set(x.user_id,x.display_name));}
+ assigned.innerHTML=assignments.map(a=>{
+  const work=attempts.filter(t=>t.assignment_id===a.id);
+  return `<article class="corcon-assessment-item"><h5>${esc(a.title)}</h5><p class="corcon-assessment-muted">${a.published?"Published":"Draft"} · ${work.length} attempt(s)${a.due_at?" · Due "+esc(new Date(a.due_at).toLocaleString()):""} · ${a.max_attempts} allowed attempt(s)</p>${work.length?work.map(t=>`<div class="corcon-assessment-question"><strong>${esc(names.get(t.student_id)||("Student "+t.student_id.slice(0,8)))} · Attempt ${t.attempt_number}</strong><p class="corcon-assessment-muted">${esc(t.status)} · ${t.percentage===null?"Awaiting manual grading":esc(t.percentage)+"%"} · ${esc(t.score)}/${esc(t.total_points)}</p><button type="button" class="corcon-classroom-secondary" data-review-attempt="${esc(t.id)}">Review answers</button><div data-attempt-review="${esc(t.id)}"></div></div>`).join(""):'<p class="corcon-assessment-muted">No students have submitted this assessment yet.</p>'}</article>`;
+ }).join("");
+ assigned.querySelectorAll("[data-review-attempt]").forEach(button=>button.addEventListener("click",()=>reviewAttempt(button,button.dataset.reviewAttempt)));
+}
+async function reviewAttempt(button,attemptId){
+ const box=button.parentElement.querySelector("[data-attempt-review]");
+ if(box.dataset.loaded==="yes"){box.hidden=!box.hidden;return;}
+ box.hidden=false;box.innerHTML="Loading submitted answers…";
+ const {data,error}=await db().from("corcon_assessment_answers").select("id,attempt_id,question_id,response,awarded_points,is_correct,teacher_feedback,graded_at,corcon_assessment_questions(prompt,question_type,points,options,explanation)").eq("attempt_id",attemptId).order("created_at");
+ if(error){box.innerHTML='<p class="corcon-assessment-status" data-kind="error">'+esc(error.message)+'</p>';return;}
+ const answers=data||[];
+ box.innerHTML=answers.map(a=>{
+  const q=a.corcon_assessment_questions||{},response=JSON.stringify(a.response??"");
+  const manual=["short_response","essay"].includes(q.question_type);
+  return `<article class="corcon-assessment-question"><strong>${esc(q.prompt||"Question")}</strong><p class="corcon-assessment-muted">Student response: ${esc(response)}</p><p class="corcon-assessment-muted">${esc(a.awarded_points)}/${esc(q.points)} points ${a.is_correct===null?"· Manual grading":a.is_correct?"· Correct":"· Incorrect"}</p>${manual?`<form class="corcon-assessment-form" data-manual-grade data-answer-id="${esc(a.id)}"><label>Points awarded (maximum ${esc(q.points)})<input name="points" type="number" min="0" max="${esc(q.points)}" step="0.5" value="${esc(a.awarded_points)}" required></label><label>Feedback<textarea name="feedback" maxlength="5000">${esc(a.teacher_feedback||"")}</textarea></label><button class="corcon-classroom-primary" type="submit">Save grade</button><p class="corcon-assessment-status"></p></form>`:""}${q.explanation?'<p class="corcon-assessment-muted">Explanation: '+esc(q.explanation)+'</p>':""}</article>`;
+ }).join("")||'<p class="corcon-assessment-muted">No answer records were found for this attempt.</p>';
+ box.dataset.loaded="yes";
+ box.querySelectorAll("[data-manual-grade]").forEach(form=>form.addEventListener("submit",async e=>{
+  e.preventDefault();const f=new FormData(form),b=form.querySelector("button");b.disabled=true;
+  const {error}=await db().rpc("corcon_grade_assessment_answer",{p_answer_id:form.dataset.answerId,p_points:Number(f.get("points")),p_feedback:String(f.get("feedback")||"")});
+  if(error){status(form.querySelector(".corcon-assessment-status"),error.message,"error");b.disabled=false;return;}
+  status(form.querySelector(".corcon-assessment-status"),"Grade saved.","success");b.disabled=false;
+ }));
+}
+async function renderStudent(){
+ if(!account()?.isClassroomStudent?.())return;
+ const home=document.querySelector("#dashboard .corcon-student-home");if(!home)return;
+ if(!document.getElementById("corcon-student-assessment-area"))home.insertAdjacentHTML("beforeend",'<section class="corcon-student-learning" id="corcon-student-assessment-area"><section><p class="eyebrow">ASSESSMENTS</p><h2>My Quizzes & Tests</h2><div data-student-assessment-list>Loading assigned assessments…</div></section></section>');
+ const root=document.querySelector("[data-student-assessment-list]");
+ const {data,error}=await db().from("classroom_assessment_assignments").select("id,title,instructions,due_at,time_limit_minutes,max_attempts,published").eq("published",true).order("due_at",{ascending:true});
+ if(error){root.innerHTML='<p class="corcon-assessment-status" data-kind="error">'+esc(error.message)+'</p>';return;}
+ const assignments=data||[];
+ if(!assignments.length){root.innerHTML='<p class="corcon-assessment-muted">Your teachers have not assigned a quiz or test yet.</p>';return;}
+ const results=await Promise.all(assignments.map(async a=>{const r=await db().rpc("corcon_student_assessment_results",{p_assignment_id:a.id});return [a,r.data||[],r.error];}));
+ root.innerHTML=results.map(([a,attempts,err])=>{
+  const latest=attempts[0];
+  return `<article class="corcon-assessment-item" data-student-assignment="${esc(a.id)}"><h5>${esc(a.title)}</h5><p class="corcon-assessment-muted">${a.due_at?"Due "+esc(new Date(a.due_at).toLocaleString()):"No due date"} · ${a.time_limit_minutes?esc(a.time_limit_minutes)+" minute limit":"No time limit"} · ${a.max_attempts} attempt(s) allowed</p><p>${esc(a.instructions)}</p>${err?'<p class="corcon-assessment-status" data-kind="error">'+esc(err.message)+'</p>':latest?'<p class="corcon-assessment-muted">Latest attempt: '+esc(latest.status)+' · '+(latest.percentage===null?"Awaiting teacher grading":esc(latest.percentage)+"%")+'</p>':""}<div data-student-assessment-work></div><button type="button" class="corcon-classroom-primary" data-start-assessment>${latest&&attempts.length>=a.max_attempts?"View latest attempt":"Start / continue assessment"}</button><p class="corcon-assessment-status" data-student-assessment-status></p></article>`;
+ }).join("");
+ root.querySelectorAll("[data-student-assignment]").forEach(card=>{
+  const id=card.dataset.studentAssignment,button=card.querySelector("[data-start-assessment]");
+  button.addEventListener("click",async()=>{
+   button.disabled=true;status(card.querySelector("[data-student-assessment-status]"),"Opening assessment…");
+   const {data,error}=await db().rpc("corcon_start_assessment",{p_assignment_id:id});
+   if(error){status(card.querySelector("[data-student-assessment-status]"),error.message,"error");button.disabled=false;return;}
+   renderAttempt(card,data);
+  });
+ });
+}
+function renderAttempt(card,attempt){
+ const work=card.querySelector("[data-student-assessment-work]"),button=card.querySelector("[data-start-assessment]");
+ button.hidden=true;
+ const questions=attempt.questions||[];
+ work.innerHTML='<form class="corcon-assessment-form" data-student-attempt><p class="corcon-assessment-muted">Attempt '+esc(attempt.attempt_number)+' of '+esc(attempt.max_attempts)+(attempt.time_limit_minutes?" · "+esc(attempt.time_limit_minutes)+" minute limit":"")+'</p>'+questions.map((q,i)=>{
+  const options=q.options||[];
+  let controls="";
+  if(q.question_type==="multiple_choice"||q.question_type==="true_false"){
+   controls=options.map((o,j)=>'<label><input type="radio" name="q_'+esc(q.id)+'" value="'+esc(JSON.stringify(o.value))+'" required> '+esc(o.label)+'</label>').join("");
+  }else if(q.question_type==="multiple_select"){
+   controls=options.map(o=>'<label><input type="checkbox" name="q_'+esc(q.id)+'" value="'+esc(JSON.stringify(o.value))+'"> '+esc(o.label)+'</label>').join("");
+  }else{
+   controls='<textarea name="q_'+esc(q.id)+'" required maxlength="20000" placeholder="Write your response…"></textarea>';
+  }
+  return '<section class="corcon-assessment-question"><h5>Question '+(i+1)+' · '+esc(q.points)+' point(s)</h5><strong>'+esc(q.prompt)+'</strong>'+controls+'</section>';
+ }).join("")+'<button class="corcon-classroom-primary" type="submit">Submit assessment</button><p class="corcon-assessment-status" data-submit-status></p></form>';
+ const form=work.querySelector("[data-student-attempt]");
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();const submit=form.querySelector('[type="submit"]');submit.disabled=true;status(form.querySelector("[data-submit-status]"),"Submitting your answers…");
+  const answers=questions.map(q=>{
+   const name="q_"+q.id,radios=form.querySelectorAll('input[name="'+name+'"][type="radio"]'),checks=form.querySelectorAll('input[name="'+name+'"][type="checkbox"]');
+   let response=null;
+   if(radios.length){const selected=[...radios].find(x=>x.checked);if(selected){try{response=JSON.parse(selected.value);}catch(_){response=selected.value;}}}
+   else if(checks.length){response=[...checks].filter(x=>x.checked).map(x=>{try{return JSON.parse(x.value);}catch(_){return x.value;}});}
+   else{const field=form.elements[name];response=field?.value?.trim()||null;}
+   return {question_id:q.id,response};
+  });
+  const {data,error}=await db().rpc("corcon_submit_assessment",{p_attempt_id:attempt.attempt_id,p_answers:answers});
+  if(error){status(form.querySelector("[data-submit-status]"),error.message,"error");submit.disabled=false;return;}
+  form.innerHTML='<h4>Assessment submitted</h4><p>'+(data.percentage===null?"Your objective answers have been scored. Written responses are awaiting teacher review.":"Score: "+esc(data.score)+" / "+esc(data.total_points)+" · "+esc(data.percentage)+"%")+'</p><p class="corcon-assessment-muted">'+(data.manual_grading_pending?"Your teacher will grade the written responses.":"Your result has been recorded.")+'</p>';
+  button.hidden=false;button.textContent="Refresh assessment status";
+ });
+}
+window.CorConAssessmentUI=Object.freeze({mountTeacher,refreshTeacher:(room)=>{const root=document.querySelector('[data-classroom-view="assessments"]');return root?loadTeacher(root,room.id):Promise.resolve();},renderStudent});
+})();
