@@ -182,7 +182,7 @@
         ${assignment.resource_url?'<p><a href="'+escape(assignment.resource_url)+'" target="_blank" rel="noopener noreferrer">Open learning resource</a></p>':""}
         ${work.length?work.map((submission,index)=>`
           <div class="corcon-assignment-submission">
-            <strong>Student ${index+1} · ${escape(new Date(submission.submitted_at).toLocaleString())}</strong>
+            <strong>Student ${Math.max(1,members.findIndex(member=>member.student_id===submission.student_id)+1)} · ${escape(new Date(submission.submitted_at).toLocaleString())}</strong>
             <p>${escape(submission.response_text||"No written response.")}</p>
             ${submission.grade===null?`<form class="corcon-grade-form" data-grade-form><input name="grade" type="number" min="0" max="100" step="0.5" placeholder="Grade / 100" required><input name="feedback" type="text" maxlength="10000" placeholder="Feedback"><button class="corcon-classroom-secondary" type="submit">Save grade</button></form>`:'<p><strong>Grade: '+escape(submission.grade)+'/100</strong><br>'+escape(submission.feedback)+'</p>'}
             <p class="corcon-classroom-status" data-grade-status></p><span hidden data-submission-id="${escape(submission.id)}"></span>
