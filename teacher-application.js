@@ -5,7 +5,7 @@
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
 
-  function render() {
+  function renderStudentApplication() {
     const account = window.CorConAccount;
     if (!account || account.getRole?.() !== "student") return;
     const root = document.getElementById("settings-app");
@@ -98,9 +98,100 @@
     loadStatus();
   }
 
-  document.addEventListener("corcon:academy-ready", render, { once: true });
+  const teacherStyles = `
+    .corcon-teacher-workspace{display:grid;gap:22px;margin-top:24px}
+    .corcon-teacher-hero{padding:28px;background:var(--color-surface);border:1px solid var(--color-border);border-top:4px solid var(--corcon-gold,#a9824c);border-radius:10px}
+    .corcon-teacher-kicker{margin:0 0 8px;color:var(--color-primary);font:700 9px/1.5 var(--font-interface,system-ui);letter-spacing:.15em}
+    .corcon-teacher-hero h2{margin:0;color:var(--color-heading);font:700 clamp(23px,3vw,32px)/1.25 var(--font-heading,Georgia,serif)}
+    .corcon-teacher-hero p:last-child{max-width:700px;margin:12px 0 0;color:var(--color-text-secondary);font:12px/1.8 var(--font-interface,system-ui)}
+    .corcon-teacher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .corcon-teacher-card{min-width:0;padding:19px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:9px}
+    .corcon-teacher-card-label{margin:0 0 8px;color:var(--color-primary);font:700 9px/1.5 var(--font-interface,system-ui);letter-spacing:.1em;text-transform:uppercase}
+    .corcon-teacher-card h3{margin:0;color:var(--color-heading);font:700 17px/1.4 var(--font-heading,Georgia,serif)}
+    .corcon-teacher-card p:last-child{margin:8px 0 0;color:var(--color-text-secondary);font:11px/1.7 var(--font-interface,system-ui)}
+    .corcon-teacher-status{display:inline-flex;margin-top:13px;padding:5px 8px;border:1px solid var(--color-border);border-radius:20px;color:var(--color-text-secondary);font:700 8px/1.4 var(--font-interface,system-ui);letter-spacing:.06em;text-transform:uppercase}
+    .corcon-teacher-next{padding:20px;background:var(--color-surface-secondary);border-radius:9px}
+    .corcon-teacher-next h3{margin:0 0 7px;color:var(--color-heading);font:700 16px/1.4 var(--font-heading,Georgia,serif)}
+    .corcon-teacher-next p{margin:0;color:var(--color-text-secondary);font:11px/1.8 var(--font-interface,system-ui)}
+    @media(max-width:650px){.corcon-teacher-grid{grid-template-columns:1fr}.corcon-teacher-hero{padding:20px}}
+  `;
+
+  function renderTeacherWorkspace() {
+    const account = window.CorConAccount;
+    if (!account || account.getRole?.() !== "teacher") return;
+
+    const main = document.getElementById("main-content");
+    const nav = document.querySelector(".sidebar-navigation");
+    if (!main || !nav) return;
+
+    if (!document.getElementById("corcon-teacher-workspace-styles")) {
+      const style = document.createElement("style");
+      style.id = "corcon-teacher-workspace-styles";
+      style.textContent = teacherStyles;
+      document.head.append(style);
+    }
+
+    let link = document.getElementById("corcon-teacher-dashboard-nav");
+    if (!link) {
+      link = document.createElement("a");
+      link.id = "corcon-teacher-dashboard-nav";
+      link.className = "nav-link";
+      link.href = "#teacher-dashboard";
+      link.innerHTML = "<span>22</span> Teacher Workspace";
+      const settingsLink = nav.querySelector('a[href="#settings"]');
+      if (settingsLink) settingsLink.insertAdjacentElement("afterend", link);
+      else nav.append(link);
+    }
+
+    let section = document.getElementById("teacher-dashboard");
+    if (!section) {
+      section = document.createElement("section");
+      section.id = "teacher-dashboard";
+      section.className = "page-section";
+      section.hidden = true;
+      section.innerHTML = `
+        <p class="eyebrow">22 / TEACHING & CLASSROOM MANAGEMENT</p>
+        <h1>Teacher Workspace</h1>
+        <p>Your dedicated environment for building classrooms, teaching lessons, supporting students, and reviewing academic progress.</p>
+        <div class="corcon-teacher-workspace">
+          <section class="corcon-teacher-hero">
+            <p class="corcon-teacher-kicker">CORTEX / CONTEXT · EDUCATOR PORTAL</p>
+            <h2>Welcome to your teaching workspace.</h2>
+            <p>This is the starting point for your CorCon teaching environment. Classroom creation and the connected teaching tools are the next development stage. No sample students, classes, or performance figures are displayed here.</p>
+          </section>
+          <div class="corcon-teacher-grid">
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">01 · Classroom management</p><h3>My Classrooms</h3><p>Create and organize course spaces, set classroom details, and manage active or archived classes.</p><span class="corcon-teacher-status">Next development stage</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">02 · Student access</p><h3>Student Rosters</h3><p>Invite learners with classroom join codes and manage enrollment and classroom membership.</p><span class="corcon-teacher-status">Planned</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">03 · Teaching & assessment</p><h3>Assignments & Submissions</h3><p>Publish work, collect student submissions, and review submitted responses.</p><span class="corcon-teacher-status">Planned</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">04 · Evaluation</p><h3>Grading & Gradebook</h3><p>Provide scores and feedback while maintaining a clear record of student results.</p><span class="corcon-teacher-status">Planned</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">05 · Instruction</p><h3>Lesson Studio</h3><p>Develop lessons and learning materials, then publish them to selected classrooms.</p><span class="corcon-teacher-status">Planned</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">06 · Communication</p><h3>Announcements & Discussions</h3><p>Share classroom updates and support structured academic discussion.</p><span class="corcon-teacher-status">Planned</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">07 · Learning insights</p><h3>Classroom Analytics</h3><p>Review participation, assignment completion, and learning progress.</p><span class="corcon-teacher-status">Planned</span></article>
+          </div>
+          <section class="corcon-teacher-next"><h3>Build sequence</h3><p>We are starting with the classroom foundation: secure classroom records, teacher ownership, student enrollment, and join codes. Assignments, grading, lessons, communication, and analytics will build on that foundation.</p></section>
+        </div>`;
+      main.append(section);
+    }
+
+    if (window.Router?.routes?.add) window.Router.routes.add("teacher-dashboard");
+    if (window.Router?.navigate && !window.location.hash) {
+      window.Router.navigate("teacher-dashboard");
+    } else if (window.Router?.navigate && window.location.hash === "#dashboard") {
+      window.Router.navigate("teacher-dashboard");
+    } else if (window.Router?.render && window.location.hash === "#teacher-dashboard") {
+      window.Router.render("teacher-dashboard");
+    }
+  }
+
+  function initialize() {
+    renderStudentApplication();
+    renderTeacherWorkspace();
+  }
+
+  document.addEventListener("corcon:academy-ready", initialize, { once: true });
   window.addEventListener("hashchange", () => {
-    if (window.location.hash === "#settings") render();
+    if (window.location.hash === "#settings") renderStudentApplication();
+    if (window.location.hash === "#teacher-dashboard") renderTeacherWorkspace();
   });
-  window.CorConTeacherApplication = Object.freeze({ refresh: render });
+  window.CorConTeacherApplication = Object.freeze({ refresh: initialize });
 })();
