@@ -990,6 +990,93 @@
     root.append(heading,grid,progressPanel,note,refresh);
   }
 
+
+  function renderPortfolio(){
+    const root=$("#portfolio-app");if(!root)return;root.replaceChildren();
+    const profile=load("portfolio_profile",{displayName:"",academicFocus:"",interests:"",statement:""});
+    const profilePanel=document.createElement("section");profilePanel.className="pnra-suite-panel";
+    const profileHeading=document.createElement("h2");profileHeading.textContent="Academic profile";
+    const profileIntro=document.createElement("p");profileIntro.className="pnra-suite-count";profileIntro.textContent="Build a concise academic identity. Every field is optional and remains under your control.";
+    const profileForm=makeForm([
+      {name:"displayName",label:"Display name",placeholder:"Name to display in your portfolio"},
+      {name:"academicFocus",label:"Academic focus",placeholder:"Psychology, neuroscience, research methods..."},
+      {name:"interests",label:"Research interests",type:"textarea",placeholder:"Topics, questions, and areas you want to explore"},
+      {name:"statement",label:"Academic statement",type:"textarea",placeholder:"Describe your learning goals, approach to research, and academic interests"}
+    ],"Save academic profile",data=>{save("portfolio_profile",data);renderPortfolio();},profile);
+    profilePanel.append(profileHeading,profileIntro,profileForm);root.append(profilePanel);
+
+    const entryPanel=document.createElement("section");entryPanel.className="pnra-suite-panel";entryPanel.style.marginTop="16px";
+    const entryHeading=document.createElement("h2");entryHeading.textContent="Portfolio work";
+    const entryIntro=document.createElement("p");entryIntro.className="pnra-suite-count";entryIntro.textContent="Add research proposals, literature reviews, data exercises, case analyses, presentations, or other academic work.";
+    const entryForm=makeForm([
+      {name:"title",label:"Project or work title",required:true,placeholder:"A clear academic title"},
+      {name:"type",label:"Work type",type:"select",options:[{value:"Research proposal",label:"Research proposal"},{value:"Literature review",label:"Literature review"},{value:"Data analysis",label:"Data analysis"},{value:"Case analysis",label:"Case analysis"},{value:"Academic presentation",label:"Academic presentation"},{value:"Other academic work",label:"Other academic work"}]},
+      {name:"summary",label:"Description and contribution",type:"textarea",required:true,placeholder:"What did you investigate, create, analyze, or learn?"},
+      {name:"role",label:"Your contribution",placeholder:"Independent project, collaborative role, methods used..."},
+      {name:"source",label:"Source or project link",placeholder:"Optional DOI, citation, or URL"},
+      {name:"date",label:"Completion date",type:"date"}
+    ],"Add portfolio entry",data=>{
+      const entries=load("portfolio_entries",[]);
+      entries.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),...data,createdAt:new Date().toISOString()});
+      save("portfolio_entries",entries);renderPortfolio();
+    });
+    entryPanel.append(entryHeading,entryIntro,entryForm);root.append(entryPanel);
+
+    const entries=load("portfolio_entries",[]);
+    const entryList=document.createElement("div");entryList.className="pnra-suite-grid";entryList.style.marginTop="16px";
+    if(!entries.length){const empty=document.createElement("p");empty.className="pnra-suite-empty";empty.textContent="Your saved portfolio entries will appear here.";entryList.append(empty);}
+    entries.forEach(entry=>{
+      const card=document.createElement("article");card.className="pnra-suite-card";
+      const type=document.createElement("p");type.className="pnra-suite-count";type.textContent=entry.type||"Academic work";
+      const title=document.createElement("h3");title.textContent=entry.title;
+      const summary=document.createElement("p");summary.textContent=entry.summary;
+      const meta=document.createElement("p");meta.className="pnra-suite-count";meta.textContent=[entry.role,entry.date].filter(Boolean).join(" · ");
+      card.append(type,title,summary,meta);
+      if(entry.source){const source=document.createElement("p");source.className="pnra-suite-count";source.textContent=entry.source;card.append(source);}
+      const remove=document.createElement("button");remove.type="button";remove.className="pnra-suite-button secondary";remove.textContent="Remove entry";
+      remove.addEventListener("click",()=>{save("portfolio_entries",load("portfolio_entries",[]).filter(item=>item.id!==entry.id));renderPortfolio();});
+      card.append(remove);entryList.append(card);
+    });
+    root.append(entryList);
+
+    const curriculum=window.CurriculumModule;
+    const courses=curriculum?.getCourses?.()||[];
+    const completed=new Set(curriculum?.getCompletedLessons?.()||[]);
+    const courseRows=courses.map(course=>{
+      const lessons=course.modules.flatMap(module=>module.lessons);
+      const count=lessons.filter(lesson=>completed.has(lesson.id)).length;
+      return {title:course.title,count,total:lessons.length,percent:lessons.length?Math.round(count/lessons.length*100):0};
+    });
+    const projects=load("research_projects",[]);
+    const evidence=load("research_evidence",[]);
+    const overview=document.createElement("section");overview.className="pnra-suite-panel";overview.style.marginTop="16px";
+    const overviewHeading=document.createElement("h2");overviewHeading.textContent="Academic activity";
+    const overviewSummary=document.createElement("p");overviewSummary.className="pnra-suite-count";overviewSummary.textContent=completed.size+" lesson completions · "+projects.length+" research projects · "+evidence.length+" literature sources · "+entries.length+" portfolio entries";
+    const progressList=document.createElement("div");
+    courseRows.forEach(course=>{
+      const row=document.createElement("div");row.style.margin="12px 0";
+      const label=document.createElement("div");label.className="pnra-suite-row";
+      const name=document.createElement("strong");name.textContent=course.title;
+      const count=document.createElement("span");count.textContent=course.count+" / "+course.total;
+      label.append(name,count);
+      const bar=document.createElement("progress");bar.max=100;bar.value=course.percent;bar.style.width="100%";bar.style.height="10px";bar.setAttribute("aria-label",course.title+" lesson completion");
+      row.append(label,bar);progressList.append(row);
+    });
+    const note=document.createElement("p");note.className="pnra-suite-count";note.textContent="Course progress reflects lessons marked complete. It is not a grade, mastery certification, or official transcript.";
+    overview.append(overviewHeading,overviewSummary,progressList,note);root.append(overview);
+
+    const exportButton=document.createElement("button");exportButton.type="button";exportButton.className="pnra-suite-button";exportButton.textContent="Export portfolio as HTML";
+    exportButton.addEventListener("click",()=>{
+      const entryMarkup=entries.map(entry=>"<article><p class='kicker'>"+esc(entry.type||"Academic work")+"</p><h2>"+esc(entry.title)+"</h2><p>"+esc(entry.summary)+"</p><p class='meta'>"+esc([entry.role,entry.date,entry.source].filter(Boolean).join(" · "))+"</p></article>").join("");
+      const courseMarkup=courseRows.map(course=>"<li>"+esc(course.title)+": "+course.count+" of "+course.total+" lessons completed ("+course.percent+"%)</li>").join("");
+      const projectMarkup=projects.map(project=>"<li>"+esc(project.title||"Research project")+": "+esc(project.question||project.description||"")+"</li>").join("");
+      const output="<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>CorCon Academic Portfolio</title><style>body{max-width:900px;margin:50px auto;padding:0 24px;background:#f5f0e6;color:#29231f;font:16px/1.7 Georgia,serif}header,article,section{padding:22px 0;border-bottom:1px solid #ded3c5}.kicker{color:#987344;font:700 11px system-ui;letter-spacing:.15em;text-transform:uppercase}h1,h2{color:#581b24}h1{font-size:38px}.meta{color:#766c63;font:13px system-ui}li{margin:7px 0}footer{margin-top:35px;color:#766c63;font:12px system-ui}</style></head><body><header><p class='kicker'>CORTEX / CONTEXT · CORCON ACADEMY</p><h1>"+esc(profile.displayName||"Academic Portfolio")+"</h1><h2>"+esc(profile.academicFocus||"Academic learning and research")+"</h2><p>"+esc(profile.interests||"")+"</p><p>"+esc(profile.statement||"")+"</p></header><section><h2>Selected academic work</h2>"+(entryMarkup||"<p>No portfolio entries have been added yet.</p>")+"</section><section><h2>Research workspace</h2><ul>"+(projectMarkup||"<li>No research projects have been added yet.</li>")+"</ul></section><section><h2>Curriculum progress</h2><ul>"+courseMarkup+"</ul><p>Completion reflects lessons marked complete and is not an official grade or credential.</p></section><footer>Prepared with Cortex / Context (CorCon) Academic Research Academy.</footer></body></html>";
+      const blob=new Blob([output],{type:"text/html;charset=utf-8"});
+      const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="corcon-academic-portfolio.html";link.click();URL.revokeObjectURL(url);
+    });
+    root.append(exportButton);
+  }
+
   function renderSettings(){
     const root=$("#settings-app");if(!root)return;root.replaceChildren();
     const prefs=load("preferences",{theme:"academia-light",largeText:false,reducedMotion:false});
@@ -1115,7 +1202,7 @@
     applyPreferences();
     Object.entries(configs).forEach(([id,config])=>renderCatalogue(id,config));
     renderCitationBuilder();
-    renderAtlas();renderStatistics();renderResearch();renderMaps();renderPlanner();renderAnalytics();renderSettings();
+    renderAtlas();renderStatistics();renderResearch();renderMaps();renderPlanner();renderAnalytics();renderPortfolio();renderSettings();
     renderWorkspace("notebook","notebook entry","Save a note","notebook_entries",[
       {name:"title",label:"Note title",required:true},{name:"category",label:"Course or topic"},{name:"notes",label:"Your notes",type:"textarea",required:true}
     ]);
