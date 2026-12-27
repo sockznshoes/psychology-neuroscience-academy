@@ -49,7 +49,19 @@
     "brain-systems-behavior": "Brain Systems and Behavioral Regulation",
     "hormones-stress-behavior": "Hormones, Stress, and Behavior",
     "studying-the-living-brain": "Methods for Studying the Living Brain",
-    "biological-rhythms-sleep-behavior": "Biological Rhythms, Sleep, and Behavior"
+    "biological-rhythms-sleep-behavior": "Biological Rhythms, Sleep, and Behavior",
+    "attribution-and-social-judgment": "Attribution and Social Judgment",
+    "attitudes-and-behavior": "Attitudes, Behavior, and Cognitive Dissonance",
+    "persuasion-and-attitude-change": "Persuasion and Attitude Change",
+    "personality-concepts-and-traits": "Personality, Individual Differences, and Trait Concepts",
+    "big-five-trait-model": "The Big Five and Dimensional Trait Models",
+    "biological-and-environmental-personality": "Biological and Environmental Contributions to Personality",
+    "person-situation-interaction": "The Person-Situation Debate and Interactionism",
+    "classification-and-diagnosis": "Classification, Diagnosis, and Clinical Assessment",
+    "anxiety-and-mood-science": "Anxiety and Mood: Psychological Science and Evidence",
+    "trauma-and-psychosis-research": "Trauma-Related and Psychotic Experiences: Research and Context",
+    "clinical-interview-ethics": "Clinical Interviews, Measurement, and Professional Ethics",
+    "evidence-based-treatment-prevention": "Evidence-Based Treatment and Prevention Science",
   };
 
   /*
@@ -610,6 +622,25 @@
         description: "A course section introducing the wider work of forensic psychologists, including work with offenders, rehabilitation, and reducing recidivism.",
         externalUrl: "https://www.open.edu/openlearn/mod/oucontent/view.php?id=88410&section=__introduction8"
       }
+    ],
+    "attribution-and-social-judgment": [
+      makeExpandedCollection("yale-social-cognition-attribution", "A Person in the World of People: Self and Other, Part I", "Professor Paul Bloom", "Open Yale Courses", "University", "A university lecture and transcript covering social cognition, cognitive dissonance, self-other judgments, and attribution. The recording is already catalogued elsewhere in the academy and is linked here as a supporting course resource.", "https://oyc.yale.edu/psychology/psyc-110/lecture-16")
+    ],
+    "biological-and-environmental-personality": [
+      makeExpandedCollection("yale-personality-differences", "Why Are People Different?: Personality and Individual Differences", "Professor Paul Bloom", "Open Yale Courses", "University", "A university lecture and transcript on personality measurement and genetic and environmental contributions to individual differences. The recording is already catalogued elsewhere in the academy and is linked here as a supporting course resource.", "https://oyc.yale.edu/psychology/psyc-110/lecture-13")
+    ],
+    "anxiety-and-mood-science": [
+      makeExpandedCollection("nimh-anxiety-research", "Anxiety Disorders: Research and Educational Information", "National Institute of Mental Health", "NIMH", "University", "An authoritative research overview of anxiety disorders, current scientific understanding, and research directions. Educational context only; not a diagnostic tool.", "https://www.nimh.nih.gov/health/topics/anxiety-disorders"),
+      makeExpandedCollection("nimh-depression-research", "Depression: Research and Educational Information", "National Institute of Mental Health", "NIMH", "University", "An authoritative research overview of depression, scientific research, and treatment studies. Educational context only; not a diagnostic tool.", "https://www.nimh.nih.gov/health/topics/depression")
+    ],
+    "trauma-and-psychosis-research": [
+      makeExpandedCollection("vgct-psychosis-care-knowledge", "Psychosis Care Knowledge Clip", "VGCt researchers and practitioners", "VGCt", "Advanced", "A research and practice overview of psychosis care, evidence-based treatment development, prevention, and barriers to accessible care. This is an external resource, not an interactive checkpoint video.", "https://www.youtube.com/watch?v=uKWzG56wdWE")
+    ],
+    "clinical-interview-ethics": [
+      makeExpandedCollection("clinical-interview-assessment-demo", "Conducting Clinical Interviews and Psychological Assessments", "Dr. Daniel Kaplin", "Understanding Psychology", "University", "An external teaching video introducing rapport, clinical interviewing, behavioral and cognitive assessment, evidence-based measures, and ethical interpretation. This resource is not an interactive checkpoint video.", "https://www.youtube.com/watch?v=xn9VeQu2uT4")
+    ],
+    "evidence-based-treatment-prevention": [
+      makeExpandedCollection("apa-evidence-based-practice", "Evidence-Based Practice in Psychology", "American Psychological Association", "APA", "University", "An authoritative overview of evidence-based practice, integrating research evidence, clinical expertise, and the person's context and preferences.", "https://www.apa.org/practice/guidelines/evidence-based-practice")
     ],
     "victimology-prevention-ethics": [
       {
@@ -2648,9 +2679,11 @@
     const academyVideoCount = academyAudit.uniqueRecordings;
     const academyPendingCount = academyAudit.recordingsMissingCheckpoints;
     const curriculumLessons = window.CurriculumModule?.getAllLessons?.() || [];
-    const academyLessonCoverage = Object.keys(window.PNRA_UNIQUE_VIDEO_LIBRARY || {}).length;
     const academyLessonTotal = curriculumLessons.length || academyAudit.lessonCount;
-    const lessonsWithoutVideos = Math.max(0, academyLessonTotal - academyLessonCoverage);
+    const lessonResourceRecords = curriculumLessons.map(lesson => getLessonVideos(lesson.id));
+    const academyLessonCoverage = lessonResourceRecords.filter(records => records.some(video => video.videoId)).length;
+    const externalOnlyLessonCount = lessonResourceRecords.filter(records => !records.some(video => video.videoId) && records.some(video => video.externalUrl)).length;
+    const lessonsWithoutResources = lessonResourceRecords.filter(records => records.length === 0).length;
     const timingBasisEntries = Object.values(window.PNRA_VIDEO_CHECKPOINT_TIMING_BASIS || {});
     const approximateTimingCount = timingBasisEntries.filter(value => /estimated|approximate/i.test(value)).length;
 
@@ -2687,8 +2720,12 @@
             <span>Unique recordings awaiting checkpoints</span>
           </div>
           <div class="pnra-video-stat">
-            <strong>${lessonsWithoutVideos}</strong>
-            <span>Lessons still needing curated recordings</span>
+            <strong>${externalOnlyLessonCount}</strong>
+            <span>Lessons with external resources only</span>
+          </div>
+          <div class="pnra-video-stat">
+            <strong>${lessonsWithoutResources}</strong>
+            <span>Lessons still needing any curated resource</span>
           </div>
           <div class="pnra-video-stat">
             <strong>${approximateTimingCount}</strong>
