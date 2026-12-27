@@ -28,6 +28,8 @@ jobs:
         run: node scripts/validate-video-library.cjs
       - name: Audit platform routes, assets, mounts, and migrations
         run: node scripts/validate-platform-structure.cjs
+      - name: Audit Supabase security migration source
+        run: node scripts/validate-supabase-security-source.cjs
       - name: Audit academic vocabulary database
         run: node scripts/validate-vocabulary.cjs
 
