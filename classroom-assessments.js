@@ -293,10 +293,11 @@ async function renderStudent(){
    box.dataset.loaded="yes";reviewButton.disabled=false;
    box.innerHTML=(data||[]).map((q,index)=>{
     const options=q.options||[];let answer="";
-    if(q.question_type==="multiple_choice"||q.question_type==="true_false")answer=options.find(o=>String(o.value)===String(q.correct_answer))?.label??String(q.correct_answer);
+    if(q.answer_revealed!==true)answer="Your teacher has not enabled answer explanations for this assessment.";
+    else if(q.question_type==="multiple_choice"||q.question_type==="true_false")answer=options.find(o=>String(o.value)===String(q.correct_answer))?.label??String(q.correct_answer);
     else if(q.question_type==="multiple_select"){const keys=Array.isArray(q.correct_answer)?q.correct_answer:[];answer=keys.map(key=>options.find(o=>String(o.value)===String(key))?.label??String(key)).join(", ");}
     else answer=String(q.correct_answer||"Review your teacher's marking guidance.");
-    return '<article class="corcon-assessment-question"><strong>Question '+(index+1)+': '+esc(q.prompt)+'</strong><p><strong>Your answer:</strong> '+esc(JSON.stringify(q.response??"No response"))+'</p><p><strong>Correct answer / guidance:</strong> '+esc(answer)+'</p><p class="corcon-assessment-muted">'+esc(q.awarded_points)+' / '+esc(q.points)+' points · '+(q.is_correct===null?'Awaiting teacher review':q.is_correct?'Correct':'Needs review')+'</p>'+(q.explanation?'<p><strong>Explanation:</strong> '+esc(q.explanation)+'</p>':'')+(q.teacher_feedback?'<p><strong>Teacher feedback:</strong> '+esc(q.teacher_feedback)+'</p>':'')+'</article>';
+    return '<article class="corcon-assessment-question"><strong>Question '+(index+1)+': '+esc(q.prompt)+'</strong><p><strong>Your answer:</strong> '+esc(JSON.stringify(q.response??"No response"))+'</p><p><strong>'+(q.answer_revealed===true?'Correct answer / guidance':'Answer review')+':</strong> '+esc(answer)+'</p><p class="corcon-assessment-muted">'+esc(q.awarded_points)+' / '+esc(q.points)+' points · '+(q.is_correct===null?'Awaiting teacher review':q.is_correct?'Correct':'Needs review')+'</p>'+(q.answer_revealed===true&&q.explanation?'<p><strong>Explanation:</strong> '+esc(q.explanation)+'</p>':'')+(q.teacher_feedback?'<p><strong>Teacher feedback:</strong> '+esc(q.teacher_feedback)+'</p>':'')+'</article>';
    }).join("")||"No answer details are available.";
   }));
  });
