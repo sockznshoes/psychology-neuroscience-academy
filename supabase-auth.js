@@ -138,7 +138,7 @@
             <button type="button" class="corcon-entry-option" data-portal="classroom">
               <span class="corcon-entry-number">02 / CLASSROOM LEARNING</span>
               <h2>Students &amp; Educators</h2>
-              <p>Join a classroom, complete assigned learning, or access teaching tools and manage your students.</p>
+              <p>Students join a teacher's classroom and access only assigned lessons, activities, and assessments. Educators manage their classes and learning materials.</p>
               <span class="corcon-entry-action">Enter the classroom portal →</span>
             </button>
           </section>
@@ -458,10 +458,18 @@
       <p class="welcome-description">Your teacher will share the learning activities, lessons, and assignments for your class here. Start by entering your classroom code.</p>
       <div class="corcon-student-home">
         <section class="corcon-student-welcome">
-          <p class="eyebrow">JOIN A CLASSROOM</p><h2>Enter your classroom code</h2>
-          <p>Ask your teacher for the eight-character code. You can use this space to access the classrooms you have joined.</p>
+          <p class="eyebrow">CLASSROOM ENROLLMENT</p><h2>Join your classroom</h2>
+          <p>Scan the QR code your teacher shares, or enter the eight-character classroom code.</p>
+          <div class="corcon-student-join-form">
+            <button type="button" id="corcon-student-scan-start">Scan teacher QR code</button>
+            <button type="button" id="corcon-student-scan-stop" hidden>Stop camera</button>
+          </div>
+          <div id="corcon-student-scanner" hidden>
+            <video id="corcon-student-camera" playsinline muted style="display:block;width:100%;max-width:360px;max-height:260px;object-fit:cover;margin:12px auto;border-radius:8px;background:#211b1b"></video>
+            <p id="corcon-student-scan-status" class="corcon-student-message" role="status" aria-live="polite">Point your camera at your teacher's CorCon classroom QR code.</p>
+          </div>
           <form id="corcon-student-join-form" class="corcon-student-join-form">
-            <label class="sr-only" for="corcon-student-join-code">Classroom code</label>
+            <label class="sr-only" for="corcon-student-join-code">Eight-character classroom code</label>
             <input id="corcon-student-join-code" name="join_code" type="text" inputmode="text" autocomplete="off" maxlength="8" minlength="8" placeholder="ENTER CODE" required>
             <button type="submit">Join classroom</button>
           </form>
@@ -480,6 +488,70 @@
     const input=document.getElementById("corcon-student-join-code");
     const message=document.getElementById("corcon-student-join-message");
     const list=document.getElementById("corcon-student-classrooms");
+    const scanStart=document.getElementById("corcon-student-scan-start");
+    const scanStop=document.getElementById("corcon-student-scan-stop");
+    const scanner=document.getElementById("corcon-student-scanner");
+    const camera=document.getElementById("corcon-student-camera");
+    const scanStatus=document.getElementById("corcon-student-scan-status");
+    let cameraStream=null,scanFrame=0,scanDetector=null;
+    function stopQrScanner(){
+      if(scanFrame)cancelAnimationFrame(scanFrame);
+      scanFrame=0;
+      if(cameraStream)cameraStream.getTracks().forEach(track=>track.stop());
+      cameraStream=null;
+      if(camera)camera.srcObject=null;
+      if(scanner)scanner.hidden=true;
+      if(scanStop)scanStop.hidden=true;
+      if(scanStart)scanStart.hidden=false;
+    }
+    function extractJoinCode(raw){
+      const value=String(raw||"").trim();
+      const direct=value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+      if(/^[A-Z0-9]{8}$/.test(direct))return direct;
+      try{
+        const url=new URL(value);
+        const candidate=url.searchParams.get("join_code")||url.searchParams.get("code")||"";
+        const normalized=candidate.toUpperCase().replace(/[^A-Z0-9]/g,"");
+        if(/^[A-Z0-9]{8}$/.test(normalized))return normalized;
+      }catch(_){}
+      return "";
+    }
+    scanStop?.addEventListener("click",stopQrScanner);
+    scanStart?.addEventListener("click",async()=>{
+      if(!navigator.mediaDevices?.getUserMedia||!("BarcodeDetector" in window)){
+        scanStatus.textContent="QR scanning is not supported by this browser. Please enter the eight-character code below.";
+        scanner.hidden=false;
+        return;
+      }
+      try{
+        scanDetector=new BarcodeDetector({formats:["qr_code"]});
+        cameraStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"}}});
+        camera.srcObject=cameraStream;
+        scanner.hidden=false;scanStart.hidden=true;scanStop.hidden=false;
+        await camera.play();
+        scanStatus.textContent="Camera ready. Hold the QR code inside the camera view.";
+        const detect=async()=>{
+          if(!cameraStream)return;
+          try{
+            const codes=await scanDetector.detect(camera);
+            const code=codes.map(item=>extractJoinCode(item.rawValue)).find(Boolean);
+            if(code){
+              input.value=code;
+              stopQrScanner();
+              scanStatus.textContent="QR code recognized. Joining classroom…";
+              form.requestSubmit();
+              return;
+            }
+          }catch(error){scanStatus.textContent="Unable to read that QR code. Try again or enter the code manually.";}
+          if(cameraStream)scanFrame=requestAnimationFrame(detect);
+        };
+        scanFrame=requestAnimationFrame(detect);
+      }catch(error){
+        stopQrScanner();
+        scanner.hidden=false;
+        scanStatus.textContent=error.name==="NotAllowedError"?"Camera access was blocked. Allow camera access or enter the code manually.":"Camera unavailable. Please enter the classroom code manually.";
+      }
+    });
     async function loadClassrooms(){
       const {data,error}=await client.from("classroom_memberships")
         .select("classroom_id, classrooms(name, subject, academic_level)")
@@ -572,8 +644,8 @@
     addAccountControls();
 
     try {
-      // Classroom students receive the restricted student shell only.
-      // Independent learners, teachers, and developers receive the full academy.
+      // Student accounts are forced into the restricted classroom shell.
+      // Only teachers and developers receive the full academy application.
       const scriptsToLoad = activeRole === "student" && activePortal === "classroom"
         ? [APP_SCRIPTS[0], "classroom-assessments.js?v=shared-assessment-system-20261226", "classroom-learning.js?v=classroom-assessments-integration-20261226"]
         : APP_SCRIPTS;
@@ -608,6 +680,10 @@
     }
     const storedRole = String(roleRecord.role || "student").toLowerCase();
     activeRole = ["student", "teacher", "developer"].includes(storedRole) ? storedRole : "student";
+    // Student accounts are always classroom-only, regardless of which landing
+    // card was selected before authentication. Only non-student roles can use
+    // the independent-learner entry path.
+    if (activeRole === "student") activePortal = "classroom";
     if (activePortal === "individual" && activeRole !== "student") {
       activeUser = null;
       activeDisplayName = "";
