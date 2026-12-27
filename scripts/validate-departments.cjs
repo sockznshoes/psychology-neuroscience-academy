@@ -14,6 +14,7 @@ if(!source.includes("portfolio_entries")||!source.includes("corcon-academic-port
 if(!source.includes("Pearson correlation")||!source.includes("Cohen's d"))errors.push("Advanced statistics tools are missing.");
 if(!source.includes("Research design builder")||!source.includes("APA 7 reference builder"))errors.push("Research planning or citation builder is missing.");
 if(!source.includes("Due in 7 days")||!source.includes("Overdue")||!source.includes("Search tasks")||!source.includes("Planner tasks overdue"))errors.push("Academic Planner deadline, search, or analytics tools are incomplete.");
+if(!source.includes("Vocabulary terms due for review")||!source.includes("dueTerms?.length"))errors.push("Learning analytics is not connected to spaced-repetition due reviews.");
 if(!source.includes("Literature review evidence matrix")||!source.includes("research_evidence"))errors.push("Literature review evidence matrix is missing.");
 if(!["Research Data Lab","Scholarly Resource Shelf","Research Symposium"].every(label=>source.includes(label)))errors.push("Research Studio is missing its data lab, scholarly resource shelf, or symposium workspace.");
 if(!["research_data_analyses","scholarly_resources","research_symposium_submissions"].every(key=>source.includes(key)))errors.push("Research Studio records are not included in workspace persistence and backup.");
