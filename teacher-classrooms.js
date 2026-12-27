@@ -172,25 +172,35 @@
         <tbody>${members.map((member,index)=>`<tr><td>Student ${index+1}</td><td>${escape(member.student_id.slice(0,8))}</td><td>${escape(new Date(member.joined_at).toLocaleDateString())}</td></tr>`).join("")}</tbody>
       </table></div>`:'<p class="corcon-classroom-muted">No students have joined this classroom yet.</p>';
 
-    const assignmentTarget=document.getElementById("corcon-classroom-assignment-list");
-    assignmentTarget.innerHTML=assignments.length?assignments.map(assignment=>{
+    const assignmentOverview=document.getElementById("corcon-classroom-assignment-overview");
+    assignmentOverview.innerHTML=assignments.length?assignments.map(assignment=>{
+      const work=submissions.filter(item=>item.assignment_id===assignment.id);
+      const awaiting=work.filter(item=>item.grade===null).length;
+      return `<article class="corcon-assignment-item">
+        <h3>${escape(assignment.title)}</h3>
+        <p class="corcon-classroom-muted">${assignment.published?"Published":"Draft"}${assignment.due_at?" · Due "+escape(new Date(assignment.due_at).toLocaleString()):""} · ${work.length} submission(s) · ${awaiting} awaiting grading</p>
+        <p class="corcon-classroom-muted">${escape(assignment.instructions)}</p>
+        ${assignment.resource_url?'<p><a href="'+escape(assignment.resource_url)+'" target="_blank" rel="noopener noreferrer">Open learning resource</a></p>':""}
+      </article>`;
+    }).join(""):'<p class="corcon-classroom-muted">No assignments have been created for this classroom yet.</p>';
+
+    const gradebookTarget=document.getElementById("corcon-classroom-gradebook-list");
+    gradebookTarget.innerHTML=assignments.length?assignments.map(assignment=>{
       const work=submissions.filter(item=>item.assignment_id===assignment.id);
       return `<article class="corcon-assignment-item" data-assignment-id="${escape(assignment.id)}">
         <h3>${escape(assignment.title)}</h3>
         <p class="corcon-classroom-muted">${assignment.published?"Published":"Draft"}${assignment.due_at?" · Due "+escape(new Date(assignment.due_at).toLocaleString()):""} · ${work.length} submission(s)</p>
-        <p class="corcon-classroom-muted">${escape(assignment.instructions)}</p>
-        ${assignment.resource_url?'<p><a href="'+escape(assignment.resource_url)+'" target="_blank" rel="noopener noreferrer">Open learning resource</a></p>':""}
-        ${work.length?work.map((submission,index)=>`
+        ${work.length?work.map(submission=>`
           <div class="corcon-assignment-submission">
             <strong>Student ${Math.max(1,members.findIndex(member=>member.student_id===submission.student_id)+1)} · ${escape(new Date(submission.submitted_at).toLocaleString())}</strong>
             <p>${escape(submission.response_text||"No written response.")}</p>
             ${submission.grade===null?`<form class="corcon-grade-form" data-grade-form><input name="grade" type="number" min="0" max="100" step="0.5" placeholder="Grade / 100" required><input name="feedback" type="text" maxlength="10000" placeholder="Feedback"><button class="corcon-classroom-secondary" type="submit">Save grade</button></form>`:'<p><strong>Grade: '+escape(submission.grade)+'/100</strong><br>'+escape(submission.feedback)+'</p>'}
             <p class="corcon-classroom-status" data-grade-status></p><span hidden data-submission-id="${escape(submission.id)}"></span>
-          </div>`).join(""):'<p class="corcon-classroom-muted">No submissions yet.</p>'}
+          </div>`).join(""):'<p class="corcon-classroom-muted">No submissions yet for this assignment.</p>'}
       </article>`;
     }).join(""):'<p class="corcon-classroom-muted">No assignments have been created for this classroom yet.</p>';
 
-    assignmentTarget.querySelectorAll("[data-grade-form]").forEach(form=>{
+    gradebookTarget.querySelectorAll("[data-grade-form]").forEach(form=>{
       form.addEventListener("submit",async event=>{
         event.preventDefault();
         const box=form.closest(".corcon-assignment-submission");
@@ -263,12 +273,13 @@
           <button class="corcon-classroom-secondary corcon-classroom-tab" data-classroom-tab="overview" aria-pressed="true" type="button">Classroom Analytics</button>
           <button class="corcon-classroom-secondary corcon-classroom-tab" data-classroom-tab="students" aria-pressed="false" type="button">Student Analytics</button>
           <button class="corcon-classroom-secondary corcon-classroom-tab" data-classroom-tab="roster" aria-pressed="false" type="button">Student Roster</button>
-          <button class="corcon-classroom-secondary corcon-classroom-tab" data-classroom-tab="assignments" aria-pressed="false" type="button">Assignments & Grading</button>
+          <button class="corcon-classroom-secondary corcon-classroom-tab" data-classroom-tab="assignments" aria-pressed="false" type="button">Assignments & Submissions</button>
+          <button class="corcon-classroom-secondary corcon-classroom-tab" data-classroom-tab="grading" aria-pressed="false" type="button">Grading & Gradebook</button>
         </nav>
         <section class="corcon-classroom-view is-active" data-classroom-view="overview"><h3>Classroom Analytics</h3><div id="corcon-classroom-analytics"><p class="corcon-classroom-muted">Loading recorded classroom activity…</p></div></section>
         <section class="corcon-classroom-view" data-classroom-view="students"><h3>Student Analytics</h3><p class="corcon-classroom-muted">Review submission activity and recorded grades for each enrolled student.</p><div id="corcon-student-analytics"></div></section>
         <section class="corcon-classroom-view" data-classroom-view="roster"><h3>Student Roster</h3><div id="corcon-classroom-roster"></div></section>
-        <section class="corcon-classroom-view" data-classroom-view="assignments"><h3>Assignments & Grading</h3>
+        <section class="corcon-classroom-view" data-classroom-view="assignments"><h3>Assignments & Submissions</h3>
           <form class="corcon-assignment-form" id="corcon-create-assignment">
             <strong>Create a classroom assignment</strong>
             <input name="title" required minlength="2" maxlength="180" placeholder="Assignment title">
@@ -277,7 +288,11 @@
             <label>Due date <input name="due_at" type="datetime-local"></label>
             <button class="corcon-classroom-primary" type="submit">Publish assignment</button><p class="corcon-classroom-status" id="corcon-assignment-status"></p>
           </form>
-          <div id="corcon-classroom-assignment-list" class="corcon-classroom-assignments"><p class="corcon-classroom-muted">Loading assignments…</p></div>
+          <div id="corcon-classroom-assignment-overview" class="corcon-classroom-assignments"><p class="corcon-classroom-muted">Loading assignments…</p></div>
+        </section>
+        <section class="corcon-classroom-view" data-classroom-view="grading"><h3>Grading & Gradebook</h3>
+          <p class="corcon-classroom-muted">Review submitted responses, record grades out of 100, and provide individual feedback.</p>
+          <div id="corcon-classroom-gradebook-list" class="corcon-classroom-assignments"><p class="corcon-classroom-muted">Loading student work…</p></div>
         </section>
       </section>`;
 
@@ -383,8 +398,15 @@
 
   function render(){
     if(account()?.getRole?.()!=="teacher")return;
-    const section=document.getElementById("teacher-classrooms");
-    if(!section||document.getElementById("corcon-classroom-manager"))return;
+    const routeIds=new Set(["teacher-classrooms","teacher-rosters","teacher-assignments","teacher-grading","teacher-classroom-analytics","teacher-student-analytics","teacher-lessons","teacher-announcements","teacher-discussions"]);
+    const activeRoute=window.location.hash.slice(1);
+    const section=document.getElementById(routeIds.has(activeRoute)?activeRoute:"teacher-classrooms");
+    if(!section)return;
+    const existingManager=document.getElementById("corcon-classroom-manager");
+    if(existingManager){
+      if(existingManager.parentElement!==section)section.append(existingManager);
+      return;
+    }
     if(!document.getElementById("corcon-classroom-hub-styles")){
       const style=document.createElement("style");
       style.id="corcon-classroom-hub-styles";style.textContent=styles;document.head.append(style);
@@ -406,8 +428,7 @@
         <div id="corcon-classroom-tiles" class="corcon-classroom-tiles"></div>
         <section id="corcon-classroom-detail" hidden></section>
       </section>`;
-    const existingGrid=section.querySelector(".corcon-teacher-grid");
-    if(existingGrid)section.insertBefore(manager,existingGrid);else section.append(manager);
+    section.append(manager);
 
     const createForm=manager.querySelector("#corcon-classroom-create-form");
     manager.querySelector("#corcon-create-classroom-toggle").addEventListener("click",()=>{
@@ -439,9 +460,14 @@
     renderTiles();
   }
 
-  document.addEventListener("corcon:academy-ready",render,{once:true});
+  const routeDestinations = {"teacher-classrooms":"classrooms","teacher-rosters":"roster","teacher-assignments":"assignments","teacher-grading":"grading","teacher-classroom-analytics":"overview","teacher-student-analytics":"students","teacher-lessons":"lessons","teacher-announcements":"announcements","teacher-discussions":"discussions"};
+  document.addEventListener("corcon:academy-ready",()=>{
+    render();
+    const destination=routeDestinations[window.location.hash.slice(1)];
+    if(destination&&destination!=="classrooms")navigateTo(destination);
+  },{once:true});
   async function navigateTo(destination){
-    if(!document.getElementById("corcon-classroom-manager"))render();
+    render();
     const manager=document.getElementById("corcon-classroom-manager");
     const tiles=document.getElementById("corcon-classroom-tiles");
     const detail=document.getElementById("corcon-classroom-detail");
@@ -471,7 +497,7 @@
         return;
       }
       await openClassroom(active[0]);
-      const allowed=new Set(["overview","students","roster","assignments","lessons","announcements","discussions"]);
+      const allowed=new Set(["overview","students","roster","assignments","grading","lessons","announcements","discussions"]);
       showView(allowed.has(destination)?destination:"overview");
       detail.scrollIntoView({behavior:"smooth",block:"start"});
     }catch(error){
