@@ -14,7 +14,7 @@
 
   const APP_SCRIPTS = [
     "script.js?v=teacher-destination-routes-20261226",
-    "dashboard.js?v=learning-overview-adaptive-20261226",
+    "dashboard.js?v=dashboard-review-recommendations-20261226",
     "curriculum.js?v=forensic-psychology-expansion-20261226",
     "learner-progress-sync.js?v=clear-progress-fix-20261226",
     "lesson-experience.js",
@@ -27,7 +27,7 @@
     "lesson-video-timeline.js",
     "lesson-flashcards.js",
     "lesson-quizzes.js",
-    "examination-center.js?v=assessment-filters-adaptive-20261226",
+    "examination-center.js?v=exam-review-filters-20261226",
     "vocabulary.js",
     "vocabulary-expanded.js",
     "vocabulary-explorer.js",
