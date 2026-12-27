@@ -37,4 +37,28 @@ $function$;
 revoke all on function public.corcon_student_assessment_review(uuid) from public,anon;
 grant execute on function public.corcon_student_assessment_review(uuid) to authenticated;
 
+-- Include the opaque attempt UUID in the student's own history so the review
+-- RPC can be called without exposing another student's records.
+create or replace function public.corcon_student_assessment_results(p_assignment_id uuid)
+returns jsonb language plpgsql security definer
+set search_path=pg_catalog,public
+as $function$
+declare result_data jsonb;
+begin
+ if auth.uid() is null or not public.corcon_rls_student_assessment_assignment(p_assignment_id) then
+  raise exception 'This assessment is not assigned to your account.';
+ end if;
+ select jsonb_agg(jsonb_build_object('attempt_id',t.id,'attempt_number',t.attempt_number,'status',t.status,
+  'submitted_at',t.submitted_at,'score',t.score,'total_points',t.total_points,'percentage',t.percentage,
+  'manual_grading_pending',t.manual_grading_pending,'teacher_feedback',t.teacher_feedback)
+  order by t.attempt_number desc) into result_data
+ from public.corcon_assessment_attempts t
+ where t.assignment_id=p_assignment_id and t.student_id=auth.uid();
+ return coalesce(result_data,'[]'::jsonb);
+end;
+$function$;
+
+revoke all on function public.corcon_student_assessment_results(uuid) from public,anon;
+grant execute on function public.corcon_student_assessment_results(uuid) to authenticated;
+
 commit;
