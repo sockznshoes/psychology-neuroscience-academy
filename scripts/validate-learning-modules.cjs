@@ -84,6 +84,9 @@ check(curriculumSource.includes("getProgressSnapshot") && curriculumSource.inclu
 check(progressSyncSource.includes("corcon_learner_progress") && progressSyncSource.includes("corcon_learner_notes"), "Account progress sync does not separate teacher-visible progress from private notes.");
 check(progressSyncSource.includes("isIndividualLearner") && progressSyncSource.includes("corcon:progress-changed"), "Account progress sync is not scoped to independent learners and progress events.");
 check(departmentsSource.includes("function renderPortfolio()") && departmentsSource.includes("portfolio_entries"), "Academic Portfolio Studio is incomplete.");
+check(["Research Data Lab","Scholarly Resource Shelf","Research Symposium"].every(label => departmentsSource.includes(label)), "Research Studio is missing its data lab, scholarly resource shelf, or symposium workspace.");
+check(["research_data_analyses","scholarly_resources","research_symposium_submissions"].every(key => departmentsSource.includes(key)), "New Research Studio records are not included in workspace persistence and backup workflows.");
+check(teacherClassroomsSource.includes("profileMap.get(member.student_id)") && teacherClassroomsSource.includes("renderFollowUpOpportunities(members,lessons,lessonProgress,published,submissions,profileMap)"), "Teacher follow-up analytics should use authorized student display names rather than truncated account IDs.");
 check(departmentsSource.includes("corcon:progress-cleared") && loader.includes("user_app_data"), "Workspace clearing is not coordinated with account synchronization.");
 check(teacherClassroomsSource.includes("corcon_learner_progress") && teacherClassroomsSource.includes("Independent curriculum"), "Teacher student analytics do not include synced curriculum completion.");
 check(html.includes('href="#portfolio"') && html.includes('id="portfolio-app"'), "Academic Portfolio navigation or page mount is missing.");
@@ -147,6 +150,7 @@ const migrationFiles = fs.existsSync(path.join(root, "supabase/migrations"))
 check(migrationFiles.length >= 8, "Expected the eight foundational Supabase migrations; found " + migrationFiles.length + ".");
 check(migrationFiles.some(file => file.includes("shared_assessment_system")), "Shared assessment database migration is missing.");
 check(migrationFiles.some(file => file.includes("learner_progress_sync")), "Account-linked learner progress migration is missing.");
+check(migrationFiles.some(file => file.includes("202612270014_corcon_assessment_answer_release_guard")), "Assessment answer-release security migration 014 is missing.");
 
 if (errors.length) {
   errors.forEach(message => console.error("[corcon-quality] FAIL: " + message));
