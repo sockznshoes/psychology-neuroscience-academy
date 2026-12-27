@@ -347,7 +347,7 @@
     detail.querySelector("[data-back-classrooms]").addEventListener("click",()=>{
       selectedClassroomId=null;detail.hidden=true;tiles.hidden=false;
     });
-    detail.querySelectorAll("[data-classroom-tab]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.classroomTab)));
+    detail.querySelector(".corcon-classroom-tabs").addEventListener("click",event=>{const button=event.target.closest("[data-classroom-tab]");if(button)showView(button.dataset.classroomTab);});
     detail.querySelector("[data-copy-join-code]").addEventListener("click",async event=>{
       try{await navigator.clipboard.writeText(room.join_code);event.currentTarget.textContent="Copied";}
       catch(_){event.currentTarget.textContent=room.join_code;}
