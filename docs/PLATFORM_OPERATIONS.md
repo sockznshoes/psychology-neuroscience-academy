@@ -68,6 +68,10 @@ These migrations extend the classroom student portal, structured lessons, assess
 
 If migrations 001-015 are already applied, apply migration 016 alone. If migrations 009-016 are all pending and 001-008 are already applied, apply 009, 010, 011, 012, 013, 014, 015, and 016 in that exact order. If any earlier migration is pending, resolve the earlier sequence first. Do not assume that a file being present in GitHub means its SQL has run in Supabase.
 
+## Database security regression checks
+
+The CorCon structural quality workflow also inspects the SQL source of migrations 009-016. It guards the private learner-notes and comprehension-response boundaries, owner-scoped student progress and assessment review, classroom-scoped teacher analytics, answer-key and explanation release settings, non-empty assignment submissions, and serialized assessment attempt starts. These are source-level regression checks, not a live Supabase penetration test and not proof that the migrations have been applied.
+
 ## Quality checks
 
 GitHub Actions runs two quality workflows:
