@@ -145,13 +145,13 @@ const videoIds = [...videoCatalog.matchAll(/"videoId"\s*:\s*"([^"]+)"/g)].map(ma
 check(videoIds.length >= 200, "Expected at least 200 video records; found " + videoIds.length + ".");
 check(new Set(videoIds).size === videoIds.length, "Duplicate video IDs detected in the video catalogue.");
 
-check(["h6HLDV0T5Q8","UGxGDdQnC1Y","sUrV6oZ3zsk","wuhJ-GkRRQc"].every(id => videoCatalog.includes('"videoId":"' + id + '"')),
+check(["h6HLDV0T5Q8","UGxGDdQnC1Y","sUrV6oZ3zsk","wuhJ-GkRRQc","7P0iP2Zm6a4"].every(id => videoCatalog.includes('"videoId":"' + id + '"')),
   "The curated Social Psychology, Personality Psychology, and Clinical Psychology video expansion is incomplete.");
-check(["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations"].every(id => videoCatalog.includes('"' + id + '"')),
+check(["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations","stereotypes-prejudice-intergroup-relations"].every(id => videoCatalog.includes('"' + id + '"')),
   "A new curated video is not assigned to its intended curriculum lesson.");
-check(["h6HLDV0T5Q8","UGxGDdQnC1Y","sUrV6oZ3zsk","wuhJ-GkRRQc"].every(id => videoCheckpointSource.includes('"' + id + '"')),
+check(["h6HLDV0T5Q8","UGxGDdQnC1Y","sUrV6oZ3zsk","wuhJ-GkRRQc","7P0iP2Zm6a4"].every(id => videoCheckpointSource.includes('"' + id + '"')),
   "A newly curated video is missing its checkpoint bank.");
-check(["social-thinking-04","social-influence-04","personality-measure-04","clinical-foundations-04"].every(id => videoCheckpointSource.includes('"' + id + '"')),
+check(["social-thinking-04","social-influence-04","personality-measure-04","clinical-foundations-04","social-prejudice-02"].every(id => videoCheckpointSource.includes('"' + id + '"')),
   "A new video checkpoint bank is missing its written-response checkpoint.");
 
 check(!experienceSource.includes("lesson-tab-placeholder"), "Temporary lesson tab placeholder remains.");
