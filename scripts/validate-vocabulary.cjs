@@ -208,7 +208,7 @@ if (database) {
   );
   const authLoader = read("supabase-auth.js");
   const deferredPositions = scriptNames.map(file =>
-    authLoader.indexOf('"' + file + '"')
+    authLoader.indexOf('"' + file)
   );
   const positions = directPositions.every(position => position >= 0)
     ? directPositions
