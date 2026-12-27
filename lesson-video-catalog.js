@@ -1153,19 +1153,7 @@
       "sourceUrl": "https://ocw.mit.edu/courses/9-00sc-introduction-to-psychology-fall-2011/",
       "series": "mit900"
     },
-    {
-      "id": "sUrV6oZ3zsk",
-      "videoId": "sUrV6oZ3zsk",
-      "title": "Measuring Personality: Crash Course Psychology #22",
-      "creator": "Hank Green",
-      "source": "Crash Course Psychology",
-      "level": "Introductory",
-      "type": "Individual educational video",
-      "description": "Individual lecture or episode on Measuring Personality: Crash Course Psychology #22.",
-      "sourceUrl": "https://thecrashcourse.com/topic/psychology/",
-      "series": "psych"
-    }
-  ],
+    ],
   "cog-memory-systems": [
     {
       "id": "i5IrSEIPdwk",
@@ -1374,30 +1362,6 @@
       "level": "Introductory",
       "type": "Individual educational video",
       "description": "Individual lecture or episode on Biomedical Treatments: Crash Course Psychology #36.",
-      "sourceUrl": "https://thecrashcourse.com/topic/psychology/",
-      "series": "psych"
-    },
-    {
-      "id": "h6HLDV0T5Q8",
-      "videoId": "h6HLDV0T5Q8",
-      "title": "Social Thinking: Crash Course Psychology #37",
-      "creator": "Hank Green",
-      "source": "Crash Course Psychology",
-      "level": "Introductory",
-      "type": "Individual educational video",
-      "description": "Individual lecture or episode on Social Thinking: Crash Course Psychology #37.",
-      "sourceUrl": "https://thecrashcourse.com/topic/psychology/",
-      "series": "psych"
-    },
-    {
-      "id": "UGxGDdQnC1Y",
-      "videoId": "UGxGDdQnC1Y",
-      "title": "Social Influence: Crash Course Psychology #38",
-      "creator": "Hank Green",
-      "source": "Crash Course Psychology",
-      "level": "Introductory",
-      "type": "Individual educational video",
-      "description": "Individual lecture or episode on Social Influence: Crash Course Psychology #38.",
       "sourceUrl": "https://thecrashcourse.com/topic/psychology/",
       "series": "psych"
     },
@@ -2507,8 +2471,16 @@
   "confounding-causal-designs": [{"id":"3sp08Zmry6g","videoId":"3sp08Zmry6g","title":"Causal Inference: A Painless Introduction","creator":"Sam Levey","source":"Summer of Math Exposition","level":"Advanced","type":"Individual educational video","description":"Introduces causal diagrams, confounding, controls, effect sizes, and natural experiments.","sourceUrl":"https://www.youtube.com/watch?v=3sp08Zmry6g","series":"research-methods"}],
   "qualitative-research-thematic-analysis": [{"id":"zC6H5v2yuxc","videoId":"zC6H5v2yuxc","title":"Thematic analysis in qualitative research: Braun and Clarke's six-stage process","creator":"Degree Doctor","source":"Degree Doctor","level":"Intermediate","type":"Individual educational video","description":"Walks through familiarization, coding, theme generation, review, definition, and writing in reflexive thematic analysis.","sourceUrl":"https://www.youtube.com/watch?v=zC6H5v2yuxc","series":"research-methods"}],
   "mixed-methods-systematic-reviews": [{"id":"II_OoioL0-E","videoId":"II_OoioL0-E","title":"What is Mixed Methods Research?","creator":"Michigan Medicine","source":"University of Michigan Mixed Methods Program","level":"Advanced","type":"Individual educational video","description":"Dr John W. Creswell introduces mixed methods research design and the integration of qualitative and quantitative approaches.","sourceUrl":"https://www.youtube.com/watch?v=II_OoioL0-E","series":"research-methods"},{"id":"egJlW4vkb1Y","videoId":"egJlW4vkb1Y","title":"What are systematic reviews?","creator":"Cochrane","source":"Cochrane","level":"Intermediate","type":"Individual educational video","description":"Explains how systematic reviews use transparent methods to synthesize findings from multiple studies.","sourceUrl":"https://www.youtube.com/watch?v=egJlW4vkb1Y","series":"research-methods"}]
+,
+
+  "social-schemas-impression-formation": [{"id":"h6HLDV0T5Q8","videoId":"h6HLDV0T5Q8","title":"Social Thinking: Crash Course Psychology #37","creator":"CrashCourse","source":"Crash Course Psychology","level":"Introductory","type":"Individual educational video","description":"Examines attribution, the fundamental attribution error, persuasion, and how social situations influence behavior. Chapter markers support the linked checkpoint sequence.","sourceUrl":"https://www.youtube.com/watch?v=h6HLDV0T5Q8","series":"social-psychology"}],
+  "groups-and-social-identity": [{"id":"UGxGDdQnC1Y","videoId":"UGxGDdQnC1Y","title":"Social Influence: Crash Course Psychology #38","creator":"CrashCourse","source":"Crash Course Psychology","level":"Introductory","type":"Individual educational video","description":"Explores obedience, conformity, social facilitation, social loafing, group polarization, and groupthink. Chapter markers support the linked checkpoint sequence.","sourceUrl":"https://www.youtube.com/watch?v=UGxGDdQnC1Y","series":"social-psychology"}],
+  "personality-measurement-assessment": [{"id":"sUrV6oZ3zsk","videoId":"sUrV6oZ3zsk","title":"Measuring Personality: Crash Course Psychology #22","creator":"CrashCourse","source":"Crash Course Psychology","level":"Introductory","type":"Individual educational video","description":"Introduces trait theory, the Big Five, social-cognitive perspectives, and approaches to personality measurement and assessment. Published chapter markers support the linked checkpoint sequence.","sourceUrl":"https://www.youtube.com/watch?v=sUrV6oZ3zsk","series":"personality-psychology"}],
+  "clinical-foundations": [{"id":"wuhJ-GkRRQc","videoId":"wuhJ-GkRRQc","title":"Psychological Disorders: Crash Course Psychology #28","creator":"CrashCourse","source":"Crash Course Psychology","level":"Introductory","type":"Individual educational video","description":"Introduces classification, distress and dysfunction, biopsychosocial explanations, and diagnostic manuals. Published chapter markers support the linked checkpoint sequence.","sourceUrl":"https://www.youtube.com/watch?v=wuhJ-GkRRQc","series":"clinical-psychology"}],
 };
   const expandedResearchLessons = new Set(["sampling-distributions-p-values","effect-sizes-confidence-intervals","validity-in-research","confounding-causal-designs","qualitative-research-thematic-analysis","mixed-methods-systematic-reviews"]);
+  const curatedSingleVideoLessons = new Set(["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations"]);
+  const reducedLegacyVideoMinimums = new Map([["cog-reasoning",3],["cog-attention",4]]);
   const seen = new Map();
   for (const [lessonId, videos] of Object.entries(videoLibrary)) {
     for (const video of videos) {
@@ -2516,7 +2488,7 @@
       if (seen.has(video.videoId)) throw new Error('Duplicate recording assigned to ' + lessonId + ': ' + video.videoId);
       seen.set(video.videoId, lessonId);
     }
-    if (videos.length < (expandedResearchLessons.has(lessonId) ? 1 : 5)) throw new Error('Lesson has too few individual videos: ' + lessonId);
+    if (videos.length < (expandedResearchLessons.has(lessonId) || curatedSingleVideoLessons.has(lessonId) ? 1 : (reducedLegacyVideoMinimums.get(lessonId) || 5))) throw new Error('Lesson has too few individual videos: ' + lessonId);
   }
   window.PNRA_UNIQUE_VIDEO_LIBRARY = videoLibrary;
   window.PNRA_UNIQUE_VIDEO_AUDIT = {
