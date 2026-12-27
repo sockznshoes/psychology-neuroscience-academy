@@ -40,6 +40,16 @@
     .corcon-classroom-roster-content{margin-top:8px;color:var(--color-text-secondary);font:10px/1.7 var(--font-interface,system-ui)}
     .corcon-classroom-edit{display:none;margin-top:13px;padding-top:13px;border-top:1px solid var(--color-border)}
     .corcon-classroom-edit.is-open{display:block}
+    .corcon-classroom-assignments{margin-top:12px;padding-top:12px;border-top:1px solid var(--color-border)}
+    .corcon-classroom-assignments summary{color:var(--color-heading);font:700 10px var(--font-interface,system-ui);cursor:pointer}
+    .corcon-assignment-form{display:grid;gap:8px;margin:12px 0}
+    .corcon-assignment-form input,.corcon-assignment-form textarea{width:100%;padding:9px;border:1px solid var(--color-border-dark);border-radius:5px;background:var(--color-surface);color:var(--color-text);font:10px var(--font-interface,system-ui)}
+    .corcon-assignment-item{margin-top:10px;padding:12px;border:1px solid var(--color-border);border-radius:7px;background:var(--color-surface)}
+    .corcon-assignment-item h4{margin:0;color:var(--color-heading);font:700 13px Georgia,serif}
+    .corcon-assignment-submission{margin-top:9px;padding:10px;background:var(--color-background);border-radius:6px}
+    .corcon-assignment-submission p{white-space:pre-wrap;overflow-wrap:anywhere;font:10px/1.7 var(--font-interface,system-ui)}
+    .corcon-grade-form{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+    .corcon-grade-form input{width:75px;padding:7px;border:1px solid var(--color-border-dark);border-radius:5px;background:var(--color-surface);color:var(--color-text)}
     @media(max-width:600px){.corcon-classroom-form{grid-template-columns:1fr}.corcon-classroom-form .wide{grid-column:auto}.corcon-classroom-panel{padding:16px}}
   `;
 
@@ -71,6 +81,57 @@
       '<ol>' + data.map((item,index) => '<li>Student ' + (index+1) + ' · joined ' +
         escape(new Date(item.joined_at).toLocaleDateString()) + '</li>').join("") + '</ol>' +
       '<p>Student names will appear here once student profile cards are added.</p>';
+  }
+
+  async function loadAssignments(classroomId, target) {
+    const db=client();
+    const {data,error}=await db.from("classroom_assignments")
+      .select("id,title,instructions,resource_url,due_at,published,created_at")
+      .eq("classroom_id",classroomId).order("created_at",{ascending:false});
+    if(error){target.innerHTML='<p class="corcon-classroom-status" data-kind="error">'+escape(error.message)+'</p>';return;}
+    if(!data?.length){target.innerHTML='<p class="corcon-classroom-status">No assignments have been created for this classroom yet.</p>';return;}
+    const html=[];
+    for(const assignment of data){
+      const {data:submissions, error:submissionError}=await db.from("assignment_submissions")
+        .select("id,student_id,response_text,submitted_at,grade,feedback")
+        .eq("assignment_id",assignment.id).order("submitted_at",{ascending:true});
+      html.push(`
+        <article class="corcon-assignment-item" data-assignment-id="${escape(assignment.id)}">
+          <h4>${escape(assignment.title)}</h4>
+          <p class="corcon-classroom-meta">${assignment.published?"Published":"Draft"}${assignment.due_at?" · Due "+escape(new Date(assignment.due_at).toLocaleString()):""}</p>
+          <p>${escape(assignment.instructions)}</p>
+          ${assignment.resource_url?'<p><a href="'+escape(assignment.resource_url)+'" target="_blank" rel="noopener noreferrer">Open learning resource</a></p>':""}
+          ${submissionError?'<p class="corcon-classroom-status">Submissions could not be loaded.</p>':(submissions?.length?submissions.map((submission,index)=>`
+            <div class="corcon-assignment-submission">
+              <strong>Student ${index+1} · ${escape(new Date(submission.submitted_at).toLocaleString())}</strong>
+              <p>${escape(submission.response_text||"No written response.")}</p>
+              ${submission.grade===null?'<form class="corcon-grade-form" data-grade-form><input name="grade" type="number" min="0" max="100" step="0.5" placeholder="Grade" required><input name="feedback" type="text" maxlength="10000" placeholder="Feedback"><button class="corcon-classroom-secondary" type="submit">Save grade</button></form>':'<p><strong>Grade: '+escape(submission.grade)+'/100</strong><br>'+escape(submission.feedback)+'</p>'}
+              <p class="corcon-classroom-status" data-grade-status></p>
+              <span hidden data-submission-id="${escape(submission.id)}"></span>
+            </div>`).join(""):'<p class="corcon-classroom-status">No submissions yet.</p>')}
+        </article>`);
+    }
+    target.innerHTML=html.join("");
+    target.querySelectorAll("[data-grade-form]").forEach(form=>{
+      form.addEventListener("submit",async event=>{
+        event.preventDefault();
+        const box=form.closest(".corcon-assignment-submission");
+        const values=new FormData(form);
+        const grade=Number(values.get("grade"));
+        const feedback=String(values.get("feedback")||"");
+        const button=form.querySelector("button");
+        const message=box.querySelector("[data-grade-status]");
+        button.disabled=true;
+        const {error}=await db.rpc("corcon_grade_submission",{
+          p_submission_id:box.querySelector("[data-submission-id]").textContent,
+          p_grade:grade,
+          p_feedback:feedback
+        });
+        if(error){status(message,error.message,"error");button.disabled=false;return;}
+        status(message,"Grade saved.","success");
+        await loadAssignments(classroomId,target);
+      });
+    });
   }
 
   async function loadClassrooms(root) {
@@ -113,7 +174,47 @@
           <p class="corcon-classroom-status" data-edit-status></p>
         </form>
         <details class="corcon-classroom-roster"><summary>Classroom roster</summary><div class="corcon-classroom-roster-content" data-roster-content>Open to load the roster.</div></details>
+        <details class="corcon-classroom-assignments"><summary>Assignments & submissions</summary>
+          <form class="corcon-assignment-form" data-assignment-form>
+            <input name="title" required minlength="2" maxlength="180" placeholder="Assignment title">
+            <textarea name="instructions" maxlength="10000" placeholder="Instructions for students"></textarea>
+            <input name="resource_url" type="url" maxlength="2000" placeholder="Optional lesson or resource URL">
+            <label>Due date <input name="due_at" type="datetime-local"></label>
+            <button class="corcon-classroom-primary" type="submit">Publish assignment</button>
+            <p class="corcon-classroom-status" data-assignment-status></p>
+          </form>
+          <div data-assignment-list><p class="corcon-classroom-status">Loading assignments…</p></div>
+        </details>
       </article>`).join("");
+
+    list.querySelectorAll("[data-assignment-form]").forEach(form=>{
+      const card=form.closest(".corcon-classroom-card");
+      const classroomId=card.dataset.classroomId;
+      const target=card.querySelector("[data-assignment-list]");
+      loadAssignments(classroomId,target);
+      form.addEventListener("submit",async event=>{
+        event.preventDefault();
+        const values=new FormData(form);
+        const currentUser=user();
+        const button=form.querySelector("button");
+        const feedback=form.querySelector("[data-assignment-status]");
+        const due=String(values.get("due_at")||"");
+        const payload={
+          classroom_id:classroomId,
+          teacher_id:currentUser.id,
+          title:String(values.get("title")||"").trim(),
+          instructions:String(values.get("instructions")||"").trim(),
+          resource_url:String(values.get("resource_url")||"").trim(),
+          due_at:due?new Date(due).toISOString():null,
+          published:true
+        };
+        button.disabled=true;status(feedback,"Publishing assignment…");
+        const {error}=await db.from("classroom_assignments").insert(payload);
+        if(error){status(feedback,error.message,"error");button.disabled=false;return;}
+        form.reset();status(feedback,"Assignment published to this classroom.","success");
+        button.disabled=false;await loadAssignments(classroomId,target);
+      });
+    });
 
     list.querySelectorAll("[data-copy-code]").forEach(button => {
       button.addEventListener("click", async () => {
