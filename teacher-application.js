@@ -173,13 +173,13 @@
       main.append(section);
     }
 
-    if (window.Router?.routes?.add) window.Router.routes.add("teacher-dashboard");
-    if (window.Router?.navigate && !window.location.hash) {
-      window.Router.navigate("teacher-dashboard");
-    } else if (window.Router?.navigate && window.location.hash === "#dashboard") {
-      window.Router.navigate("teacher-dashboard");
-    } else if (window.Router?.render && window.location.hash === "#teacher-dashboard") {
-      window.Router.render("teacher-dashboard");
+    if (typeof Router !== "undefined" && Router.routes?.add) Router.routes.add("teacher-dashboard");
+    if (typeof Router !== "undefined" && !window.location.hash) {
+      Router.navigate("teacher-dashboard");
+    } else if (typeof Router !== "undefined" && window.location.hash === "#dashboard") {
+      Router.navigate("teacher-dashboard");
+    } else if (typeof Router !== "undefined" && window.location.hash === "#teacher-dashboard") {
+      Router.render("teacher-dashboard");
     }
   }
 
