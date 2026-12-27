@@ -189,12 +189,37 @@
         (profileResult.data||[]).forEach(profile=>profileMap.set(profile.user_id,profile.display_name));
       }
     }
+    const progressMap=new Map();
+    const curriculumApi=window.CurriculumModule;
+    const courseDefinitions=curriculumApi?.getCourses?.()||[];
+    const lessonDefinitions=curriculumApi?.getAllLessons?.()||[];
+    const totalCurriculumLessons=lessonDefinitions.length;
+    let progressAvailable=false;
+    if(members.length){
+      const progressResult=await client().from("corcon_learner_progress")
+        .select("user_id,completed_lessons,updated_at")
+        .in("user_id",members.map(member=>member.student_id));
+      if(!progressResult.error){
+        progressAvailable=true;
+        (progressResult.data||[]).forEach(progress=>progressMap.set(progress.user_id,progress));
+      }else{
+        console.info("Independent curriculum progress is not available for this classroom yet.",progressResult.error.message);
+      }
+    }
     const studentName=(member,index)=>profileMap.get(member.student_id)||("Student "+(index+1));
     const byStudent=members.map((member,index)=>{
       const work=submissions.filter(item=>item.student_id===member.student_id && published.some(a=>a.id===item.assignment_id));
       const scored=work.filter(item=>item.grade!==null);
       const avg=scored.length?Math.round(scored.reduce((sum,item)=>sum+Number(item.grade),0)/scored.length*10)/10:null;
-      return {member,index,work,scored,avg,name:studentName(member,index)};
+      const progress=progressMap.get(member.student_id)||null;
+      const completedIds=new Set(Array.isArray(progress?.completed_lessons)?progress.completed_lessons:[]);
+      const validCompleted=lessonDefinitions.filter(lesson=>completedIds.has(lesson.id)).length;
+      const courseProgress=courseDefinitions.map(course=>{
+        const lessons=course.modules.flatMap(module=>module.lessons);
+        const completed=lessons.filter(lesson=>completedIds.has(lesson.id)).length;
+        return {title:course.title,completed,total:lessons.length,percent:lessons.length?Math.round(completed/lessons.length*100):0};
+      });
+      return {member,index,work,scored,avg,name:studentName(member,index),progress,validCompleted,courseProgress};
     });
     const studentTarget=document.getElementById("corcon-student-analytics");
     const studentRows=byStudent.map(item=>{
@@ -205,13 +230,20 @@
         const feedback=work?escape(work.feedback||""):"";
         return "<tr><td>"+escape(assignment.title)+"</td><td>"+status+"</td><td>"+grade+"</td><td>"+feedback+"</td></tr>";
       }).join("");
-      const details=published.length
-        ? "<details><summary>View progress</summary><div class=\"corcon-classroom-table-wrap\"><table class=\"corcon-classroom-table\"><thead><tr><th>Assignment</th><th>Status</th><th>Grade</th><th>Feedback</th></tr></thead><tbody>"+breakdown+"</tbody></table></div></details>"
+      const assignmentDetails=published.length
+        ? "<details><summary>Assignment history</summary><div class=\"corcon-classroom-table-wrap\"><table class=\"corcon-classroom-table\"><thead><tr><th>Assignment</th><th>Status</th><th>Grade</th><th>Feedback</th></tr></thead><tbody>"+breakdown+"</tbody></table></div></details>"
         : "No published assignments yet.";
-      return "<tr><td>"+escape(item.name)+"<br><span class=\"corcon-classroom-muted\">Account · "+escape(item.member.student_id.slice(0,8))+"</span></td><td>"+escape(new Date(item.member.joined_at).toLocaleDateString())+"</td><td>"+item.work.length+" / "+published.length+"</td><td>"+item.scored.length+"</td><td>"+(item.avg===null?"Not graded":item.avg+"/100")+"</td><td>"+details+"</td></tr>";
+      const courseRows=item.courseProgress.map(course=>"<tr><td>"+escape(course.title)+"</td><td>"+course.completed+" / "+course.total+"</td><td>"+course.percent+"%</td></tr>").join("");
+      const curriculumDetails=item.progress
+        ? "<details><summary>Course-by-course progress</summary><p class=\"corcon-classroom-muted\">"+item.validCompleted+" of "+totalCurriculumLessons+" structured lessons completed across the academy. This is completion activity, not a mastery score.</p><div class=\"corcon-classroom-table-wrap\"><table class=\"corcon-classroom-table\"><thead><tr><th>Course</th><th>Completed</th><th>Progress</th></tr></thead><tbody>"+courseRows+"</tbody></table></div><p class=\"corcon-classroom-muted\">Last synced: "+escape(item.progress.updated_at?new Date(item.progress.updated_at).toLocaleString():"Not recorded")+"</p></details>"
+        : progressAvailable ? "<span class=\"corcon-classroom-muted\">No independent curriculum progress synced</span>" : "<span class=\"corcon-classroom-muted\">Requires learner progress database migration</span>";
+      const curriculumSummary=item.progress
+        ? (totalCurriculumLessons?Math.round(item.validCompleted/totalCurriculumLessons*100)+"%":"N/A")
+        : "Not synced";
+      return "<tr><td>"+escape(item.name)+"<br><span class=\"corcon-classroom-muted\">Account · "+escape(item.member.student_id.slice(0,8))+"</span></td><td>"+escape(new Date(item.member.joined_at).toLocaleDateString())+"</td><td>"+item.work.length+" / "+published.length+"</td><td>"+item.scored.length+"</td><td>"+(item.avg===null?"Not graded":item.avg+"/100")+"</td><td>"+escape(curriculumSummary)+"<br>"+curriculumDetails+"</td><td>"+assignmentDetails+"</td></tr>";
     }).join("");
     studentTarget.innerHTML=byStudent.length
-      ? "<div class=\"corcon-classroom-table-wrap\"><table class=\"corcon-classroom-table\"><thead><tr><th>Student</th><th>Joined</th><th>Submitted</th><th>Graded</th><th>Average grade</th><th>Assignment detail</th></tr></thead><tbody>"+studentRows+"</tbody></table></div>"
+      ? "<div class=\"corcon-classroom-table-wrap\"><table class=\"corcon-classroom-table\"><thead><tr><th>Student</th><th>Joined</th><th>Submitted</th><th>Graded</th><th>Average grade</th><th>Independent curriculum</th><th>Assignment detail</th></tr></thead><tbody>"+studentRows+"</tbody></table></div>"
       : '<p class="corcon-classroom-muted">No students have enrolled yet. Student-level analytics will appear after enrollment.</p>';
 
     const roster=document.getElementById("corcon-classroom-roster");
