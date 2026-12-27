@@ -159,7 +159,7 @@
 
     const reviewPanel = el("section", "pnra-exam-history");
     reviewPanel.append(el("h2", "", "Learning insights"));
-    const insights = getQuestionInsights();
+    const insights = getQuestionInsights().filter(item => item.incorrect > 0);
     if (!insights.length) {
       reviewPanel.append(el("p", "pnra-exam-muted", "Complete a practice exam to build question-level learning insights and personalized review recommendations."));
     } else {
