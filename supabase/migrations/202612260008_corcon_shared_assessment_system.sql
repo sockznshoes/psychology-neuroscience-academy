@@ -77,6 +77,7 @@ create table if not exists public.corcon_assessment_attempts (
  expires_at timestamptz,
  unique(assignment_id,student_id,attempt_number)
 );
+alter table public.corcon_assessment_attempts add column if not exists expires_at timestamptz;
 create index if not exists corcon_assessment_attempts_assignment_idx
  on public.corcon_assessment_attempts(assignment_id,student_id,attempt_number desc);
 
@@ -317,6 +318,10 @@ begin
  if a.due_at is not null and now()>a.due_at then raise exception 'The deadline for this assessment has passed.'; end if;
  select * into assessment_row from public.corcon_assessments where id=a.assessment_id and status='published';
  if not found then raise exception 'This assessment is no longer available.'; end if;
+ update public.corcon_assessment_attempts set status='submitted',submitted_at=now(),manual_grading_pending=false,
+  percentage=case when total_points=0 then null else round(score/total_points*100,2) end
+  where assignment_id=p_assignment_id and student_id=auth.uid() and status='in_progress'
+   and expires_at is not null and now()>expires_at;
  select id into attempt_id from public.corcon_assessment_attempts
   where assignment_id=p_assignment_id and student_id=auth.uid() and status='in_progress'
   order by attempt_number desc limit 1;
