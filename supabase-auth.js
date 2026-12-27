@@ -27,7 +27,7 @@
     "lesson-video-timeline.js",
     "lesson-flashcards.js",
     "lesson-quizzes.js",
-    "examination-center.js",
+    "examination-center.js?v=adaptive-practice-20261226",
     "vocabulary.js",
     "vocabulary-expanded.js",
     "vocabulary-explorer.js",
