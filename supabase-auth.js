@@ -39,7 +39,8 @@
     "developer-dashboard.js?v=account-management-20261226",
     "teacher-application.js?v=teacher-destination-pages-20261226",
     "teacher-classrooms.js?v=teacher-workspace-audited-20261226",
-    "classroom-learning.js?v=classroom-tools-error-handling-20261226"
+    "classroom-assessments.js?v=shared-assessment-system-20261226",
+    "classroom-learning.js?v=classroom-assessments-integration-20261226"
   ];
 
   const nativeSet = Storage.prototype.setItem;
@@ -573,7 +574,7 @@
       // Classroom students receive the restricted student shell only.
       // Independent learners, teachers, and developers receive the full academy.
       const scriptsToLoad = activeRole === "student" && activePortal === "classroom"
-        ? [APP_SCRIPTS[0], "classroom-learning.js?v=lesson-studio-announcements-discussions-20261226"]
+        ? [APP_SCRIPTS[0], "classroom-assessments.js?v=shared-assessment-system-20261226", "classroom-learning.js?v=classroom-assessments-integration-20261226"]
         : APP_SCRIPTS;
       for (const src of scriptsToLoad) await loadScript(src);
       document.dispatchEvent(new Event("corcon:academy-ready"));
