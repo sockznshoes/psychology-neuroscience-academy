@@ -150,12 +150,22 @@ using (source='teacher' and created_by=auth.uid());
 
 -- Question answer keys are never directly readable by students.
 drop policy if exists corcon_assessment_questions_teacher_all on public.corcon_assessment_questions;
-create policy corcon_assessment_questions_teacher_all on public.corcon_assessment_questions for all to authenticated
+drop policy if exists corcon_assessment_questions_teacher_select on public.corcon_assessment_questions;
+drop policy if exists corcon_assessment_questions_teacher_insert on public.corcon_assessment_questions;
+drop policy if exists corcon_assessment_questions_teacher_update on public.corcon_assessment_questions;
+drop policy if exists corcon_assessment_questions_teacher_delete on public.corcon_assessment_questions;
+create policy corcon_assessment_questions_teacher_select on public.corcon_assessment_questions for select to authenticated
 using (public.corcon_rls_teacher_owns_assessment(assessment_id)
  or exists(select 1 from public.classroom_assessment_assignments a
   where a.assessment_id=corcon_assessment_questions.assessment_id
-   and public.corcon_rls_teacher_owns_assessment_assignment(a.id)))
+   and public.corcon_rls_teacher_owns_assessment_assignment(a.id)));
+create policy corcon_assessment_questions_teacher_insert on public.corcon_assessment_questions for insert to authenticated
 with check (public.corcon_rls_teacher_owns_assessment(assessment_id));
+create policy corcon_assessment_questions_teacher_update on public.corcon_assessment_questions for update to authenticated
+using (public.corcon_rls_teacher_owns_assessment(assessment_id))
+with check (public.corcon_rls_teacher_owns_assessment(assessment_id));
+create policy corcon_assessment_questions_teacher_delete on public.corcon_assessment_questions for delete to authenticated
+using (public.corcon_rls_teacher_owns_assessment(assessment_id));
 
 drop policy if exists corcon_classroom_assessment_assignments_select on public.classroom_assessment_assignments;
 create policy corcon_classroom_assessment_assignments_select on public.classroom_assessment_assignments for select to authenticated
