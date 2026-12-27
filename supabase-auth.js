@@ -41,7 +41,7 @@
     "teacher-application.js?v=teacher-destination-pages-20261226",
     "teacher-classrooms.js?v=student-curriculum-progress-20261226",
     "classroom-assessments.js?v=shared-assessment-system-20261226",
-    "classroom-learning.js?v=assignment-dashboard-filters-20261227"
+    "classroom-learning.js?v=student-lesson-progress-20261227"
   ];
 
   const nativeSet = Storage.prototype.setItem;
