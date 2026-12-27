@@ -16,6 +16,7 @@ const loader = read("supabase-auth.js");
 const curriculumSource = read("curriculum.js");
 const videoCatalog = read("lesson-video-catalog.js");
 const videoCheckpointSource = read("lesson-video-checkpoints.js");
+const videoEngineSource = read("lesson-videos.js");
 const quizSource = read("lesson-quizzes.js");
 const flashcardSource = read("lesson-flashcards.js");
 const experienceSource = read("lesson-experience.js");
@@ -65,6 +66,12 @@ check(dashboardSource.includes("renderLearningOverview") && dashboardSource.incl
 check(quizSource.includes("getQuestionBanks: getAllQuestionBanks"), "Lesson question-bank API is missing.");
 check(flashcardSource.includes("buildSupplementalCards"), "Curriculum-linked vocabulary flashcard generation is missing.");
 check(experienceSource.includes("AcademyLessonApplications.render(lessonId)"), "Lesson application activities are not connected to the lesson experience.");
+
+check(["forensic-foundations-law","eyewitness-memory-identification","investigative-interviewing-confessions","forensic-assessment-expert-evidence","risk-assessment-rehabilitation","victimology-prevention-ethics"].every(id => videoEngineSource.includes('"' + id + '"')),
+  "The Forensic Psychology external resource collection is incomplete.");
+check(videoEngineSource.includes('type: "External course resource"') && videoEngineSource.includes('video.type === "External course resource"'),
+  "External forensic resources are not clearly identified in the lesson video library.");
+
 
 for (const file of localScripts) {
   if (!file.endsWith(".js") || !exists(file)) continue;
