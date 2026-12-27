@@ -48,6 +48,22 @@ If earlier migrations have not been applied, apply the migration files in numeri
 
 Until migration 009 is applied, curriculum progress remains saved locally and through the existing private account-data bridge. The new teacher-visible progress summary will show as unavailable rather than blocking sign-in or lessons.
 
+## Classroom and assessment migrations 010-014
+
+These migrations extend the classroom student portal, structured lessons, assessment review, teacher analytics, and answer-release privacy. They are separate from GitHub commits and must be applied in order after the earlier migrations.
+
+| Migration | File | Purpose |
+|---|---|---|
+| 010 | `202612270010_corcon_student_lesson_progress.sql` | Private student lesson progress records. |
+| 011 | `202612270011_corcon_structured_classroom_lessons.sql` | Learning objectives, key concepts, comprehension prompts, and private student responses. |
+| 012 | `202612270012_corcon_student_assessment_review.sql` | Secure review of a student's own submitted assessment attempts. |
+| 013 | `202612270013_corcon_teacher_lesson_analytics.sql` | Teacher read access to enrolled students' lesson-progress status. |
+| 014 | `202612270014_corcon_assessment_answer_release_guard.sql` | Prevents student review from exposing answer keys or explanations unless the teacher enabled result release. |
+
+**Important:** migration 014 corrects an answer-release gap in migration 012. Apply it before allowing students to use the assessment review feature. It does not change a teacher's release setting; it enforces that setting at the database RPC boundary.
+
+If migrations 001-013 are already applied, apply migration 014 alone. If migrations 009-014 are all pending and 001-008 are already applied, apply 009, 010, 011, 012, 013, and 014 in that exact order. If any earlier migration is pending, resolve the earlier sequence first. Do not assume that a file being present in GitHub means its SQL has run in Supabase.
+
 ## Quality checks
 
 GitHub Actions runs two quality workflows:
