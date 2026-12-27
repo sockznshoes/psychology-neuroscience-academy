@@ -2020,7 +2020,127 @@
           )
         ]
       )
-    ]
+,
+      makeModule(
+        "inferential-statistics-uncertainty",
+        "Module 4: Inferential Statistics and Uncertainty",
+        "Evaluate sampling variability, statistical evidence, effect magnitude, and uncertainty.",
+        ["Explain sampling variability and hypothesis testing.","Interpret p-values and confidence intervals accurately.","Distinguish statistical significance from practical importance."],
+        [
+          makeLesson(
+            "sampling-distributions-p-values",
+            "Sampling Distributions, Hypothesis Tests, and P-Values",
+            "Understand how statistical tests compare observed data with a specified null model.",
+            ["Explain sampling distributions.","Describe null and alternative hypotheses.","Interpret p-values without overstating them."],
+            ["Sampling distribution","Null hypothesis","Alternative hypothesis","P-value","Type I error","Type II error"],
+            "Inferential statistics use sample data to evaluate questions about a broader process or population. Because samples vary, researchers must account for sampling variability. A statistical test compares observed data with expectations under a specified model, often one that assumes a null hypothesis.",
+            [
+              {title:"Sampling variability",paragraphs:["A sampling distribution describes the values a statistic would take across repeated samples under specified conditions. It helps researchers understand how much a sample estimate may fluctuate.","A null hypothesis is a formal reference model. An alternative hypothesis represents a competing pattern or difference. Both should be defined in relation to the research question and design."]},
+              {title:"Interpreting a p-value",paragraphs:["A p-value is the probability, assuming the statistical model and null hypothesis are correct, of obtaining a test statistic at least as incompatible with that model as the observed statistic. It is not the probability that the null hypothesis is true.","A small p-value indicates that the observed data would be relatively unusual under the specified null model. It does not show that an effect is large, important, unbiased, or likely to replicate."]},
+              {title:"Errors and decision rules",paragraphs:["A Type I error occurs when a test rejects a true null hypothesis. A Type II error occurs when a test does not reject a false null hypothesis. Statistical power is the probability of detecting an effect of a specified size under the assumptions used to plan a study.","A conventional significance threshold is a decision rule, not a boundary between true and false. Researchers should report results and interpret them in light of design, measurement, and other evidence."]}
+            ],
+            "A study compares outcomes across two conditions. The researchers specify a null model, calculate a test statistic, and interpret the resulting p-value as evidence about compatibility with that model, not as the probability that their theory is correct.",
+            ["Sample statistics vary because of sampling variability.","A p-value is calculated under a specified model and null hypothesis.","A p-value is not the probability that a hypothesis is true.","Significance thresholds do not replace scientific reasoning."],
+            {prompt:"Which interpretation of a p-value is most accurate?",options:["The probability that the null hypothesis is true.","The probability of data at least this incompatible with the null model, assuming that model is correct.","The probability that the result will replicate.","The percentage of participants who experienced the effect."],answer:1,explanation:"A p-value describes the extremity of the observed data under a specified null model. It does not give the probability that the null hypothesis is true."}
+          ),
+          makeLesson(
+            "effect-sizes-confidence-intervals",
+            "Effect Sizes, Confidence Intervals, and Practical Importance",
+            "Evaluate the magnitude and precision of findings rather than relying on significance labels alone.",
+            ["Explain why effect sizes complement significance tests.","Interpret confidence intervals as measures of uncertainty.","Distinguish statistical and practical importance."],
+            ["Effect size","Confidence interval","Precision","Practical significance"],
+            "Research findings are more informative when their magnitude and uncertainty are reported. Effect sizes describe the strength or magnitude of a pattern, while confidence intervals communicate uncertainty under a statistical procedure.",
+            [
+              {title:"Effect sizes",paragraphs:["A significance test does not tell readers how large an observed difference or association is. Effect sizes provide magnitude information, such as a mean difference, correlation, risk ratio, or standardized difference.","The appropriate effect-size measure depends on the question and design. Magnitude should be interpreted in context rather than assigned a universal label."]},
+              {title:"Confidence intervals",paragraphs:["A confidence interval is produced by a procedure that, under its assumptions, would contain the target parameter at a stated rate across repeated samples. A 95% confidence procedure does not mean there is a 95% probability that a particular fixed parameter lies inside the calculated interval.","A narrower interval generally indicates greater precision. Precision is influenced by sample size, variability, design, and measurement quality."]},
+              {title:"Practical importance",paragraphs:["A small effect can be statistically detectable in a very large sample, while a potentially meaningful effect may be estimated imprecisely in a small sample.","Researchers should explain why an effect matters for the theory, population, or decision under study and discuss uncertainty and possible bias."]}
+            ],
+            "A programme evaluation reports an estimated improvement together with a confidence interval. Readers can consider both the estimated magnitude and the range of values compatible with the analysis instead of relying only on a significance threshold.",
+            ["Effect sizes describe the magnitude of differences or associations.","Confidence intervals communicate uncertainty and precision under stated assumptions.","Statistical significance is not automatically practical importance.","Interpretation requires attention to magnitude, uncertainty, design, and context."],
+            {prompt:"Why report effect sizes and confidence intervals?",options:["They replace the need to describe the design.","They show estimate magnitude and provide information about uncertainty.","They guarantee that a finding is unbiased.","They prove that a relationship is causal."],answer:1,explanation:"Effect sizes describe magnitude, while confidence intervals communicate uncertainty and precision under the assumptions of the analysis."}
+          )
+        ]
+      ),
+      makeModule(
+        "validity-bias-causal-inference",
+        "Module 5: Validity, Bias, and Causal Inference",
+        "Evaluate research conclusions by examining alternative explanations, design limitations, and sources of bias.",
+        ["Distinguish major forms of validity.","Identify confounding and selection effects.","Compare randomized, quasi-experimental, and longitudinal designs."],
+        [
+          makeLesson(
+            "validity-in-research",
+            "Construct, Internal, and External Validity",
+            "Examine whether measures represent concepts, conclusions follow from designs, and findings generalize.",
+            ["Define construct and internal validity.","Explain external and statistical conclusion validity.","Identify how a study may be strong in one form of validity but limited in another."],
+            ["Construct validity","Internal validity","External validity","Statistical conclusion validity"],
+            "Validity is not a single property assigned to a study with one label. Researchers evaluate whether measures represent intended concepts, whether conclusions follow from the design, and whether findings may apply to other people or settings.",
+            [
+              {title:"Construct validity",paragraphs:["Construct validity concerns whether operations and measures adequately represent the theoretical concepts under investigation. A measure may be consistent yet fail to capture the construct it is intended to represent.","Researchers build construct validity through clear definitions, appropriate measures, converging evidence, and examination of alternative interpretations."]},
+              {title:"Internal and statistical conclusion validity",paragraphs:["Internal validity concerns whether a causal conclusion is justified within the study. Confounding variables, selection differences, history, and maturation can provide alternative explanations.","Statistical conclusion validity concerns whether the statistical evidence and analysis support the claimed relationship. Inadequate power, unreliable measurement, inappropriate analyses, and violated assumptions can weaken conclusions."]},
+              {title:"External validity",paragraphs:["External validity concerns the extent to which findings may generalize across people, settings, measures, and times. A controlled study may support a conclusion in its setting while leaving questions about application elsewhere.","Generalization is an evidence-based argument, not an automatic consequence of a large sample. Researchers should describe who participated, where the study occurred, and which contexts remain untested."]}
+            ],
+            "A laboratory study may use a well-validated task and random assignment, yet still require additional evidence before assuming the same pattern occurs in every age group or everyday setting.",
+            ["Construct validity concerns measures and theoretical concepts.","Internal validity concerns whether causal conclusions are justified.","External validity concerns generalization.","Statistical conclusion validity concerns whether analysis supports the claim."],
+            {prompt:"A reliable questionnaire does not adequately represent the concept it claims to measure. Which concern is most direct?",options:["Construct validity.","External validity only.","Random assignment.","Statistical power only."],answer:0,explanation:"Construct validity concerns whether a measure and its interpretation adequately represent the theoretical concept."}
+          ),
+          makeLesson(
+            "confounding-causal-designs",
+            "Confounding, Causal Inference, and Quasi-Experimental Designs",
+            "Understand alternative explanations and how researchers study effects when random assignment is not feasible.",
+            ["Define confounding and explain why association alone is insufficient for causal inference.","Describe the contribution and limits of random assignment.","Compare longitudinal and quasi-experimental approaches."],
+            ["Confounder","Random assignment","Selection effect","Quasi-experiment","Longitudinal design","Causal inference"],
+            "Causal inference asks whether changes in one factor produce changes in an outcome. Variables may be related for several reasons, so researchers use design, measurement, comparison groups, and explicit assumptions to evaluate competing explanations.",
+            [
+              {title:"Confounding and alternative explanations",paragraphs:["A confounder is related to both the condition of interest and the outcome in a way that can distort the observed relationship. Reverse direction and selection effects can also complicate interpretation.","Statistical adjustment can help address measured confounders under appropriate assumptions, but it cannot automatically remove bias from unmeasured variables or repair a poorly designed study."]},
+              {title:"Random assignment",paragraphs:["Random assignment allocates participants to conditions using a chance procedure. When implemented well, it helps distribute measured and unmeasured participant characteristics across conditions on average. It differs from random sampling, which concerns selection from a population.","Random assignment does not guarantee identical groups in every sample, nor does it correct attrition, noncompliance, measurement problems, or restricted study settings."]},
+              {title:"Quasi-experimental and longitudinal designs",paragraphs:["Quasi-experimental designs investigate interventions or naturally occurring differences without full random assignment. Comparison groups, interrupted time series, regression discontinuity, and difference-in-differences approaches each require assumptions that must be examined.","Longitudinal designs collect information across time and clarify temporal patterns and within-person change. Repeated observation alone does not prove causation."]}
+            ],
+            "Researchers evaluating a school programme may compare outcomes before and after implementation with a similar comparison setting. Because participation was not randomly assigned, they examine baseline differences, concurrent events, and assumptions needed to interpret the comparison.",
+            ["Confounding and selection effects create alternative explanations.","Random assignment is not random sampling.","Quasi-experimental designs require explicit assumptions.","Longitudinal evidence clarifies change but does not automatically prove causation."],
+            {prompt:"What is the primary purpose of random assignment in an experiment?",options:["Guarantee that the sample represents the entire population.","Help distribute participant characteristics across conditions and strengthen causal comparisons.","Ensure every participant receives the preferred condition.","Eliminate the need for outcome measurement."],answer:1,explanation:"Random assignment helps create comparable groups on average. Random sampling is more directly related to population representativeness."}
+          )
+        ]
+      ),
+      makeModule(
+        "qualitative-mixed-evidence-synthesis",
+        "Module 6: Qualitative Methods and Evidence Synthesis",
+        "Investigate meaning and context, integrate different forms of evidence, and synthesize findings across studies.",
+        ["Describe qualitative sampling, interviewing, coding, and thematic analysis.","Explain the integration of qualitative and quantitative methods.","Distinguish systematic reviews from meta-analyses."],
+        [
+          makeLesson(
+            "qualitative-research-thematic-analysis",
+            "Qualitative Research and Thematic Analysis",
+            "Explore how qualitative researchers investigate experiences, meanings, processes, and context systematically.",
+            ["Distinguish qualitative and quantitative research questions.","Describe purposive sampling and semi-structured interviews.","Explain coding, theme development, and reflexivity."],
+            ["Qualitative research","Purposive sampling","Semi-structured interview","Coding","Theme","Reflexivity"],
+            "Qualitative research investigates how people interpret experiences, how social processes unfold, and how meaning is shaped by context. It uses systematic procedures for collecting and analyzing interviews, observations, documents, and open-ended responses.",
+            [
+              {title:"Questions and sampling",paragraphs:["Qualitative questions often ask how a process occurs, how people understand an experience, or how meaning varies across settings. Purposive sampling selects participants or materials because they can provide relevant information; the aim is not necessarily statistical representation.","Semi-structured interviews use a flexible guide. Researchers can ask follow-up questions while maintaining a consistent focus. Observations, focus groups, documents, and open-ended responses are other data sources."]},
+              {title:"Coding and thematic analysis",paragraphs:["Coding labels meaningful segments of material in relation to the research question. Codes may be developed from theory, engagement with the data, or both. Researchers examine patterns and relationships among codes.","Thematic analysis develops patterns of shared meaning across a dataset. A theme should express an analytically meaningful pattern rather than merely repeat a topic heading."]},
+              {title:"Reflexivity and trustworthiness",paragraphs:["Reflexivity examines how a researcher's position, assumptions, relationships, and decisions may shape the research process. A reflexive record makes interpretive choices more visible.","Trustworthiness can be strengthened through clear documentation, attention to contradictory cases, rich contextual description, and transparent links between data and interpretation."]}
+            ],
+            "A team exploring how first-year students experience academic belonging might conduct interviews, document sampling decisions, code transcripts, and develop themes that capture patterns as well as differences.",
+            ["Qualitative methods investigate meaning, experience, process, and context.","Purposive sampling selects cases relevant to a research question.","Thematic analysis develops patterns of shared meaning systematically.","Reflexivity and transparent documentation support critical evaluation."],
+            {prompt:"What is a central purpose of reflexivity in qualitative research?",options:["Hide the researcher's role in interpretation.","Examine how the researcher's position and decisions may shape the study.","Convert every interview response into a numerical score.","Guarantee all participants share the same experience."],answer:1,explanation:"Reflexivity makes the researcher's influence, assumptions, and interpretive decisions visible for critical evaluation."}
+          ),
+          makeLesson(
+            "mixed-methods-systematic-reviews",
+            "Mixed Methods, Systematic Reviews, and Meta-Analysis",
+            "Understand how researchers integrate qualitative and quantitative evidence and synthesize findings across studies.",
+            ["Explain why researchers combine qualitative and quantitative methods.","Describe core stages of a systematic review.","Distinguish a systematic review from a statistical meta-analysis."],
+            ["Mixed-methods research","Integration","Systematic review","Meta-analysis","Heterogeneity","Publication bias"],
+            "Some research questions require more than one form of evidence. Mixed-methods research intentionally integrates qualitative and quantitative approaches. Evidence synthesis examines findings across studies using explicit procedures to identify, evaluate, and summarize available research.",
+            [
+              {title:"Mixed-methods integration",paragraphs:["Mixed-methods research combines qualitative and quantitative data or analyses to address connected parts of a question. Sequential designs use one phase to inform another; convergent designs collect different forms of data during a similar period.","Integration is essential. Simply placing interview findings beside numerical results does not necessarily create a mixed-methods study. Researchers explain how strands inform one another and where they converge or differ."]},
+              {title:"Systematic reviews",paragraphs:["A systematic review uses a planned and transparent process to identify, screen, assess, and synthesize studies relevant to a focused question. Reviewers specify eligibility criteria, search sources, screening procedures, and extracted information.","A review evaluates the quality and limitations of included evidence. Its conclusions depend on available studies, search strategy, inclusion decisions, and synthesis methods. Formal procedures do not automatically eliminate bias."]},
+              {title:"Meta-analysis and heterogeneity",paragraphs:["A meta-analysis statistically combines compatible quantitative results across studies to estimate an overall pattern. Researchers consider comparability, effect measures, and uncertainty.","Heterogeneity is variation in results across studies. Differences in populations, interventions, measures, and methods may explain that variation. Publication bias and selective reporting can distort available evidence."]}
+            ],
+            "A team evaluating a mentoring programme might synthesize quantitative studies of academic outcomes and qualitative studies of participant experiences. A meta-analysis may be appropriate for a sufficiently comparable set of quantitative estimates.",
+            ["Mixed-methods research requires meaningful integration.","Systematic reviews use explicit procedures to identify and evaluate studies.","Meta-analysis statistically combines results when studies are sufficiently compatible.","Heterogeneity and publication bias affect interpretation."],
+            {prompt:"Which statement best distinguishes a systematic review from a meta-analysis?",options:["A systematic review is a transparent evidence-synthesis process; a meta-analysis is a statistical method that may be used within a review.","They are identical terms for interviewing participants.","A meta-analysis guarantees all included studies are unbiased.","A systematic review can only include qualitative research."],answer:0,explanation:"A systematic review describes a structured process for finding and evaluating evidence. A meta-analysis statistically combines results when appropriate."}
+          )
+        ]
+      )    ]
   );
 
   /*
