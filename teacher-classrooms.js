@@ -1,7 +1,9 @@
 /* ============================================================
-   CORCON ACADEMY: TEACHER CLASSROOM MANAGEMENT
-   All classroom operations run through the signed-in Supabase
-   client and are constrained by database row-level security.
+   CORCON ACADEMY: TEACHER CLASSROOM HUBS
+   Each classroom has its own selection card, access code, QR code,
+   roster, assignments, student analytics, and class analytics.
+   All records are read and written through the authenticated
+   Supabase client and protected by database row-level security.
    ============================================================ */
 (() => {
   "use strict";
@@ -9,335 +11,436 @@
   const account = () => window.CorConAccount;
   const client = () => account()?.getSupabase?.();
   const user = () => account()?.getUser?.();
+  let selectedClassroomId = null;
+
+  const escape = value => String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[character]);
 
   const styles = `
-    .corcon-classroom-manager{display:grid;gap:18px;margin-top:22px}
-    .corcon-classroom-panel{padding:22px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:10px}
+    .corcon-classroom-manager{display:grid;gap:17px;margin:18px 0}
+    .corcon-classroom-panel{padding:18px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:10px}
     .corcon-classroom-panel h2{margin:0;color:var(--color-heading);font:700 21px/1.35 var(--font-heading,Georgia,serif)}
     .corcon-classroom-panel>p{color:var(--color-text-secondary);font:11px/1.7 var(--font-interface,system-ui)}
-    .corcon-classroom-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+    .corcon-classroom-overview{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+    .corcon-classroom-overview p{margin:5px 0 0;color:var(--color-text-secondary);font:10px/1.6 var(--font-interface,system-ui)}
+    .corcon-classroom-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px;margin-top:16px}
+    .corcon-classroom-tile{display:flex;min-height:170px;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:16px;text-align:left;background:var(--color-background);border:1px solid var(--color-border);border-radius:10px;color:var(--color-text);cursor:pointer;transition:transform 180ms ease,box-shadow 180ms ease,border-color 180ms ease}
+    .corcon-classroom-tile:hover,.corcon-classroom-tile:focus-visible{transform:scale(1.035);border-color:var(--color-primary);box-shadow:0 9px 24px rgba(41,35,31,.11);z-index:1}
+    .corcon-classroom-tile strong{display:block;color:var(--color-heading);font:700 18px/1.3 var(--font-heading,Georgia,serif)}
+    .corcon-classroom-tile small{display:block;margin-top:6px;color:var(--color-text-secondary);font:10px/1.55 var(--font-interface,system-ui)}
+    .corcon-classroom-tile-index{color:var(--color-primary);font:700 8px var(--font-interface,system-ui);letter-spacing:.14em;text-transform:uppercase}
+    .corcon-classroom-tile-count{margin-top:12px;color:var(--color-text-secondary);font:9px var(--font-interface,system-ui)}
+    .corcon-classroom-tile-create{align-items:center;justify-content:center;text-align:center;border-style:dashed;background:var(--color-surface-secondary)}
+    .corcon-classroom-create-symbol{display:grid;width:42px;height:42px;place-items:center;margin:0 auto 12px;border:1px solid var(--color-border-dark);border-radius:50%;color:var(--color-primary);font:26px/1 Arial,sans-serif}
+    .corcon-classroom-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
     .corcon-classroom-form label{display:grid;gap:5px;color:var(--color-text);font:600 10px/1.5 var(--font-interface,system-ui)}
-    .corcon-classroom-form input,.corcon-classroom-form textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid var(--color-border-dark);border-radius:6px;background:var(--color-background);color:var(--color-text);font:11px/1.5 var(--font-interface,system-ui)}
-    .corcon-classroom-form textarea{min-height:74px;resize:vertical}
+    .corcon-classroom-form input,.corcon-classroom-form textarea,.corcon-assignment-form input,.corcon-assignment-form textarea{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--color-border-dark);border-radius:6px;background:var(--color-background);color:var(--color-text);font:11px/1.5 var(--font-interface,system-ui)}
+    .corcon-classroom-form textarea{min-height:70px;resize:vertical}
     .corcon-classroom-form .wide{grid-column:1/-1}
-    .corcon-classroom-primary,.corcon-classroom-secondary{padding:10px 13px;border:1px solid var(--color-primary);border-radius:6px;background:var(--color-primary);color:#fff;font:700 10px var(--font-interface,system-ui);cursor:pointer}
+    .corcon-classroom-primary,.corcon-classroom-secondary{padding:9px 12px;border:1px solid var(--color-primary);border-radius:6px;background:var(--color-primary);color:#fff;font:700 10px var(--font-interface,system-ui);cursor:pointer}
     .corcon-classroom-secondary{background:transparent;color:var(--color-primary)}
     .corcon-classroom-primary:disabled,.corcon-classroom-secondary:disabled{opacity:.55;cursor:wait}
-    .corcon-classroom-status{min-height:17px;margin:9px 0 0;color:var(--color-text-secondary);font:11px/1.6 var(--font-interface,system-ui)}
+    .corcon-classroom-status{min-height:16px;margin:8px 0 0;color:var(--color-text-secondary);font:10px/1.6 var(--font-interface,system-ui)}
     .corcon-classroom-status[data-kind="error"]{color:#a33b36}
     .corcon-classroom-status[data-kind="success"]{color:#4f7548}
-    .corcon-classroom-list{display:grid;gap:13px;margin-top:16px}
-    .corcon-classroom-card{padding:18px;border:1px solid var(--color-border);border-radius:9px;background:var(--color-background)}
-    .corcon-classroom-card.is-archived{opacity:.78}
-    .corcon-classroom-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-    .corcon-classroom-card h3{margin:0;color:var(--color-heading);font:700 17px/1.35 var(--font-heading,Georgia,serif)}
-    .corcon-classroom-meta{margin:6px 0;color:var(--color-text-secondary);font:10px/1.6 var(--font-interface,system-ui)}
-    .corcon-classroom-code{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:13px 0;padding:11px 12px;border:1px dashed var(--color-border-dark);border-radius:7px;background:var(--color-surface)}
-    .corcon-classroom-code strong{color:var(--color-heading);font:700 17px/1.2 ui-monospace,monospace;letter-spacing:.16em}
-    .corcon-classroom-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-    .corcon-classroom-roster{margin-top:12px;padding-top:12px;border-top:1px solid var(--color-border)}
-    .corcon-classroom-roster summary{color:var(--color-heading);font:700 10px var(--font-interface,system-ui);cursor:pointer}
-    .corcon-classroom-roster-content{margin-top:8px;color:var(--color-text-secondary);font:10px/1.7 var(--font-interface,system-ui)}
-    .corcon-classroom-edit{display:none;margin-top:13px;padding-top:13px;border-top:1px solid var(--color-border)}
-    .corcon-classroom-edit.is-open{display:block}
-    .corcon-classroom-assignments{margin-top:12px;padding-top:12px;border-top:1px solid var(--color-border)}
-    .corcon-classroom-assignments summary{color:var(--color-heading);font:700 10px var(--font-interface,system-ui);cursor:pointer}
-    .corcon-assignment-form{display:grid;gap:8px;margin:12px 0}
-    .corcon-assignment-form input,.corcon-assignment-form textarea{width:100%;padding:9px;border:1px solid var(--color-border-dark);border-radius:5px;background:var(--color-surface);color:var(--color-text);font:10px var(--font-interface,system-ui)}
-    .corcon-assignment-item{margin-top:10px;padding:12px;border:1px solid var(--color-border);border-radius:7px;background:var(--color-surface)}
-    .corcon-assignment-item h4{margin:0;color:var(--color-heading);font:700 13px Georgia,serif}
-    .corcon-assignment-submission{margin-top:9px;padding:10px;background:var(--color-background);border-radius:6px}
+    .corcon-classroom-create-form{display:none;margin-top:15px;padding-top:14px;border-top:1px solid var(--color-border)}
+    .corcon-classroom-create-form.is-open{display:block}
+    .corcon-classroom-detail{display:grid;gap:14px}
+    .corcon-classroom-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .corcon-classroom-detail-head h2{margin:3px 0}
+    .corcon-classroom-detail-head p{margin:0;color:var(--color-text-secondary);font:10px/1.6 var(--font-interface,system-ui)}
+    .corcon-classroom-access{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;background:var(--color-background);border:1px solid var(--color-border);border-radius:9px}
+    .corcon-classroom-code-label{color:var(--color-text-secondary);font:700 8px var(--font-interface,system-ui);letter-spacing:.14em}
+    .corcon-classroom-code-value{display:block;margin:6px 0;color:var(--color-heading);font:700 25px/1.2 ui-monospace,monospace;letter-spacing:.17em;overflow-wrap:anywhere}
+    .corcon-classroom-qr{width:142px;height:142px;object-fit:contain;padding:6px;background:white;border:1px solid var(--color-border);border-radius:7px}
+    .corcon-classroom-tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--color-border);padding-bottom:9px}
+    .corcon-classroom-tab[aria-pressed="true"]{background:var(--color-primary);color:white}
+    .corcon-classroom-view{display:none;padding-top:3px}
+    .corcon-classroom-view.is-active{display:block}
+    .corcon-classroom-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+    .corcon-classroom-metric{padding:12px;background:var(--color-background);border:1px solid var(--color-border);border-radius:7px;min-width:0}
+    .corcon-classroom-metric span{display:block;color:var(--color-text-secondary);font:700 8px/1.5 var(--font-interface,system-ui);letter-spacing:.08em;text-transform:uppercase}
+    .corcon-classroom-metric strong{display:block;margin-top:6px;color:var(--color-heading);font:700 23px/1.2 var(--font-heading,Georgia,serif);overflow-wrap:anywhere}
+    .corcon-classroom-table-wrap{width:100%;overflow-x:auto;margin-top:12px}
+    .corcon-classroom-table{width:100%;border-collapse:collapse;font:10px/1.5 var(--font-interface,system-ui)}
+    .corcon-classroom-table th,.corcon-classroom-table td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--color-border);vertical-align:top}
+    .corcon-classroom-table th{color:var(--color-text-secondary);font-size:8px;letter-spacing:.07em;text-transform:uppercase}
+    .corcon-classroom-muted{color:var(--color-text-secondary);font:10px/1.7 var(--font-interface,system-ui)}
+    .corcon-classroom-assignments{display:grid;gap:10px;margin-top:12px}
+    .corcon-assignment-form{display:grid;gap:8px;padding:13px;background:var(--color-background);border:1px solid var(--color-border);border-radius:8px}
+    .corcon-assignment-item{padding:12px;background:var(--color-background);border:1px solid var(--color-border);border-radius:8px}
+    .corcon-assignment-item h3{margin:0;color:var(--color-heading);font:700 14px var(--font-heading,Georgia,serif)}
+    .corcon-assignment-submission{margin-top:9px;padding:10px;background:var(--color-surface);border-radius:6px}
     .corcon-assignment-submission p{white-space:pre-wrap;overflow-wrap:anywhere;font:10px/1.7 var(--font-interface,system-ui)}
     .corcon-grade-form{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
-    .corcon-grade-form input{width:75px;padding:7px;border:1px solid var(--color-border-dark);border-radius:5px;background:var(--color-surface);color:var(--color-text)}
-    @media(max-width:600px){.corcon-classroom-form{grid-template-columns:1fr}.corcon-classroom-form .wide{grid-column:auto}.corcon-classroom-panel{padding:16px}}
+    .corcon-grade-form input{width:90px;padding:7px;border:1px solid var(--color-border-dark);border-radius:5px;background:var(--color-surface);color:var(--color-text);font:10px var(--font-interface,system-ui)}
+    .corcon-classroom-edit{display:none;padding-top:12px;border-top:1px solid var(--color-border)}
+    .corcon-classroom-edit.is-open{display:block}
+    .corcon-classroom-archived{opacity:.72}
+    @media(max-width:700px){.corcon-classroom-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.corcon-classroom-access{grid-template-columns:1fr}.corcon-classroom-qr{width:125px;height:125px}.corcon-classroom-form{grid-template-columns:1fr}.corcon-classroom-form .wide{grid-column:auto}}
   `;
 
-  const escape = value => String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
-
-  function status(node, message, kind="info") {
-    if (!node) return;
-    node.textContent = message;
-    node.dataset.kind = kind;
+  function setStatus(node,message,kind="info"){
+    if(!node)return;
+    node.textContent=message;
+    node.dataset.kind=kind;
   }
 
-  async function loadRoster(classroomId, target) {
-    const db = client();
-    const { data, error } = await db.from("classroom_memberships")
-      .select("id, joined_at")
-      .eq("classroom_id", classroomId)
-      .order("joined_at", { ascending: true });
-    if (error) {
-      target.textContent = "The roster could not be loaded: " + error.message;
-      return;
-    }
-    if (!data?.length) {
-      target.textContent = "No students have joined this classroom yet.";
-      return;
-    }
-    target.innerHTML = '<p><strong>' + data.length + '</strong> enrolled student' + (data.length === 1 ? "" : "s") + '.</p>' +
-      '<ol>' + data.map((item,index) => '<li>Student ' + (index+1) + ' · joined ' +
-        escape(new Date(item.joined_at).toLocaleDateString()) + '</li>').join("") + '</ol>' +
-      '<p>Student names will appear here once student profile cards are added.</p>';
+  function metric(label,value){
+    return '<div class="corcon-classroom-metric"><span>'+escape(label)+'</span><strong>'+escape(value)+'</strong></div>';
   }
 
-  async function loadAssignments(classroomId, target) {
+  async function fetchClassrooms(){
     const db=client();
-    const {data,error}=await db.from("classroom_assignments")
-      .select("id,title,instructions,resource_url,due_at,published,created_at")
-      .eq("classroom_id",classroomId).order("created_at",{ascending:false});
-    if(error){target.innerHTML='<p class="corcon-classroom-status" data-kind="error">'+escape(error.message)+'</p>';return;}
-    if(!data?.length){target.innerHTML='<p class="corcon-classroom-status">No assignments have been created for this classroom yet.</p>';return;}
-    const html=[];
-    for(const assignment of data){
-      const {data:submissions, error:submissionError}=await db.from("assignment_submissions")
-        .select("id,student_id,response_text,submitted_at,grade,feedback")
-        .eq("assignment_id",assignment.id).order("submitted_at",{ascending:true});
-      html.push(`
-        <article class="corcon-assignment-item" data-assignment-id="${escape(assignment.id)}">
-          <h4>${escape(assignment.title)}</h4>
-          <p class="corcon-classroom-meta">${assignment.published?"Published":"Draft"}${assignment.due_at?" · Due "+escape(new Date(assignment.due_at).toLocaleString()):""}</p>
-          <p>${escape(assignment.instructions)}</p>
-          ${assignment.resource_url?'<p><a href="'+escape(assignment.resource_url)+'" target="_blank" rel="noopener noreferrer">Open learning resource</a></p>':""}
-          ${submissionError?'<p class="corcon-classroom-status">Submissions could not be loaded.</p>':(submissions?.length?submissions.map((submission,index)=>`
-            <div class="corcon-assignment-submission">
-              <strong>Student ${index+1} · ${escape(new Date(submission.submitted_at).toLocaleString())}</strong>
-              <p>${escape(submission.response_text||"No written response.")}</p>
-              ${submission.grade===null?'<form class="corcon-grade-form" data-grade-form><input name="grade" type="number" min="0" max="100" step="0.5" placeholder="Grade" required><input name="feedback" type="text" maxlength="10000" placeholder="Feedback"><button class="corcon-classroom-secondary" type="submit">Save grade</button></form>':'<p><strong>Grade: '+escape(submission.grade)+'/100</strong><br>'+escape(submission.feedback)+'</p>'}
-              <p class="corcon-classroom-status" data-grade-status></p>
-              <span hidden data-submission-id="${escape(submission.id)}"></span>
-            </div>`).join(""):'<p class="corcon-classroom-status">No submissions yet.</p>')}
-        </article>`);
+    if(!db)throw new Error("Your signed-in database session is unavailable.");
+    const {data,error}=await db.from("classrooms")
+      .select("id,name,subject,description,academic_level,join_code,archived_at,created_at")
+      .order("created_at",{ascending:false});
+    if(error)throw error;
+    return data||[];
+  }
+
+  async function fetchClassroomData(classroomId){
+    const db=client();
+    const [membersResult,assignmentsResult]=await Promise.all([
+      db.from("classroom_memberships").select("id,student_id,joined_at").eq("classroom_id",classroomId).order("joined_at",{ascending:true}),
+      db.from("classroom_assignments").select("id,title,instructions,resource_url,due_at,published,created_at").eq("classroom_id",classroomId).order("created_at",{ascending:false})
+    ]);
+    if(membersResult.error)throw membersResult.error;
+    if(assignmentsResult.error)throw assignmentsResult.error;
+    const assignments=assignmentsResult.data||[];
+    let submissions=[];
+    if(assignments.length){
+      const {data,error}=await db.from("assignment_submissions")
+        .select("id,assignment_id,student_id,response_text,submitted_at,grade,feedback")
+        .in("assignment_id",assignments.map(item=>item.id));
+      if(error)throw error;
+      submissions=data||[];
     }
-    target.innerHTML=html.join("");
-    target.querySelectorAll("[data-grade-form]").forEach(form=>{
+    return {members:membersResult.data||[],assignments,submissions};
+  }
+
+  function renderAnalytics(data){
+    const {members,assignments,submissions}=data;
+    const published=assignments.filter(item=>item.published);
+    const expected=members.length*published.length;
+    const submitted=submissions.filter(item=>published.some(a=>a.id===item.assignment_id));
+    const graded=submitted.filter(item=>item.grade!==null);
+    const average=graded.length?Math.round((graded.reduce((sum,item)=>sum+Number(item.grade),0)/graded.length)*10)/10:null;
+    const completion=expected?Math.round((submitted.length/expected)*100):0;
+
+    const classroom=document.getElementById("corcon-classroom-analytics");
+    classroom.innerHTML=`
+      <div class="corcon-classroom-metrics">
+        ${metric("Enrolled students",members.length)}
+        ${metric("Published assignments",published.length)}
+        ${metric("Submissions received",submitted.length)}
+        ${metric("Submission completion",expected?completion+"%":"N/A")}
+      </div>
+      <div class="corcon-classroom-metrics">
+        ${metric("Graded submissions",graded.length)}
+        ${metric("Average recorded grade",average===null?"N/A":average+"/100")}
+        ${metric("Awaiting grading",submitted.length-graded.length)}
+        ${metric("Expected submissions",expected)}
+      </div>
+      <p class="corcon-classroom-muted">${expected?"Completion is calculated from published assignments and current enrollment.":"Classroom completion becomes available after students enroll and assignments are published."} Only recorded submissions and grades are included.</p>`;
+
+    const byStudent=members.map((member,index)=>{
+      const work=submissions.filter(item=>item.student_id===member.student_id && published.some(a=>a.id===item.assignment_id));
+      const scored=work.filter(item=>item.grade!==null);
+      const avg=scored.length?Math.round(scored.reduce((sum,item)=>sum+Number(item.grade),0)/scored.length*10)/10:null;
+      return {member,index,work,scored,avg};
+    });
+    const studentTarget=document.getElementById("corcon-student-analytics");
+    studentTarget.innerHTML=byStudent.length?`
+      <div class="corcon-classroom-table-wrap"><table class="corcon-classroom-table">
+        <thead><tr><th>Student</th><th>Joined</th><th>Submitted</th><th>Graded</th><th>Average grade</th></tr></thead>
+        <tbody>${byStudent.map(item=>`<tr>
+          <td>Student ${item.index+1}<br><span class="corcon-classroom-muted">Account · ${escape(item.member.student_id.slice(0,8))}</span></td>
+          <td>${escape(new Date(item.member.joined_at).toLocaleDateString())}</td>
+          <td>${item.work.length} / ${published.length}</td>
+          <td>${item.scored.length}</td>
+          <td>${item.avg===null?"Not graded":item.avg+"/100"}</td>
+        </tr>`).join("")}</tbody>
+      </table></div>`:'<p class="corcon-classroom-muted">No students have enrolled yet. Student-level analytics will appear after enrollment.</p>';
+
+    const roster=document.getElementById("corcon-classroom-roster");
+    roster.innerHTML=members.length?`
+      <div class="corcon-classroom-table-wrap"><table class="corcon-classroom-table">
+        <thead><tr><th>Student</th><th>Account reference</th><th>Enrollment date</th></tr></thead>
+        <tbody>${members.map((member,index)=>`<tr><td>Student ${index+1}</td><td>${escape(member.student_id.slice(0,8))}</td><td>${escape(new Date(member.joined_at).toLocaleDateString())}</td></tr>`).join("")}</tbody>
+      </table></div>`:'<p class="corcon-classroom-muted">No students have joined this classroom yet.</p>';
+
+    const assignmentTarget=document.getElementById("corcon-classroom-assignment-list");
+    assignmentTarget.innerHTML=assignments.length?assignments.map(assignment=>{
+      const work=submissions.filter(item=>item.assignment_id===assignment.id);
+      return `<article class="corcon-assignment-item" data-assignment-id="${escape(assignment.id)}">
+        <h3>${escape(assignment.title)}</h3>
+        <p class="corcon-classroom-muted">${assignment.published?"Published":"Draft"}${assignment.due_at?" · Due "+escape(new Date(assignment.due_at).toLocaleString()):""} · ${work.length} submission(s)</p>
+        <p class="corcon-classroom-muted">${escape(assignment.instructions)}</p>
+        ${assignment.resource_url?'<p><a href="'+escape(assignment.resource_url)+'" target="_blank" rel="noopener noreferrer">Open learning resource</a></p>':""}
+        ${work.length?work.map((submission,index)=>`
+          <div class="corcon-assignment-submission">
+            <strong>Student ${index+1} · ${escape(new Date(submission.submitted_at).toLocaleString())}</strong>
+            <p>${escape(submission.response_text||"No written response.")}</p>
+            ${submission.grade===null?`<form class="corcon-grade-form" data-grade-form><input name="grade" type="number" min="0" max="100" step="0.5" placeholder="Grade / 100" required><input name="feedback" type="text" maxlength="10000" placeholder="Feedback"><button class="corcon-classroom-secondary" type="submit">Save grade</button></form>`:'<p><strong>Grade: '+escape(submission.grade)+'/100</strong><br>'+escape(submission.feedback)+'</p>'}
+            <p class="corcon-classroom-status" data-grade-status></p><span hidden data-submission-id="${escape(submission.id)}"></span>
+          </div>`).join(""):'<p class="corcon-classroom-muted">No submissions yet.</p>'}
+      </article>`;
+    }).join(""):'<p class="corcon-classroom-muted">No assignments have been created for this classroom yet.</p>';
+
+    assignmentTarget.querySelectorAll("[data-grade-form]").forEach(form=>{
       form.addEventListener("submit",async event=>{
         event.preventDefault();
         const box=form.closest(".corcon-assignment-submission");
         const values=new FormData(form);
-        const grade=Number(values.get("grade"));
-        const feedback=String(values.get("feedback")||"");
         const button=form.querySelector("button");
-        const message=box.querySelector("[data-grade-status]");
+        const feedback=box.querySelector("[data-grade-status]");
         button.disabled=true;
-        const {error}=await db.rpc("corcon_grade_submission",{
+        const {error}=await client().rpc("corcon_grade_submission",{
           p_submission_id:box.querySelector("[data-submission-id]").textContent,
-          p_grade:grade,
-          p_feedback:feedback
+          p_grade:Number(values.get("grade")),
+          p_feedback:String(values.get("feedback")||"")
         });
-        if(error){status(message,error.message,"error");button.disabled=false;return;}
-        status(message,"Grade saved.","success");
-        await loadAssignments(classroomId,target);
+        if(error){setStatus(feedback,error.message,"error");button.disabled=false;return;}
+        setStatus(feedback,"Grade saved.","success");
+        await refreshSelectedClassroom();
       });
     });
   }
 
-  async function loadClassrooms(root) {
-    const db = client();
-    const list = root.querySelector("#corcon-classroom-list");
-    if (!db || !list) return;
-    list.innerHTML = '<p class="corcon-classroom-status">Loading classrooms…</p>';
-    const { data, error } = await db.from("classrooms")
-      .select("id,name,subject,description,academic_level,join_code,archived_at,created_at")
-      .order("created_at", { ascending: false });
-    if (error) {
-      list.innerHTML = '<p class="corcon-classroom-status" data-kind="error">Classroom database setup is not complete, or access was denied. ' + escape(error.message) + '</p>';
-      return;
+  function showView(name){
+    document.querySelectorAll("[data-classroom-view]").forEach(view=>{
+      view.classList.toggle("is-active",view.dataset.classroomView===name);
+    });
+    document.querySelectorAll("[data-classroom-tab]").forEach(button=>{
+      button.setAttribute("aria-pressed",String(button.dataset.classroomTab===name));
+    });
+  }
+
+  async function refreshSelectedClassroom(){
+    const root=document.getElementById("corcon-classroom-detail");
+    if(!root||!selectedClassroomId)return;
+    try{
+      const data=await fetchClassroomData(selectedClassroomId);
+      renderAnalytics(data);
+    }catch(error){
+      const target=document.getElementById("corcon-classroom-analytics");
+      if(target)target.innerHTML='<p class="corcon-classroom-status" data-kind="error">'+escape(error.message)+'</p>';
     }
-    if (!data?.length) {
-      list.innerHTML = '<p class="corcon-classroom-status">You have not created a classroom yet. Use the form above to create your first one.</p>';
-      return;
-    }
-    list.innerHTML = data.map(room => `
-      <article class="corcon-classroom-card ${room.archived_at ? "is-archived" : ""}" data-classroom-id="${escape(room.id)}">
-        <div class="corcon-classroom-card-head">
-          <div><h3>${escape(room.name)}</h3><p class="corcon-classroom-meta">${escape([room.subject,room.academic_level].filter(Boolean).join(" · ") || "CorCon classroom")}</p></div>
-          <span class="corcon-teacher-status">${room.archived_at ? "Archived" : "Active"}</span>
+  }
+
+  async function openClassroom(room){
+    selectedClassroomId=room.id;
+    const root=document.getElementById("corcon-classroom-hub");
+    const detail=document.getElementById("corcon-classroom-detail");
+    const tiles=document.getElementById("corcon-classroom-tiles");
+    if(!root||!detail||!tiles)return;
+    tiles.hidden=true;
+    detail.hidden=false;
+    const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(room.join_code);
+    detail.innerHTML=`
+      <section class="corcon-classroom-detail">
+        <div class="corcon-classroom-detail-head">
+          <div><p class="corcon-teacher-kicker">YOUR CLASSROOM</p><h2>${escape(room.name)}</h2><p>${escape([room.subject,room.academic_level].filter(Boolean).join(" · ")||"CorCon classroom")}</p></div>
+          <div class="corcon-classroom-actions"><button type="button" class="corcon-classroom-secondary" data-back-classrooms>← All classrooms</button><button type="button" class="corcon-classroom-secondary" data-edit-room>Edit details</button><button type="button" class="corcon-classroom-secondary" data-archive-room>Archive classroom</button></div>
         </div>
-        ${room.description ? '<p class="corcon-classroom-meta">' + escape(room.description) + '</p>' : ""}
-        ${room.archived_at ? "" : '<div class="corcon-classroom-code"><span>JOIN CODE</span><strong>' + escape(room.join_code) + '</strong><button type="button" class="corcon-classroom-secondary" data-copy-code="' + escape(room.join_code) + '">Copy code</button></div>'}
-        <div class="corcon-classroom-actions">
-          <button type="button" class="corcon-classroom-secondary" data-edit-toggle> Edit details </button>
-          <button type="button" class="corcon-classroom-secondary" data-roster-toggle> View roster </button>
-          <button type="button" class="corcon-classroom-secondary" data-archive>${room.archived_at ? "Restore classroom" : "Archive classroom"}</button>
-        </div>
-        <form class="corcon-classroom-edit" data-edit-form>
+        <section class="corcon-classroom-access">
+          <div><span class="corcon-classroom-code-label">UNIQUE CLASSROOM JOIN CODE</span><strong class="corcon-classroom-code-value">${escape(room.join_code)}</strong><div class="corcon-classroom-actions"><button type="button" class="corcon-classroom-primary" data-copy-join-code>Copy join code</button><button type="button" class="corcon-classroom-secondary" data-copy-qr-link>Copy QR image link</button></div><p class="corcon-classroom-muted">Students sign in to their CorCon student accounts and enter this code to enroll. The QR code contains the same unique classroom code.</p></div>
+          <img class="corcon-classroom-qr" src="${qrUrl}" alt="QR code for classroom join code ${escape(room.join_code)}" loading="lazy">
+        </section>
+        <form class="corcon-classroom-edit" data-edit-room-form>
           <div class="corcon-classroom-form">
             <label>Classroom name<input name="name" required minlength="2" maxlength="120" value="${escape(room.name)}"></label>
             <label>Subject<input name="subject" maxlength="120" value="${escape(room.subject)}"></label>
             <label>Academic level<input name="academic_level" maxlength="80" value="${escape(room.academic_level)}"></label>
             <label class="wide">Description<textarea name="description" maxlength="2000">${escape(room.description)}</textarea></label>
-            <button class="corcon-classroom-primary" type="submit">Save changes</button>
-          </div>
-          <p class="corcon-classroom-status" data-edit-status></p>
+            <button class="corcon-classroom-primary" type="submit">Save classroom details</button>
+          </div><p class="corcon-classroom-status" data-edit-status></p>
         </form>
-        <details class="corcon-classroom-roster"><summary>Classroom roster</summary><div class="corcon-classroom-roster-content" data-roster-content>Open to load the roster.</div></details>
-        <details class="corcon-classroom-assignments"><summary>Assignments & submissions</summary>
-          <form class="corcon-assignment-form" data-assignment-form>
+        <nav class="corcon-classroom-tabs" aria-label="Classroom sections">
+          <button class="corcon-classroom-secondary corcon-classroom-tab" data-classroom-tab="overview" aria-pressed="true" type="button">Classroom Analytics</button>
+          <button class="corcon-classroom-secondary corcon-classroom-tab" data-classroom-tab="students" aria-pressed="false" type="button">Student Analytics</button>
+          <button class="corcon-classroom-secondary corcon-classroom-tab" data-classroom-tab="roster" aria-pressed="false" type="button">Student Roster</button>
+          <button class="corcon-classroom-secondary corcon-classroom-tab" data-classroom-tab="assignments" aria-pressed="false" type="button">Assignments & Grading</button>
+        </nav>
+        <section class="corcon-classroom-view is-active" data-classroom-view="overview"><h3>Classroom Analytics</h3><div id="corcon-classroom-analytics"><p class="corcon-classroom-muted">Loading recorded classroom activity…</p></div></section>
+        <section class="corcon-classroom-view" data-classroom-view="students"><h3>Student Analytics</h3><p class="corcon-classroom-muted">Review submission activity and recorded grades for each enrolled student.</p><div id="corcon-student-analytics"></div></section>
+        <section class="corcon-classroom-view" data-classroom-view="roster"><h3>Student Roster</h3><div id="corcon-classroom-roster"></div></section>
+        <section class="corcon-classroom-view" data-classroom-view="assignments"><h3>Assignments & Grading</h3>
+          <form class="corcon-assignment-form" id="corcon-create-assignment">
+            <strong>Create a classroom assignment</strong>
             <input name="title" required minlength="2" maxlength="180" placeholder="Assignment title">
             <textarea name="instructions" maxlength="10000" placeholder="Instructions for students"></textarea>
             <input name="resource_url" type="url" maxlength="2000" placeholder="Optional lesson or resource URL">
             <label>Due date <input name="due_at" type="datetime-local"></label>
-            <button class="corcon-classroom-primary" type="submit">Publish assignment</button>
-            <p class="corcon-classroom-status" data-assignment-status></p>
+            <button class="corcon-classroom-primary" type="submit">Publish assignment</button><p class="corcon-classroom-status" id="corcon-assignment-status"></p>
           </form>
-          <div data-assignment-list><p class="corcon-classroom-status">Loading assignments…</p></div>
-        </details>
-      </article>`).join("");
+          <div id="corcon-classroom-assignment-list" class="corcon-classroom-assignments"><p class="corcon-classroom-muted">Loading assignments…</p></div>
+        </section>
+      </section>`;
 
-    list.querySelectorAll("[data-assignment-form]").forEach(form=>{
-      const card=form.closest(".corcon-classroom-card");
-      const classroomId=card.dataset.classroomId;
-      const target=card.querySelector("[data-assignment-list]");
-      loadAssignments(classroomId,target);
-      form.addEventListener("submit",async event=>{
-        event.preventDefault();
-        const values=new FormData(form);
-        const currentUser=user();
-        const button=form.querySelector("button");
-        const feedback=form.querySelector("[data-assignment-status]");
-        const due=String(values.get("due_at")||"");
-        const payload={
-          classroom_id:classroomId,
-          teacher_id:currentUser.id,
-          title:String(values.get("title")||"").trim(),
-          instructions:String(values.get("instructions")||"").trim(),
-          resource_url:String(values.get("resource_url")||"").trim(),
-          due_at:due?new Date(due).toISOString():null,
-          published:true
-        };
-        button.disabled=true;status(feedback,"Publishing assignment…");
-        const {error}=await db.from("classroom_assignments").insert(payload);
-        if(error){status(feedback,error.message,"error");button.disabled=false;return;}
-        form.reset();status(feedback,"Assignment published to this classroom.","success");
-        button.disabled=false;await loadAssignments(classroomId,target);
-      });
+    detail.querySelector("[data-back-classrooms]").addEventListener("click",()=>{
+      selectedClassroomId=null;detail.hidden=true;tiles.hidden=false;
     });
-
-    list.querySelectorAll("[data-copy-code]").forEach(button => {
-      button.addEventListener("click", async () => {
-        const code = button.dataset.copyCode;
-        try {
-          await navigator.clipboard.writeText(code);
-          button.textContent = "Copied";
-        } catch (_) {
-          button.textContent = code;
-        }
-      });
+    detail.querySelectorAll("[data-classroom-tab]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.classroomTab)));
+    detail.querySelector("[data-copy-join-code]").addEventListener("click",async event=>{
+      try{await navigator.clipboard.writeText(room.join_code);event.currentTarget.textContent="Copied";}
+      catch(_){event.currentTarget.textContent=room.join_code;}
     });
-
-    list.querySelectorAll("[data-edit-toggle]").forEach(button => {
-      button.addEventListener("click", () => {
-        button.closest(".corcon-classroom-card").querySelector("[data-edit-form]").classList.toggle("is-open");
-      });
+    detail.querySelector("[data-copy-qr-link]").addEventListener("click",async event=>{
+      try{await navigator.clipboard.writeText(qrUrl);event.currentTarget.textContent="Link copied";}
+      catch(_){event.currentTarget.textContent="Copy unavailable";}
     });
-
-    list.querySelectorAll("[data-roster-toggle]").forEach(button => {
-      button.addEventListener("click", async () => {
-        const card=button.closest(".corcon-classroom-card");
-        const details=card.querySelector(".corcon-classroom-roster");
-        details.open=!details.open;
-        if(details.open) await loadRoster(card.dataset.classroomId,card.querySelector("[data-roster-content]"));
-      });
+    detail.querySelector("[data-edit-room]").addEventListener("click",()=>{
+      detail.querySelector("[data-edit-room-form]").classList.toggle("is-open");
     });
-
-    list.querySelectorAll("[data-archive]").forEach(button => {
-      button.addEventListener("click", async () => {
-        const card=button.closest(".corcon-classroom-card");
-        const roomId=card.dataset.classroomId;
-        const archived=button.textContent.trim()==="Restore classroom";
-        button.disabled=true;
-        const {error}=await db.from("classrooms").update({archived_at:archived?null:new Date().toISOString()}).eq("id",roomId);
-        if(error){button.disabled=false;alert("Classroom update failed: "+error.message);return;}
-        await loadClassrooms(root);
-      });
+    detail.querySelector("[data-edit-room-form]").addEventListener("submit",async event=>{
+      event.preventDefault();
+      const form=event.currentTarget,values=new FormData(form),button=form.querySelector("button");
+      const feedback=form.querySelector("[data-edit-status]");
+      button.disabled=true;setStatus(feedback,"Saving classroom details…");
+      const {error}=await client().from("classrooms").update({
+        name:String(values.get("name")||"").trim(),
+        subject:String(values.get("subject")||"").trim(),
+        academic_level:String(values.get("academic_level")||"").trim(),
+        description:String(values.get("description")||"").trim()
+      }).eq("id",room.id);
+      if(error){setStatus(feedback,error.message,"error");button.disabled=false;return;}
+      room.name=String(values.get("name")||"").trim();
+      room.subject=String(values.get("subject")||"").trim();
+      room.academic_level=String(values.get("academic_level")||"").trim();
+      room.description=String(values.get("description")||"").trim();
+      setStatus(feedback,"Classroom details saved.","success");
+      detail.querySelector(".corcon-classroom-detail-head h2").textContent=room.name;
+      button.disabled=false;
+      await renderTiles();
     });
-
-    list.querySelectorAll("[data-edit-form]").forEach(form => {
-      form.addEventListener("submit",async event => {
-        event.preventDefault();
-        const card=form.closest(".corcon-classroom-card");
-        const values=new FormData(form);
-        const payload={
-          name:String(values.get("name")||"").trim(),
-          subject:String(values.get("subject")||"").trim(),
-          academic_level:String(values.get("academic_level")||"").trim(),
-          description:String(values.get("description")||"").trim()
-        };
-        const button=form.querySelector('[type="submit"]');
-        const feedback=form.querySelector("[data-edit-status]");
-        button.disabled=true;status(feedback,"Saving changes…");
-        const {error}=await db.from("classrooms").update(payload).eq("id",card.dataset.classroomId);
-        if(error){status(feedback,error.message,"error");button.disabled=false;return;}
-        await loadClassrooms(root);
-      });
+    detail.querySelector("[data-archive-room]").addEventListener("click",async event=>{
+      const button=event.currentTarget;button.disabled=true;
+      const {error}=await client().from("classrooms").update({archived_at:new Date().toISOString()}).eq("id",room.id);
+      if(error){button.disabled=false;alert("Classroom could not be archived: "+error.message);return;}
+      selectedClassroomId=null;detail.hidden=true;tiles.hidden=false;await renderTiles();
     });
+    detail.querySelector("#corcon-create-assignment").addEventListener("submit",async event=>{
+      event.preventDefault();
+      const form=event.currentTarget,values=new FormData(form),button=form.querySelector("button");
+      const feedback=detail.querySelector("#corcon-assignment-status");
+      const currentUser=user(),due=String(values.get("due_at")||"");
+      button.disabled=true;setStatus(feedback,"Publishing assignment…");
+      const {error}=await client().from("classroom_assignments").insert({
+        classroom_id:room.id,teacher_id:currentUser.id,
+        title:String(values.get("title")||"").trim(),
+        instructions:String(values.get("instructions")||"").trim(),
+        resource_url:String(values.get("resource_url")||"").trim(),
+        due_at:due?new Date(due).toISOString():null,published:true
+      });
+      if(error){setStatus(feedback,error.message,"error");button.disabled=false;return;}
+      form.reset();setStatus(feedback,"Assignment published.","success");button.disabled=false;
+      await refreshSelectedClassroom();
+    });
+    await refreshSelectedClassroom();
   }
 
-  function render() {
-    if (account()?.getRole?.() !== "teacher") return;
-    const section=document.getElementById("teacher-dashboard");
-    if(!section) return;
-    if(!document.getElementById("corcon-classroom-styles")){
-      const style=document.createElement("style");
-      style.id="corcon-classroom-styles";
-      style.textContent=styles;
-      document.head.appendChild(style);
+  async function renderTiles(){
+    const tiles=document.getElementById("corcon-classroom-tiles");
+    if(!tiles)return;
+    tiles.innerHTML='<p class="corcon-classroom-status">Loading your classrooms…</p>';
+    try{
+      const rooms=await fetchClassrooms();
+      const active=rooms.filter(room=>!room.archived_at);
+      const archived=rooms.filter(room=>room.archived_at);
+      tiles.innerHTML=active.map((room,index)=>`
+        <button type="button" class="corcon-classroom-tile" data-open-classroom="${escape(room.id)}">
+          <span class="corcon-classroom-tile-index">CLASSROOM ${String(index+1).padStart(2,"0")}</span>
+          <span><strong>${escape(room.name)}</strong><small>${escape([room.subject,room.academic_level].filter(Boolean).join(" · ")||"CorCon classroom")}</small></span>
+          <span class="corcon-classroom-tile-count">Open classroom →</span>
+        </button>`).join("")+
+        '<button type="button" class="corcon-classroom-tile corcon-classroom-tile-create" data-open-create><span><span class="corcon-classroom-create-symbol">+</span><strong>Create Classroom</strong><small>Set up another course or class</small></span></button>'+
+        (archived.length?'<p class="corcon-classroom-muted" style="grid-column:1/-1">Archived classrooms: '+archived.map(room=>'<button type="button" class="corcon-classroom-secondary" data-restore-classroom="'+escape(room.id)+'">'+escape(room.name)+' · Restore</button>').join(" ")+'</p>':"");
+      tiles.querySelectorAll("[data-open-classroom]").forEach(button=>{
+        button.addEventListener("click",()=>openClassroom(rooms.find(room=>room.id===button.dataset.openClassroom)));
+      });
+      tiles.querySelector("[data-open-create]").addEventListener("click",()=>{
+        const form=document.getElementById("corcon-classroom-create-form");
+        form.classList.toggle("is-open");
+        if(form.classList.contains("is-open"))form.querySelector("input[name=name]").focus();
+      });
+      tiles.querySelectorAll("[data-restore-classroom]").forEach(button=>{
+        button.addEventListener("click",async()=>{
+          button.disabled=true;
+          const {error}=await client().from("classrooms").update({archived_at:null}).eq("id",button.dataset.restoreClassroom);
+          if(error){button.disabled=false;alert("Classroom could not be restored: "+error.message);return;}
+          await renderTiles();
+        });
+      });
+    }catch(error){
+      tiles.innerHTML='<p class="corcon-classroom-status" data-kind="error">Classrooms could not be loaded: '+escape(error.message)+'</p>';
     }
-    if(document.getElementById("corcon-classroom-manager")) return;
+  }
 
+  function render(){
+    if(account()?.getRole?.()!=="teacher")return;
+    const section=document.getElementById("teacher-dashboard");
+    if(!section||document.getElementById("corcon-classroom-manager"))return;
+    if(!document.getElementById("corcon-classroom-hub-styles")){
+      const style=document.createElement("style");
+      style.id="corcon-classroom-hub-styles";style.textContent=styles;document.head.append(style);
+    }
     const manager=document.createElement("section");
-    manager.id="corcon-classroom-manager";
-    manager.className="corcon-classroom-manager";
+    manager.id="corcon-classroom-manager";manager.className="corcon-classroom-manager";
     manager.innerHTML=`
-      <section class="corcon-classroom-panel">
-        <p class="corcon-teacher-kicker">TEACHING TOOLS / CLASSROOMS</p>
-        <h2>My Classrooms</h2>
-        <p>Create a classroom for a course or group. Each classroom receives a unique eight-character code that students can use to enroll.</p>
-        <form id="corcon-create-classroom" class="corcon-classroom-form">
-          <label>Classroom name<input name="name" required minlength="2" maxlength="120" placeholder="e.g. Introduction to Psychology"></label>
-          <label>Subject<input name="subject" maxlength="120" placeholder="e.g. Psychology"></label>
-          <label>Academic level<input name="academic_level" maxlength="80" placeholder="e.g. High school · Advanced"></label>
-          <label class="wide">Description<textarea name="description" maxlength="2000" placeholder="What will students learn in this classroom?"></textarea></label>
-          <div class="wide"><button class="corcon-classroom-primary" type="submit">Create classroom</button><p id="corcon-create-classroom-status" class="corcon-classroom-status" role="status"></p></div>
+      <section class="corcon-classroom-panel" id="corcon-classroom-hub">
+        <div class="corcon-classroom-overview"><div><p class="corcon-teacher-kicker">YOUR TEACHING SPACES</p><h2>My Classrooms</h2><p>Select a classroom to open its roster, join code, QR code, assignments, and analytics.</p></div><button type="button" class="corcon-classroom-primary" id="corcon-create-classroom-toggle">+ Create Classroom</button></div>
+        <form id="corcon-classroom-create-form" class="corcon-classroom-create-form">
+          <div class="corcon-classroom-form">
+            <label>Classroom name<input name="name" required minlength="2" maxlength="120" placeholder="e.g. Introduction to Psychology"></label>
+            <label>Subject<input name="subject" maxlength="120" placeholder="e.g. Psychology"></label>
+            <label>Academic level<input name="academic_level" maxlength="80" placeholder="e.g. High school · Advanced"></label>
+            <label class="wide">Description<textarea name="description" maxlength="2000" placeholder="What will students learn in this classroom?"></textarea></label>
+            <div class="wide"><button class="corcon-classroom-primary" type="submit">Create classroom</button><button type="button" class="corcon-classroom-secondary" id="corcon-cancel-create">Cancel</button><p class="corcon-classroom-status" id="corcon-create-classroom-status" role="status"></p></div>
+          </div>
         </form>
-      </section>
-      <section class="corcon-classroom-panel">
-        <h2>Your classrooms</h2>
-        <p>Manage active and archived classrooms, copy enrollment codes, and review classroom rosters.</p>
-        <div id="corcon-classroom-list" class="corcon-classroom-list"></div>
+        <div id="corcon-classroom-tiles" class="corcon-classroom-tiles"></div>
+        <section id="corcon-classroom-detail" hidden></section>
       </section>`;
     const existingGrid=section.querySelector(".corcon-teacher-grid");
-    if(existingGrid) section.insertBefore(manager,existingGrid);
-    else section.appendChild(manager);
+    if(existingGrid)section.insertBefore(manager,existingGrid);else section.append(manager);
 
-    manager.querySelector("#corcon-create-classroom").addEventListener("submit",async event=>{
+    const createForm=manager.querySelector("#corcon-classroom-create-form");
+    manager.querySelector("#corcon-create-classroom-toggle").addEventListener("click",()=>{
+      createForm.classList.toggle("is-open");
+      if(createForm.classList.contains("is-open"))createForm.querySelector("input[name=name]").focus();
+    });
+    manager.querySelector("#corcon-cancel-create").addEventListener("click",()=>{
+      createForm.classList.remove("is-open");createForm.reset();
+      setStatus(manager.querySelector("#corcon-create-classroom-status"),"");
+    });
+    createForm.addEventListener("submit",async event=>{
       event.preventDefault();
-      const form=event.currentTarget;
-      const values=new FormData(form);
-      const currentUser=user();
-      const button=form.querySelector('[type="submit"]');
-      const feedback=manager.querySelector("#corcon-create-classroom-status");
-      if(!currentUser?.id){status(feedback,"Your account session could not be verified.","error");return;}
-      const payload={
+      const values=new FormData(createForm),button=createForm.querySelector('[type="submit"]');
+      const currentUser=user(),feedback=manager.querySelector("#corcon-create-classroom-status");
+      if(!currentUser?.id){setStatus(feedback,"Your account session could not be verified.","error");return;}
+      button.disabled=true;setStatus(feedback,"Creating your classroom…");
+      const {error}=await client().from("classrooms").insert({
         teacher_id:currentUser.id,
         name:String(values.get("name")||"").trim(),
         subject:String(values.get("subject")||"").trim(),
         academic_level:String(values.get("academic_level")||"").trim(),
         description:String(values.get("description")||"").trim()
-      };
-      button.disabled=true;status(feedback,"Creating your classroom…");
-      const {error}=await client().from("classrooms").insert(payload);
-      if(error){status(feedback,"Classroom could not be created: "+error.message,"error");button.disabled=false;return;}
-      form.reset();status(feedback,"Classroom created. Share its join code with your students.","success");
-      button.disabled=false;
-      await loadClassrooms(manager);
+      });
+      if(error){setStatus(feedback,"Classroom could not be created: "+error.message,"error");button.disabled=false;return;}
+      createForm.reset();createForm.classList.remove("is-open");
+      setStatus(feedback,"Classroom created.","success");button.disabled=false;
+      await renderTiles();
     });
-    loadClassrooms(manager);
+    renderTiles();
   }
 
   document.addEventListener("corcon:academy-ready",render,{once:true});
-  window.CorConTeacherClassrooms=Object.freeze({refresh:()=>{const root=document.getElementById("corcon-classroom-manager");if(root)loadClassrooms(root);}});
+  window.CorConTeacherClassrooms=Object.freeze({
+    refresh:()=>renderTiles(),
+    open:async id=>{const rooms=await fetchClassrooms();const room=rooms.find(item=>item.id===id);if(room)await openClassroom(room);}
+  });
 })();
