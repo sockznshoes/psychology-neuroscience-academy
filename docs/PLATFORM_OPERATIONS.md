@@ -102,17 +102,18 @@ The repository already includes several academic-ecosystem tools, so future work
 - Concept Maps: `#concept-maps-app`
 - Citation Builder and saved references
 - Research Design Builder, Literature Review Evidence Matrix, Research Journal, and Research Milestones
-- Research Data Lab, Scholarly Resource Shelf, and Research Symposium outline builder
-- Vocabulary Flashcard Studio with scheduled spaced-repetition intervals and due/recommended/all study modes
+- Research Data Lab with descriptive statistics, confidence intervals, Pearson correlation, and Cohen's d
+- Scholarly Resource Shelf and Research Symposium outline builder
+- Vocabulary Flashcard Studio with account-persisted spaced repetition, accessible session progress, and due/recommended/all study modes
 - Academic Planner with overdue, upcoming, priority, and search views
-- Research Data Lab (descriptive statistics and Pearson correlation, with raw observations discarded after analysis), Scholarly Resource Shelf, and Research Symposium outline builder
-- Vocabulary Flashcard Studio with persisted spaced-repetition intervals and due/recommended/all study modes
 - Academic Portfolio Studio: `#portfolio-app`
 - Learning activity analytics and workspace backup/import
 
-The structured curriculum contains 70 lessons. The direct video catalogue now covers 52 lesson IDs. Six additional lesson-aligned recordings were added across Social Psychology, Personality Psychology, and Clinical Psychology, each with four checkpoint questions anchored to published chapter markers (three multiple-choice and one written response). Eighteen lessons still need curated video resources and content-aligned checkpoint banks, including the remaining lessons across Social Psychology, Personality Psychology, Clinical Psychology, and Forensic Psychology. This remains an explicit coverage gap, not a completed 70-of-70 video library. Do not fill it with guessed video IDs, arbitrary timestamps, or generic questions.
+The structured curriculum contains 70 lessons. The unique individual-video catalogue covers 58 lessons with 219 globally unique recordings. Every individual recording has a linked checkpoint bank; the latest video audit counted 727 questions across the catalogue, with multiple-choice and written-response formats. The remaining 12 lessons are not presented as if they had embedded interactive videos: they have clearly labeled external academic resources instead. Across all 70 lessons, the resource browser currently reports no lesson without at least one curated resource.
 
-The Forensic Psychology course also has a curated set of external OpenLearn and university resources covering course foundations, eyewitness memory and identification, investigative interviewing, expert testimony, rehabilitation, and research ethics. These are clearly labeled external course resources and are not counted as embedded interactive videos or checkpoint coverage. The next curriculum pass should source-check each recording, confirm that it matches the lesson objectives, and write spaced checkpoints against the actual recording or transcript. The existing lesson-video validator also checks that every catalogue video has a checkpoint bank.
+New checkpoint banks use four spaced questions per newly curated recording: three multiple-choice and one written response. Published chapter markers are distinguished from estimated transcript-aligned positions in the player. Do not describe estimated anchors as publisher-verified timestamps, and do not add guessed IDs or arbitrary checkpoint times. External-only resources are links and do not count toward interactive video coverage.
+
+The external-only group includes the six Forensic Psychology lessons plus additional Social Psychology, Personality Psychology, and Clinical Psychology lessons. These include university course pages, public research resources, and professional association guidance. The video validator checks unique recording IDs, catalogue-to-curriculum alignment, checkpoint-bank linkage, question structure, and the 58-lesson validation scope. It does not independently verify playback availability or replace educator review.
 
 ## Release discipline
 
