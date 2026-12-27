@@ -67,7 +67,7 @@ node scripts/validate-departments.cjs
 
 ## Current curriculum baseline
 
-The structured curriculum currently contains 10 courses, 33 modules, and 70 lessons. The automated lesson audit checks objectives, instructional sections, examples, key takeaways, vocabulary, and knowledge checks. New course lessons should use the established curriculum factories and preserve globally unique IDs.
+The structured curriculum currently contains 10 courses, 33 modules, and 70 lessons. The Examination Center stores question-level results and can build a practice set from lessons that a learner previously missed. The automated lesson audit checks objectives, instructional sections, examples, key takeaways, vocabulary, and knowledge checks. New course lessons should use the established curriculum factories and preserve globally unique IDs.
 
 ## Release discipline
 
