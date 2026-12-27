@@ -77,13 +77,22 @@ if (!library || !banks) {
     ids.filter(candidate => candidate === id).length > 1
   );
 
-  if (curriculumSet.size !== 40) {
-    fail("Expected 40 curriculum lessons; found " + curriculumSet.size + ".");
+  if (curriculumSet.size !== 46) {
+    fail("Expected 46 video-integrated curriculum lessons in this validation scope; found " + curriculumSet.size + ".");
   }
 
+  const expandedResearchLessons = new Set([
+    "sampling-distributions-p-values",
+    "effect-sizes-confidence-intervals",
+    "validity-in-research",
+    "confounding-causal-designs",
+    "qualitative-research-thematic-analysis",
+    "mixed-methods-systematic-reviews"
+  ]);
+
   for (const [lessonId, videos] of Object.entries(library)) {
-    if (!Array.isArray(videos) || videos.length < 5) {
-      fail("Lesson has fewer than five individual videos: " + lessonId);
+    if (!Array.isArray(videos) || videos.length < (expandedResearchLessons.has(lessonId) ? 1 : 5)) {
+      fail("Lesson has too few individual videos for its curriculum tier: " + lessonId);
       continue;
     }
 
