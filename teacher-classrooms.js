@@ -383,7 +383,7 @@
 
   function render(){
     if(account()?.getRole?.()!=="teacher")return;
-    const section=document.getElementById("teacher-dashboard");
+    const section=document.getElementById("teacher-classrooms");
     if(!section||document.getElementById("corcon-classroom-manager"))return;
     if(!document.getElementById("corcon-classroom-hub-styles")){
       const style=document.createElement("style");
