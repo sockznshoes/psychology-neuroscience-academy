@@ -23,7 +23,7 @@
     "learning-library.js",
     "lesson-video-checkpoints.js?v=chapter-anchored-social-prejudice-expansion-20261227",
     "lesson-video-checkpoints-expanded.js?v=research-methods-checkpoints-20261226",
-    "lesson-videos.js",
+    "lesson-videos.js?v=forensic-external-course-resources-20261227",
     "lesson-video-timeline.js",
     "lesson-flashcards.js",
     "lesson-quizzes.js",
