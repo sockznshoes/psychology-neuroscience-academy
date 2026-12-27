@@ -1,0 +1,77 @@
+# CorCon Academy: Platform Operations
+
+## Product structure
+
+CorCon is organized as two connected experiences:
+
+- **Independent Learners:** self-directed courses, lessons, vocabulary, video learning, examinations, research tools, academic resources, and portfolio work.
+- **Students & Educators:** restricted classroom-student access and a separate teacher workspace for classrooms, assignments, grading, discussions, announcements, and analytics.
+
+## Main application modules
+
+| Area | Primary files |
+|---|---|
+| Application bootstrap and account roles | `index.html`, `supabase-auth.js` |
+| Structured curriculum | `curriculum.js` |
+| Video catalogue and checkpoints | `lesson-video-catalog.js`, `lesson-video-checkpoints.js`, `lesson-video-checkpoints-expanded.js` |
+| Vocabulary and flashcards | `vocabulary.js`, `vocabulary-expanded.js`, `lesson-flashcards.js`, `vocabulary-practice.js` |
+| Assessments | `lesson-quizzes.js`, `examination-center.js`, `classroom-assessments.js` |
+| Academic departments and portfolio | `academy-departments.js` |
+| Learner progress synchronization | `learner-progress-sync.js` |
+| Teacher and classroom tools | `teacher-application.js`, `teacher-classrooms.js`, `classroom-learning.js` |
+
+## Account data and privacy
+
+- The authenticated private-storage bridge synchronizes the academy's `pnra_*` browser-storage records to the signed-in account's `user_app_data` rows.
+- Curriculum completion and quiz summaries are additionally stored in `corcon_learner_progress` so an enrolled student's teacher can review the student's independent-curriculum completion.
+- Personal lesson notes are stored separately in `corcon_learner_notes`. The notes table has owner-only row-level security; classroom teachers do not receive access to private notes.
+- Teacher access to learner progress is restricted by `corcon_rls_teacher_can_view_student`, which checks current classroom enrollment and teacher ownership.
+- Independent curriculum completion is an activity measure, not a grade or mastery certification.
+- Browser-facing configuration uses the Supabase publishable key. Never place a Supabase service-role key in client-side files.
+
+## Database migration 009
+
+File: `supabase/migrations/202612260009_corcon_learner_progress_sync.sql`
+
+This migration creates the teacher-visible progress summary table and the private notes table. The code is committed, but the migration is **not applied automatically** by a GitHub commit.
+
+If migrations 001 through 008 are already applied:
+
+1. Open the CorCon Supabase project dashboard.
+2. Open **SQL Editor** and create a new query.
+3. Open `supabase/migrations/202612260009_corcon_learner_progress_sync.sql` in the repository.
+4. Copy the entire SQL file into the query editor.
+5. Run the query once.
+6. Confirm that `corcon_learner_progress` and `corcon_learner_notes` exist in the Table Editor.
+
+If earlier migrations have not been applied, apply the migration files in numeric order first. Do not paste only fragments of a migration.
+
+Until migration 009 is applied, curriculum progress remains saved locally and through the existing private account-data bridge. The new teacher-visible progress summary will show as unavailable rather than blocking sign-in or lessons.
+
+## Quality checks
+
+GitHub Actions runs two quality workflows:
+
+- **Validate academy JavaScript:** syntax checks, video catalogue and checkpoint coverage, vocabulary completeness, Learning Library and Examination Center checks, lesson study-set checks, and department application checks.
+- **CorCon Quality Checks:** verifies curriculum structure, unique course/module/lesson identifiers, lesson objectives and content, local asset references, account-sync integration, and required database migration files.
+
+Run the local checks from the repository root:
+
+```bash
+node scripts/validate-learning-modules.cjs
+node scripts/validate-video-library.cjs
+node scripts/validate-vocabulary.cjs
+node scripts/validate-study-sets.cjs
+node scripts/validate-departments.cjs
+```
+
+## Current curriculum baseline
+
+The structured curriculum currently contains 10 courses, 33 modules, and 70 lessons. The automated lesson audit checks objectives, instructional sections, examples, key takeaways, vocabulary, and knowledge checks. New course lessons should use the established curriculum factories and preserve globally unique IDs.
+
+## Release discipline
+
+- Update cache-busting query strings in `supabase-auth.js` and the bootstrap reference in `index.html` whenever a loaded browser module changes.
+- Preserve working routes and existing data keys.
+- Do not label a feature complete until its structural checks pass and its required database migration has been applied.
+- Do not use placeholder analytics or fabricated assessment results.
