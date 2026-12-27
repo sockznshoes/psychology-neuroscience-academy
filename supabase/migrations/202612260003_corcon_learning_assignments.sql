@@ -27,6 +27,10 @@ create trigger corcon_learning_mode_lock
 before update of learning_mode on public.user_learning_profiles
 for each row execute function public.corcon_prevent_learning_mode_switch();
 
+-- The composite ownership constraint needs a matching unique key.
+create unique index if not exists corcon_classrooms_id_teacher_unique
+on public.classrooms(id, teacher_id);
+
 create table if not exists public.classroom_assignments (
   id uuid primary key default gen_random_uuid(),
   classroom_id uuid not null references public.classrooms(id) on delete cascade,
@@ -43,10 +47,6 @@ create table if not exists public.classroom_assignments (
     references public.classrooms(id, teacher_id)
     on delete cascade
 );
-
--- The composite ownership constraint needs a matching unique key.
-create unique index if not exists corcon_classrooms_id_teacher_unique
-on public.classrooms(id, teacher_id);
 
 create index if not exists corcon_assignments_classroom_created_idx
 on public.classroom_assignments(classroom_id, created_at desc);
