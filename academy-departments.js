@@ -985,7 +985,7 @@
       const bar=document.createElement("progress");bar.max=100;bar.value=value;bar.style.width="100%";bar.style.height="12px";bar.setAttribute("aria-label",label+" progress");
       const description=document.createElement("p");description.className="pnra-suite-count";description.textContent=detail;row.append(top,bar,description);progressPanel.append(row);
     });
-    const note=document.createElement("p");note.className="pnra-suite-count";note.textContent="These figures are read from this browser's saved Academy activity. Some counts update when you revisit this page; they do not represent activity on other devices.";
+    const note=document.createElement("p");note.className="pnra-suite-count";note.textContent="These figures are based on saved Academy account activity and may refresh when you revisit a department. Completion counts describe recorded activity, not demonstrated mastery.";
     const refresh=document.createElement("button");refresh.type="button";refresh.className="pnra-suite-button secondary";refresh.textContent="Refresh activity totals";refresh.addEventListener("click",renderAnalytics);
     root.append(heading,grid,progressPanel,note,refresh);
   }
@@ -1077,6 +1077,7 @@
       if(!confirm("Delete all saved Academy workspace data from this CorCon account and this browser? This includes notes, projects, maps, planner tasks, references, video checkpoints, curriculum progress, flashcard progress, and exam history. This cannot be undone."))return;
       clear.disabled=true;
       clear.textContent="Clearing saved data…";
+      window.dispatchEvent(new CustomEvent("corcon:progress-cleared"));
       const account=window.CorConAccount;
       const db=account?.getSupabase?.();
       const user=account?.getUser?.();
