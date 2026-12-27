@@ -233,8 +233,9 @@ async function renderStudent(){
  if(!assignments.length){root.innerHTML='<p class="corcon-assessment-muted">Your teachers have not assigned a quiz or test yet.</p>';return;}
  const results=await Promise.all(assignments.map(async a=>{const r=await db().rpc("corcon_student_assessment_results",{p_assignment_id:a.id});return [a,r.data||[],r.error];}));
  root.innerHTML=results.map(([a,attempts,err])=>{
-  const latest=attempts[0];
-  return `<article class="corcon-assessment-item" data-student-assignment="${esc(a.id)}" data-used-attempts="${attempts.length}" data-max-attempts="${a.max_attempts}"><h5>${esc(a.title)}</h5><p class="corcon-assessment-muted">${a.due_at?"Due "+esc(new Date(a.due_at).toLocaleString()):"No due date"} · ${a.time_limit_minutes?esc(a.time_limit_minutes)+" minute limit":"No time limit"} · ${a.max_attempts} attempt(s) allowed</p><p>${esc(a.instructions)}</p>${err?'<p class="corcon-assessment-status" data-kind="error">'+esc(err.message)+'</p>':latest?'<p class="corcon-assessment-muted">Latest attempt: '+esc(latest.status)+' · '+(latest.percentage===null?"Awaiting teacher grading":esc(latest.percentage)+"%")+'</p>':""}<div data-student-assessment-work></div><button type="button" class="corcon-classroom-primary" data-start-assessment>${latest&&attempts.length>=a.max_attempts?"View latest attempt":"Start / continue assessment"}</button><p class="corcon-assessment-status" data-student-assessment-status></p></article>`;
+  const latest=attempts[0],used=attempts.length,remaining=Math.max(0,Number(a.max_attempts)-used);
+  const history=attempts.map(t=>'<div class="corcon-assessment-question"><strong>Attempt '+esc(t.attempt_number)+' · '+esc(t.status)+'</strong><p class="corcon-assessment-muted">'+(t.submitted_at?'Submitted '+esc(new Date(t.submitted_at).toLocaleString()):'Not submitted')+' · '+(t.percentage===null?'Awaiting teacher grading':esc(t.percentage)+'%')+' · '+esc(t.score)+' / '+esc(t.total_points)+'</p>'+(t.teacher_feedback?'<p><strong>Teacher feedback:</strong> '+esc(t.teacher_feedback)+'</p>':'')+(t.status==='submitted'||t.status==='graded'?'<button type="button" class="corcon-classroom-secondary" data-review-student-attempt="'+esc(t.attempt_number)+'">Review answers & explanations</button>':'')+'<div data-student-review="'+esc(t.attempt_number)+'"></div></div>').join('');
+  return `<article class="corcon-assessment-item" data-student-assignment="${esc(a.id)}" data-used-attempts="${used}" data-max-attempts="${a.max_attempts}"><h5>${esc(a.title)}</h5><p class="corcon-assessment-muted">${a.due_at?"Due "+esc(new Date(a.due_at).toLocaleString()):"No due date"} · ${a.time_limit_minutes?esc(a.time_limit_minutes)+" minute limit":"No time limit"} · ${a.max_attempts} attempt(s) allowed · ${remaining} remaining</p><p>${esc(a.instructions)}</p>${err?'<p class="corcon-assessment-status" data-kind="error">'+esc(err.message)+'</p>':latest?'<p class="corcon-assessment-muted">Latest attempt: '+esc(latest.status)+' · '+(latest.percentage===null?"Awaiting teacher grading":esc(latest.percentage)+"%")+'</p>':""}<div data-student-assessment-history>${history}</div><div data-student-assessment-work></div><button type="button" class="corcon-classroom-primary" data-start-assessment>${latest?.status==="in_progress"?"Continue assessment":used?"Retry assessment":"Start assessment"}</button><p class="corcon-assessment-status" data-student-assessment-status></p></article>`;
  }).join("");
  root.querySelectorAll("[data-student-assignment]").forEach(card=>{
   const id=card.dataset.studentAssignment,button=card.querySelector("[data-start-assessment]");
@@ -245,6 +246,21 @@ async function renderStudent(){
    if(error){status(card.querySelector("[data-student-assessment-status]"),error.message,"error");button.disabled=false;return;}
    renderAttempt(card,data);
   });
+  card.querySelectorAll("[data-review-student-attempt]").forEach(reviewButton=>reviewButton.addEventListener("click",async()=>{
+   const attemptNumber=reviewButton.dataset.reviewStudentAttempt,box=card.querySelector('[data-student-review="'+attemptNumber+'"]');
+   if(box.dataset.loaded==="yes"){box.hidden=!box.hidden;return;}
+   reviewButton.disabled=true;box.hidden=false;box.textContent="Loading your answer review…";
+   const {data,error}=await db().rpc("corcon_student_assessment_review",{p_attempt_id:reviewButton.dataset.attemptId||null});
+   if(error){box.textContent="Review unavailable: "+error.message;reviewButton.disabled=false;return;}
+   box.dataset.loaded="yes";reviewButton.disabled=false;
+   box.innerHTML=(data||[]).map((q,index)=>{
+    const options=q.options||[];let answer="";
+    if(q.question_type==="multiple_choice"||q.question_type==="true_false")answer=options.find(o=>String(o.value)===String(q.correct_answer))?.label??String(q.correct_answer);
+    else if(q.question_type==="multiple_select"){const keys=Array.isArray(q.correct_answer)?q.correct_answer:[];answer=keys.map(key=>options.find(o=>String(o.value)===String(key))?.label??String(key)).join(", ");}
+    else answer=String(q.correct_answer||"Review your teacher's marking guidance.");
+    return '<article class="corcon-assessment-question"><strong>Question '+(index+1)+': '+esc(q.prompt)+'</strong><p><strong>Your answer:</strong> '+esc(JSON.stringify(q.response??"No response"))+'</p><p><strong>Correct answer / guidance:</strong> '+esc(answer)+'</p><p class="corcon-assessment-muted">'+esc(q.awarded_points)+' / '+esc(q.points)+' points · '+(q.is_correct===null?'Awaiting teacher review':q.is_correct?'Correct':'Needs review')+'</p>'+(q.explanation?'<p><strong>Explanation:</strong> '+esc(q.explanation)+'</p>':'')+(q.teacher_feedback?'<p><strong>Teacher feedback:</strong> '+esc(q.teacher_feedback)+'</p>':'')+'</article>';
+   }).join("")||"No answer details are available.";
+  }));
  });
 }
 function renderAttempt(card,attempt){
