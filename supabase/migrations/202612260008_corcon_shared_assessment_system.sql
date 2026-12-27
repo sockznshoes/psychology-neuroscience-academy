@@ -382,8 +382,8 @@ begin
    objective_total:=objective_total+q.points;
   elsif q.question_type='multiple_select' then
    is_right:=response_value is not null and
-    (select coalesce(array_agg(x order by x),array[]::text[]) from jsonb_array_elements_text(response_value) x)
-    =(select coalesce(array_agg(x order by x),array[]::text[]) from jsonb_array_elements_text(correct_value) x);
+    (select coalesce(array_agg(v order by v),array[]::text[]) from jsonb_array_elements_text(response_value) as r(v))
+    =(select coalesce(array_agg(v order by v),array[]::text[]) from jsonb_array_elements_text(correct_value) as c(v));
    earned:=case when is_right then q.points else 0 end;
    objective_total:=objective_total+q.points;
   else
