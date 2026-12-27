@@ -38,7 +38,7 @@
     "academy-departments.js",
     "developer-dashboard.js?v=account-management-20261226",
     "teacher-application.js?v=teacher-destination-pages-20261226",
-    "teacher-classrooms.js?v=teacher-destination-pages-20261226",
+    "teacher-classrooms.js?v=teacher-classroom-selection-20261226",
     "classroom-learning.js?v=lesson-studio-announcements-discussions-20261226"
   ];
 
