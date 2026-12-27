@@ -1085,6 +1085,7 @@
       ["Application responses saved",applicationProgress.savedResponses],
       ["Flashcards mastered",flashcards.mastered.length],
       ["Flashcards for review",flashcards.review.length],
+      ["Vocabulary terms due for review",flashcards.dueTerms?.length||0],
       ["Practice exams",exams],
       ["Study time recorded",dashboard.totalStudyMinutes+" minutes"],
       ["Planner tasks completed",done+" / "+tasks.length],
