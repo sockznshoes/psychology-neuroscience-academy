@@ -53,6 +53,7 @@
           lessonTitle: lesson?.title || lessonId.replace(/-/g, " "),
           courseTitle: course?.title || "General psychology",
           subject: course?.department || "Psychology",
+          difficulty: lesson?.difficulty || course?.level || "Intermediate",
           question: item.question,
           answers: item.answers.slice(),
           correct: item.correct,
@@ -187,6 +188,32 @@
     });
     subjectLabel.appendChild(subject);
 
+    const courseLabel = el("label", "pnra-exam-field");
+    courseLabel.appendChild(el("span", "", "Course"));
+    const courseSelect = document.createElement("select");
+    courseSelect.id = "pnra-exam-course";
+    const courseNames = [...new Set(questions.map(item => item.courseTitle))].sort();
+    [["all", "All courses"], ...courseNames.map(item => [item, item])].forEach(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      courseSelect.appendChild(option);
+    });
+    courseLabel.appendChild(courseSelect);
+
+    const difficultyLabel = el("label", "pnra-exam-field");
+    difficultyLabel.appendChild(el("span", "", "Academic level"));
+    const difficultySelect = document.createElement("select");
+    difficultySelect.id = "pnra-exam-difficulty";
+    const levels = ["Foundational", "Intermediate", "Advanced", "Research-level"];
+    [["all", "All levels"], ...levels.map(item => [item, item])].forEach(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      difficultySelect.appendChild(option);
+    });
+    difficultyLabel.appendChild(difficultySelect);
+
     const lengthLabel = el("label", "pnra-exam-field");
     lengthLabel.appendChild(el("span", "", "Exam length"));
     const length = document.createElement("select");
@@ -198,7 +225,7 @@
       length.appendChild(option);
     });
     lengthLabel.appendChild(length);
-    setup.append(subjectLabel, lengthLabel);
+    setup.append(subjectLabel, courseLabel, difficultyLabel, lengthLabel);
 
     const startRow = el("div", "pnra-exam-start-row");
     const start = el("button", "pnra-exam-primary", "Start practice exam");
@@ -230,8 +257,14 @@
 
   function startExam(mode = "standard") {
     const subject = $("#pnra-exam-subject")?.value || "all";
+    const course = $("#pnra-exam-course")?.value || "all";
+    const difficulty = $("#pnra-exam-difficulty")?.value || "all";
     const length = Number($("#pnra-exam-length")?.value || 10);
-    const subjectPool = subject === "all" ? questions : questions.filter(item => item.subject === subject);
+    const subjectPool = questions.filter(item =>
+      (subject === "all" || item.subject === subject) &&
+      (course === "all" || item.courseTitle === course) &&
+      (difficulty === "all" || item.difficulty === difficulty)
+    );
     const insights = getQuestionInsights();
     const missedLessons = new Set(insights.filter(item => item.incorrect > 0).slice(0, 8).map(item => item.lessonId));
     const adaptivePool = subjectPool.filter(item => missedLessons.has(item.lessonId));
@@ -242,6 +275,8 @@
       mode: mode === "adaptive" && adaptivePool.length ? "adaptive" : "standard",
       requestedMode: mode,
       subject,
+      course,
+      difficulty,
       questions: selected.map(item => ({
         ...item,
         answers: shuffle(item.answers.map((answer, index) => ({ answer, correct: index === item.correct })))
@@ -357,6 +392,8 @@
       percent,
       mode: exam.mode,
       subject: exam.subject,
+      course: exam.course,
+      difficulty: exam.difficulty,
       questionResults
     });
     saveHistory(history);
