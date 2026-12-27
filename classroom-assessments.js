@@ -175,11 +175,28 @@ async function loadTeacher(root,classroomId){
  const attempts=attemptResult.data||[];
  const profileIds=[...new Set(attempts.map(x=>x.student_id))];let names=new Map();
  if(profileIds.length){const pr=await db().from("corcon_user_profiles").select("user_id,display_name").in("user_id",profileIds);if(!pr.error)(pr.data||[]).forEach(x=>names.set(x.user_id,x.display_name));}
- assigned.innerHTML=assignments.map(a=>{
-  const work=attempts.filter(t=>t.assignment_id===a.id);
-  return `<article class="corcon-assessment-item"><h5>${esc(a.title)}</h5><p class="corcon-assessment-muted">${a.published?"Published":"Draft"} · ${work.length} attempt(s)${a.due_at?" · Due "+esc(new Date(a.due_at).toLocaleString()):""} · ${a.max_attempts} allowed attempt(s)</p>${work.length?work.map(t=>`<div class="corcon-assessment-question"><strong>${esc(names.get(t.student_id)||("Student "+t.student_id.slice(0,8)))} · Attempt ${t.attempt_number}</strong><p class="corcon-assessment-muted">${esc(t.status)} · ${t.percentage===null?"Awaiting manual grading":esc(t.percentage)+"%"} · ${esc(t.score)}/${esc(t.total_points)}</p><button type="button" class="corcon-classroom-secondary" data-review-attempt="${esc(t.id)}">Review answers</button><div data-attempt-review="${esc(t.id)}"></div></div>`).join(""):'<p class="corcon-assessment-muted">No students have submitted this assessment yet.</p>'}</article>`;
- }).join("");
- assigned.querySelectorAll("[data-review-attempt]").forEach(button=>button.addEventListener("click",()=>reviewAttempt(button,button.dataset.reviewAttempt)));
+ const submitted=attempts.filter(t=>t.status==="submitted"||t.status==="graded");
+ const pending=attempts.filter(t=>t.manual_grading_pending);
+ const scored=submitted.filter(t=>t.percentage!==null);
+ const average=scored.length?Math.round(scored.reduce((sum,t)=>sum+Number(t.percentage),0)/scored.length*10)/10:null;
+ assigned.innerHTML='<div class="corcon-classroom-metrics"><div class="corcon-classroom-metric"><span>Assigned assessments</span><strong>'+assignments.length+'</strong></div><div class="corcon-classroom-metric"><span>Total attempts</span><strong>'+attempts.length+'</strong></div><div class="corcon-classroom-metric"><span>Awaiting review</span><strong>'+pending.length+'</strong></div><div class="corcon-classroom-metric"><span>Average submitted score</span><strong>'+(average===null?'N/A':average+'%')+'</strong></div></div><div class="corcon-assessment-grid"><label>Search attempts<input type="search" data-attempt-search placeholder="Search assessment or student"></label><label>Filter attempts<select data-attempt-filter><option value="all">All attempts</option><option value="pending">Awaiting manual grading</option><option value="graded">Scored attempts</option><option value="progress">In progress</option></select></label></div><p class="corcon-assessment-muted" data-attempt-count></p><div data-assignment-attempt-list></div>';
+ const attemptList=assigned.querySelector("[data-assignment-attempt-list]"),search=assigned.querySelector("[data-attempt-search]"),filter=assigned.querySelector("[data-attempt-filter]"),count=assigned.querySelector("[data-attempt-count]");
+ function renderAssignedAttempts(){
+  const query=search.value.trim().toLowerCase(),selected=filter.value;
+  const visible=attempts.filter(t=>{
+   const assignment=assignments.find(a=>a.id===t.assignment_id),student=names.get(t.student_id)||("Student "+t.student_id.slice(0,8));
+   const matchesStatus=selected==="all"||(selected==="pending"&&t.manual_grading_pending)||(selected==="graded"&&t.percentage!==null)||(selected==="progress"&&t.status==="in_progress");
+   return matchesStatus&&(!query||[assignment?.title,student].some(value=>String(value||"").toLowerCase().includes(query)));
+  });
+  count.textContent="Showing "+visible.length+" of "+attempts.length+" attempts.";
+  attemptList.innerHTML=assignments.map(a=>{
+   const work=visible.filter(t=>t.assignment_id===a.id);
+   if(!work.length)return "";
+   return `<article class="corcon-assessment-item"><h5>${esc(a.title)}</h5><p class="corcon-assessment-muted">${a.published?"Published":"Draft"} · ${work.length} matching attempt(s)${a.due_at?" · Due "+esc(new Date(a.due_at).toLocaleString()):""} · ${a.max_attempts} allowed attempt(s)</p>${work.map(t=>`<div class="corcon-assessment-question"><strong>${esc(names.get(t.student_id)||("Student "+t.student_id.slice(0,8)))} · Attempt ${t.attempt_number}</strong><p class="corcon-assessment-muted">${esc(t.status)} · ${t.percentage===null?"Awaiting manual grading":esc(t.percentage)+"%"} · ${esc(t.score)}/${esc(t.total_points)}</p><button type="button" class="corcon-classroom-secondary" data-review-attempt="${esc(t.id)}">Review answers</button><div data-attempt-review="${esc(t.id)}"></div></div>`).join("")}</article>`;
+  }).join("")||'<p class="corcon-assessment-muted">No attempts match this filter.</p>';
+  attemptList.querySelectorAll("[data-review-attempt]").forEach(button=>button.addEventListener("click",()=>reviewAttempt(button,button.dataset.reviewAttempt)));
+ }
+ search.addEventListener("input",renderAssignedAttempts);filter.addEventListener("change",renderAssignedAttempts);renderAssignedAttempts();
 }
 async function reviewAttempt(button,attemptId){
  const box=button.parentElement.querySelector("[data-attempt-review]");
