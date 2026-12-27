@@ -397,6 +397,7 @@
       questionResults
     });
     saveHistory(history);
+    window.dispatchEvent(new CustomEvent("corcon:exam-completed", { detail: { score, total, percent, mode: exam.mode } }));
     renderResults(score, total, percent);
   }
 
