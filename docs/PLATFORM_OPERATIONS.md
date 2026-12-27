@@ -94,6 +94,8 @@ The repository already includes several academic-ecosystem tools, so future work
 - Concept Maps: `#concept-maps-app`
 - Citation Builder and saved references
 - Research Design Builder, Literature Review Evidence Matrix, Research Journal, and Research Milestones
+- Research Data Lab (descriptive statistics and Pearson correlation, with raw observations discarded after analysis), Scholarly Resource Shelf, and Research Symposium outline builder
+- Vocabulary Flashcard Studio with persisted spaced-repetition intervals and due/recommended/all study modes
 - Academic Portfolio Studio: `#portfolio-app`
 - Learning activity analytics and workspace backup/import
 
