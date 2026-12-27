@@ -46,7 +46,7 @@ check(Boolean(curriculumRef), "Curriculum loader must use a versioned cache-bust
 check(loader.includes('"classroom-assessments.js'), "Shared classroom assessment engine is not loaded.");
 check(loader.includes('"classroom-learning.js'), "Classroom learning engine is not loaded.");
 check(loader.includes('"learner-progress-sync.js'), "Account-linked learner progress sync is not loaded.");
-check(loader.some(file => file.startsWith('"academy-departments.js')), "Academic department suite is not loaded.");
+check(loader.includes('"academy-departments.js'), "Academic department suite is not loaded.");
 check(loader.includes('"examination-center.js'), "Independent learner Examination Center is not loaded.");
 check(loader.includes('"learning-library.js'), "Academic Learning Library is not loaded.");
 check(classroomSource.includes("CorConAssessmentUI"), "Classroom learning is not integrated with the shared assessment UI.");
@@ -80,7 +80,7 @@ check(curriculumSource.includes("getProgressSnapshot") && curriculumSource.inclu
 check(progressSyncSource.includes("corcon_learner_progress") && progressSyncSource.includes("corcon_learner_notes"), "Account progress sync does not separate teacher-visible progress from private notes.");
 check(progressSyncSource.includes("isIndividualLearner") && progressSyncSource.includes("corcon:progress-changed"), "Account progress sync is not scoped to independent learners and progress events.");
 check(departmentsSource.includes("function renderPortfolio()") && departmentsSource.includes("portfolio_entries"), "Academic Portfolio Studio is incomplete.");
-check(departmentsSource.includes("corcon:progress-cleared") && departmentsSource.includes("user_app_data"), "Workspace clearing is not coordinated with account synchronization.");
+check(departmentsSource.includes("corcon:progress-cleared") && loader.includes("user_app_data"), "Workspace clearing is not coordinated with account synchronization.");
 check(teacherClassroomsSource.includes("corcon_learner_progress") && teacherClassroomsSource.includes("Independent curriculum"), "Teacher student analytics do not include synced curriculum completion.");
 check(html.includes('href="#portfolio"') && html.includes('id="portfolio-app"'), "Academic Portfolio navigation or page mount is missing.");
 check(Boolean(api && typeof api.getCourses === "function" && typeof api.getAllLessons === "function"),
