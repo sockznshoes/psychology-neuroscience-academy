@@ -111,6 +111,34 @@
     document.head.appendChild(style);
   }
 
+  function getQuestionInsights() {
+    const insights = new Map();
+    readHistory().forEach(attempt => {
+      (attempt.questionResults || []).forEach(result => {
+        if (!result.lessonId) return;
+        if (!insights.has(result.lessonId)) {
+          insights.set(result.lessonId, {
+            lessonId: result.lessonId,
+            lessonTitle: result.lessonTitle || result.lessonId,
+            courseTitle: result.courseTitle || "Academy",
+            attempts: 0,
+            correct: 0,
+            incorrect: 0,
+            lastAttempt: null
+          });
+        }
+        const item = insights.get(result.lessonId);
+        item.attempts += 1;
+        if (result.correct) item.correct += 1;
+        else item.incorrect += 1;
+        if (!item.lastAttempt || attempt.date > item.lastAttempt) item.lastAttempt = attempt.date;
+      });
+    });
+    return [...insights.values()]
+      .map(item => ({ ...item, accuracy: item.attempts ? Math.round(item.correct / item.attempts * 100) : 0 }))
+      .sort((a, b) => a.accuracy - b.accuracy || b.incorrect - a.incorrect);
+  }
+
   function renderHome() {
     const root = document.getElementById(ROOT_ID);
     if (!root) return;
@@ -127,6 +155,23 @@
       card.append(el("strong", "", value), el("span", "", label));
       stats.appendChild(card);
     });
+
+    const reviewPanel = el("section", "pnra-exam-history");
+    reviewPanel.append(el("h2", "", "Learning insights"));
+    const insights = getQuestionInsights();
+    if (!insights.length) {
+      reviewPanel.append(el("p", "pnra-exam-muted", "Complete a practice exam to build question-level learning insights and personalized review recommendations."));
+    } else {
+      reviewPanel.append(el("p", "pnra-exam-muted", "These are topics to revisit based on your previous examination answers. They are practice signals, not fixed ability labels."));
+      insights.slice(0, 4).forEach(item => {
+        const row = el("div", "pnra-exam-history-row");
+        row.append(
+          el("span", "", item.courseTitle + " · " + item.lessonTitle),
+          el("strong", "", item.accuracy + "% · " + item.incorrect + " to review")
+        );
+        reviewPanel.appendChild(row);
+      });
+    }
 
     const setup = el("div", "pnra-exam-setup");
     const subjectLabel = el("label", "pnra-exam-field");
@@ -158,10 +203,13 @@
     const startRow = el("div", "pnra-exam-start-row");
     const start = el("button", "pnra-exam-primary", "Start practice exam");
     start.type = "button";
-    start.addEventListener("click", startExam);
+    start.addEventListener("click", () => startExam("standard"));
+    const adaptive = el("button", "pnra-exam-secondary", "Practice missed topics");
+    adaptive.type = "button";
+    adaptive.addEventListener("click", () => startExam("adaptive"));
     const note = el("span", "pnra-exam-muted",
-      "Questions are drawn from existing lesson banks. Each attempt is randomized and scored when submitted.");
-    startRow.append(start, note);
+      "Standard exams are randomized. Focus practice uses your previous question-level results to select lessons worth revisiting.");
+    startRow.append(start, adaptive, note);
 
     const historySection = el("div", "pnra-exam-history");
     historySection.append(el("h2", "", "Recent attempts"));
@@ -177,16 +225,23 @@
         historySection.appendChild(row);
       });
     }
-    root.append(stats, el("h2", "", "Create an examination"), setup, startRow, historySection);
+    root.append(stats, reviewPanel, el("h2", "", "Create an examination"), setup, startRow, historySection);
   }
 
-  function startExam() {
+  function startExam(mode = "standard") {
     const subject = $("#pnra-exam-subject")?.value || "all";
     const length = Number($("#pnra-exam-length")?.value || 10);
-    const pool = subject === "all" ? questions : questions.filter(item => item.subject === subject);
+    const subjectPool = subject === "all" ? questions : questions.filter(item => item.subject === subject);
+    const insights = getQuestionInsights();
+    const missedLessons = new Set(insights.filter(item => item.incorrect > 0).slice(0, 8).map(item => item.lessonId));
+    const adaptivePool = subjectPool.filter(item => missedLessons.has(item.lessonId));
+    const pool = mode === "adaptive" && adaptivePool.length ? adaptivePool : subjectPool;
     if (!pool.length) return;
     const selected = shuffle(pool).slice(0, Math.min(length, pool.length));
     exam = {
+      mode: mode === "adaptive" && adaptivePool.length ? "adaptive" : "standard",
+      requestedMode: mode,
+      subject,
       questions: selected.map(item => ({
         ...item,
         answers: shuffle(item.answers.map((answer, index) => ({ answer, correct: index === item.correct })))
@@ -284,7 +339,26 @@
     });
     const percent = Math.round(score / total * 100);
     const history = readHistory();
-    history.push({ date: new Date().toISOString(), score, total, percent });
+    const questionResults = exam.questions.map((item, index) => ({
+      questionId: item.id,
+      lessonId: item.lessonId,
+      lessonTitle: item.lessonTitle,
+      courseTitle: item.courseTitle,
+      question: item.question,
+      selectedAnswer: exam.answers[index] === undefined ? null : item.answers[exam.answers[index]],
+      correctAnswer: item.answers[item.correct],
+      correct: exam.answers[index] === item.correct,
+      explanation: item.explanation
+    }));
+    history.push({
+      date: new Date().toISOString(),
+      score,
+      total,
+      percent,
+      mode: exam.mode,
+      subject: exam.subject,
+      questionResults
+    });
     saveHistory(history);
     renderResults(score, total, percent);
   }
@@ -303,6 +377,11 @@
           ? "Good progress. Use the answer review to identify concepts worth revisiting."
           : "Use the explanations as a study guide, then try another practice exam.")
     );
+    if (exam.mode === "adaptive") {
+      result.append(el("p", "pnra-exam-muted", "This practice set focused on lessons from your previous missed questions."));
+    } else if (exam.requestedMode === "adaptive") {
+      result.append(el("p", "pnra-exam-muted", "No missed-topic history was available yet, so this attempt used a standard randomized set."));
+    }
     const review = el("div", "");
     review.appendChild(el("h2", "", "Answer review"));
     exam.questions.forEach((item, index) => {
@@ -330,6 +409,7 @@
     window.AcademyExaminationCenter = {
       getQuestionCount: () => questions.length,
       getHistory: readHistory,
+      getQuestionInsights,
       refresh: () => { questions = collectQuestions(); renderHome(); }
     };
     renderHome();
