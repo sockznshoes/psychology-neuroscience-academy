@@ -54,6 +54,7 @@ check(assessmentSource.includes("async function renderStudent"), "Student assess
 check(assessmentSource.includes("correct_answer"), "Assessment review does not expose the teacher answer-key workflow.");
 check(librarySource.includes("window.AcademyLearningLibrary"), "Learning Library public API is missing.");
 check(examSource.includes("window.AcademyExaminationCenter"), "Examination Center public API is missing.");
+check(examSource.includes("getQuestionInsights") && examSource.includes("Practice missed topics") && examSource.includes("questionResults"), "Adaptive practice and question-level learning insights are incomplete.");
 check(quizSource.includes("getQuestionBanks: getAllQuestionBanks"), "Lesson question-bank API is missing.");
 check(flashcardSource.includes("buildSupplementalCards"), "Curriculum-linked vocabulary flashcard generation is missing.");
 check(experienceSource.includes("AcademyLessonApplications.render(lessonId)"), "Lesson application activities are not connected to the lesson experience.");
