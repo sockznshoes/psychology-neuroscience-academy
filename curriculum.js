@@ -2609,7 +2609,7 @@
       completedLessons: [...state.completedLessons],
       notes: { ...state.notes },
       quizResults: { ...state.quizResults },
-      updatedAt: state.updatedAt || new Date().toISOString()
+      updatedAt: state.updatedAt || null
     };
   }
 
