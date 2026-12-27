@@ -107,7 +107,7 @@
     .corcon-teacher-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
     .corcon-teacher-card{min-width:0;padding:13px 14px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px}
     .corcon-teacher-card-link{display:block;color:inherit;text-decoration:none;transition:transform 160ms ease,border-color 160ms ease,box-shadow 160ms ease}
-    .corcon-teacher-card-link:hover,.corcon-teacher-card-link:focus-visible{transform:translateY(-2px);border-color:var(--corcon-gold,#a9824c);box-shadow:0 7px 18px rgba(41,35,31,.09);outline:none}
+    .corcon-teacher-card-link:hover,.corcon-teacher-card-link:focus-visible{transform:translateY(-3px) scale(1.025);border-color:var(--corcon-gold,#a9824c);box-shadow:0 9px 22px rgba(41,35,31,.12);outline:none;position:relative;z-index:2}
     .corcon-teacher-card-link .corcon-teacher-status{color:var(--color-primary)}
     .corcon-teacher-card-label{margin:0 0 5px;color:var(--color-primary);font:700 8px/1.5 var(--font-interface,system-ui);letter-spacing:.08em;text-transform:uppercase}
     .corcon-teacher-card h3{margin:0;color:var(--color-heading);font:700 15px/1.35 var(--font-heading,Georgia,serif)}
@@ -198,17 +198,27 @@
       main.prepend(section);
     }
 
-    if (!section.dataset.destinationLinksReady) {
-      section.dataset.destinationLinksReady = "true";
-      section.addEventListener("click", event => {
-        const shortcut = event.target.closest("[data-teacher-destination]");
+    if (!document.documentElement.dataset.corconTeacherDestinationLinksReady) {
+      document.documentElement.dataset.corconTeacherDestinationLinksReady = "true";
+      document.addEventListener("click", event => {
+        const shortcut = event.target.closest("a[data-teacher-destination]");
         if (!shortcut) return;
         event.preventDefault();
+        event.stopPropagation();
         const destination = shortcut.dataset.teacherDestination;
-        if (window.CorConTeacherClassrooms?.navigateTo) {
-          window.CorConTeacherClassrooms.navigateTo(destination);
-        }
-      });
+        const openDestination = () => {
+          const manager = document.getElementById("corcon-classroom-manager");
+          if (!manager) {
+            window.CorConTeacherClassrooms?.render?.();
+          }
+          if (window.CorConTeacherClassrooms?.navigateTo) {
+            window.CorConTeacherClassrooms.navigateTo(destination);
+          } else {
+            window.location.hash = "#teacher-dashboard";
+          }
+        };
+        openDestination();
+      }, true);
     }
 
     if (typeof Router !== "undefined" && Router.routes?.add) {
