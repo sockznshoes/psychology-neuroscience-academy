@@ -631,7 +631,7 @@
   }
 
   function makeExpandedCollection(id, title, creator, source, level, description, externalUrl) {
-    return { id, title, creator, source, level, type: (video.type === "External course resource" ? "External course resource" : (video.externalUrl ? "External course resource" : "Video collection")), description, externalUrl };
+    return { id, title, creator, source, level, type: "Video collection", description, externalUrl };
   }
 
   /*
