@@ -13,7 +13,7 @@
   });
 
   const APP_SCRIPTS = [
-    "script.js?v=developer-route-20261226a",
+    "script.js?v=teacher-destination-routes-20261226",
     "dashboard.js",
     "curriculum.js",
     "lesson-experience.js",
