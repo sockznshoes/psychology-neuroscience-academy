@@ -173,13 +173,44 @@ async function loadTeacher(root,classroomId){
  if(!assignments.length){assigned.innerHTML='<p class="corcon-assessment-muted">No quizzes or tests have been assigned yet.</p>';return;}
  const attemptResult=await db().from("corcon_assessment_attempts").select("id,assignment_id,student_id,attempt_number,status,started_at,submitted_at,score,total_points,percentage,manual_grading_pending").in("assignment_id",assignments.map(x=>x.id)).order("submitted_at",{ascending:false});
  const attempts=attemptResult.data||[];
+ if(attemptResult.error){
+  assigned.innerHTML='<p class="corcon-assessment-status" data-kind="error">Assessment attempts could not be loaded: '+esc(attemptResult.error.message)+'</p>';
+  return;
+ }
+ const submittedAttempts=attempts.filter(t=>(t.status==="submitted"||t.status==="graded")&&!t.manual_grading_pending);
+ let questionInsights=[];
+ if(submittedAttempts.length){
+  const answerResult=await db().from("corcon_assessment_answers")
+   .select("attempt_id,question_id,is_correct,corcon_assessment_questions(prompt,question_type)")
+   .in("attempt_id",submittedAttempts.map(t=>t.id));
+  if(!answerResult.error){
+   const grouped=new Map();
+   (answerResult.data||[]).forEach(answer=>{
+    if(typeof answer.is_correct!=="boolean")return;
+    const question=answer.corcon_assessment_questions||{};
+    if(["short_response","essay"].includes(question.question_type))return;
+    const key=answer.question_id;
+    const item=grouped.get(key)||{prompt:question.prompt||"Question",responses:0,incorrect:0};
+    item.responses++;
+    if(!answer.is_correct)item.incorrect++;
+    grouped.set(key,item);
+   });
+   questionInsights=[...grouped.values()].filter(item=>item.responses>=2)
+    .sort((a,b)=>(b.incorrect/b.responses)-(a.incorrect/a.responses));
+  }else{
+   console.info("Question-level analytics are unavailable for this classroom.",answerResult.error.message);
+  }
+ }
  const profileIds=[...new Set(attempts.map(x=>x.student_id))];let names=new Map();
  if(profileIds.length){const pr=await db().from("corcon_user_profiles").select("user_id,display_name").in("user_id",profileIds);if(!pr.error)(pr.data||[]).forEach(x=>names.set(x.user_id,x.display_name));}
  const submitted=attempts.filter(t=>t.status==="submitted"||t.status==="graded");
  const pending=attempts.filter(t=>t.manual_grading_pending);
  const scored=submitted.filter(t=>t.percentage!==null);
  const average=scored.length?Math.round(scored.reduce((sum,t)=>sum+Number(t.percentage),0)/scored.length*10)/10:null;
- assigned.innerHTML='<div class="corcon-classroom-metrics"><div class="corcon-classroom-metric"><span>Assigned assessments</span><strong>'+assignments.length+'</strong></div><div class="corcon-classroom-metric"><span>Total attempts</span><strong>'+attempts.length+'</strong></div><div class="corcon-classroom-metric"><span>Awaiting review</span><strong>'+pending.length+'</strong></div><div class="corcon-classroom-metric"><span>Average submitted score</span><strong>'+(average===null?'N/A':average+'%')+'</strong></div></div><div class="corcon-assessment-grid"><label>Search attempts<input type="search" data-attempt-search placeholder="Search assessment or student"></label><label>Filter attempts<select data-attempt-filter><option value="all">All attempts</option><option value="pending">Awaiting manual grading</option><option value="graded">Scored attempts</option><option value="progress">In progress</option></select></label></div><p class="corcon-assessment-muted" data-attempt-count></p><div data-assignment-attempt-list></div>';
+ const questionAnalysis=questionInsights.length
+  ? '<h5>Questions students found challenging</h5><p class="corcon-assessment-muted">Objective questions only. Results include submitted attempts with automatically scored responses; at least two responses are required before a question is shown.</p><div class="corcon-classroom-table-wrap"><table class="corcon-classroom-table"><thead><tr><th>Question</th><th>Responses</th><th>Incorrect</th><th>Miss rate</th></tr></thead><tbody>'+questionInsights.slice(0,12).map(item=>'<tr><td>'+esc(item.prompt)+'</td><td>'+item.responses+'</td><td>'+item.incorrect+'</td><td>'+Math.round(item.incorrect/item.responses*100)+'%</td></tr>').join('')+'</tbody></table></div>'
+  : '<p class="corcon-assessment-muted">Question-level patterns will appear after at least two automatically scored responses are recorded for a question.</p>';
+ assigned.innerHTML='<div class="corcon-classroom-metrics"><div class="corcon-classroom-metric"><span>Assigned assessments</span><strong>'+assignments.length+'</strong></div><div class="corcon-classroom-metric"><span>Total attempts</span><strong>'+attempts.length+'</strong></div><div class="corcon-classroom-metric"><span>Awaiting review</span><strong>'+pending.length+'</strong></div><div class="corcon-classroom-metric"><span>Average submitted score</span><strong>'+(average===null?'N/A':average+'%')+'</strong></div></div><div class="corcon-assessment-grid"><label>Search attempts<input type="search" data-attempt-search placeholder="Search assessment or student"></label><label>Filter attempts<select data-attempt-filter><option value="all">All attempts</option><option value="pending">Awaiting manual grading</option><option value="graded">Scored attempts</option><option value="progress">In progress</option></select></label></div><p class="corcon-assessment-muted" data-attempt-count></p><div data-assignment-attempt-list></div>'+questionAnalysis;
  const attemptList=assigned.querySelector("[data-assignment-attempt-list]"),search=assigned.querySelector("[data-attempt-search]"),filter=assigned.querySelector("[data-attempt-filter]"),count=assigned.querySelector("[data-attempt-count]");
  function renderAssignedAttempts(){
   const query=search.value.trim().toLowerCase(),selected=filter.value;
