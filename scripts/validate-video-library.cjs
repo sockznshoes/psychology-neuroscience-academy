@@ -51,13 +51,19 @@ if (!library || !banks) {
     .map(match => match[1]);
   const catalogueLessonIds = Object.keys(library);
   const addedVideoLessonIds = ["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations"];
-  const curriculumSet = new Set([...curriculumIds, ...addedVideoLessonIds]);
-  for (const lessonId of addedVideoLessonIds) {
-    if (!curriculumSource.includes('id:"' + lessonId + '"')) fail("New video lesson missing from curriculum: " + lessonId);
-  }
+  const curriculumSet = new Set(curriculumIds);
 
   if (curriculumSet.size !== curriculumIds.length) {
     fail("The curriculum contains duplicate lesson IDs.");
+  }
+
+  for (const lessonId of addedVideoLessonIds) {
+    const compactId = 'id:"' + lessonId + '"';
+    const spacedId = 'id: "' + lessonId + '"';
+    if (!curriculumSource.includes(compactId) && !curriculumSource.includes(spacedId)) {
+      fail("New video lesson missing from curriculum: " + lessonId);
+    }
+    curriculumSet.add(lessonId);
   }
 
   for (const lessonId of curriculumSet) {
