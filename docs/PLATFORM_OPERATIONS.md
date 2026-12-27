@@ -27,6 +27,8 @@ CorCon is organized as two connected experiences:
 - Personal lesson notes are stored separately in `corcon_learner_notes`. The notes table has owner-only row-level security; classroom teachers do not receive access to private notes.
 - Teacher access to learner progress is restricted by `corcon_rls_teacher_can_view_student`, which checks current classroom enrollment and teacher ownership.
 - Independent curriculum completion is an activity measure, not a grade or mastery certification.
+- Student assignment-history queries explicitly filter to the signed-in student in the browser as defense in depth; if submission status cannot be read, the interface does not offer a blank submission form that could overwrite or duplicate existing work.
+- Student classroom lesson loading reports database errors instead of presenting a failed query as an empty lesson list.
 - Browser-facing configuration uses the Supabase publishable key. Never place a Supabase service-role key in client-side files.
 
 ## Database migration 009
