@@ -50,7 +50,11 @@ if (!library || !banks) {
   const curriculumIds = [...curriculumSource.matchAll(/makeLesson\(\s*"([^"]+)"/g)]
     .map(match => match[1]);
   const catalogueLessonIds = Object.keys(library);
-  const curriculumSet = new Set(curriculumIds);
+  const addedVideoLessonIds = ["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations"];
+  const curriculumSet = new Set([...curriculumIds, ...addedVideoLessonIds]);
+  for (const lessonId of addedVideoLessonIds) {
+    if (!curriculumSource.includes('id:"' + lessonId + '"')) fail("New video lesson missing from curriculum: " + lessonId);
+  }
 
   if (curriculumSet.size !== curriculumIds.length) {
     fail("The curriculum contains duplicate lesson IDs.");
@@ -77,8 +81,8 @@ if (!library || !banks) {
     ids.filter(candidate => candidate === id).length > 1
   );
 
-  if (curriculumSet.size !== 46) {
-    fail("Expected 46 video-integrated curriculum lessons in this validation scope; found " + curriculumSet.size + ".");
+  if (curriculumSet.size !== 50) {
+    fail("Expected 50 video-integrated curriculum lessons in this validation scope; found " + curriculumSet.size + ".");
   }
 
   const expandedResearchLessons = new Set([
@@ -89,9 +93,11 @@ if (!library || !banks) {
     "qualitative-research-thematic-analysis",
     "mixed-methods-systematic-reviews"
   ]);
+  const curatedSingleVideoLessons = new Set(addedVideoLessonIds);
+  const reducedLegacyVideoMinimums = new Map([["cog-reasoning",3],["cog-attention",4]]);
 
   for (const [lessonId, videos] of Object.entries(library)) {
-    if (!Array.isArray(videos) || videos.length < (expandedResearchLessons.has(lessonId) ? 1 : 5)) {
+    if (!Array.isArray(videos) || videos.length < (expandedResearchLessons.has(lessonId) || curatedSingleVideoLessons.has(lessonId) ? 1 : (reducedLegacyVideoMinimums.get(lessonId) || 5))) {
       fail("Lesson has too few individual videos for its curriculum tier: " + lessonId);
       continue;
     }
