@@ -161,14 +161,14 @@
           </section>
           <div class="corcon-teacher-grid">
             <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">01 · Classroom management</p><h3>My Classrooms</h3><p>Create and organize course spaces, set classroom details, and manage active or archived classes.</p><span class="corcon-teacher-status">Available now</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">02 · Student access</p><h3>Student Rosters</h3><p>Invite learners with classroom join codes and manage enrollment and classroom membership.</p><span class="corcon-teacher-status">Planned</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">02 · Student access</p><h3>Student Rosters</h3><p>Share classroom join codes and review enrolled students in each classroom roster.</p><span class="corcon-teacher-status">Available now</span></article>
             <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">03 · Teaching & assessment</p><h3>Assignments & Submissions</h3><p>Publish classroom assignments, collect student responses, and review submitted work.</p><span class="corcon-teacher-status">Available now</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">04 · Evaluation</p><h3>Grading & Gradebook</h3><p>Provide scores and feedback while maintaining a clear record of student results.</p><span class="corcon-teacher-status">Planned</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">04 · Evaluation</p><h3>Grading & Gradebook</h3><p>Review submitted responses, enter scores, and return individual feedback to students.</p><span class="corcon-teacher-status">Available now</span></article>
             <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">05 · Instruction</p><h3>Lesson Studio</h3><p>Develop lessons and learning materials, then publish them to selected classrooms.</p><span class="corcon-teacher-status">Planned</span></article>
             <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">06 · Communication</p><h3>Announcements & Discussions</h3><p>Share classroom updates and support structured academic discussion.</p><span class="corcon-teacher-status">Planned</span></article>
             <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">07 · Learning insights</p><h3>Classroom Analytics</h3><p>Review participation, assignment completion, and learning progress.</p><span class="corcon-teacher-status">Planned</span></article>
           </div>
-          <section class="corcon-teacher-next"><h3>Build sequence</h3><p>We are starting with the classroom foundation: secure classroom records, teacher ownership, student enrollment, and join codes. Assignments, grading, lessons, communication, and analytics will build on that foundation.</p></section>
+          <section class="corcon-teacher-next"><h3>Teaching workspace</h3><p>Classroom creation, enrollment codes, rosters, assignment publishing, student submissions, and grading are connected. Lesson Studio, announcements, discussions, and classroom analytics are the next teaching systems to build.</p></section>
         </div>`;
       main.append(section);
     }
