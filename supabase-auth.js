@@ -572,9 +572,20 @@
       if(!data||data.length===0){target.innerHTML='<p class="corcon-student-message">No assignments have been published to your classrooms yet.</p>';return;}
       const items=[];
       for(const assignment of data){
-        const {data:submissions}=await client.from("assignment_submissions")
+        const {data:submissions,error:submissionError}=await client.from("assignment_submissions")
           .select("id,submitted_at,grade,feedback")
-          .eq("assignment_id",assignment.id).limit(1);
+          .eq("assignment_id",assignment.id)
+          .eq("student_id",activeUser.id)
+          .limit(1);
+        if(submissionError){
+          items.push(`
+            <article class="corcon-student-classroom" data-student-assignment="${escapeHtml(assignment.id)}">
+              <h3>${escapeHtml(assignment.title)}</h3>
+              <p>${escapeHtml(assignment.classrooms?.name||"Your classroom")}</p>
+              <p class="corcon-student-message" role="status">Your submission status could not be loaded. Your existing work has not been changed. Please reload this page before submitting again.</p>
+            </article>`);
+          continue;
+        }
         const submission=submissions?.[0];
         items.push(`
           <article class="corcon-student-classroom" data-student-assignment="${escapeHtml(assignment.id)}">
