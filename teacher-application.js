@@ -99,22 +99,45 @@
   }
 
   const teacherStyles = `
-    .corcon-teacher-workspace{display:grid;gap:22px;margin-top:24px}
-    .corcon-teacher-hero{padding:28px;background:var(--color-surface);border:1px solid var(--color-border);border-top:4px solid var(--corcon-gold,#a9824c);border-radius:10px}
-    .corcon-teacher-kicker{margin:0 0 8px;color:var(--color-primary);font:700 9px/1.5 var(--font-interface,system-ui);letter-spacing:.15em}
-    .corcon-teacher-hero h2{margin:0;color:var(--color-heading);font:700 clamp(23px,3vw,32px)/1.25 var(--font-heading,Georgia,serif)}
-    .corcon-teacher-hero p:last-child{max-width:700px;margin:12px 0 0;color:var(--color-text-secondary);font:12px/1.8 var(--font-interface,system-ui)}
-    .corcon-teacher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .corcon-teacher-card{min-width:0;padding:19px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:9px}
-    .corcon-teacher-card-label{margin:0 0 8px;color:var(--color-primary);font:700 9px/1.5 var(--font-interface,system-ui);letter-spacing:.1em;text-transform:uppercase}
-    .corcon-teacher-card h3{margin:0;color:var(--color-heading);font:700 17px/1.4 var(--font-heading,Georgia,serif)}
-    .corcon-teacher-card p:last-child{margin:8px 0 0;color:var(--color-text-secondary);font:11px/1.7 var(--font-interface,system-ui)}
-    .corcon-teacher-status{display:inline-flex;margin-top:13px;padding:5px 8px;border:1px solid var(--color-border);border-radius:20px;color:var(--color-text-secondary);font:700 8px/1.4 var(--font-interface,system-ui);letter-spacing:.06em;text-transform:uppercase}
-    .corcon-teacher-next{padding:20px;background:var(--color-surface-secondary);border-radius:9px}
-    .corcon-teacher-next h3{margin:0 0 7px;color:var(--color-heading);font:700 16px/1.4 var(--font-heading,Georgia,serif)}
-    .corcon-teacher-next p{margin:0;color:var(--color-text-secondary);font:11px/1.8 var(--font-interface,system-ui)}
-    @media(max-width:650px){.corcon-teacher-grid{grid-template-columns:1fr}.corcon-teacher-hero{padding:20px}}
+    .corcon-teacher-workspace{display:grid;gap:14px;margin-top:14px}
+    .corcon-teacher-hero{padding:18px 20px;background:var(--color-surface);border:1px solid var(--color-border);border-left:3px solid var(--corcon-gold,#a9824c);border-radius:9px}
+    .corcon-teacher-kicker{margin:0 0 5px;color:var(--color-primary);font:700 8px/1.5 var(--font-interface,system-ui);letter-spacing:.15em}
+    .corcon-teacher-hero h2{margin:0;color:var(--color-heading);font:700 clamp(19px,2.4vw,25px)/1.25 var(--font-heading,Georgia,serif)}
+    .corcon-teacher-hero p:last-child{max-width:760px;margin:7px 0 0;color:var(--color-text-secondary);font:11px/1.65 var(--font-interface,system-ui)}
+    .corcon-teacher-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .corcon-teacher-card{min-width:0;padding:13px 14px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px}
+    .corcon-teacher-card-label{margin:0 0 5px;color:var(--color-primary);font:700 8px/1.5 var(--font-interface,system-ui);letter-spacing:.08em;text-transform:uppercase}
+    .corcon-teacher-card h3{margin:0;color:var(--color-heading);font:700 15px/1.35 var(--font-heading,Georgia,serif)}
+    .corcon-teacher-card p:last-of-type{margin:5px 0 0;color:var(--color-text-secondary);font:10px/1.55 var(--font-interface,system-ui)}
+    .corcon-teacher-status{display:inline-flex;margin-top:8px;padding:3px 7px;border:1px solid var(--color-border);border-radius:20px;color:var(--color-text-secondary);font:700 7px/1.4 var(--font-interface,system-ui);letter-spacing:.05em;text-transform:uppercase}
+    @media(max-width:900px){.corcon-teacher-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.corcon-teacher-grid{grid-template-columns:1fr}.corcon-teacher-hero{padding:15px}}
   `;
+
+  function configureTeacherNavigation(nav) {
+    const learnerOnlyRoutes = new Set([
+      "#dashboard",
+      "#flashcards",
+      "#examinations",
+      "#planner",
+      "#analytics"
+    ]);
+
+    nav.querySelectorAll("a.nav-link").forEach(item => {
+      if (learnerOnlyRoutes.has(item.getAttribute("href"))) item.hidden = true;
+    });
+
+    // Hide section labels that no longer have any visible links beneath them.
+    nav.querySelectorAll(".sidebar-heading").forEach(heading => {
+      let sibling = heading.nextElementSibling;
+      let hasVisibleLink = false;
+      while (sibling && !sibling.classList.contains("sidebar-heading")) {
+        if (sibling.matches("a.nav-link") && !sibling.hidden) hasVisibleLink = true;
+        sibling = sibling.nextElementSibling;
+      }
+      heading.hidden = !hasVisibleLink;
+    });
+  }
 
   function renderTeacherWorkspace() {
     const account = window.CorConAccount;
@@ -137,11 +160,10 @@
       link.id = "corcon-teacher-dashboard-nav";
       link.className = "nav-link";
       link.href = "#teacher-dashboard";
-      link.innerHTML = "<span>22</span> Teacher Workspace";
-      const settingsLink = nav.querySelector('a[href="#settings"]');
-      if (settingsLink) settingsLink.insertAdjacentElement("afterend", link);
-      else nav.append(link);
+      link.innerHTML = "<span>01</span> Teacher Workspace";
     }
+    nav.insertBefore(link, nav.firstChild);
+    configureTeacherNavigation(nav);
 
     let section = document.getElementById("teacher-dashboard");
     if (!section) {
@@ -150,36 +172,32 @@
       section.className = "page-section";
       section.hidden = true;
       section.innerHTML = `
-        <p class="eyebrow">22 / TEACHING & CLASSROOM MANAGEMENT</p>
+        <p class="eyebrow">TEACHING & CLASSROOM MANAGEMENT</p>
         <h1>Teacher Workspace</h1>
-        <p>Your dedicated environment for building classrooms, teaching lessons, supporting students, and reviewing academic progress.</p>
+        <p>Your central space for classrooms, instruction, student work, and academic progress.</p>
         <div class="corcon-teacher-workspace">
           <section class="corcon-teacher-hero">
             <p class="corcon-teacher-kicker">CORTEX / CONTEXT · EDUCATOR PORTAL</p>
             <h2>Welcome to your teaching workspace.</h2>
-            <p>Manage your real classrooms, enrollment codes, assignments, student submissions, and grading from this workspace. Additional teaching tools will be added as the academy grows. No sample students or performance figures are displayed here.</p>
+            <p>Your classrooms, enrollment, assignments, submissions, and grading are gathered here. Shared academy research and reference resources remain available in the navigation.</p>
           </section>
           <div class="corcon-teacher-grid">
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">01 · Classroom management</p><h3>My Classrooms</h3><p>Create and organize course spaces, set classroom details, and manage active or archived classes.</p><span class="corcon-teacher-status">Available now</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">02 · Student access</p><h3>Student Rosters</h3><p>Share classroom join codes and review enrolled students in each classroom roster.</p><span class="corcon-teacher-status">Available now</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">03 · Teaching & assessment</p><h3>Assignments & Submissions</h3><p>Publish classroom assignments, collect student responses, and review submitted work.</p><span class="corcon-teacher-status">Available now</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">04 · Evaluation</p><h3>Grading & Gradebook</h3><p>Review submitted responses, enter scores, and return individual feedback to students.</p><span class="corcon-teacher-status">Available now</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">05 · Instruction</p><h3>Lesson Studio</h3><p>Develop lessons and learning materials, then publish them to selected classrooms.</p><span class="corcon-teacher-status">Planned</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">01 · Classroom management</p><h3>My Classrooms</h3><p>Create courses, set classroom details, and manage active or archived classes.</p><span class="corcon-teacher-status">Available now</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">02 · Student access</p><h3>Student Rosters</h3><p>Share join codes and review enrolled students in each classroom.</p><span class="corcon-teacher-status">Available now</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">03 · Teaching & assessment</p><h3>Assignments & Submissions</h3><p>Publish assignments, collect student responses, and review submitted work.</p><span class="corcon-teacher-status">Available now</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">04 · Evaluation</p><h3>Grading & Gradebook</h3><p>Score submitted work and return individual feedback to students.</p><span class="corcon-teacher-status">Available now</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">05 · Instruction</p><h3>Lesson Studio</h3><p>Develop lessons and publish learning materials to selected classrooms.</p><span class="corcon-teacher-status">Planned</span></article>
             <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">06 · Communication</p><h3>Announcements & Discussions</h3><p>Share classroom updates and support structured academic discussion.</p><span class="corcon-teacher-status">Planned</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">07 · Learning insights</p><h3>Classroom Analytics</h3><p>Review participation, assignment completion, and learning progress.</p><span class="corcon-teacher-status">Planned</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">07 · Learning insights</p><h3>Classroom Analytics</h3><p>Review participation, assignment completion, and class progress.</p><span class="corcon-teacher-status">Planned</span></article>
           </div>
-          <section class="corcon-teacher-next"><h3>Teaching workspace</h3><p>Classroom creation, enrollment codes, rosters, assignment publishing, student submissions, and grading are connected. Lesson Studio, announcements, discussions, and classroom analytics are the next teaching systems to build.</p></section>
         </div>`;
-      main.append(section);
+      main.prepend(section);
     }
 
-    if (typeof Router !== "undefined" && Router.routes?.add) Router.routes.add("teacher-dashboard");
-    if (typeof Router !== "undefined" && !window.location.hash) {
+    if (typeof Router !== "undefined" && Router.routes?.add) {
+      Router.routes.add("teacher-dashboard");
+      // A teacher always enters directly into the educator workspace.
       Router.navigate("teacher-dashboard");
-    } else if (typeof Router !== "undefined" && window.location.hash === "#dashboard") {
-      Router.navigate("teacher-dashboard");
-    } else if (typeof Router !== "undefined" && window.location.hash === "#teacher-dashboard") {
-      Router.render("teacher-dashboard");
     }
   }
 
