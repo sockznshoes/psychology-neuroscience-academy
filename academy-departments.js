@@ -1036,11 +1036,11 @@
       Object.assign(prefs,next);save("preferences",next);applyPreferences(next);
     };
     large.addEventListener("change",updateAccessibility);motion.addEventListener("change",updateAccessibility);
-    const prefNote=document.createElement("p");prefNote.className="pnra-suite-count";prefNote.textContent="Your selected palette and accessibility preferences are saved in this browser.";
+    const prefNote=document.createElement("p");prefNote.className="pnra-suite-count";prefNote.textContent="Your selected palette and accessibility preferences are saved to your CorCon account and restored when you sign in.";
     panel.append(h,intro,galleryHeading,grid,themeStatus,accessHeading,largeLabel,motionLabel,prefNote);
     const dataPanel=document.createElement("div");dataPanel.className="pnra-suite-panel";dataPanel.style.marginTop="16px";
     const dh=document.createElement("h2");dh.textContent="Workspace data management";
-    const p=document.createElement("p");p.textContent="Your notes, planner tasks, projects, maps, case analyses, references, and research outlines are stored in this browser. Export backups regularly if you want to move your work to another device.";
+    const p=document.createElement("p");p.textContent="Your notes, planner tasks, projects, maps, case analyses, references, and research outlines are saved to your CorCon account and synchronized across signed-in devices when online. Export a backup for additional protection or transfer.";
     const exportButton=document.createElement("button");exportButton.className="pnra-suite-button";exportButton.textContent="Export Academy workspace";
     const status=document.createElement("p");status.className="pnra-suite-count";status.setAttribute("aria-live","polite");
     exportButton.addEventListener("click",()=>{
@@ -1072,14 +1072,39 @@
       }catch(_){status.textContent="That file could not be read as a valid Academy backup.";}
     });
     importLabel.append(file);
-    const clear=document.createElement("button");clear.className="pnra-suite-button secondary";clear.textContent="Clear locally saved Academy workspace";
-    clear.addEventListener("click",()=>{
-      if(!confirm("Delete all locally saved Academy work and learning progress from this browser, including notes, projects, maps, planner tasks, references, video checkpoints, curriculum progress, flashcard progress, and exam history? This cannot be undone."))return;
-      ["research_projects","research_designs","research_evidence","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences"].forEach(k=>localStorage.removeItem("pnra_suite_"+k));
-      Object.keys(localStorage).filter(k=>k.startsWith("pnra_suite_case_response_")).forEach(k=>localStorage.removeItem(k));
-      ["pnra_examination_center_history_v1","pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data","pnra_library_watchlist_v1","pnra_lesson_applications_v1"].forEach(key=>localStorage.removeItem(key));
-      applyPreferences({theme:"light",largeText:false,reducedMotion:false});
-      status.textContent="Local workspace data cleared.";
+    const clear=document.createElement("button");clear.className="pnra-suite-button secondary";clear.textContent="Clear all saved Academy workspace data";
+    clear.addEventListener("click",async()=>{
+      if(!confirm("Delete all saved Academy workspace data from this CorCon account and this browser? This includes notes, projects, maps, planner tasks, references, video checkpoints, curriculum progress, flashcard progress, and exam history. This cannot be undone."))return;
+      clear.disabled=true;
+      clear.textContent="Clearing saved data…";
+      const account=window.CorConAccount;
+      const db=account?.getSupabase?.();
+      const user=account?.getUser?.();
+      if(db&&user?.id){
+        for(const table of ["corcon_learner_progress","corcon_learner_notes"]){
+          const {error}=await db.from(table).delete().eq("user_id",user.id);
+          if(error&&!["42P01","PGRST205"].includes(error.code)){
+            status.textContent="Account data could not be fully cleared: "+error.message;
+            clear.disabled=false;
+            clear.textContent="Clear all saved Academy workspace data";
+            return;
+          }
+        }
+      }
+      Object.keys(localStorage).filter(key=>key.startsWith("pnra_")).forEach(key=>localStorage.removeItem(key));
+      if(db&&user?.id){
+        const {error}=await db.from("user_app_data").delete().eq("user_id",user.id);
+        if(error){
+          status.textContent="This browser was cleared, but the account backup could not be fully removed: "+error.message;
+          clear.disabled=false;
+          clear.textContent="Clear all saved Academy workspace data";
+          return;
+        }
+      }
+      applyPreferences({theme:"academia-light",largeText:false,reducedMotion:false});
+      status.textContent="Saved Academy workspace data was cleared from this account and browser.";
+      clear.disabled=false;
+      clear.textContent="Clear all saved Academy workspace data";
     });
     dataPanel.append(dh,p,exportButton,importLabel,clear,status);root.append(panel,dataPanel);
   }
