@@ -37,7 +37,17 @@ const APP_CONFIG = Object.freeze({
     "planner",
     "analytics",
     "settings",
-    "developer-dashboard"
+    "developer-dashboard",
+    "teacher-dashboard",
+    "teacher-classrooms",
+    "teacher-rosters",
+    "teacher-assignments",
+    "teacher-grading",
+    "teacher-classroom-analytics",
+    "teacher-student-analytics",
+    "teacher-lessons",
+    "teacher-announcements",
+    "teacher-discussions"
   ]
 });
 
