@@ -157,6 +157,41 @@ check(migrationFiles.some(file => file.includes("202612270014_corcon_assessment_
 check(migrationFiles.some(file => file.includes("202612270015_corcon_nonempty_assignment_submission")), "Assignment submission validation migration 015 is missing.");
 check(migrationFiles.some(file => file.includes("202612270016_corcon_assessment_attempt_concurrency_and_expiry")), "Assessment attempt concurrency and expiry migration 016 is missing.");
 
+const migrationSource = file => {
+  const fullPath = path.join(root, "supabase/migrations", file);
+  return fs.existsSync(fullPath) ? fs.readFileSync(fullPath, "utf8") : "";
+};
+const migration009 = migrationSource("202612260009_corcon_learner_progress_sync.sql");
+const migration010 = migrationSource("202612270010_corcon_student_lesson_progress.sql");
+const migration011 = migrationSource("202612270011_corcon_structured_classroom_lessons.sql");
+const migration012 = migrationSource("202612270012_corcon_student_assessment_review.sql");
+const migration013 = migrationSource("202612270013_corcon_teacher_lesson_analytics.sql");
+const migration014 = migrationSource("202612270014_corcon_assessment_answer_release_guard.sql");
+const migration015 = migrationSource("202612270015_corcon_nonempty_assignment_submission.sql");
+const migration016 = migrationSource("202612270016_corcon_assessment_attempt_concurrency_and_expiry.sql");
+
+check(migration009.includes("corcon_learner_notes") && migration009.includes("auth.uid() = user_id"),
+  "Migration 009 must preserve owner-only private learner notes.");
+check(migration010.includes("auth.uid() = student_id") && migration010.includes("corcon_student_lesson_progress"),
+  "Migration 010 must scope student lesson progress to its owner.");
+check(migration011.includes("corcon_student_lesson_responses") && migration011.includes("auth.uid() = student_id"),
+  "Migration 011 must keep written comprehension responses private to the student.");
+check(migration012.includes("t.student_id=auth.uid()") && migration012.includes("t.status in ('submitted','graded')"),
+  "Migration 012 must restrict review to the student's own submitted or graded attempt.");
+check(migration013.includes("corcon_rls_teacher_can_view_student") && migration013.includes("classroom_id"),
+  "Migration 013 must scope teacher lesson analytics to enrolled students and their classroom.");
+check(migration014.includes("case when reveal_answers then q.correct_answer else null end") &&
+  migration014.includes("case when reveal_answers then q.explanation else '' end"),
+  "Migration 014 must gate both answer keys and explanations on the teacher's release setting.");
+check(migration015.includes("btrim(coalesce(p_response_text, ''))") &&
+  migration015.includes("A written response is required"),
+  "Migration 015 must reject whitespace-only assignment submissions at the RPC boundary.");
+check(migration016.includes("pg_advisory_xact_lock") &&
+  migration016.includes("manual_grading_pending=exists") &&
+  migration016.includes("q.question_type in ('short_response','essay')"),
+  "Migration 016 must serialize attempt starts and preserve pending manual grading for expired attempts.");
+
+
 if (errors.length) {
   errors.forEach(message => console.error("[corcon-quality] FAIL: " + message));
   process.exitCode = 1;
