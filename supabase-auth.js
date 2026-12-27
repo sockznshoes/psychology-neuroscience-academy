@@ -37,7 +37,7 @@
     "brain-atlas-companion.js?v=hip-expression-map-20261226b",
     "academy-departments.js",
     "developer-dashboard.js?v=account-management-20261226",
-    "teacher-application.js?v=teacher-application-20261226b",
+    "teacher-application.js?v=teacher-workspace-first-20261226",
     "teacher-classrooms.js?v=classrooms-20261226"
   ];
 
