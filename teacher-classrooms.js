@@ -132,6 +132,13 @@
     const completion=expected?Math.round((submitted.length/expected)*100):0;
 
     const classroom=document.getElementById("corcon-classroom-analytics");
+    const assignmentPerformance=published.map(assignment=>{
+      const work=submitted.filter(item=>item.assignment_id===assignment.id);
+      const scored=work.filter(item=>item.grade!==null);
+      const mean=scored.length?Math.round(scored.reduce((sum,item)=>sum+Number(item.grade),0)/scored.length*10)/10:null;
+      const percent=members.length?Math.round(work.length/members.length*100):0;
+      return `<tr><td>${escape(assignment.title)}</td><td>${work.length} / ${members.length}</td><td>${members.length?percent+"%":"N/A"}</td><td>${scored.length}</td><td>${mean===null?"N/A":mean+"/100"}</td></tr>`;
+    }).join("");
     classroom.innerHTML=`
       <div class="corcon-classroom-metrics">
         ${metric("Enrolled students",members.length)}
@@ -145,6 +152,8 @@
         ${metric("Awaiting grading",submitted.length-graded.length)}
         ${metric("Expected submissions",expected)}
       </div>
+      <h3>Assignment performance</h3>
+      ${published.length?`<div class="corcon-classroom-table-wrap"><table class="corcon-classroom-table"><thead><tr><th>Assignment</th><th>Submissions</th><th>Completion</th><th>Graded</th><th>Average</th></tr></thead><tbody>${assignmentPerformance}</tbody></table></div>`:'<p class="corcon-classroom-muted">Publish assignments to begin tracking classroom performance.</p>'}
       <p class="corcon-classroom-muted">${expected?"Completion is calculated from published assignments and current enrollment.":"Classroom completion becomes available after students enroll and assignments are published."} Only recorded submissions and grades are included.</p>`;
 
     const profileMap=new Map();
@@ -164,17 +173,22 @@
       return {member,index,work,scored,avg,name:studentName(member,index)};
     });
     const studentTarget=document.getElementById("corcon-student-analytics");
-    studentTarget.innerHTML=byStudent.length?`
-      <div class="corcon-classroom-table-wrap"><table class="corcon-classroom-table">
-        <thead><tr><th>Student</th><th>Joined</th><th>Submitted</th><th>Graded</th><th>Average grade</th></tr></thead>
-        <tbody>${byStudent.map(item=>`<tr>
-          <td>${escape(item.name)}<br><span class="corcon-classroom-muted">Account · ${escape(item.member.student_id.slice(0,8))}</span></td>
-          <td>${escape(new Date(item.member.joined_at).toLocaleDateString())}</td>
-          <td>${item.work.length} / ${published.length}</td>
-          <td>${item.scored.length}</td>
-          <td>${item.avg===null?"Not graded":item.avg+"/100"}</td>
-        </tr>`).join("")}</tbody>
-      </table></div>`:'<p class="corcon-classroom-muted">No students have enrolled yet. Student-level analytics will appear after enrollment.</p>';
+    const studentRows=byStudent.map(item=>{
+      const breakdown=published.map(assignment=>{
+        const work=item.work.find(submission=>submission.assignment_id===assignment.id);
+        const status=work?"Submitted":"Not submitted";
+        const grade=work&&work.grade!==null?escape(work.grade)+"/100":"Not graded";
+        const feedback=work?escape(work.feedback||""):"";
+        return "<tr><td>"+escape(assignment.title)+"</td><td>"+status+"</td><td>"+grade+"</td><td>"+feedback+"</td></tr>";
+      }).join("");
+      const details=published.length
+        ? "<details><summary>View progress</summary><div class=\"corcon-classroom-table-wrap\"><table class=\"corcon-classroom-table\"><thead><tr><th>Assignment</th><th>Status</th><th>Grade</th><th>Feedback</th></tr></thead><tbody>"+breakdown+"</tbody></table></div></details>"
+        : "No published assignments yet.";
+      return "<tr><td>"+escape(item.name)+"<br><span class=\"corcon-classroom-muted\">Account · "+escape(item.member.student_id.slice(0,8))+"</span></td><td>"+escape(new Date(item.member.joined_at).toLocaleDateString())+"</td><td>"+item.work.length+" / "+published.length+"</td><td>"+item.scored.length+"</td><td>"+(item.avg===null?"Not graded":item.avg+"/100")+"</td><td>"+details+"</td></tr>";
+    }).join("");
+    studentTarget.innerHTML=byStudent.length
+      ? "<div class=\"corcon-classroom-table-wrap\"><table class=\"corcon-classroom-table\"><thead><tr><th>Student</th><th>Joined</th><th>Submitted</th><th>Graded</th><th>Average grade</th><th>Assignment detail</th></tr></thead><tbody>"+studentRows+"</tbody></table></div>"
+      : '<p class="corcon-classroom-muted">No students have enrolled yet. Student-level analytics will appear after enrollment.</p>';
 
     const roster=document.getElementById("corcon-classroom-roster");
     roster.innerHTML=members.length?`
@@ -211,9 +225,12 @@
       return `<article class="corcon-assignment-item" data-assignment-id="${escape(assignment.id)}">
         <h3>${escape(assignment.title)}</h3>
         <p class="corcon-classroom-muted">${assignment.published?"Published":"Draft"}${assignment.due_at?" · Due "+escape(new Date(assignment.due_at).toLocaleString()):""} · ${work.length} submission(s)</p>
-        ${work.length?work.map(submission=>`
+        ${work.length?work.map(submission=>{
+          const studentIndex=members.findIndex(member=>member.student_id===submission.student_id);
+          const studentLabel=escape(studentName({student_id:submission.student_id},Math.max(0,studentIndex)));
+          return `
           <div class="corcon-assignment-submission">
-            <strong>Student ${Math.max(1,members.findIndex(member=>member.student_id===submission.student_id)+1)} · ${escape(new Date(submission.submitted_at).toLocaleString())}</strong>
+            <strong>${studentLabel} · ${escape(new Date(submission.submitted_at).toLocaleString())}</strong>
             <p>${escape(submission.response_text||"No written response.")}</p>
             <form class="corcon-grade-form" data-grade-form>
               <input name="grade" type="number" min="0" max="100" step="0.5" placeholder="Grade / 100" value="${submission.grade===null?"":escape(submission.grade)}" required>
@@ -221,7 +238,8 @@
               <button class="corcon-classroom-secondary" type="submit">${submission.grade===null?"Save grade":"Update grade"}</button>
             </form>
             <p class="corcon-classroom-status" data-grade-status></p><span hidden data-submission-id="${escape(submission.id)}"></span>
-          </div>`).join(""):'<p class="corcon-classroom-muted">No submissions yet for this assignment.</p>'}
+          </div>`;
+        }).join(""):'<p class="corcon-classroom-muted">No submissions yet for this assignment.</p>'}
       </article>`;
     }).join(""):'<p class="corcon-classroom-muted">No assignments have been created for this classroom yet.</p>';
 
@@ -233,14 +251,19 @@
         const button=form.querySelector("button");
         const feedback=box.querySelector("[data-grade-status]");
         button.disabled=true;
-        const {error}=await client().rpc("corcon_grade_submission",{
-          p_submission_id:box.querySelector("[data-submission-id]").textContent,
-          p_grade:Number(values.get("grade")),
-          p_feedback:String(values.get("feedback")||"")
-        });
-        if(error){setStatus(feedback,error.message,"error");button.disabled=false;return;}
-        setStatus(feedback,"Grade saved.","success");
-        await refreshSelectedClassroom();
+        try{
+          const {error}=await client().rpc("corcon_grade_submission",{
+            p_submission_id:box.querySelector("[data-submission-id]").textContent,
+            p_grade:Number(values.get("grade")),
+            p_feedback:String(values.get("feedback")||"")
+          });
+          if(error){setStatus(feedback,error.message,"error");button.disabled=false;return;}
+          setStatus(feedback,"Grade saved.","success");
+          await refreshSelectedClassroom();
+        }catch(error){
+          setStatus(feedback,"Grade could not be saved: "+error.message,"error");
+          button.disabled=false;
+        }
       });
     });
   }
@@ -259,7 +282,7 @@
     if(!root||!selectedClassroomId)return;
     try{
       const data=await fetchClassroomData(selectedClassroomId);
-      renderAnalytics(data);
+      await renderAnalytics(data);
     }catch(error){
       const target=document.getElementById("corcon-classroom-analytics");
       if(target)target.innerHTML='<p class="corcon-classroom-status" data-kind="error">'+escape(error.message)+'</p>';
