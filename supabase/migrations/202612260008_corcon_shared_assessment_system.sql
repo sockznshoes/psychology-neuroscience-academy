@@ -74,6 +74,7 @@ create table if not exists public.corcon_assessment_attempts (
  percentage numeric(6,2),
  manual_grading_pending boolean not null default false,
  teacher_feedback text not null default '',
+ expires_at timestamptz,
  unique(assignment_id,student_id,attempt_number)
 );
 create index if not exists corcon_assessment_attempts_assignment_idx
@@ -220,7 +221,6 @@ begin
    subject=excluded.subject,topic=excluded.topic,academic_level=excluded.academic_level,
    updated_at=now()
   returning id into aid;
-  delete from public.corcon_assessment_questions where assessment_id=aid;
   pos:=0;
   for q in select value from jsonb_array_elements(item->'questions') loop
    pos:=pos+1;
@@ -233,7 +233,10 @@ begin
        from jsonb_array_elements_text(q->'answers') with ordinality as a(v,ord))
      else '[]'::jsonb end,
     to_jsonb(coalesce((q->>'correct')::integer,0)),
-    left(coalesce(q->>'explanation',''),5000),1,true);
+    left(coalesce(q->>'explanation',''),5000),1,true)
+   on conflict(assessment_id,position) do update set question_type=excluded.question_type,
+    prompt=excluded.prompt,options=excluded.options,correct_answer=excluded.correct_answer,
+    explanation=excluded.explanation,points=excluded.points,required=excluded.required;
   end loop;
   count_synced:=count_synced+1;
  end loop;
@@ -314,13 +317,24 @@ begin
  if a.due_at is not null and now()>a.due_at then raise exception 'The deadline for this assessment has passed.'; end if;
  select * into assessment_row from public.corcon_assessments where id=a.assessment_id and status='published';
  if not found then raise exception 'This assessment is no longer available.'; end if;
- select coalesce(max(attempt_number),0)+1 into attempt_no from public.corcon_assessment_attempts
-  where assignment_id=p_assignment_id and student_id=auth.uid();
- if attempt_no>a.max_attempts then raise exception 'You have used all available attempts.'; end if;
- insert into public.corcon_assessment_attempts(assignment_id,student_id,attempt_number,total_points)
- select p_assignment_id,auth.uid(),attempt_no,coalesce(sum(points),0)
- from public.corcon_assessment_questions where assessment_id=a.assessment_id
- returning id into attempt_id;
+ select id into attempt_id from public.corcon_assessment_attempts
+  where assignment_id=p_assignment_id and student_id=auth.uid() and status='in_progress'
+  order by attempt_number desc limit 1;
+ if attempt_id is null then
+  select coalesce(max(attempt_number),0)+1 into attempt_no from public.corcon_assessment_attempts
+   where assignment_id=p_assignment_id and student_id=auth.uid();
+  if attempt_no>a.max_attempts then raise exception 'You have used all available attempts.'; end if;
+  insert into public.corcon_assessment_attempts(assignment_id,student_id,attempt_number,total_points,expires_at)
+  select p_assignment_id,auth.uid(),attempt_no,coalesce(sum(points),0),
+   case when a.time_limit_minutes is null then null else now()+make_interval(mins=>a.time_limit_minutes) end
+  from public.corcon_assessment_questions where assessment_id=a.assessment_id
+  returning id into attempt_id;
+ else
+  select attempt_number into attempt_no from public.corcon_assessment_attempts where id=attempt_id;
+  if exists(select 1 from public.corcon_assessment_attempts where id=attempt_id and expires_at is not null and now()>expires_at) then
+   raise exception 'The time limit for this attempt has expired.';
+  end if;
+ end if;
  select jsonb_agg(jsonb_build_object('id',q.id,'position',q.position,'question_type',q.question_type,
   'prompt',q.prompt,'options',q.options,'points',q.points,'required',q.required) order by q.position)
  into question_data from public.corcon_assessment_questions q where q.assessment_id=a.assessment_id;
@@ -343,6 +357,7 @@ begin
  select * into t from public.corcon_assessment_attempts where id=p_attempt_id and student_id=auth.uid() for update;
  if not found or t.status<>'in_progress' then raise exception 'This assessment attempt is unavailable or already submitted.'; end if;
  if jsonb_typeof(p_answers)<>'array' then raise exception 'Assessment answers are invalid.'; end if;
+ if exists(select 1 from public.corcon_assessment_attempts where id=t.id and expires_at is not null and now()>expires_at) then raise exception 'The time limit for this attempt has expired.'; end if;
  select * into a from public.classroom_assessment_assignments where id=t.assignment_id and published=true;
  if not found or not exists(select 1 from public.classroom_memberships cm where cm.classroom_id=a.classroom_id and cm.student_id=auth.uid()) then
   raise exception 'You are no longer enrolled in this classroom.';
