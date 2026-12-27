@@ -2574,7 +2574,8 @@
     level: "All levels",
     completedLessons: new Set(),
     notes: {},
-    quizResults: {}
+    quizResults: {},
+    updatedAt: null
   };
 
   function loadProgress() {
@@ -2594,22 +2595,75 @@
       if (saved.quizResults && typeof saved.quizResults === "object") {
         state.quizResults = saved.quizResults;
       }
+
+      if (typeof saved.updatedAt === "string") {
+        state.updatedAt = saved.updatedAt;
+      }
     } catch (error) {
       console.warn("Curriculum progress could not be loaded.", error);
     }
   }
 
-  function saveProgress() {
+  function getProgressSnapshot() {
+    return {
+      completedLessons: [...state.completedLessons],
+      notes: { ...state.notes },
+      quizResults: { ...state.quizResults },
+      updatedAt: state.updatedAt || new Date().toISOString()
+    };
+  }
+
+  function saveProgress(options = {}) {
+    state.updatedAt = new Date().toISOString();
+    const snapshot = getProgressSnapshot();
+
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        completedLessons: [...state.completedLessons],
-        notes: state.notes,
-        quizResults: state.quizResults,
-        updatedAt: new Date().toISOString()
-      }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
     } catch (error) {
       console.error("Curriculum progress could not be saved.", error);
     }
+
+    if (options.emit !== false) {
+      window.dispatchEvent(new CustomEvent("corcon:progress-changed", {
+        detail: snapshot
+      }));
+    }
+  }
+
+  function importProgress(remoteSnapshot = {}) {
+    const validLessonIds = new Set(getAllLessons().map(lesson => lesson.id));
+    const localSnapshot = getProgressSnapshot();
+    const remoteCompleted = Array.isArray(remoteSnapshot.completedLessons)
+      ? remoteSnapshot.completedLessons.filter(id => validLessonIds.has(id))
+      : [];
+    const localCompleted = localSnapshot.completedLessons.filter(id => validLessonIds.has(id));
+
+    state.completedLessons = new Set([...localCompleted, ...remoteCompleted]);
+
+    const localTime = Date.parse(localSnapshot.updatedAt || "") || 0;
+    const remoteTime = Date.parse(remoteSnapshot.updatedAt || "") || 0;
+    const preferredNotes = remoteTime > localTime
+      ? remoteSnapshot.notes
+      : localSnapshot.notes;
+
+    state.notes = preferredNotes && typeof preferredNotes === "object"
+      ? { ...preferredNotes }
+      : {};
+
+    const mergedResults = { ...(localSnapshot.quizResults || {}) };
+    for (const [lessonId, remoteResult] of Object.entries(remoteSnapshot.quizResults || {})) {
+      const localResult = mergedResults[lessonId];
+      const localChecked = Date.parse(localResult?.checkedAt || "") || localTime;
+      const remoteChecked = Date.parse(remoteResult?.checkedAt || "") || remoteTime;
+
+      if (!localResult || remoteChecked >= localChecked) {
+        mergedResults[lessonId] = remoteResult;
+      }
+    }
+    state.quizResults = mergedResults;
+    state.updatedAt = new Date(Math.max(localTime, remoteTime, Date.now())).toISOString();
+    saveProgress({ emit: false });
+    return getProgressSnapshot();
   }
 
   function escapeHTML(value) {
@@ -3672,6 +3726,9 @@
     getCompletedLessons: () => [
       ...state.completedLessons
     ],
+
+    getProgressSnapshot,
+    importProgress,
 
     getProgress: () => {
       const progress = getAcademyProgress();
