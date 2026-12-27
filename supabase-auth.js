@@ -38,8 +38,8 @@
     "academy-departments.js",
     "developer-dashboard.js?v=account-management-20261226",
     "teacher-application.js?v=teacher-destination-pages-20261226",
-    "teacher-classrooms.js?v=teacher-classroom-selection-20261226",
-    "classroom-learning.js?v=lesson-studio-announcements-discussions-20261226"
+    "teacher-classrooms.js?v=teacher-complete-classroom-tools-20261226",
+    "classroom-learning.js?v=classroom-tools-error-handling-20261226"
   ];
 
   const nativeSet = Storage.prototype.setItem;
@@ -47,6 +47,7 @@
   const nativeRemove = Storage.prototype.removeItem;
   let client;
   let activeUser = null;
+  let activeDisplayName = "";
   let activeRole = "student";
   let activePortal = "individual";
   let pendingSession = null;
@@ -600,13 +601,37 @@
 
     if (roleError || !roleRecord) {
       activeUser = null;
+      activeDisplayName = "";
       throw new Error("Your account role could not be verified. Please contact the CorCon developer.");
     }
     const storedRole = String(roleRecord.role || "student").toLowerCase();
     activeRole = ["student", "teacher", "developer"].includes(storedRole) ? storedRole : "student";
     if (activePortal === "individual" && activeRole !== "student") {
       activeUser = null;
+      activeDisplayName = "";
       throw new Error("Teacher and developer accounts must enter through Students & Educators.");
+    }
+
+    const userMetadata = activeUser.user_metadata || {};
+    activeDisplayName = String(
+      userMetadata.display_name ||
+      userMetadata.full_name ||
+      userMetadata.name ||
+      userMetadata.preferred_name ||
+      (activeUser.email || "").split("@")[0] ||
+      "CorCon member"
+    ).trim().slice(0, 120);
+
+    // Profile syncing is non-blocking so sign-in still works before migration 006 is applied.
+    try {
+      const { error: displayProfileError } = await client.from("corcon_user_profiles").upsert({
+        user_id: activeUser.id,
+        display_name: activeDisplayName,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "user_id" });
+      if (displayProfileError) console.warn("CorCon display profile was not synced:", displayProfileError.message);
+    } catch (profileSyncError) {
+      console.warn("CorCon display profile was not synced:", profileSyncError);
     }
     if (activeRole === "student") {
       const selectedLearningMode = activePortal === "individual" ? "individual" : "student";
@@ -616,6 +641,7 @@
       }, { onConflict: "user_id" });
       if (profileError) {
         activeUser = null;
+      activeDisplayName = "";
         throw new Error("CorCon could not verify this account's learning portal. Please make sure the learning-mode database migrations have been applied. " + profileError.message);
       }
     }
@@ -628,7 +654,8 @@
       isDeveloper: () => Boolean(activeUser) && activeRole === "developer",
       getUser: () => activeUser ? {
         id: activeUser.id,
-        email: activeUser.email || ""
+        email: activeUser.email || "",
+        display_name: activeDisplayName
       } : null,
       getSupabase: () => activeUser ? client : null,
       adminRequest: async (action, payload = {}) => {
@@ -655,6 +682,7 @@
       await loadAcademy();
     } catch (error) {
       activeUser = null;
+      activeDisplayName = "";
       throw error;
     }
   }
