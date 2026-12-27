@@ -85,6 +85,22 @@ node scripts/validate-departments.cjs
 
 The structured curriculum currently contains 10 courses, 33 modules, and 70 lessons. The Examination Center stores question-level results and can build a practice set from lessons that a learner previously missed. The automated lesson audit checks objectives, instructional sections, examples, key takeaways, vocabulary, and knowledge checks. New course lessons should use the established curriculum factories and preserve globally unique IDs.
 
+## Product coverage audit
+
+The repository already includes several academic-ecosystem tools, so future work should expand these rather than create duplicate destinations:
+
+- Academic Planner: `#planner-app`
+- Academic Notebook: `#notebook-app`
+- Concept Maps: `#concept-maps-app`
+- Citation Builder and saved references
+- Research Design Builder, Literature Review Evidence Matrix, Research Journal, and Research Milestones
+- Academic Portfolio Studio: `#portfolio-app`
+- Learning activity analytics and workspace backup/import
+
+The structured curriculum contains 70 lessons. The current direct video catalogue covers 46 lesson IDs; 24 lessons in Social Psychology, Personality Psychology, Clinical Psychology, and Forensic Psychology still need curated video resources and content-aligned checkpoint banks. This is an explicit coverage gap, not a completed 70-of-70 video library. Do not fill it with guessed video IDs, arbitrary timestamps, or generic questions.
+
+The next curriculum pass should source-check each recording, confirm that it matches the lesson objectives, and write spaced checkpoints against the actual recording or transcript. The existing lesson-video validator also checks that every catalogue video has a checkpoint bank.
+
 ## Release discipline
 
 - Update cache-busting query strings in `supabase-auth.js` and the bootstrap reference in `index.html` whenever a loaded browser module changes.
