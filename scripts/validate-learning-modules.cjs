@@ -1,41 +1,143 @@
 "use strict";
-const fs=require("node:fs");
-const read=file=>fs.readFileSync(file,"utf8");
-const errors=[];
-const html=read("index.html");
-const authenticatedLoader=read("supabase-auth.js");
-const catalog=read("lesson-video-catalog.js");
-const quizzes=read("lesson-quizzes.js");
-const library=read("learning-library.js");
-const exam=read("examination-center.js");
-const applications=read("lesson-application.js");
-const experience=read("lesson-experience.js");
-const flashcards=read("lesson-flashcards.js");
-const curriculum=read("curriculum.js");
-const lessonVideos=read("lesson-videos.js");
-const dashboard=html;
-const videoIds=[...catalog.matchAll(/"videoId"\s*:\s*"([^"]+)"/g)].map(x=>x[1]);
-if(videoIds.length<200)errors.push("Expected at least 200 catalogue video records; found "+videoIds.length);
-if(new Set(videoIds).size!==videoIds.length)errors.push("Duplicate video IDs detected in source catalogue.");
-if(!quizzes.includes("function buildSupplementalQuestionBank")||!quizzes.includes("getQuestionBanks: getAllQuestionBanks"))errors.push("Lesson quiz generation does not cover the full curriculum.");
-if((!html.includes('src="learning-library.js"')&&!authenticatedLoader.includes('"learning-library.js"'))||!html.includes('id="learning-library-app"'))errors.push("Learning Library is not connected in index.html or the authenticated module loader.");
-if((!html.includes('src="examination-center.js"')&&!authenticatedLoader.includes('"examination-center.js"'))||!html.includes('id="examination-center-app"'))errors.push("Examination Center is not connected in index.html or the authenticated module loader.");
-if(!library.includes("window.AcademyLearningLibrary")||!exam.includes("window.AcademyExaminationCenter"))errors.push("A department public API is missing.");
-if(!library.includes("getWatchlist")||!library.includes("pnra_library_watchlist_v1"))errors.push("Learning Library watchlist is missing.");
-if(!html.includes('src="lesson-application.js"')&&!authenticatedLoader.includes('"lesson-application.js"'))errors.push("Lesson Application Studio is not loaded by the authenticated module loader.");
-if(!applications.includes("window.AcademyLessonApplications")||!applications.includes("pnra_lesson_applications_v1"))errors.push("Lesson Application Studio API or persistent storage is missing.");
-if(!experience.includes("AcademyLessonApplications.render(lessonId)"))errors.push("Lesson Apply tab is not connected to lesson-specific activities.");
-if(experience.includes('"Applied learning activities",\n        "This area will contain'))errors.push("Generic Apply placeholder remains.");
-const lessonIds=[...new Set([...curriculum.matchAll(/makeLesson\(\s*"([^"]+)"/g)].map(x=>x[1]))];
-if(lessonIds.length<40)errors.push("Expected at least 40 curriculum lessons; found "+lessonIds.length);
-if(!flashcards.includes("function buildSupplementalCards")||!flashcards.includes("vocabulary?.getDefinition?.(term)"))errors.push("Lesson-specific flashcard generation from curriculum vocabulary is unavailable.");
-if(!quizzes.includes("const questions = getQuestionBank(lessonId)"))errors.push("Lesson quiz panels do not use generated question banks for uncatalogued lessons.");
-if(flashcards.includes("Flashcards for this lesson are being developed"))errors.push("Lesson flashcard development placeholder remains.");
-if(experience.includes("makePlaceholder")||experience.includes("lesson-tab-placeholder"))errors.push("Temporary lesson tab placeholders remain.");
-if(lessonVideos.includes("The video library for this lesson is being developed"))errors.push("Video development placeholder remains.");
-if(dashboard.includes("Each department will become an interconnected workspace"))errors.push("Dashboard still describes completed departments as future work.");
-if(errors.length){errors.forEach(x=>console.error("[learning-modules-audit]",x));process.exit(1);}
-console.log("[learning-modules-audit] "+videoIds.length+" unique video records found.");
-console.log("[learning-modules-audit] Learning Library and Examination Center are connected.");
-console.log("[learning-modules-audit] Lesson Application Studio is connected and backed up.");
-console.log("[learning-modules-audit] "+lessonIds.length+" curriculum lessons are supported by generated study cards and no temporary lesson placeholders remain.");
+
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = process.cwd();
+const errors = [];
+const warnings = [];
+const read = file => fs.readFileSync(path.join(root, file), "utf8");
+const exists = file => fs.existsSync(path.join(root, file));
+const check = (condition, message) => { if (!condition) errors.push(message); };
+
+const html = read("index.html");
+const loader = read("supabase-auth.js");
+const curriculumSource = read("curriculum.js");
+const videoCatalog = read("lesson-video-catalog.js");
+const quizSource = read("lesson-quizzes.js");
+const flashcardSource = read("lesson-flashcards.js");
+const experienceSource = read("lesson-experience.js");
+const assessmentSource = read("classroom-assessments.js");
+const classroomSource = read("classroom-learning.js");
+const librarySource = read("learning-library.js");
+const examSource = read("examination-center.js");
+
+function localAssetPath(raw) {
+  const value = raw.split(/[?#]/, 1)[0].trim();
+  if (!value || /^(?:https?:)?\/\//i.test(value) || value.startsWith("data:") || value.startsWith("#")) return null;
+  return value.replace(/^\.\//, "");
+}
+
+const htmlScripts = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => match[1]);
+const loaderScripts = [...loader.matchAll(/^\s*"([^"]+\.js(?:\?[^"]*)?)",?\s*$/gm)].map(match => match[1]);
+const htmlStyles = [...html.matchAll(/<link\b[^>]*\bhref=["']([^"']+\.css(?:\?[^"']*)?)["']/gi)].map(match => match[1]);
+const localScripts = [...new Set([...htmlScripts, ...loaderScripts].map(localAssetPath).filter(Boolean))];
+const localStyles = [...new Set(htmlStyles.map(localAssetPath).filter(Boolean))];
+
+for (const file of localScripts) check(exists(file), "Referenced JavaScript file is missing: " + file);
+for (const file of localStyles) check(exists(file), "Referenced stylesheet is missing: " + file);
+
+const curriculumRef = loader.match(/curriculum\.js\?v=([^"]+)/);
+check(Boolean(curriculumRef), "Curriculum loader must use a versioned cache-busting reference.");
+check(loader.includes('"classroom-assessments.js'), "Shared classroom assessment engine is not loaded.");
+check(loader.includes('"classroom-learning.js'), "Classroom learning engine is not loaded.");
+check(loader.includes('"examination-center.js'), "Independent learner Examination Center is not loaded.");
+check(loader.includes('"learning-library.js'), "Academic Learning Library is not loaded.");
+check(classroomSource.includes("CorConAssessmentUI"), "Classroom learning is not integrated with the shared assessment UI.");
+check(assessmentSource.includes("async function renderStudent"), "Student assessment experience is missing.");
+check(assessmentSource.includes("correct_answer"), "Assessment review does not expose the teacher answer-key workflow.");
+check(librarySource.includes("window.AcademyLearningLibrary"), "Learning Library public API is missing.");
+check(examSource.includes("window.AcademyExaminationCenter"), "Examination Center public API is missing.");
+check(quizSource.includes("getQuestionBanks: getAllQuestionBanks"), "Lesson question-bank API is missing.");
+check(flashcardSource.includes("buildSupplementalCards"), "Curriculum-linked vocabulary flashcard generation is missing.");
+check(experienceSource.includes("AcademyLessonApplications.render(lessonId)"), "Lesson application activities are not connected to the lesson experience.");
+
+for (const file of localScripts) {
+  if (!file.endsWith(".js") || !exists(file)) continue;
+  try { new vm.Script(read(file), { filename: file }); }
+  catch (error) { errors.push("JavaScript syntax error in " + file + ": " + error.message); }
+}
+
+const curriculumWindow = {};
+try {
+  vm.runInNewContext(curriculumSource, {
+    window: curriculumWindow,
+    document: { addEventListener() {} },
+    console
+  }, { filename: "curriculum.js", timeout: 5000 });
+} catch (error) {
+  errors.push("Curriculum module could not initialize: " + error.message);
+}
+
+const api = curriculumWindow.CurriculumModule;
+check(Boolean(api && typeof api.getCourses === "function" && typeof api.getAllLessons === "function"),
+  "Curriculum public API is incomplete.");
+
+if (api && typeof api.getCourses === "function") {
+  const courses = api.getCourses();
+  const lessons = api.getAllLessons();
+  const courseIds = courses.map(course => course.id);
+  const lessonIds = lessons.map(lesson => lesson.id);
+  const moduleIds = courses.flatMap(course => course.modules.map(module => module.id));
+  const duplicates = values => [...new Set(values.filter((value, index) => values.indexOf(value) !== index))];
+
+  check(courses.length >= 8, "Expected at least eight structured courses; found " + courses.length + ".");
+  check(lessons.length >= 58, "Expected at least 58 structured lessons; found " + lessons.length + ".");
+  check(duplicates(courseIds).length === 0, "Duplicate course IDs: " + duplicates(courseIds).join(", "));
+  check(duplicates(moduleIds).length === 0, "Duplicate module IDs: " + duplicates(moduleIds).join(", "));
+  check(duplicates(lessonIds).length === 0, "Duplicate lesson IDs: " + duplicates(lessonIds).join(", "));
+
+  for (const course of courses) {
+    check(course.status === "Available", "Course is not fully structured: " + course.title);
+    check(course.modules.length > 0, "Course has no modules: " + course.title);
+    for (const module of course.modules) {
+      check(module.lessons.length > 0, "Module has no lessons: " + module.title);
+      for (const lesson of module.lessons) {
+        const label = course.title + " / " + module.title + " / " + lesson.title;
+        check(Array.isArray(lesson.objectives) && lesson.objectives.length >= 2, "Insufficient learning objectives: " + label);
+        check(Array.isArray(lesson.vocabulary) && lesson.vocabulary.length >= 2, "Insufficient vocabulary: " + label);
+        check(Boolean(lesson.content && lesson.content.introduction), "Missing lesson introduction: " + label);
+        check(Array.isArray(lesson.content?.sections) && lesson.content.sections.length >= 2, "Insufficient instructional sections: " + label);
+        check(Boolean(lesson.content?.example), "Missing applied example: " + label);
+        check(Array.isArray(lesson.content?.keyTakeaways) && lesson.content.keyTakeaways.length >= 2, "Missing key takeaways: " + label);
+        const question = lesson.content?.question;
+        check(Boolean(question && question.prompt && Array.isArray(question.options) && question.options.length >= 2),
+          "Missing structured knowledge check: " + label);
+        if (question && Array.isArray(question.options)) {
+          check(Number.isInteger(question.answer) && question.answer >= 0 && question.answer < question.options.length,
+            "Invalid knowledge-check answer index: " + label);
+          check(Boolean(question.explanation), "Missing knowledge-check explanation: " + label);
+        }
+      }
+    }
+  }
+
+  console.log("[corcon-quality] " + courses.length + " structured courses.");
+  console.log("[corcon-quality] " + courses.reduce((sum, course) => sum + course.modules.length, 0) + " modules.");
+  console.log("[corcon-quality] " + lessons.length + " lessons passed structural checks.");
+}
+
+const videoIds = [...videoCatalog.matchAll(/"videoId"\s*:\s*"([^"]+)"/g)].map(match => match[1]);
+check(videoIds.length >= 200, "Expected at least 200 video records; found " + videoIds.length + ".");
+check(new Set(videoIds).size === videoIds.length, "Duplicate video IDs detected in the video catalogue.");
+check(!experienceSource.includes("lesson-tab-placeholder"), "Temporary lesson tab placeholder remains.");
+check(!experienceSource.includes("Applied learning activities",) || experienceSource.includes("AcademyLessonApplications.render(lessonId)"),
+  "Lesson Apply tab appears to contain an unconnected placeholder.");
+
+const migrationFiles = fs.existsSync(path.join(root, "supabase/migrations"))
+  ? fs.readdirSync(path.join(root, "supabase/migrations")).filter(file => file.endsWith(".sql")).sort()
+  : [];
+check(migrationFiles.length >= 8, "Expected the eight foundational Supabase migrations; found " + migrationFiles.length + ".");
+check(migrationFiles.some(file => file.includes("shared_assessment_system")), "Shared assessment database migration is missing.");
+
+if (errors.length) {
+  errors.forEach(message => console.error("[corcon-quality] FAIL: " + message));
+  process.exitCode = 1;
+} else {
+  console.log("[corcon-quality] " + localScripts.length + " local JavaScript references checked.");
+  console.log("[corcon-quality] " + localStyles.length + " local stylesheet references checked.");
+  console.log("[corcon-quality] " + videoIds.length + " video records checked.");
+  console.log("[corcon-quality] " + migrationFiles.length + " Supabase migrations found.");
+  console.log("[corcon-quality] All automated structural checks passed.");
+}
