@@ -106,6 +106,9 @@
     .corcon-teacher-hero p:last-child{max-width:760px;margin:7px 0 0;color:var(--color-text-secondary);font:11px/1.65 var(--font-interface,system-ui)}
     .corcon-teacher-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
     .corcon-teacher-card{min-width:0;padding:13px 14px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:8px}
+    .corcon-teacher-card-link{display:block;color:inherit;text-decoration:none;transition:transform 160ms ease,border-color 160ms ease,box-shadow 160ms ease}
+    .corcon-teacher-card-link:hover,.corcon-teacher-card-link:focus-visible{transform:translateY(-2px);border-color:var(--corcon-gold,#a9824c);box-shadow:0 7px 18px rgba(41,35,31,.09);outline:none}
+    .corcon-teacher-card-link .corcon-teacher-status{color:var(--color-primary)}
     .corcon-teacher-card-label{margin:0 0 5px;color:var(--color-primary);font:700 8px/1.5 var(--font-interface,system-ui);letter-spacing:.08em;text-transform:uppercase}
     .corcon-teacher-card h3{margin:0;color:var(--color-heading);font:700 15px/1.35 var(--font-heading,Georgia,serif)}
     .corcon-teacher-card p:last-of-type{margin:5px 0 0;color:var(--color-text-secondary);font:10px/1.55 var(--font-interface,system-ui)}
@@ -182,16 +185,30 @@
             <p>Your classrooms, enrollment, assignments, submissions, and grading are gathered here. Shared academy research and reference resources remain available in the navigation.</p>
           </section>
           <div class="corcon-teacher-grid">
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">01 · Classroom management</p><h3>My Classrooms</h3><p>Create courses, set classroom details, and manage active or archived classes.</p><span class="corcon-teacher-status">Available now</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">02 · Student access</p><h3>Student Rosters</h3><p>Share join codes and review enrolled students in each classroom.</p><span class="corcon-teacher-status">Available now</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">03 · Teaching & assessment</p><h3>Assignments & Submissions</h3><p>Publish assignments, collect student responses, and review submitted work.</p><span class="corcon-teacher-status">Available now</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">04 · Evaluation</p><h3>Grading & Gradebook</h3><p>Score submitted work and return individual feedback to students.</p><span class="corcon-teacher-status">Available now</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">05 · Instruction</p><h3>Lesson Studio</h3><p>Develop lessons and publish learning materials to selected classrooms.</p><span class="corcon-teacher-status">Planned</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">06 · Communication</p><h3>Announcements & Discussions</h3><p>Share classroom updates and support structured academic discussion.</p><span class="corcon-teacher-status">Planned</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">07 · Learning insights</p><h3>Classroom Analytics</h3><p>Review participation, assignment completion, and class progress.</p><span class="corcon-teacher-status">Planned</span></article>
+            <a class="corcon-teacher-card corcon-teacher-card-link" href="#teacher-classrooms" data-teacher-destination="classrooms"><p class="corcon-teacher-card-label">01 · Classroom management</p><h3>My Classrooms</h3><p>Create courses, set classroom details, and manage active or archived classes.</p><span class="corcon-teacher-status">Open classrooms →</span></a>
+            <a class="corcon-teacher-card corcon-teacher-card-link" href="#teacher-classrooms" data-teacher-destination="roster"><p class="corcon-teacher-card-label">02 · Student access</p><h3>Student Rosters</h3><p>Open a classroom and review its enrolled students.</p><span class="corcon-teacher-status">Open student rosters →</span></a>
+            <a class="corcon-teacher-card corcon-teacher-card-link" href="#teacher-classrooms" data-teacher-destination="assignments"><p class="corcon-teacher-card-label">03 · Teaching & assessment</p><h3>Assignments & Submissions</h3><p>Publish assignments and review student responses.</p><span class="corcon-teacher-status">Open assignments →</span></a>
+            <a class="corcon-teacher-card corcon-teacher-card-link" href="#teacher-classrooms" data-teacher-destination="assignments"><p class="corcon-teacher-card-label">04 · Evaluation</p><h3>Grading & Gradebook</h3><p>Score submitted work and return individual feedback.</p><span class="corcon-teacher-status">Open grading →</span></a>
+            <a class="corcon-teacher-card corcon-teacher-card-link" href="#teacher-classrooms" data-teacher-destination="overview"><p class="corcon-teacher-card-label">05 · Learning insights</p><h3>Classroom Analytics</h3><p>Review enrollment, assignment completion, submissions, and class progress.</p><span class="corcon-teacher-status">Open classroom analytics →</span></a>
+            <a class="corcon-teacher-card corcon-teacher-card-link" href="#teacher-classrooms" data-teacher-destination="students"><p class="corcon-teacher-card-label">06 · Individual progress</p><h3>Student Analytics</h3><p>Review each enrolled student's recorded assignment activity and grades.</p><span class="corcon-teacher-status">Open student analytics →</span></a>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">07 · Instruction</p><h3>Lesson Studio</h3><p>Develop lessons and publish learning materials to selected classrooms.</p><span class="corcon-teacher-status">Planned</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">08 · Communication</p><h3>Announcements & Discussions</h3><p>Share classroom updates and support structured academic discussion.</p><span class="corcon-teacher-status">Planned</span></article>
           </div>
         </div>`;
       main.prepend(section);
+    }
+
+    if (!section.dataset.destinationLinksReady) {
+      section.dataset.destinationLinksReady = "true";
+      section.addEventListener("click", event => {
+        const shortcut = event.target.closest("[data-teacher-destination]");
+        if (!shortcut) return;
+        event.preventDefault();
+        const destination = shortcut.dataset.teacherDestination;
+        if (window.CorConTeacherClassrooms?.navigateTo) {
+          window.CorConTeacherClassrooms.navigateTo(destination);
+        }
+      });
     }
 
     if (typeof Router !== "undefined" && Router.routes?.add) {
