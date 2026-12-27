@@ -151,7 +151,20 @@ Deno.serve(async request => {
     .eq("user_id", actor.id)
     .maybeSingle();
 
-  if (actorRoleError || String(actorRole?.role || "").toLowerCase() !== "developer") {
+  if (actorRoleError) {
+    // Log database diagnostics only. Never log API keys, bearer tokens, or request headers.
+    console.error("[corcon-admin] Developer role lookup failed:", {
+      code: actorRoleError.code || null,
+      message: actorRoleError.message || "Unknown database error",
+      details: actorRoleError.details || null,
+      hint: actorRoleError.hint || null
+    });
+    return fail("The administration service could not verify your Developer role. Check the corcon-admin function logs for the database error.", 500);
+  }
+
+  const verifiedRole = String(actorRole?.role || "").trim().toLowerCase();
+  if (verifiedRole !== "developer") {
+    console.error("[corcon-admin] Authenticated account does not have the required Developer role.");
     return fail("Developer authorization is required for this action.", 403);
   }
 
