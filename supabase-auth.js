@@ -37,7 +37,7 @@
     "brain-atlas-companion.js?v=hip-expression-map-20261226b",
     "academy-departments.js",
     "developer-dashboard.js?v=account-management-20261226",
-    "teacher-application.js?v=teacher-application-20261226",
+    "teacher-application.js?v=teacher-application-20261226b",
     "teacher-classrooms.js?v=classrooms-20261226"
   ];
 
@@ -663,6 +663,7 @@
     renderLanding();
     const { data, error } = await client.auth.getSession();
     if (error) {
+      renderAuth("signin");
       setMessage("We couldn't check your sign-in session: " + error.message, "error");
       return;
     }
