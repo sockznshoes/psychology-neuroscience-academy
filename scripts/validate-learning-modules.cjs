@@ -16,6 +16,7 @@ const loader = read("supabase-auth.js");
 const curriculumSource = read("curriculum.js");
 const videoCatalog = read("lesson-video-catalog.js");
 const videoCheckpointSource = read("lesson-video-checkpoints.js");
+const videoExpandedCheckpointSource = read("lesson-video-checkpoints-expanded.js");
 const videoEngineSource = read("lesson-videos.js");
 const quizSource = read("lesson-quizzes.js");
 const flashcardSource = read("lesson-flashcards.js");
@@ -71,7 +72,7 @@ check(["forensic-foundations-law","eyewitness-memory-identification","investigat
   "The Forensic Psychology external resource collection is incomplete.");
 check(["attribution-and-social-judgment","biological-and-environmental-personality","anxiety-and-mood-science","trauma-and-psychosis-research","clinical-interview-ethics","evidence-based-treatment-prevention"].every(id => videoEngineSource.includes('"' + id + '"')),
   "One or more additional academic resource collections are missing.");
-check(["HzevRHUEnVI","VIqUPJ_LCrs","Vko17una2Zw","pCceO_D4AlY","qYvXk_bqlBk","fgrudMmqVwQ"].every(id => videoCatalog.includes('"' + id + '"') && videoCheckpointSource.includes('"' + id + '"')),
+check(["HzevRHUEnVI","VIqUPJ_LCrs","Vko17una2Zw","pCceO_D4AlY","qYvXk_bqlBk","fgrudMmqVwQ"].every(id => videoCatalog.includes('"' + id + '"') && videoExpandedCheckpointSource.includes('"' + id + '"')),
   "New curated social, personality, or clinical videos are missing their catalogue or checkpoint entries.");
 check(videoEngineSource.includes('type: "External course resource"') && videoEngineSource.includes('video.type === "External course resource"'),
   "External forensic resources are not clearly identified in the lesson video library.");
