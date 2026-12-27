@@ -470,7 +470,7 @@
         return;
       }
       await openClassroom(active[0]);
-      const allowed=new Set(["overview","students","roster","assignments"]);
+      const allowed=new Set(["overview","students","roster","assignments","lessons","announcements","discussions"]);
       showView(allowed.has(destination)?destination:"overview");
       detail.scrollIntoView({behavior:"smooth",block:"start"});
     }catch(error){
