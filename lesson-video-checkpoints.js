@@ -1119,6 +1119,21 @@
             "explanation": "Implicit biases are automatic associations that can influence judgments and behavior, sometimes without conscious awareness."
         },
         {
+            "id": "social-prejudice-02",
+            "time": 123,
+            "type": "multiple-choice",
+            "title": "Prejudice, Stereotypes, and Discrimination",
+            "question": "Which statement correctly distinguishes prejudice, stereotypes, and discrimination?",
+            "answers": [
+                "Prejudice is an attitude, a stereotype is a generalized belief, and discrimination is behavior or unequal treatment",
+                "Prejudice is a memory process, a stereotype is a diagnosis, and discrimination is a personality trait",
+                "All three terms describe the same kind of behavior",
+                "Stereotypes are always deliberate, while prejudice is always unconscious"
+            ],
+            "correct": 0,
+            "explanation": "The terms describe related but distinct concepts: attitudes, generalized beliefs, and actions or unequal treatment."
+        },
+        {
             "id": "psych39-02",
             "time": 239,
             "type": "multiple-choice",
@@ -4578,6 +4593,7 @@
   };
 
   window.PNRA_VIDEO_CHECKPOINT_SOURCES = {
+    "7P0iP2Zm6a4": "https://nerdfighteria.info/v/7P0iP2Zm6a4/",
     "h6HLDV0T5Q8": "https://nerdfighteria.info/v/h6HLDV0T5Q8/",
     "UGxGDdQnC1Y": "https://nerdfighteria.info/v/UGxGDdQnC1Y/",
     "sUrV6oZ3zsk": "https://nerdfighteria.info/v/sUrV6oZ3zsk/",
