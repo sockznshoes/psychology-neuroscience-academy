@@ -170,11 +170,11 @@ const migration014 = migrationSource("202612270014_corcon_assessment_answer_rele
 const migration015 = migrationSource("202612270015_corcon_nonempty_assignment_submission.sql");
 const migration016 = migrationSource("202612270016_corcon_assessment_attempt_concurrency_and_expiry.sql");
 
-check(migration009.includes("corcon_learner_notes") && migration009.includes("auth.uid() = user_id"),
+check(migration009.includes("corcon_learner_notes") && migration009.includes("user_id = auth.uid()"),
   "Migration 009 must preserve owner-only private learner notes.");
-check(migration010.includes("auth.uid() = student_id") && migration010.includes("corcon_student_lesson_progress"),
+check(migration010.includes("student_id=auth.uid()") && migration010.includes("corcon_student_lesson_progress"),
   "Migration 010 must scope student lesson progress to its owner.");
-check(migration011.includes("corcon_student_lesson_responses") && migration011.includes("auth.uid() = student_id"),
+check(migration011.includes("corcon_student_lesson_responses") && migration011.includes("student_id=auth.uid()"),
   "Migration 011 must keep written comprehension responses private to the student.");
 check(migration012.includes("t.student_id=auth.uid()") && migration012.includes("t.status in ('submitted','graded')"),
   "Migration 012 must restrict review to the student's own submitted or graded attempt.");
@@ -184,7 +184,7 @@ check(migration014.includes("case when reveal_answers then q.correct_answer else
   migration014.includes("case when reveal_answers then q.explanation else '' end"),
   "Migration 014 must gate both answer keys and explanations on the teacher's release setting.");
 check(migration015.includes("btrim(coalesce(p_response_text, ''))") &&
-  migration015.includes("A written response is required"),
+  migration015.includes("Write a response before submitting your assignment."),
   "Migration 015 must reject whitespace-only assignment submissions at the RPC boundary.");
 check(migration016.includes("pg_advisory_xact_lock") &&
   migration016.includes("manual_grading_pending=exists") &&
