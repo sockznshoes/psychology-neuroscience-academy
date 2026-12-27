@@ -128,13 +128,16 @@
 
   async function fetchClassroomData(classroomId){
     const db=client();
-    const [membersResult,assignmentsResult]=await Promise.all([
+    const [membersResult,assignmentsResult,lessonsResult]=await Promise.all([
       db.from("classroom_memberships").select("id,student_id,joined_at").eq("classroom_id",classroomId).order("joined_at",{ascending:true}),
-      db.from("classroom_assignments").select("id,title,instructions,resource_url,due_at,published,created_at").eq("classroom_id",classroomId).order("created_at",{ascending:false})
+      db.from("classroom_assignments").select("id,title,instructions,resource_url,due_at,published,created_at").eq("classroom_id",classroomId).order("created_at",{ascending:false}),
+      db.from("classroom_lessons").select("id,title,status,created_at").eq("classroom_id",classroomId).order("created_at",{ascending:true})
     ]);
     if(membersResult.error)throw membersResult.error;
     if(assignmentsResult.error)throw assignmentsResult.error;
+    if(lessonsResult.error)throw lessonsResult.error;
     const assignments=assignmentsResult.data||[];
+    const lessons=lessonsResult.data||[];
     let submissions=[];
     if(assignments.length){
       const {data,error}=await db.from("assignment_submissions")
@@ -143,11 +146,63 @@
       if(error)throw error;
       submissions=data||[];
     }
-    return {members:membersResult.data||[],assignments,submissions};
+    let lessonProgress=[];
+    if(lessons.length){
+      const {data,error}=await db.from("corcon_student_lesson_progress")
+        .select("student_id,lesson_id,status,started_at,completed_at,updated_at")
+        .eq("classroom_id",classroomId);
+      if(error)throw error;
+      lessonProgress=data||[];
+    }
+    return {members:membersResult.data||[],assignments,submissions,lessons,lessonProgress};
+  }
+
+  function renderLessonAnalytics(lessons,progress,members){
+    const published=lessons.filter(lesson=>lesson.status==="published");
+    if(!published.length)return '<p class="corcon-classroom-muted">Publish classroom lessons to see lesson engagement.</p>';
+    const startedStudents=new Set(progress.map(item=>item.student_id));
+    const completed=progress.filter(item=>item.status==="completed");
+    const inProgress=progress.filter(item=>item.status==="in_progress");
+    const rows=published.map(lesson=>{
+      const records=progress.filter(item=>item.lesson_id===lesson.id);
+      const done=records.filter(item=>item.status==="completed").length;
+      const active=records.filter(item=>item.status==="in_progress").length;
+      const untouched=Math.max(0,members.length-done-active);
+      return '<tr><td>'+escape(lesson.title)+'</td><td>'+done+' / '+members.length+'</td><td>'+active+'</td><td>'+untouched+'</td></tr>';
+    }).join("");
+    return '<div class="corcon-classroom-metrics">'+
+      metric("Published lessons",published.length)+
+      metric("Students with activity",startedStudents.size)+
+      metric("Completed lesson records",completed.length)+
+      metric("In-progress lesson records",inProgress.length)+
+      '</div><div class="corcon-classroom-table-wrap"><table class="corcon-classroom-table"><thead><tr><th>Lesson</th><th>Completed</th><th>In progress</th><th>Not started</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<p class="corcon-classroom-muted">Counts reflect explicit student progress actions. Comprehension response text is private and is not included in teacher analytics.</p>';
+  }
+
+  function renderFollowUpOpportunities(members,lessons,progress,assignments,submissions){
+    if(!members.length)return '<p class="corcon-classroom-muted">Follow-up indicators will appear after students enroll.</p>';
+    const now=Date.now();
+    const overdue=assignments.filter(item=>item.due_at&&new Date(item.due_at).getTime()<now);
+    const publishedLessons=lessons.filter(item=>item.status==="published");
+    const rows=members.map((member,index)=>{
+      const records=progress.filter(item=>item.student_id===member.student_id);
+      const completed=records.filter(item=>item.status==="completed").length;
+      const active=records.filter(item=>item.status==="in_progress").length;
+      const missingOverdue=overdue.filter(assignment=>!submissions.some(work=>work.assignment_id===assignment.id&&work.student_id===member.student_id)).length;
+      const noLessonActivity=publishedLessons.length>0&&records.length===0;
+      const signals=[];
+      if(noLessonActivity)signals.push("No lesson progress recorded");
+      if(missingOverdue)signals.push(missingOverdue+" overdue assignment(s) not submitted");
+      if(!signals.length)return "";
+      return '<tr><td>'+escape(member.student_id.slice(0,8))+'</td><td>'+completed+' completed · '+active+' in progress</td><td>'+escape(signals.join("; "))+'</td></tr>';
+    }).filter(Boolean).join("");
+    return rows
+      ? '<div class="corcon-classroom-table-wrap"><table class="corcon-classroom-table"><thead><tr><th>Student account</th><th>Lesson activity</th><th>Possible follow-up</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="corcon-classroom-muted">These are activity indicators, not judgments about ability or effort. Check in with students to understand their circumstances.</p>'
+      : '<p class="corcon-classroom-muted">No current follow-up indicators from lesson activity or overdue written assignments.</p>';
   }
 
   async function renderAnalytics(data){
-    const {members,assignments,submissions}=data;
+    const {members,assignments,submissions,lessons=[],lessonProgress=[]}=data;
     const published=assignments.filter(item=>item.published);
     const expected=members.length*published.length;
     const submitted=submissions.filter(item=>published.some(a=>a.id===item.assignment_id));
@@ -178,7 +233,12 @@
       </div>
       <h3>Assignment performance</h3>
       ${published.length?`<div class="corcon-classroom-table-wrap"><table class="corcon-classroom-table"><thead><tr><th>Assignment</th><th>Submissions</th><th>Completion</th><th>Graded</th><th>Average</th></tr></thead><tbody>${assignmentPerformance}</tbody></table></div>`:'<p class="corcon-classroom-muted">Publish assignments to begin tracking classroom performance.</p>'}
-      <p class="corcon-classroom-muted">${expected?"Completion is calculated from published assignments and current enrollment.":"Classroom completion becomes available after students enroll and assignments are published."} Only recorded submissions and grades are included.</p>`;
+      <p class="corcon-classroom-muted">${expected?"Completion is calculated from published assignments and current enrollment.":"Classroom completion becomes available after students enroll and assignments are published."} Only recorded submissions and grades are included.</p>
+      <h3>Classroom lesson engagement</h3>
+      ${renderLessonAnalytics(lessons,lessonProgress,members)}
+      <h3>Follow-up opportunities</h3>
+      ${renderFollowUpOpportunities(members,lessons,lessonProgress,published,submissions)}
+    `;
 
     const profileMap=new Map();
     if(members.length){
