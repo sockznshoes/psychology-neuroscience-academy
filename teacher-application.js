@@ -157,12 +157,12 @@
           <section class="corcon-teacher-hero">
             <p class="corcon-teacher-kicker">CORTEX / CONTEXT · EDUCATOR PORTAL</p>
             <h2>Welcome to your teaching workspace.</h2>
-            <p>This is the starting point for your CorCon teaching environment. Classroom creation and the connected teaching tools are the next development stage. No sample students, classes, or performance figures are displayed here.</p>
+            <p>Manage your real classrooms, enrollment codes, assignments, student submissions, and grading from this workspace. Additional teaching tools will be added as the academy grows. No sample students or performance figures are displayed here.</p>
           </section>
           <div class="corcon-teacher-grid">
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">01 · Classroom management</p><h3>My Classrooms</h3><p>Create and organize course spaces, set classroom details, and manage active or archived classes.</p><span class="corcon-teacher-status">Next development stage</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">01 · Classroom management</p><h3>My Classrooms</h3><p>Create and organize course spaces, set classroom details, and manage active or archived classes.</p><span class="corcon-teacher-status">Available now</span></article>
             <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">02 · Student access</p><h3>Student Rosters</h3><p>Invite learners with classroom join codes and manage enrollment and classroom membership.</p><span class="corcon-teacher-status">Planned</span></article>
-            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">03 · Teaching & assessment</p><h3>Assignments & Submissions</h3><p>Publish work, collect student submissions, and review submitted responses.</p><span class="corcon-teacher-status">Planned</span></article>
+            <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">03 · Teaching & assessment</p><h3>Assignments & Submissions</h3><p>Publish classroom assignments, collect student responses, and review submitted work.</p><span class="corcon-teacher-status">Available now</span></article>
             <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">04 · Evaluation</p><h3>Grading & Gradebook</h3><p>Provide scores and feedback while maintaining a clear record of student results.</p><span class="corcon-teacher-status">Planned</span></article>
             <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">05 · Instruction</p><h3>Lesson Studio</h3><p>Develop lessons and learning materials, then publish them to selected classrooms.</p><span class="corcon-teacher-status">Planned</span></article>
             <article class="corcon-teacher-card"><p class="corcon-teacher-card-label">06 · Communication</p><h3>Announcements & Discussions</h3><p>Share classroom updates and support structured academic discussion.</p><span class="corcon-teacher-status">Planned</span></article>
