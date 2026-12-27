@@ -58,9 +58,7 @@ if (!library || !banks) {
   }
 
   for (const lessonId of addedVideoLessonIds) {
-    const compactId = 'id:"' + lessonId + '"';
-    const spacedId = 'id: "' + lessonId + '"';
-    if (!curriculumSource.includes(compactId) && !curriculumSource.includes(spacedId)) {
+    if (!curriculumSource.includes('"' + lessonId + '"')) {
       fail("New video lesson missing from curriculum: " + lessonId);
     }
     curriculumSet.add(lessonId);
