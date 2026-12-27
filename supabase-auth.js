@@ -9,7 +9,6 @@
   const CONFIG = Object.freeze({
     supabaseUrl: "https://kwctekfmqngnbqvbgtcp.supabase.co",
     supabasePublishableKey: "sb_publishable__XKlcrZ_cOBtuGxWxKCM7w_8fv8fh5c",
-    siteUrl: "https://corconacademy.pages.dev/"
   });
 
   const APP_SCRIPTS = [
@@ -64,6 +63,10 @@
     return String(value ?? "").replace(/[&<>"']/g, character => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     })[character]);
+  }
+
+  function getAuthRedirectUrl() {
+    return new URL(window.location.pathname, window.location.origin).href;
   }
 
   function setMessage(message, kind = "info") {
@@ -256,7 +259,7 @@
         const { data, error } = await client.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: CONFIG.siteUrl }
+          options: { emailRedirectTo: getAuthRedirectUrl() }
         });
         if (error) throw error;
 
@@ -285,7 +288,7 @@
       return;
     }
     const { error } = await client.auth.resetPasswordForEmail(email, {
-      redirectTo: CONFIG.siteUrl
+      redirectTo: getAuthRedirectUrl()
     });
     setMessage(error ? error.message : "If an account exists for that address, a password-reset email will be sent.", error ? "error" : "success");
   }
@@ -658,7 +661,11 @@
       // Student accounts are forced into the restricted classroom shell.
       // Only teachers and developers receive the full academy application.
       const scriptsToLoad = activeRole === "student" && activePortal === "classroom"
-        ? [APP_SCRIPTS[0], "classroom-assessments.js?v=answer-release-guard-20261227", "classroom-learning.js?v=assessment-snapshot-errors-20261227"]
+        ? [
+            APP_SCRIPTS[0],
+            APP_SCRIPTS.find(src => src.startsWith("classroom-assessments.js")),
+            APP_SCRIPTS.find(src => src.startsWith("classroom-learning.js"))
+          ].filter(Boolean)
         : APP_SCRIPTS;
       for (const src of scriptsToLoad) await loadScript(src);
       document.dispatchEvent(new Event("corcon:academy-ready"));
