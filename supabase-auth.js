@@ -541,7 +541,7 @@
       button.disabled=true;button.textContent="Joining…";message.textContent="";
       const {error}=await client.rpc("corcon_join_classroom",{p_join_code:code});
       if(error){message.textContent=error.message||"We couldn't join that classroom. Check the code and try again.";}
-      else{message.textContent="You joined the classroom successfully.";input.value="";await loadClassrooms();}
+      else{message.textContent="You joined the classroom successfully.";input.value="";await loadClassrooms();await loadAssignments();}
       button.disabled=false;button.textContent="Join classroom";
     });
     await loadClassrooms();
