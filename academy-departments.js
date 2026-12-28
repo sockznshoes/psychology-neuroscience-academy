@@ -601,7 +601,10 @@
     document.body.dataset.theme=selected.id;
     document.body.classList.toggle("pnra-dark-academia",selected.mode==="dark");
     document.body.classList.toggle("pnra-large-text",!!prefs.largeText);
-    document.body.classList.toggle("pnra-reduced-motion",!!prefs.reducedMotion);\n    document.body.classList.toggle("pnra-reading-mode",!!prefs.readingMode);\n    document.body.classList.toggle("pnra-high-contrast",!!prefs.highContrast);\n    document.body.dataset.readingWidth=["narrow","standard","wide"].includes(prefs.readingWidth)?prefs.readingWidth:"standard";
+    document.body.classList.toggle("pnra-reduced-motion",!!prefs.reducedMotion);
+    document.body.classList.toggle("pnra-reading-mode",!!prefs.readingMode);
+    document.body.classList.toggle("pnra-high-contrast",!!prefs.highContrast);
+    document.body.dataset.readingWidth=["narrow","standard","wide"].includes(prefs.readingWidth)?prefs.readingWidth:"standard";
     const themeColor=document.querySelector('meta[name="theme-color"]');
     if(themeColor)themeColor.setAttribute("content",selected.tokens["--color-primary"]);
   }
