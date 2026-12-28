@@ -52,7 +52,7 @@
     }
   };
 
-  const DEFAULT = { projects: [], evidence: [], fieldnotes: [], journalClub: [], analyses: [], selectedProject: null };
+  const DEFAULT = { projects: [], evidence: [], fieldnotes: [], journalClub: [], analyses: [], selectedProject: null, importNotice: "" };
   let state = load();
   let activeTab = "overview";
   let activeProjectTab = "blueprint";
@@ -300,7 +300,7 @@
       bridgeStatus.textContent = "Import complete: " + importedProjects + " projects, " + importedEvidence + " evidence records, and " + importedNotes + " journal/milestone notes copied. Your original Research Laboratory records remain unchanged.";
       render();
     }, true);
-    const bridgeStatus = node("p", "cci-save-status", "");
+    const bridgeStatus = node("p", "cci-save-status", state.importNotice || "");
     bridge.append(bridgeNote, bridgeButton, bridgeStatus);
     root.append(bridge);
 
