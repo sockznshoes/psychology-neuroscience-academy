@@ -18,6 +18,17 @@ check(teacherWorkspace.includes('"teacher-lessons"') && teacherWorkspace.include
 check(teacherWorkspace.includes('"teacher-classroom-analytics"') && teacherWorkspace.includes('"teacher-student-analytics"'), "Teacher workspace must expose classroom and student analytics destinations.");
 check(teacherClassrooms.includes('data-classroom-tab="overview"') && teacherClassrooms.includes('data-classroom-tab="students"') && teacherClassrooms.includes('data-classroom-tab="roster"'), "Teacher classroom detail must provide analytics and roster views.");
 check(teacherClassrooms.includes('data-classroom-tab="assignments"') && teacherClassrooms.includes('data-classroom-tab="grading"'), "Teacher classroom detail must provide assignment and grading views.");
+check([
+  "critical-reading", "research-proposal", "data-analysis",
+  "case-synthesis", "literature-review", "seminar"
+].every(template => teacherClassrooms.includes('"' + template + '"')),
+"Teacher classroom must provide all six CorCon assignment templates.");
+check(teacherClassrooms.includes("EVALUATION RUBRIC") &&
+  teacherClassrooms.includes("combinedInstructions") &&
+  teacherClassrooms.includes("values.get(\"rubric\")") &&
+  teacherClassrooms.includes("10,000 characters"),
+"Teacher assignment templates must publish their editable rubric within the existing instructions field.");
+
 check(teacherClassrooms.includes('new CustomEvent("corcon:classroom-opened"'), "Opening a classroom must notify dependent classroom modules.");
 check(classroomLearning.includes('document.addEventListener("corcon:classroom-opened"'), "Classroom learning module must attach teacher tools when a classroom opens.");
 check(classroomLearning.includes('data-classroom-tab="lessons"') && classroomLearning.includes('data-classroom-tab="announcements"') && classroomLearning.includes('data-classroom-tab="discussions"'), "Teacher classroom module must mount Lesson Studio, Announcements, and Discussions tabs.");
