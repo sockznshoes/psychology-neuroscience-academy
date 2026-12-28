@@ -80,6 +80,9 @@ check(assessmentUi.includes('rpc("corcon_assign_assessment"'), "Teacher assessme
 check(!/from\(["']corcon_assessment_answers["']\)\s*\.\s*update\s*\(/i.test(assessmentUi), "Teacher assessment UI must not directly rewrite submitted answer records.");
 check(assessmentUi.includes('rpc("corcon_grade_assessment_answer"'), "Teacher grading must use the validated grading RPC.");
 check(assessmentUi.includes("questions[index]?.required!==true") && assessmentUi.includes("Answer every required question before submitting."), "Student assessment form must validate required responses before submitting.");
+check(assessmentUi.indexOf("const unanswered=answers.find") > assessmentUi.indexOf("const answers=questions.map") && assessmentUi.indexOf("const unanswered=answers.find") < assessmentUi.indexOf('rpc("corcon_submit_assessment"'), "Required-answer validation must run after answer collection and before the submit RPC.");
+check(assessmentUi.includes('rpc("corcon_create_assessment"'), "Teacher-created assessments must be saved through the validated assessment-definition RPC.");
+check((assessmentUi.match(/\?\[\{value:true,label:"True"\},\{value:false,label:"False"\}\]/g) || []).length >= 2, "Assessment taking and review must both supply fallback True/False labels for legacy records.");
 check(assessmentUi.includes("syncAcademyCatalog:syncCatalog"), "Assessment catalog sync must be exposed for the protected Developer workspace.");
 check(developerDashboard.includes('id="corcon-dev-assessment-sync"') && developerDashboard.includes("syncAcademyCatalog"), "Developer workspace must expose the canonical Academy catalog synchronization action.");
 check(/not public\.corcon_is_developer\(\)/.test(fs.readFileSync(path.join(root, "supabase/migrations/202612270017_corcon_developer_only_academy_catalog_sync.sql"), "utf8")), "Migration 017 must require Developer authorization for catalog writes.");
