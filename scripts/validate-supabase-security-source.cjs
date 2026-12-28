@@ -147,6 +147,31 @@ if (!submissionIntegrityMigration) {
   }
 }
 
+const academyAnswerValueMigration = sources.find(item => item.file.startsWith("202612280024_"));
+if (!academyAnswerValueMigration) {
+  fail("Academy assessment answer-value alignment migration 024 is missing.");
+} else {
+  const source = academyAnswerValueMigration.source.toLowerCase();
+  const requiredAnswerValueChecks = [
+    "assessment.source = 'academy'",
+    "question_item->'answers' -> correct_index",
+    "question.correct_answer #>> '{}'",
+    "the selected option's value",
+    "every academy question must include a valid zero-based correct-answer index"
+  ];
+  for (const check of requiredAnswerValueChecks) {
+    if (!source.includes(check)) {
+      fail("Migration 024 is missing an Academy answer-value alignment check: " + check);
+    }
+  }
+  if (!source.includes("revoke all on function public.corcon_sync_academy_assessments(jsonb) from public, anon")) {
+    fail("Migration 024 must preserve the restricted Academy catalog sync RPC grant surface.");
+  }
+  if (!source.includes("grant execute on function public.corcon_sync_academy_assessments(jsonb) to authenticated")) {
+    fail("Migration 024 must grant the catalog sync RPC to authenticated users; the RPC must still enforce Developer role.");
+  }
+}
+
 const manualGradingMigration = sources.find(item => item.file.startsWith("202612280023_"));
 if (!manualGradingMigration) {
   fail("Manual assessment grading boundary migration 023 is missing.");
