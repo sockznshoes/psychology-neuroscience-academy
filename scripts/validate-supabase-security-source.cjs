@@ -80,6 +80,16 @@ if (!requiredResponseMigration) {
   if (!source.includes("jsonb_array_length(p_answers) > 200")) {
     fail("Assessment submission must cap the submitted answer-array size.");
   }
+  const responseGuards = [
+    "jsonb_typeof(response_value) is distinct from 'boolean'",
+    "jsonb_array_elements(question.options)",
+    "a multiple-select response cannot repeat an option",
+    "a written assessment response must be text",
+    "char_length(response_value #>> '{}') > 20000"
+  ];
+  for (const guard of responseGuards) {
+    if (!source.includes(guard)) fail("Assessment submission is missing a response-type or option-membership guard: " + guard);
+  }
   if (!source.includes("revoke all on function public.corcon_start_assessment(uuid) from public, anon")) {
     fail("Migration 019 must preserve the restricted start-assessment RPC grant surface.");
   }
