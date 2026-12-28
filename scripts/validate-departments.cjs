@@ -33,9 +33,13 @@ if(!source.includes("saved_citations")||!source.includes("pnra_examination_cente
 const countBetween=(start,end)=>{const a=source.indexOf(start),b=source.indexOf(end,a);return a<0||b<0?0:(source.slice(a,b).match(/^\s*\["/gm)||[]).length;};
 if(countBetween("encyclopedia: [","    neuroscience: [")<25)errors.push("Psychology Encyclopedia needs a broader reference collection.");
 if(countBetween("neuroscience: [","    researchers: [")<25)errors.push("Neuroscience Center needs a broader reference collection.");
-if(countBetween("researchers: [","    cases: [")<20)errors.push("Researcher Database needs a broader reference collection.");
+if(countBetween("researchers: [","    cases: [")<40)errors.push("Researcher Database should contain at least 40 curated profiles.");
+if(!source.includes('kind:"researcher"')||!source.includes("Find scholarly publications"))errors.push("Researcher Database must expose scholarly publication discovery links.");
 if(countBetween("cases: [","    library: [")<10)errors.push("Case Study Library needs more learning scenarios.");
 if(!source.includes("Crossref")||!source.includes("EQUATOR Network"))errors.push("Academic Library research resources are incomplete.");
+if(!["Journal article","Book","Chapter in an edited book","Webpage","Report","Research dataset","Conference paper or presentation"].every(label=>source.includes(label)))errors.push("APA 7 reference builder is missing one or more scholarly source formats.");
+if(!source.includes("ClipboardItem")||!source.includes("Formatted reference preview"))errors.push("APA 7 reference preview and rich-text copying are missing.");
+
 if(!source.includes("pnra-dark-academia")||!source.includes("pnra-large-text")||!source.includes("pnra-reduced-motion")||!source.includes("pnra-reading-mode")||!source.includes("pnra-high-contrast")||!source.includes("readingWidth"))errors.push("Appearance and accessibility settings are incomplete.");
 if(!source.includes("AcademyVocabularyPractice")||!source.includes("AcademyLessonVideos")||!source.includes("CurriculumModule")||!source.includes("DashboardModule"))errors.push("Progress analytics is not connected to all learning systems.");
 if(!source.includes("academy_progress")||!source.includes("pnra_video_checkpoint_answers_v1"))errors.push("Full learning-progress backup and restore is incomplete.");
