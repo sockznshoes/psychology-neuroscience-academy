@@ -553,6 +553,164 @@
         explanation: "Voluntary participation protects autonomy and helps prevent coercion."
       }
     ]
+,
+
+    "preregistration-registered-reports": [
+      {
+        question: "What is the main transparency benefit of preregistration?",
+        answers: ["It records important planned decisions before outcome data are examined.", "It guarantees that a hypothesis will be supported.", "It removes the need to report deviations.", "It prevents researchers from conducting exploratory analyses."],
+        correct: 0,
+        explanation: "Preregistration creates a time-stamped record of intended methods and analyses, allowing readers to distinguish planned decisions from later choices."
+      },
+      {
+        question: "A researcher finds an unanticipated pattern after inspecting the data. How should it be described?",
+        answers: ["As a confirmed prediction from the original protocol.", "As exploratory, with an explanation of how it was identified.", "As proof that the original theory was correct.", "As a result that should never be reported."],
+        correct: 1,
+        explanation: "Exploratory analyses can generate useful hypotheses, but their post hoc origin should be disclosed."
+      },
+      {
+        question: "When does a registered report normally receive its initial scientific review?",
+        answers: ["Only after the final results are published.", "After the authors remove all non-significant findings.", "Before the results are known, based on the question and proposed methods.", "Only after the intervention has been shown to work."],
+        correct: 2,
+        explanation: "Registered reports review the rationale and protocol before outcome data are known, with publication decisions made in principle on methodological grounds."
+      },
+      {
+        question: "What should a research team do when it must depart from its preregistered plan?",
+        answers: ["Erase the original plan and replace it without explanation.", "Avoid mentioning the change if the final model is statistically significant.", "Describe every deviation as a failed study.", "Document the change, explain why it occurred, and label affected analyses accurately."],
+        correct: 3,
+        explanation: "Transparent reporting preserves the original plan and explains justified changes, helping readers evaluate how conclusions were reached."
+      }
+    ],
+    "reproducible-workflows-open-materials": [
+      {
+        question: "Which item most directly explains variable names, labels, coding rules, and missing-value conventions?",
+        answers: ["A codebook.", "A journal cover letter.", "A participant recruitment poster.", "A statistical significance threshold."],
+        correct: 0,
+        explanation: "A codebook documents what variables mean and how their values are represented."
+      },
+      {
+        question: "What is data provenance?",
+        answers: ["A guarantee that a dataset contains no errors.", "A record of where data came from and how they were transformed or handled.", "A method for turning every variable into a percentage.", "A rule requiring public release of all participant records."],
+        correct: 1,
+        explanation: "Provenance records the origin and transformations of data across a project."
+      },
+      {
+        question: "Which statement best reflects responsible open-science practice?",
+        answers: ["All data must be posted publicly, regardless of consent.", "Only the final article needs to be preserved.", "Share code and appropriate materials while restricting sensitive data when required.", "Privacy concerns disappear when names are removed."],
+        correct: 2,
+        explanation: "Open research materials can improve transparency, but privacy, consent, identifiability, and security remain relevant."
+      },
+      {
+        question: "What is a central role of version control in a research workflow?",
+        answers: ["It decides whether a hypothesis is true.", "It replaces research documentation.", "It ensures every analysis produces the same result.", "It records changes to files and supports tracing how the project evolved."],
+        correct: 3,
+        explanation: "Version control creates a history of changes, helping researchers review and understand modifications to code and project files."
+      }
+    ],
+    "measurement-invariance-fair-assessment": [
+      {
+        question: "What does configural invariance primarily examine?",
+        answers: ["Whether the same general factor pattern is supported across groups.", "Whether every group has the same mean score.", "Whether all participants select identical responses.", "Whether the measure predicts an outcome perfectly."],
+        correct: 0,
+        explanation: "Configural invariance concerns whether the same broad factor structure is supported across the groups being compared."
+      },
+      {
+        question: "Which level of measurement invariance focuses on comparable factor loadings?",
+        answers: ["Scalar invariance.", "Metric invariance.", "Configural invariance.", "Criterion validity."],
+        correct: 1,
+        explanation: "Metric invariance evaluates whether factor loadings are sufficiently comparable across groups or occasions."
+      },
+      {
+        question: "Differential item functioning is present when:",
+        answers: ["A questionnaire contains more than ten items.", "A scale has a high internal-consistency estimate.", "People matched on the underlying construct have different probabilities of responding to an item across groups.", "Every participant receives the same total score."],
+        correct: 2,
+        explanation: "Differential item functioning concerns item-level differences after matching on the underlying construct."
+      },
+      {
+        question: "Why might researchers test scalar invariance before comparing latent means?",
+        answers: ["It proves that the measure is culturally fair in every context.", "It guarantees that the groups are identical.", "It eliminates the need to inspect item content.", "It evaluates whether item intercepts are sufficiently comparable for the intended mean comparison."],
+        correct: 3,
+        explanation: "Scalar invariance evaluates item intercept comparability, an important condition for interpreting latent-mean differences."
+      }
+    ],
+    "missing-data-mechanisms-responsible-analysis": [
+      {
+        question: "Under MCAR, the probability that a value is missing is:",
+        answers: ["Unrelated to observed or unobserved data in the model.", "Determined by the unobserved value itself.", "Always higher for the youngest participants.", "Fully explained by every observed covariate."],
+        correct: 0,
+        explanation: "Missing completely at random means missingness is unrelated to observed or unobserved data in the relevant model."
+      },
+      {
+        question: "Which description best matches MAR?",
+        answers: ["Missingness cannot be related to any variable.", "After conditioning on included observed information, missingness does not depend on the missing value itself.", "Missingness always depends on the unobserved value.", "All incomplete records must be removed."],
+        correct: 1,
+        explanation: "Under MAR, missingness can depend on observed information, but not on the missing value after conditioning on that information."
+      },
+      {
+        question: "Why is replacing every missing value with the sample mean often problematic?",
+        answers: ["It always creates a larger sample.", "It guarantees unbiased estimates.", "It can understate uncertainty and distort relationships among variables.", "It proves that the data are missing completely at random."],
+        correct: 2,
+        explanation: "Single mean replacement generally fails to represent uncertainty about missing values and can distort variance and associations."
+      },
+      {
+        question: "What is a useful purpose of sensitivity analysis in missing-data research?",
+        answers: ["To conceal assumptions that affect the result.", "To prove which missingness mechanism is certainly true.", "To replace the original data collection process.", "To examine whether conclusions change under alternative plausible assumptions about missingness."],
+        correct: 3,
+        explanation: "Sensitivity analyses examine the dependence of conclusions on assumptions that cannot be fully verified from observed data."
+      }
+    ],
+    "bayesian-evidence-updating": [
+      {
+        question: "What role does a likelihood play in Bayesian inference?",
+        answers: ["It describes how compatible observed data are with different parameter values under a model.", "It records the number of participants who withdrew.", "It guarantees that a model is correctly specified.", "It replaces the prior without using observed data."],
+        correct: 0,
+        explanation: "The likelihood represents the relationship between possible parameter values and the observed data under the specified model."
+      },
+      {
+        question: "A posterior distribution is formed by combining:",
+        answers: ["A sample mean and a standard deviation only.", "A prior distribution and a likelihood under a specified model.", "Two p-values from unrelated studies.", "A questionnaire and a codebook."],
+        correct: 1,
+        explanation: "Bayes' rule combines prior information with the likelihood of the observed data to produce a posterior distribution."
+      },
+      {
+        question: "What can a posterior predictive check help researchers evaluate?",
+        answers: ["Whether every participant answered truthfully.", "Whether the prior is the only possible prior.", "Whether data simulated from the fitted model reproduce important features of the observed data.", "Whether a finding will replicate with certainty."],
+        correct: 2,
+        explanation: "Posterior predictive checks compare observed data features with those generated under the fitted model, helping identify aspects of model misfit."
+      },
+      {
+        question: "Why should a Bayesian report describe prior choices?",
+        answers: ["Because prior choices always determine the result completely.", "Because prior distributions are identical across all analyses.", "Because readers do not need to know the model assumptions.", "Because posterior conclusions are conditional on the prior and model, and results may be sensitive to those choices."],
+        correct: 3,
+        explanation: "The prior is part of the model and can matter, particularly when data are limited or weakly informative."
+      }
+    ],
+    "publication-bias-evidence-synthesis": [
+      {
+        question: "What is publication bias?",
+        answers: ["A process in which whether a study becomes available is related to the direction, size, or statistical significance of its findings.", "A requirement that all studies use identical measures.", "A method for combining results with different effect sizes.", "A rule that journals must publish every submitted manuscript."],
+        correct: 0,
+        explanation: "Publication bias can make the visible literature differ systematically from the full set of studies that were conducted."
+      },
+      {
+        question: "Why are small-study effects not proof of publication bias by themselves?",
+        answers: ["Small studies never have sampling error.", "Differences in design, populations, study quality, and sampling variation can also contribute.", "Meta-analysis removes every source of bias.", "Large studies always report smaller effects."],
+        correct: 1,
+        explanation: "Publication bias is one possible explanation, but study quality, design, heterogeneity, and sampling variation may also produce small-study effects."
+      },
+      {
+        question: "What is an important feature of a systematic review protocol?",
+        answers: ["It is written after all results are known and hides excluded records.", "It guarantees that all included studies are unbiased.", "It specifies the question, eligibility criteria, search, screening, and planned synthesis methods.", "It requires a meta-analysis regardless of study comparability."],
+        correct: 2,
+        explanation: "A transparent protocol makes the review process traceable and reduces undocumented decisions."
+      },
+      {
+        question: "What should a review team do when studies differ substantially in population and methods?",
+        answers: ["Assume the pooled estimate applies equally to every setting.", "Remove all studies with different results.", "Ignore study quality and report only the average.", "Investigate heterogeneity and explain the limits of any pooled estimate."],
+        correct: 3,
+        explanation: "Substantial heterogeneity can limit the meaning and generalizability of a pooled estimate, so it should be examined and communicated."
+      }
+    ],
   };
 
   const lessonTitleMap = {
