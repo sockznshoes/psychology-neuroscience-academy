@@ -66,6 +66,28 @@ if (!assessmentWriteMigration) {
   }
 }
 
+const requiredResponseMigration = sources.find(item => item.file.startsWith("202612270019_"));
+if (!requiredResponseMigration) {
+  fail("Required assessment response/provenance migration 019 is missing.");
+} else {
+  const source = requiredResponseMigration.source.toLowerCase();
+  if (!source.includes("if question.required and")) {
+    fail("Assessment submission must enforce required questions in the database.");
+  }
+  if (!source.includes("assessment.created_by = assignment_row.teacher_id")) {
+    fail("Assessment start/submit must verify that a teacher-created assessment belongs to the assigning teacher.");
+  }
+  if (!source.includes("jsonb_array_length(p_answers) > 200")) {
+    fail("Assessment submission must cap the submitted answer-array size.");
+  }
+  if (!source.includes("revoke all on function public.corcon_start_assessment(uuid) from public, anon")) {
+    fail("Migration 019 must preserve the restricted start-assessment RPC grant surface.");
+  }
+  if (!source.includes("revoke all on function public.corcon_submit_assessment(uuid, jsonb) from public, anon")) {
+    fail("Migration 019 must preserve the restricted submit-assessment RPC grant surface.");
+  }
+}
+
 const createdTables = new Set();
 const enabledTables = new Set();
 const policyTables = new Set();
