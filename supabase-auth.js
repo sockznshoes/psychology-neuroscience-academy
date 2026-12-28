@@ -39,7 +39,7 @@
     "developer-dashboard.js?v=developer-assessment-catalog-20261228",
     "teacher-application.js?v=teacher-destination-pages-20261226",
     "teacher-classrooms.js?v=gradebook-export-20261227",
-    "classroom-assessments.js?v=required-response-validation-20261228",
+    "classroom-assessments.js?v=assessment-validation-truefalse-20261228",
     "classroom-learning.js?v=student-data-error-guards-20261227"
   ];
 
