@@ -14,9 +14,9 @@
   const APP_SCRIPTS = [
     "script.js?v=teacher-destination-routes-20261226",
     "dashboard.js?v=dashboard-review-recommendations-20261226",
-    "curriculum.js?v=research-integrity-course-20261227",
+    "curriculum.js?v=course-overview-navigation-20261228",
     "learner-progress-sync.js?v=clear-progress-fix-20261226",
-    "lesson-experience.js?v=course-lesson-navigation-20261227",
+    "lesson-experience.js?v=course-overview-navigation-20261228",
     "lesson-application.js",
     "lesson-video-catalog.js?v=research-integrity-videos-20261228",
     "learning-library.js",
