@@ -23,6 +23,7 @@ const quantitativeSource = read("corcon-quantitative-lab.js");
 const vocabularyExplorerSource = read("vocabulary-explorer.js");
 const academicRefinementStyles = read("corcon-academic-refinements.css");
 const pageHtml = read("index.html");
+const dashboardSource = read("dashboard.js");
 
 const silentConsole = { log() {}, info() {}, warn() {}, error() {} };
 const windowStub = {};
@@ -158,6 +159,12 @@ check(quantitativeSource.includes("Welch independent-samples t-test") &&
   "CorCon Quantitative Methods Lab must include all six analysis tools.");
 check(quantitativeSource.includes("window.CorConQuantitativeMath") && quantitativeSource.includes("regularizedBeta") && quantitativeSource.includes("regularizedGammaQ"),
   "Quantitative Methods Lab must expose its tested probability-distribution functions.");
+check(dashboardSource.includes("pnra_suite_planner_tasks") &&
+  dashboardSource.includes("corcon:tasks-updated") &&
+  departmentSource.includes("mergePlannerTaskStores") &&
+  departmentSource.includes("persistPlannerTaskStores") &&
+  departmentSource.includes("pnra_dashboard_data"),
+  "Dashboard My Study Tasks and Study Planner must use the same account-synced task records.");
 check(vocabularyExplorerSource.includes("searchTerm") &&
   instituteSource.includes("buildSearchIndex") &&
   instituteSource.includes("CorCon Index") &&
@@ -316,7 +323,8 @@ for (const [filename, marker] of [
   ["lesson-experience.js", "course-overview-navigation-20261228"],
   ["lesson-quizzes.js", "research-integrity-assessments-20261227"],
   ["vocabulary-expanded.js", "corcon-research-glossary-20261228"],
-  ["academy-departments.js", "corcon-full-academic-experience-20261228"],
+  ["academy-departments.js", "corcon-shared-academic-tasks-20261228"],
+  ["dashboard.js", "corcon-shared-academic-tasks-20261228"],
   ["teacher-classrooms.js", "corcon-rubric-assignment-templates-20261228"],
   ["vocabulary-explorer.js", "corcon-index-search-20261228"],
   ["teacher-classrooms.js", "formula-safe-gradebook2-20261228"],
