@@ -632,10 +632,16 @@
       const button=form.querySelector("button");
       if(code.length!==8){message.textContent="Enter the eight-character code your teacher gave you.";return;}
       button.disabled=true;button.textContent="Joining…";message.textContent="";
-      const {error}=await client.rpc("corcon_join_classroom",{p_join_code:code});
-      if(error){message.textContent=error.message||"We couldn't join that classroom. Check the code and try again.";}
-      else{message.textContent="You joined the classroom successfully.";input.value="";await loadClassrooms();await loadAssignments();}
-      button.disabled=false;button.textContent="Join classroom";
+      try{
+        const {data,error}=await client.rpc("corcon_join_classroom",{p_join_code:code});
+        if(error){message.textContent=error.message||"We couldn't join that classroom. Check the code and try again.";}
+        else if(!data){message.textContent="That code could not be confirmed. Check it carefully. Repeated incorrect attempts temporarily pause enrollment for account security.";}
+        else{message.textContent="You joined the classroom successfully.";input.value="";await loadClassrooms();await loadAssignments();}
+      }catch(joinError){
+        message.textContent=joinError?.message||"Classroom enrollment could not be completed. Please try again later.";
+      }finally{
+        button.disabled=false;button.textContent="Join classroom";
+      }
     });
     await loadClassrooms();
     await loadAssignments();
