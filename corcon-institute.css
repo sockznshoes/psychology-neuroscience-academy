@@ -1,0 +1,68 @@
+/* CORCON INSTITUTE · Signature research environment */
+#corcon-institute-app { display: grid; gap: 20px; margin-top: 28px; color: var(--color-text); }
+.cci-hero { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr); gap:28px; align-items:center; padding:clamp(24px,4vw,42px); background:linear-gradient(128deg,var(--color-surface),var(--color-surface-secondary)); border:1px solid var(--color-border); border-left:5px solid var(--color-primary); border-radius:12px; box-shadow:var(--shadow-subtle); }
+.cci-hero h2 { margin:7px 0 12px; font-size:clamp(26px,3.5vw,39px); letter-spacing:-.8px; }
+.cci-hero-intro { max-width:720px; margin:0; color:var(--color-text-secondary); font-size:13px; line-height:2; }
+.cci-kicker { margin:0 0 8px; color:var(--color-warning); font:700 9px/1.6 Arial,sans-serif; letter-spacing:1.8px; text-transform:uppercase; }
+.cci-lens-mark { display:flex; align-items:center; justify-content:center; gap:12px; padding:28px 12px; border:1px solid var(--color-border-dark); border-radius:10px; background:rgba(255,255,255,.28); font:700 12px Arial,sans-serif; letter-spacing:2px; }
+.cci-lens { display:inline-grid; min-height:72px; min-width:92px; place-items:center; padding:14px; border:1px solid var(--color-border-dark); border-radius:7px; background:var(--color-surface); color:var(--color-primary); }
+.cci-lens.context { border-color:var(--color-warning); color:var(--color-heading); }
+.cci-lens-divider { color:var(--color-warning); font:400 24px Georgia,serif; }
+.cci-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.cci-metric { display:grid; gap:4px; padding:16px 18px; border:1px solid var(--color-border); border-radius:8px; background:var(--color-surface); }
+.cci-metric strong { color:var(--color-primary); font:600 28px Georgia,serif; }
+.cci-metric span { color:var(--color-text-secondary); font:11px Arial,sans-serif; }
+.cci-tabs,.cci-subtabs { display:flex; flex-wrap:wrap; gap:8px; padding:10px; border:1px solid var(--color-border); border-radius:8px; background:var(--color-surface-secondary); }
+.cci-tabs button[aria-pressed="true"],.cci-subtabs button[aria-pressed="true"] { background:var(--color-primary); color:white; border-color:var(--color-primary); }
+.cci-content { display:grid; gap:18px; }
+.cci-panel { padding:23px; border:1px solid var(--color-border); border-radius:9px; background:var(--color-surface); box-shadow:var(--shadow-subtle); }
+.cci-panel h3 { margin:0 0 8px; font-size:22px; }
+.cci-muted { color:var(--color-text-secondary); font-size:11px; line-height:1.85; }
+.cci-cycle { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; margin-top:22px; }
+.cci-cycle-step { min-width:0; display:grid; gap:5px; padding:12px 9px; border-top:3px solid var(--color-primary); background:var(--color-surface-secondary); }
+.cci-step-number { color:var(--color-warning); font:700 9px Arial,sans-serif; letter-spacing:1px; }
+.cci-cycle-step strong { color:var(--color-heading); font:700 12px Arial,sans-serif; }
+.cci-cycle-step small { color:var(--color-text-secondary); font:10px/1.5 Arial,sans-serif; }
+.cci-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; margin-top:15px; }
+.cci-field { display:grid; gap:6px; min-width:0; color:var(--color-text); font:600 10px/1.6 Arial,sans-serif; }
+.cci-field span { color:var(--color-text-secondary); }
+.cci-field input,.cci-field textarea,.cci-field select { width:100%; min-width:0; min-height:42px; padding:10px 12px; border:1px solid var(--color-border-dark); border-radius:6px; background:var(--color-form-bg); color:var(--color-text); font:12px/1.6 Arial,sans-serif; }
+.cci-field textarea { resize:vertical; }
+.cci-field input:focus,.cci-field textarea:focus,.cci-field select:focus { outline:3px solid color-mix(in srgb,var(--color-warning) 38%,transparent); outline-offset:1px; border-color:var(--color-primary); }
+.cci-form .cci-button { justify-self:start; align-self:end; }
+.cci-button { min-height:38px; padding:9px 14px; border:1px solid var(--color-primary); border-radius:5px; background:var(--color-primary); color:white; font:700 10px Arial,sans-serif; cursor:pointer; }
+.cci-button:hover { filter:brightness(1.08); }
+.cci-button-secondary { background:transparent; color:var(--color-primary); }
+.cci-project-grid,.cci-evidence-list,.cci-journal-list,.cci-note-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; }
+.cci-project-card,.cci-evidence-card,.cci-journal-card,.cci-note-card { min-width:0; padding:17px; border:1px solid var(--color-border); border-radius:7px; background:var(--color-surface); }
+.cci-project-card h4,.cci-evidence-card h4,.cci-journal-card h4 { margin:4px 0 8px; font-size:17px; }
+.cci-project-card .cci-button,.cci-evidence-card .cci-button,.cci-journal-card .cci-button { margin:10px 7px 0 0; }
+.cci-empty { padding:18px; border:1px dashed var(--color-border-dark); border-radius:7px; color:var(--color-text-secondary); font-size:12px; }
+.cci-progress-track { height:8px; overflow:hidden; border-radius:20px; background:var(--color-surface-secondary); }
+.cci-progress-fill { display:block; height:100%; border-radius:20px; background:var(--color-primary); }
+.cci-workspace-actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.cci-progress-overview { display:grid; gap:8px; max-width:650px; margin:12px 0 18px; }
+.cci-progress-overview strong { color:var(--color-primary); font:700 12px Arial,sans-serif; }
+.cci-blueprint-list { margin-top:14px; }
+.cci-step-select { width:100%; max-width:430px; min-height:42px; padding:9px; border:1px solid var(--color-border-dark); border-radius:6px; background:var(--color-form-bg); color:var(--color-text); }
+.cci-stage-card { margin-top:12px; padding:20px; border:1px solid var(--color-border); border-radius:8px; background:var(--color-surface-secondary); }
+.cci-stage-card h4 { margin:4px 0 8px; font-size:19px; }
+.cci-lens-cue { padding:12px 14px; border-left:3px solid var(--color-warning); background:var(--color-surface); color:var(--color-heading); font:600 11px/1.8 Arial,sans-serif; }
+.cci-stage-card .cci-form { grid-template-columns:1fr; }
+.cci-save-status { color:var(--color-success); font:700 11px Arial,sans-serif; }
+.cci-toolbar { display:flex; flex-wrap:wrap; align-items:end; gap:12px; }
+.cci-analysis-stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; margin:16px 0; }
+.cci-analysis-stat { display:grid; gap:4px; padding:13px; border:1px solid var(--color-border); border-radius:6px; }
+.cci-analysis-stat strong { color:var(--color-primary); font:700 21px Georgia,serif; }
+.cci-analysis-stat span { color:var(--color-text-secondary); font:10px Arial,sans-serif; }
+.cci-chart-wrap { padding:12px; border:1px solid var(--color-border); border-radius:7px; background:var(--color-surface-secondary); }
+.cci-chart-wrap svg { display:block; width:100%; height:auto; color:var(--color-text-secondary); font:11px Arial,sans-serif; }
+.cci-chart-dot { fill:var(--color-primary); stroke:var(--color-surface); stroke-width:1.5; }
+.cci-method-note,.cci-caution { margin:14px 0 0; padding:13px 15px; border-left:3px solid var(--color-warning); background:var(--color-surface-secondary); color:var(--color-text-secondary); font-size:11px; line-height:1.85; }
+.cci-caution { border-left-color:var(--color-primary); }
+.cci-method-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin-top:14px; }
+.cci-method-card { padding:15px; border:1px solid var(--color-border); border-radius:7px; }
+.cci-method-card h4 { margin:4px 0 6px; font-size:16px; }
+.cci-footnote { margin:0; color:var(--color-text-secondary); font:10px/1.7 Arial,sans-serif; }
+@media(max-width:900px) { .cci-cycle { grid-template-columns:repeat(4,minmax(0,1fr)); } .cci-analysis-stats { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:680px) { .cci-hero { grid-template-columns:1fr; } .cci-lens-mark { max-width:420px; justify-self:stretch; } .cci-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .cci-cycle { grid-template-columns:repeat(2,minmax(0,1fr)); } .cci-form,.cci-project-grid,.cci-evidence-list,.cci-journal-list,.cci-method-grid { grid-template-columns:1fr; } .cci-analysis-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .cci-panel { padding:17px; } }
