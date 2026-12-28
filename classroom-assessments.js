@@ -327,6 +327,12 @@ function renderAttempt(card,attempt){
    else if(checks.length){response=[...checks].filter(x=>x.checked).map(x=>{try{return JSON.parse(x.value);}catch(_){return x.value;}});}
    else{const field=form.elements[name];response=field?.value?.trim()||null;}
    return {question_id:q.id,response};
+   const unanswered=answers.find((answer,index)=>{
+    if(questions[index]?.required!==true)return false;
+    const response=answer.response;
+    return response===null||response===undefined||(typeof response==="string"&&!response.trim())||(Array.isArray(response)&&response.length===0);
+   });
+   if(unanswered){status(form.querySelector("[data-submit-status]"),"Answer every required question before submitting.","error");submit.disabled=false;return;}
   });
   const {data,error}=await db().rpc("corcon_submit_assessment",{p_attempt_id:attempt.attempt_id,p_answers:answers});
   if(error){status(form.querySelector("[data-submit-status]"),error.message,"error");submit.disabled=false;return;}
