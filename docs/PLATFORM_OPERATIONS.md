@@ -50,7 +50,7 @@ If earlier migrations have not been applied, apply the migration files in numeri
 
 Until migration 009 is applied, curriculum progress remains saved locally and through the existing private account-data bridge. The new teacher-visible progress summary will show as unavailable rather than blocking sign-in or lessons.
 
-## Classroom and assessment migrations 010-014
+## Classroom and assessment migrations 010-017
 
 These migrations extend the classroom student portal, structured lessons, assessment review, teacher analytics, and answer-release privacy. They are separate from GitHub commits and must be applied in order after the earlier migrations.
 
@@ -63,14 +63,24 @@ These migrations extend the classroom student portal, structured lessons, assess
 | 014 | `202612270014_corcon_assessment_answer_release_guard.sql` | Prevents student review from exposing answer keys or explanations unless the teacher enabled result release. |
 | 015 | `202612270015_corcon_nonempty_assignment_submission.sql` | Rejects blank or whitespace-only written assignment submissions at the database RPC boundary. |
 | 016 | `202612270016_corcon_assessment_attempt_concurrency_and_expiry.sql` | Serializes simultaneous attempt starts per student and preserves manual grading when timed attempts expire. |
+| 017 | `202612270017_corcon_developer_only_academy_catalog_sync.sql` | Restricts changes to the shared Academy assessment catalog and answer keys to Developer accounts. |
 
-**Important:** migration 014 corrects an answer-release gap in migration 012. Apply it before allowing students to use the assessment review feature. It does not change a teacher's release setting; it enforces that setting at the database RPC boundary. Migration 015 also makes the written-assignment submission RPC reject empty or whitespace-only responses, even if a request bypasses the website form. Migration 016 prevents simultaneous start requests from exceeding an assessment's attempt limit and keeps expired written-response questions in the teacher grading queue.
+**Important:** migration 014 corrects an answer-release gap in migration 012. Apply it before allowing students to use the assessment review feature. It does not change a teacher's release setting; it enforces that setting at the database RPC boundary. Migration 015 also makes the written-assignment submission RPC reject empty or whitespace-only responses, even if a request bypasses the website form. Migration 016 prevents simultaneous start requests from exceeding an assessment's attempt limit and keeps expired written-response questions in the teacher grading queue. Migration 017 makes canonical Academy assessment synchronization a Developer-only publishing operation; teachers can still assign published Academy assessments and create their own assessments.
 
-If migrations 001-015 are already applied, apply migration 016 alone. If migrations 009-016 are all pending and 001-008 are already applied, apply 009, 010, 011, 012, 013, 014, 015, and 016 in that exact order. If any earlier migration is pending, resolve the earlier sequence first. Do not assume that a file being present in GitHub means its SQL has run in Supabase.
+If migrations 001-016 are already applied, apply migration 017 alone. If migrations 009-017 are all pending and 001-008 are already applied, apply 009, 010, 011, 012, 013, 014, 015, 016, and 017 in that exact order. If any earlier migration is pending, resolve the earlier sequence first. Do not assume that a file being present in GitHub means its SQL has run in Supabase.
+
+
+## Academy assessment catalog publishing
+
+The browser no longer exposes shared Academy question-bank synchronization in the Teacher Workspace. Teachers can continue to assign published Academy assessments and create private teacher-owned assessments. The canonical catalog is refreshed from the curriculum's current lesson question banks in **Developer Workspace → Academy assessment catalog → Sync lesson question bank**.
+
+Migration 017 replaces the old teacher-authorized synchronization rule with a Developer-role check. Apply it after migrations 001-016. This prevents a teacher account from changing shared Academy question text, options, explanations, or answer keys through a direct RPC call. The Developer dashboard action uses the signed-in account's Supabase session; no service-role key is placed in the browser.
+
+This change restricts future catalog writes. It does not independently verify the existing catalog records or restore any previously altered records. Review the live database and compare existing Academy assessment content against the source-controlled lesson banks before treating historical records as verified.
 
 ## Database security regression checks
 
-The CorCon structural quality workflow also inspects the SQL source of migrations 009-016. It guards the private learner-notes and comprehension-response boundaries, owner-scoped student progress and assessment review, classroom-scoped teacher analytics, answer-key and explanation release settings, non-empty assignment submissions, and serialized assessment attempt starts. These are source-level regression checks, not a live Supabase penetration test and not proof that the migrations have been applied.
+The CorCon structural quality workflow also inspects the SQL source of migrations 009-017. It guards the private learner-notes and comprehension-response boundaries, owner-scoped student progress and assessment review, classroom-scoped teacher analytics, answer-key and explanation release settings, non-empty assignment submissions, serialized assessment attempt starts, and Developer-only writes to the shared Academy question bank. These are source-level regression checks, not a live Supabase penetration test and not proof that the migrations have been applied.
 
 ## Quality checks
 
