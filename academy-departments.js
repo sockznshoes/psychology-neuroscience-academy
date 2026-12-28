@@ -553,16 +553,25 @@
       body.pnra-large-text{font-size:16px}
       body.pnra-large-text .pnra-suite-card p,body.pnra-large-text .pnra-suite-row p,body.pnra-large-text .pnra-suite-count,body.pnra-large-text .pnra-suite-form label{font-size:14px}
       body.pnra-reduced-motion *,body.pnra-reduced-motion *::before,body.pnra-reduced-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+      body.pnra-reading-mode .page-section>p,body.pnra-reading-mode .page-section li,body.pnra-reading-mode .pnra-suite-panel p,body.pnra-reading-mode .cci-panel p{line-height:1.9!important}
+      body.pnra-reading-mode .page-section>p,body.pnra-reading-mode .pnra-suite-panel p,body.pnra-reading-mode .cci-hero-intro{max-width:78ch}
+      body[data-reading-width="narrow"] .page-section>.pnra-suite-panel,body[data-reading-width="narrow"] .page-section>#corcon-institute-app{max-width:920px;margin-left:auto;margin-right:auto}
+      body[data-reading-width="standard"] .page-section>.pnra-suite-panel,body[data-reading-width="standard"] .page-section>#corcon-institute-app{max-width:1160px;margin-left:auto;margin-right:auto}
+      body[data-reading-width="wide"] .page-section>.pnra-suite-panel,body[data-reading-width="wide"] .page-section>#corcon-institute-app{max-width:none}
+      body.pnra-high-contrast :is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--color-primary)!important;outline-offset:3px!important}
+      body.pnra-high-contrast .pnra-suite-panel,body.pnra-high-contrast .cci-panel,body.pnra-high-contrast .cci-project-card,body.pnra-high-contrast .cci-evidence-card{border-width:2px}
+      body.pnra-high-contrast a:not(.corcon-institute-cta){text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+
     `;    document.head.appendChild(style);
   }
 
-  function applyPreferences(prefs=load("preferences",{theme:"academia-light",largeText:false,reducedMotion:false})){
+  function applyPreferences(prefs=load("preferences",{theme:"academia-light",largeText:false,reducedMotion:false,readingMode:false,readingWidth:"standard",highContrast:false})){
     const requested=prefs.theme==="dark"?"academia-dark":prefs.theme==="light"?"academia-light":prefs.theme;
     const selected=THEMES.find(theme=>theme.id===requested)||THEMES[0];
     document.body.dataset.theme=selected.id;
     document.body.classList.toggle("pnra-dark-academia",selected.mode==="dark");
     document.body.classList.toggle("pnra-large-text",!!prefs.largeText);
-    document.body.classList.toggle("pnra-reduced-motion",!!prefs.reducedMotion);
+    document.body.classList.toggle("pnra-reduced-motion",!!prefs.reducedMotion);\n    document.body.classList.toggle("pnra-reading-mode",!!prefs.readingMode);\n    document.body.classList.toggle("pnra-high-contrast",!!prefs.highContrast);\n    document.body.dataset.readingWidth=["narrow","standard","wide"].includes(prefs.readingWidth)?prefs.readingWidth:"standard";
     const themeColor=document.querySelector('meta[name="theme-color"]');
     if(themeColor)themeColor.setAttribute("content",selected.tokens["--color-primary"]);
   }
@@ -1473,7 +1482,7 @@
 
   function renderSettings(){
     const root=$("#settings-app");if(!root)return;root.replaceChildren();
-    const prefs=load("preferences",{theme:"academia-light",largeText:false,reducedMotion:false});
+    const prefs=load("preferences",{theme:"academia-light",largeText:false,reducedMotion:false,readingMode:false,readingWidth:"standard",highContrast:false});
     const panel=document.createElement("div");panel.className="pnra-suite-panel";
     const h=document.createElement("h2");h.textContent="Appearance and accessibility";
     const intro=document.createElement("p");intro.className="pnra-suite-count";intro.textContent="Choose a complete colour system for the Academy. Each palette is designed as a coordinated light or dark environment.";
@@ -1512,13 +1521,20 @@
     const accessHeading=document.createElement("h3");accessHeading.className="pnra-theme-heading";accessHeading.textContent="Accessibility";
     const largeLabel=document.createElement("label");largeLabel.className="pnra-suite-check";const large=document.createElement("input");large.type="checkbox";large.checked=!!prefs.largeText;largeLabel.append(large,document.createTextNode("Use larger text"));
     const motionLabel=document.createElement("label");motionLabel.className="pnra-suite-check";const motion=document.createElement("input");motion.type="checkbox";motion.checked=!!prefs.reducedMotion;motionLabel.append(motion,document.createTextNode("Reduce animations and transitions"));
+    const readingLabel=document.createElement("label");readingLabel.className="pnra-suite-check";const reading=document.createElement("input");reading.type="checkbox";reading.checked=!!prefs.readingMode;readingLabel.append(reading,document.createTextNode("Use comfortable reading mode with relaxed line spacing"));
+    const contrastLabel=document.createElement("label");contrastLabel.className="pnra-suite-check";const contrast=document.createElement("input");contrast.type="checkbox";contrast.checked=!!prefs.highContrast;contrastLabel.append(contrast,document.createTextNode("Strengthen focus indicators and content borders"));
+    const widthLabel=document.createElement("label");widthLabel.className="pnra-suite-check";widthLabel.append(document.createTextNode("Reading content width"));
+    const widthSelect=document.createElement("select");widthSelect.className="pnra-reading-width-select";
+    [["narrow","Narrow"],["standard","Standard"],["wide","Wide"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;widthSelect.append(option);});
+    widthSelect.value=["narrow","standard","wide"].includes(prefs.readingWidth)?prefs.readingWidth:"standard";widthLabel.append(widthSelect);
     const updateAccessibility=()=>{
-      const next={...prefs,theme:currentTheme().id,largeText:large.checked,reducedMotion:motion.checked};
+      const next={...prefs,theme:currentTheme().id,largeText:large.checked,reducedMotion:motion.checked,readingMode:reading.checked,readingWidth:widthSelect.value,highContrast:contrast.checked};
       Object.assign(prefs,next);save("preferences",next);applyPreferences(next);
     };
     large.addEventListener("change",updateAccessibility);motion.addEventListener("change",updateAccessibility);
+    reading.addEventListener("change",updateAccessibility);widthSelect.addEventListener("change",updateAccessibility);contrast.addEventListener("change",updateAccessibility);
     const prefNote=document.createElement("p");prefNote.className="pnra-suite-count";prefNote.textContent="Your selected palette and accessibility preferences are saved to your CorCon account and restored when you sign in.";
-    panel.append(h,intro,galleryHeading,grid,themeStatus,accessHeading,largeLabel,motionLabel,prefNote);
+    panel.append(h,intro,galleryHeading,grid,themeStatus,accessHeading,largeLabel,motionLabel,readingLabel,widthLabel,contrastLabel,prefNote);
     const dataPanel=document.createElement("div");dataPanel.className="pnra-suite-panel";dataPanel.style.marginTop="16px";
     const dh=document.createElement("h2");dh.textContent="Workspace data management";
     const p=document.createElement("p");p.textContent="Your notes, planner tasks, projects, maps, case analyses, references, research journals, data summaries, scholarly resources, symposium drafts, and learning progress are saved to your CorCon account and synchronized across signed-in devices when online. Export a backup for additional protection or transfer.";
