@@ -36,6 +36,7 @@
     "https://unpkg.com/three@0.137.0/examples/js/loaders/DRACOLoader.js",
     "brain-atlas-companion.js?v=hip-expression-map-20261226b",
     "academy-departments.js?v=research-and-portfolio-exports-20261227",
+    "corcon-institute.js?v=corcon-institute-20261228",
     "developer-dashboard.js?v=developer-assessment-panel-layout-20261228",
     "teacher-application.js?v=teacher-destination-pages-20261226",
     "teacher-classrooms.js?v=formula-safe-gradebook2-20261228",
