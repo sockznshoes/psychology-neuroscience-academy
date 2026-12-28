@@ -50,6 +50,22 @@ if (!catalogSyncMigration) {
   }
 }
 
+const assessmentWriteMigration = sources.find(item => item.file.startsWith("202612270018_"));
+if (!assessmentWriteMigration) {
+  fail("Assessment RPC write-boundary migration 018 is missing.");
+} else {
+  const normalized = assessmentWriteMigration.source.toLowerCase().replace(/\\s+/g, " ");
+  const requiredGuards = [
+    "on public.classroom_assessment_assignments as restrictive for insert to authenticated with check (false)",
+    "on public.classroom_assessment_assignments as restrictive for update to authenticated using (false) with check (false)",
+    "on public.classroom_assessment_assignments as restrictive for delete to authenticated using (false)",
+    "on public.corcon_assessment_answers as restrictive for update to authenticated using (false) with check (false)"
+  ];
+  for (const guard of requiredGuards) {
+    if (!normalized.includes(guard)) fail("Migration 018 is missing a restrictive assessment write guard: " + guard);
+  }
+}
+
 const createdTables = new Set();
 const enabledTables = new Set();
 const policyTables = new Set();
