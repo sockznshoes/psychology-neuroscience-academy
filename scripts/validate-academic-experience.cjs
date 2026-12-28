@@ -63,7 +63,7 @@ const banks = quizApi?.getQuestionBanks?.() || {};
 check(typeof curriculum?.openLesson === "function", "Curriculum public lesson-navigation API is missing.");
 check(typeof curriculum?.openCourse === "function", "Curriculum public course-overview navigation API is missing.");
 check(courses.length >= 14, "Expected at least 14 structured courses after the CorCon research expansion; found " + courses.length + ".");
-check(lessons.length >= 101, "Expected at least 101 structured lessons after the CorCon research expansion; found " + lessons.length + ".");
+check(lessons.length >= 103, "Expected at least 103 structured lessons after the CorCon research expansion; found " + lessons.length + ".");
 check(terms.length >= 343, "Expected at least 343 academic vocabulary terms after the CorCon research expansion; found " + terms.length + ".");
 
 const duplicates = values => [...new Set(values.filter((value, index) => values.indexOf(value) !== index))];
@@ -84,7 +84,7 @@ check(Boolean(integrityCourse), "Research Integrity and Open Science course is m
 
 const researchInstituteCourses = [
   ["advanced-research-methods", 8],
-  ["quantitative-analysis-modeling", 8],
+  ["quantitative-analysis-modeling", 10],
   ["prevention-science-program-evaluation", 9]
 ];
 const instituteLessonIds = [
