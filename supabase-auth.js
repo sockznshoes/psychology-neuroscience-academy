@@ -43,7 +43,7 @@
     "teacher-application.js?v=teacher-destination-pages-20261226",
     "teacher-classrooms.js?v=corcon-rubric-assignment-templates-20261228",
     "classroom-assessments.js?v=academy-answer-value-match2-20261228",
-    "classroom-learning.js?v=student-data-error-guards-20261227"
+    "classroom-learning.js?v=discussion-status-verification-20261228"
   ];
 
   const nativeSet = Storage.prototype.setItem;
