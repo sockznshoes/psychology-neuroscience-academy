@@ -796,7 +796,8 @@
             } else window.CurriculumModule?.openCourse(item.courseId);
           } else if (item.kind === "Vocabulary") {
             window.CorConSearchSelection = { type: "vocabulary", term: item.term };
-            document.querySelector('a[href="#flashcards"]')?.click();
+            document.querySelector('a[href="#encyclopedia"]')?.click();
+            window.AcademyVocabularyExplorer?.searchTerm?.(item.term);
           }
         });
         results.append(button);
