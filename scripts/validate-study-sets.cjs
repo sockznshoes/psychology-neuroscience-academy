@@ -4,6 +4,8 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const read = file => fs.readFileSync(file, "utf8");
+const flashcardSource = read("lesson-flashcards.js");
+const loaderSource = read("supabase-auth.js");
 const errors = [];
 let readyHandlers = [];
 
@@ -94,6 +96,23 @@ if (terms.length < 200) {
 }
 if (!flashcards || !quizzes) {
   errors.push("Flashcard or quiz module did not initialize in the test environment.");
+}
+
+if (!flashcardSource.includes('card.setAttribute("aria-pressed", String(flipped))')) {
+  errors.push("Lesson flashcard must expose its flipped state through aria-pressed.");
+}
+if (!flashcardSource.includes('event.key === "Enter" || event.key === " "')) {
+  errors.push("Lesson flashcards must support keyboard activation with Enter and Space.");
+}
+if (!flashcardSource.includes(".lesson-flashcard:focus-visible") ||
+    !flashcardSource.includes("outline: 3px solid #a9824c")) {
+  errors.push("Lesson flashcards must have a visible keyboard-focus indicator.");
+}
+if (!flashcardSource.includes('hint.setAttribute("aria-live", "polite")')) {
+  errors.push("Lesson flashcard state guidance must be announced politely to assistive technology.");
+}
+if (!loaderSource.includes("lesson-flashcards.js?v=accessible-toggle-state-20261228")) {
+  errors.push("Lesson flashcard loader cache version is stale.");
 }
 
 const flashcardCounts = [];
