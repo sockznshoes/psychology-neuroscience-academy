@@ -110,8 +110,7 @@ if (integrityCourse) {
 for (const id of newLessonIds) {
   check(lessons.some(lesson => lesson.id === id), "Missing curriculum lesson: " + id + ".");
   check(Array.isArray(banks[id]) && banks[id].length >= 4, "Missing dedicated assessment bank for " + id + ".");
-  const explicitBankPattern = new RegExp('["\\\\x27]' + id + '["\\\\x27]\\\\s*:\\\\s*\\\\[');
-  check(explicitBankPattern.test(quizSource), "Assessment bank is not explicitly authored for " + id + ".");
+  check(quizSource.includes('"' + id + '": ['), "Assessment bank is not explicitly authored for " + id + ".");
 }
 
 let questionCount = 0;
