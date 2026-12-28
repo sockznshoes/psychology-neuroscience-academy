@@ -56,6 +56,7 @@
   let activeDisplayName = "";
   let activeRole = "student";
   let activePortal = "individual";
+  let portalWasSelected = false;
   let pendingSession = null;
   let appLoaded = false;
   let signingOut = false;
@@ -156,6 +157,7 @@
     shell.querySelectorAll("[data-portal]").forEach(button => {
       button.addEventListener("click", () => {
         activePortal = button.dataset.portal;
+        portalWasSelected = true;
         if (pendingSession) {
           enterAcademy(pendingSession).catch(error => {
             renderAuth("signin");
@@ -710,9 +712,18 @@
     }
     const storedRole = String(roleRecord.role || "student").toLowerCase();
     activeRole = ["student", "teacher", "developer"].includes(storedRole) ? storedRole : "student";
-    // The selected student portal is preserved: independent learners receive
-    // the full self-directed academy, while classroom students receive the
-    // restricted teacher-assigned learning environment.
+    // Restore the learner's previously selected portal on returning sessions.
+    // A fresh explicit portal choice takes precedence over the saved preference.
+    if (activeRole === "student" && !portalWasSelected) {
+      const { data: learningProfile } = await client
+        .from("user_learning_profiles")
+        .select("learning_mode")
+        .eq("user_id", activeUser.id)
+        .maybeSingle();
+      activePortal = learningProfile?.learning_mode === "individual" ? "individual" : "classroom";
+    }
+    // Independent learners use the full self-directed academy; classroom
+    // students use the restricted teacher-assigned learning environment.
     if (activePortal === "individual" && activeRole !== "student") {
       activeUser = null;
       activeDisplayName = "";
