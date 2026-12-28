@@ -5,6 +5,7 @@
 -- classroom_assessment_assignments (which was omitted from the earlier inventory).
 -- Assessment hardening migrations 022-024 add submission question-ID checks,
 -- written-response grading boundaries, and Academy answer-key value alignment.
+-- Migration 025 adds a private, per-account classroom join-code throttle table.
 
 -- 1. Expected application tables: existence, RLS, and policy coverage.
 with expected_tables(table_name) as (
@@ -226,3 +227,50 @@ select
 -- This inventory is not a substitute for cross-account authorization tests
 -- using separate student, teacher, and developer test accounts. Catalog
 -- inspection alone cannot prove that users cannot access another account's data.
+
+
+-- 9. Verify the private classroom join-code throttle boundary introduced by
+-- migration 025. The throttle table intentionally has RLS enabled and no
+-- policies; browser roles must have no direct table privileges.
+select
+  c.oid is not null as throttle_table_exists,
+  coalesce(c.relrowsecurity, false) as row_level_security_enabled,
+  (
+    select count(*) from pg_policies p
+    where p.schemaname = 'public'
+      and p.tablename = 'corcon_classroom_join_attempts'
+  ) as policy_count,
+  has_table_privilege('authenticated', 'public.corcon_classroom_join_attempts', 'SELECT') as authenticated_can_select,
+  has_table_privilege('authenticated', 'public.corcon_classroom_join_attempts', 'INSERT') as authenticated_can_insert,
+  has_table_privilege('authenticated', 'public.corcon_classroom_join_attempts', 'UPDATE') as authenticated_can_update,
+  has_table_privilege('authenticated', 'public.corcon_classroom_join_attempts', 'DELETE') as authenticated_can_delete,
+  has_table_privilege('anon', 'public.corcon_classroom_join_attempts', 'SELECT') as anon_can_select,
+  has_table_privilege('anon', 'public.corcon_classroom_join_attempts', 'INSERT') as anon_can_insert,
+  has_table_privilege('anon', 'public.corcon_classroom_join_attempts', 'UPDATE') as anon_can_update,
+  has_table_privilege('anon', 'public.corcon_classroom_join_attempts', 'DELETE') as anon_can_delete
+from pg_class c
+where c.relnamespace = 'public'::regnamespace
+  and c.relname = 'corcon_classroom_join_attempts'
+  and c.relkind in ('r', 'p');
+
+-- 10. Verify the rate-limited classroom enrollment RPC remains protected.
+select
+  p.proname as function_name,
+  p.prosecdef as security_definer,
+  p.proconfig as function_settings,
+  has_function_privilege('anon', p.oid, 'EXECUTE') as anon_can_execute,
+  has_function_privilege('authenticated', p.oid, 'EXECUTE') as authenticated_can_execute,
+  position('pg_advisory_xact_lock' in pg_get_functiondef(p.oid)) > 0 as serializes_account_attempts,
+  position('failed_attempts_value >= 5' in pg_get_functiondef(p.oid)) > 0 as five_failure_threshold_present,
+  position('15 minutes' in pg_get_functiondef(p.oid)) > 0 as cooldown_present,
+  position('return null' in pg_get_functiondef(p.oid)) > 0 as failed_attempt_counter_can_commit
+from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'public'
+  and p.proname = 'corcon_join_classroom';
+
+-- The throttle table should exist, have RLS enabled, have zero direct-access
+-- policies, and show false for every anon/authenticated table privilege.
+-- The enrollment RPC should be SECURITY DEFINER, callable by authenticated,
+-- not callable by anon/PUBLIC, and contain the per-account serialized
+-- five-failure / 15-minute cooldown logic.
