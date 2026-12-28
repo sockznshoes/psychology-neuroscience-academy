@@ -89,6 +89,11 @@ check(assessmentUi.includes('const requiredAttr=q.required===false?"":" required
 check((assessmentUi.match(/\?\[\{value:true,label:"True"\},\{value:false,label:"False"\}\]/g) || []).length >= 2, "Assessment taking and review must both supply fallback True/False labels for legacy records.");
 check(assessmentUi.includes("syncAcademyCatalog:syncCatalog"), "Assessment catalog sync must be exposed for the protected Developer workspace.");
 check(developerDashboard.includes('id="corcon-dev-assessment-sync"') && developerDashboard.includes("syncAcademyCatalog"), "Developer workspace must expose the canonical Academy catalog synchronization action.");
+const heroStart = developerDashboard.indexOf('<section class="corcon-dev-hero">');
+const heroEnd = developerDashboard.indexOf("</section>", heroStart);
+const catalogPanel = developerDashboard.indexOf('<section class="corcon-dev-panel" id="corcon-dev-assessment-catalog">');
+const statsPanel = developerDashboard.indexOf('<section class="corcon-dev-stats"');
+check(heroStart >= 0 && heroEnd > heroStart && catalogPanel > heroEnd && statsPanel > catalogPanel, "Academy catalog maintenance must be a standalone Developer Workspace panel outside the hero.");
 check(/not public\.corcon_is_developer\(\)/.test(fs.readFileSync(path.join(root, "supabase/migrations/202612270017_corcon_developer_only_academy_catalog_sync.sql"), "utf8")), "Migration 017 must require Developer authorization for catalog writes.");
 console.log("[platform-audit] Admin Edge Function security invariants: 5");
 for (const error of errors) console.error("[platform-audit] ERROR: " + error);
