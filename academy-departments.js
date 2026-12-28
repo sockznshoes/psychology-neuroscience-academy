@@ -18,6 +18,18 @@
     try { localStorage.setItem("pnra_suite_" + key, JSON.stringify(value)); return true; }
     catch (_) { return false; }
   };
+
+  function downloadText(filename, content, type = "text/plain;charset=utf-8") {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   const THEMES =   [
     {
       "id": "academia-light",
@@ -859,6 +871,29 @@
     const toolkit=document.createElement("section");toolkit.className="pnra-suite-panel";toolkit.style.marginTop="16px";
     const h=document.createElement("h2");h.textContent="Research design builder";
     const intro=document.createElement("p");intro.textContent="Turn an early idea into a structured study outline. This is a planning aid, not ethics approval or a substitute for supervision.";
+    const exportPanel=document.createElement("div");exportPanel.className="pnra-suite-panel";exportPanel.style.margin="14px 0";
+    const exportHeading=document.createElement("h3");exportHeading.textContent="Research workspace backup";
+    const exportDescription=document.createElement("p");exportDescription.className="pnra-suite-count";exportDescription.textContent="Export your research projects, designs, literature matrix, journal, milestones, data summaries, reading shelf, and symposium drafts as one JSON backup. The file may contain private notes and should be stored securely.";
+    const exportButton=document.createElement("button");exportButton.type="button";exportButton.className="pnra-suite-button secondary";exportButton.textContent="Export research workspace backup";
+    const exportStatus=document.createElement("p");exportStatus.className="pnra-suite-count";exportStatus.setAttribute("role","status");exportStatus.setAttribute("aria-live","polite");
+    exportButton.addEventListener("click",()=>{
+      const backup={
+        schemaVersion:1,
+        academy:"Cortex / Context (CorCon)",
+        exportedAt:new Date().toISOString(),
+        researchProjects:load("research_projects",[]),
+        researchDesigns:load("research_designs",[]),
+        literatureEvidence:load("research_evidence",[]),
+        researchJournal:load("research_journal",[]),
+        milestones:load("research_milestones",[]),
+        dataAnalyses:load("research_data_analyses",[]),
+        scholarlyResources:load("scholarly_resources",[]),
+        symposiumDrafts:load("research_symposium_submissions",[])
+      };
+      downloadText("corcon-research-workspace-backup.json",JSON.stringify(backup,null,2),"application/json;charset=utf-8");
+      exportStatus.textContent="Research workspace backup prepared. Keep the exported file somewhere private and secure.";
+    });
+    exportPanel.append(exportHeading,exportDescription,exportButton,exportStatus);
     const guide=document.createElement("div");guide.className="pnra-suite-grid";
     const guides=[
       ["Experimental","The researcher manipulates an independent variable and measures an outcome, with random assignment where feasible. Strong designs can support causal inference when well controlled."],
@@ -1034,7 +1069,7 @@
     if(!submissions.length){const empty=document.createElement("p");empty.className="pnra-suite-empty";empty.textContent="No symposium drafts yet.";symposiumList.append(empty);}
     submissions.slice().reverse().forEach(item=>{const card=document.createElement("article");card.className="pnra-suite-card";const meta=document.createElement("p");meta.className="pnra-suite-tag";meta.textContent=[item.track,item.status].filter(Boolean).join(" · ");const title=document.createElement("h3");title.textContent=item.title;const detail=document.createElement("p");detail.textContent="Question: "+item.question+" | Method: "+item.method+" | Findings / anticipated results: "+item.findings;const exportButton=document.createElement("button");exportButton.type="button";exportButton.className="pnra-suite-button secondary";exportButton.textContent="Export outline";exportButton.addEventListener("click",()=>{const markdown="# "+item.title+"\n\n**Track:** "+item.track+"\n**Status:** "+item.status+"\n\n## Research question\n"+item.question+"\n\n## Methodology\n"+item.method+"\n\n## Findings or anticipated results\n"+item.findings+"\n\n## Limitations and next steps\n"+(item.limitations||"Not specified")+"\n\n## Ethical considerations\n"+(item.ethics||"Not specified")+"\n";const blob=new Blob([markdown],{type:"text/markdown;charset=utf-8"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="corcon-symposium-outline.md";link.click();URL.revokeObjectURL(url);});const remove=document.createElement("button");remove.type="button";remove.className="pnra-suite-button secondary";remove.textContent="Delete draft";remove.addEventListener("click",()=>{save("research_symposium_submissions",load("research_symposium_submissions",[]).filter(x=>x.id!==item.id));renderResearch();});card.append(meta,title,detail,exportButton,remove);symposiumList.append(card);});
     symposiumPanel.append(symposiumTitle,symposiumIntro,symposiumForm,symposiumList);
-    toolkit.append(h,intro,guide,ethics,designForm,designList,evidencePanel,journalPanel,milestonePanel,dataLab,resourcePanel,symposiumPanel);root.append(toolkit);
+    toolkit.append(h,intro,exportPanel,guide,ethics,designForm,designList,evidencePanel,journalPanel,milestonePanel,dataLab,resourcePanel,symposiumPanel);root.append(toolkit);
   }
 
   function renderMaps(){
@@ -1271,7 +1306,53 @@
       const blob=new Blob([output],{type:"text/html;charset=utf-8"});
       const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="corcon-academic-portfolio.html";link.click();URL.revokeObjectURL(url);
     });
-    root.append(exportButton);
+    const markdownButton=document.createElement("button");markdownButton.type="button";markdownButton.className="pnra-suite-button secondary";markdownButton.textContent="Export portfolio as Markdown";
+    markdownButton.addEventListener("click",()=>{
+      const lines=[
+        "# "+(profile.displayName||"Academic Portfolio"),
+        "",
+        "**Academic focus:** "+(profile.academicFocus||"Not specified"),
+        "",
+        "## Research interests",
+        profile.interests||"Not specified",
+        "",
+        "## Academic statement",
+        profile.statement||"Not specified",
+        "",
+        "## Selected academic work"
+      ];
+      entries.forEach(entry=>{
+        lines.push("", "### "+(entry.title||"Untitled work"), "", "**Type:** "+(entry.type||"Academic work"), "", entry.summary||"", "");
+        if(entry.role)lines.push("**Contribution:** "+entry.role,"");
+        if(entry.date)lines.push("**Date:** "+entry.date,"");
+        if(entry.source)lines.push("**Source:** "+entry.source,"");
+      });
+      lines.push("","## Research projects");
+      if(projects.length)projects.forEach(project=>lines.push("- **"+(project.title||"Research project")+"**: "+(project.question||project.description||"")));
+      else lines.push("- No research projects recorded.");
+      lines.push("","## Literature sources");
+      if(evidence.length)evidence.forEach(source=>lines.push("- "+(source.citation||source.title||"Untitled source")+" "+(source.identifier||"")));
+      else lines.push("- No literature sources recorded.");
+      lines.push("","## Curriculum progress");
+      courseRows.forEach(course=>lines.push("- "+course.title+": "+course.count+" of "+course.total+" lessons completed ("+course.percent+"%)."));
+      lines.push("","_Completion reflects lessons marked complete. It is not an official grade, transcript, or credential._");
+      downloadText("corcon-academic-portfolio.md",lines.join("\n"),"text/markdown;charset=utf-8");
+    });
+    const jsonButton=document.createElement("button");jsonButton.type="button";jsonButton.className="pnra-suite-button secondary";jsonButton.textContent="Export portfolio data as JSON";
+    jsonButton.addEventListener("click",()=>{
+      const bundle={
+        schemaVersion:1,
+        academy:"Cortex / Context (CorCon)",
+        exportedAt:new Date().toISOString(),
+        profile,
+        entries,
+        courseProgress:courseRows,
+        researchProjects:projects,
+        literatureEvidence:evidence
+      };
+      downloadText("corcon-academic-portfolio-data.json",JSON.stringify(bundle,null,2),"application/json;charset=utf-8");
+    });
+    root.append(exportButton,markdownButton,jsonButton);
   }
 
   function renderSettings(){
