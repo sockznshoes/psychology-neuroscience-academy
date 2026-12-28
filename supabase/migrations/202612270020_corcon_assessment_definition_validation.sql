@@ -15,6 +15,7 @@ declare
   question_item jsonb;
   option_item jsonb;
   option_value jsonb;
+  answer_key_item jsonb;
   correct_value jsonb;
   options_value jsonb;
   question_type_value text;
@@ -41,7 +42,7 @@ begin
     raise exception 'The assessment title must contain 2 to 220 characters.';
   end if;
 
-  if jsonb_typeof(p_assessment->'questions') <> 'array'
+  if jsonb_typeof(p_assessment->'questions') is distinct from 'array'
      or jsonb_array_length(p_assessment->'questions') < 1
      or jsonb_array_length(p_assessment->'questions') > 100 then
     raise exception 'Add between 1 and 100 questions.';
@@ -88,7 +89,7 @@ begin
   loop
     position_value := position_value + 1;
 
-    if jsonb_typeof(question_item) <> 'object' then
+    if jsonb_typeof(question_item) is distinct from 'object' then
       raise exception 'Every question must be a JSON object.';
     end if;
 
@@ -149,7 +150,7 @@ begin
         if jsonb_typeof(option_item) <> 'object'
            or not (option_item ? 'value')
            or jsonb_typeof(option_item->'value') not in ('string', 'number')
-           or jsonb_typeof(option_item->'label') <> 'string'
+           or jsonb_typeof(option_item->'label') is distinct from 'string'
            or char_length(btrim(option_item->>'label')) < 1
            or char_length(option_item->>'label') > 500 then
           raise exception 'Each option needs a unique string/number value and a label of 1 to 500 characters.';
@@ -176,18 +177,18 @@ begin
           raise exception 'A multiple-choice answer key must match one listed option.';
         end if;
       else
-        if jsonb_typeof(correct_value) <> 'array'
+        if jsonb_typeof(correct_value) is distinct from 'array'
            or jsonb_array_length(correct_value) < 1 then
           raise exception 'A multiple-select answer key must contain at least one option value.';
         end if;
 
-        for option_value in select value from jsonb_array_elements(correct_value)
+        for answer_key_item in select value from jsonb_array_elements(correct_value)
         loop
-          if jsonb_typeof(option_value) not in ('string', 'number')
+          if jsonb_typeof(answer_key_item) not in ('string', 'number')
              or not exists(
                select 1
-               from jsonb_array_elements(options_value) as option_rows(option_value)
-               where option_value->'value' = option_value
+               from jsonb_array_elements(options_value) as candidate_rows(candidate_option)
+               where candidate_option->'value' = answer_key_item
              ) then
             raise exception 'Every multiple-select answer key must match a listed option.';
           end if;
@@ -203,7 +204,7 @@ begin
         end if;
       end if;
     elsif question_type_value = 'true_false' then
-      if jsonb_typeof(correct_value) <> 'boolean' then
+      if jsonb_typeof(correct_value) is distinct from 'boolean' then
         raise exception 'A true/false question must have a Boolean answer key.';
       end if;
       options_value := '[]'::jsonb;
