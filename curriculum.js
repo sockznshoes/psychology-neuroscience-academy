@@ -8,7 +8,8 @@
  * EXPANSION
  * - Preserves the original ten Foundations of Psychology lesson IDs.
  * - Adds 24 structured lessons across four additional courses.
- * - Adds six lessons across three Biological Psychology modules.\n * - Adds advanced research methods, quantitative modeling, and prevention science curricula.
+ * - Adds six lessons across three Biological Psychology modules.
+ * - Adds advanced research methods, quantitative modeling, and prevention science curricula.
  * - Adds 12 structured lessons across Social Psychology and Personality Psychology.
  * - Adds six structured lessons in Clinical Psychology and Psychopathology.
  * - Adds six structured lessons in Forensic Psychology and Psychology & Law.
