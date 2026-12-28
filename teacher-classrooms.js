@@ -362,7 +362,9 @@
 
     const exportGradebook=document.getElementById("corcon-export-gradebook");
     const exportStatus=document.getElementById("corcon-gradebook-export-status");
-    exportGradebook?.addEventListener("click",()=>{
+    if(exportGradebook&&exportGradebook.dataset.exportBound!=="true"){
+      exportGradebook.dataset.exportBound="true";
+      exportGradebook.addEventListener("click",()=>{
       const csvCell=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
       const rows=[["Student","Assignment","Submission status","Submitted at","Grade out of 100","Feedback","Due date"]];
       members.forEach((member,index)=>{
@@ -394,7 +396,9 @@
       if(exportStatus)exportStatus.textContent=rows.length>1
         ?"CSV gradebook prepared with "+(rows.length-1)+" student-assignment records. Written response text is not included."
         :"No student-assignment records are available yet. A header-only CSV was prepared.";
-    });
+      });
+
+    }
 
     gradebookTarget.querySelectorAll("[data-grade-form]").forEach(form=>{
       form.addEventListener("submit",async event=>{
