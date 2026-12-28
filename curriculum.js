@@ -4459,6 +4459,22 @@
               </ul>
             </section>
 
+            ${Array.isArray(content.furtherReading) && content.furtherReading.length ? `
+              <section class="lesson-panel lesson-further-reading">
+                <h3>Further reading and research references</h3>
+                <p>These scholarly and professional resources extend the lesson. Check the original publication and its methods before relying on a source.</p>
+                <ul>
+                  ${content.furtherReading.map(reference => `
+                    <li>
+                      <a href="${escapeHTML(reference.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(reference.title)}</a>
+                      <p class="curriculum-meta">${escapeHTML(reference.citation)}</p>
+                      <p>${escapeHTML(reference.note)}</p>
+                    </li>
+                  `).join("")}
+                </ul>
+              </section>
+            ` : ""}
+
             <section class="lesson-panel">
               <h3>Knowledge check</h3>
 
