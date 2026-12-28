@@ -44,7 +44,8 @@
     "teacher-classrooms.js?v=corcon-rubric-assignment-templates-20261228",
     "classroom-assessments.js?v=academy-answer-value-match2-20261228",
     "classroom-learning.js?v=discussion-status-verification-20261228",
-    "role-experience.js?v=distinct-account-portals-20261228"
+    "role-experience.js?v=distinct-account-portals-20261228",
+    "role-portal-enhancements.js?v=role-portals-20261228"
   ];
 
   const nativeSet = Storage.prototype.setItem;
@@ -709,10 +710,9 @@
     }
     const storedRole = String(roleRecord.role || "student").toLowerCase();
     activeRole = ["student", "teacher", "developer"].includes(storedRole) ? storedRole : "student";
-    // Student accounts are always classroom-only, regardless of which landing
-    // card was selected before authentication. Only non-student roles can use
-    // the independent-learner entry path.
-    if (activeRole === "student") activePortal = "classroom";
+    // The selected student portal is preserved: independent learners receive
+    // the full self-directed academy, while classroom students receive the
+    // restricted teacher-assigned learning environment.
     if (activePortal === "individual" && activeRole !== "student") {
       activeUser = null;
       activeDisplayName = "";
