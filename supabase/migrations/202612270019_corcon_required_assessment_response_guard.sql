@@ -194,8 +194,11 @@ begin
     raise exception 'This assessment attempt is unavailable or already submitted.';
   end if;
 
-  if jsonb_typeof(p_answers) <> 'array' or jsonb_array_length(p_answers) > 200 then
-    raise exception 'Assessment answers are invalid or exceed the question limit.';
+  if p_answers is null or jsonb_typeof(p_answers) <> 'array' then
+    raise exception 'Assessment answers must be submitted as an array.';
+  end if;
+  if jsonb_array_length(p_answers) > 200 then
+    raise exception 'Assessment answers exceed the question limit.';
   end if;
 
   if attempt_row.expires_at is not null and now() > attempt_row.expires_at then
@@ -252,15 +255,16 @@ begin
         jsonb_typeof(response_value) = 'string'
         and nullif(trim(response_value #>> '{}'), '') is null
       )
-      or (
-        jsonb_typeof(response_value) = 'array'
-        and jsonb_array_length(response_value) = 0
-      )
+      or case
+        when jsonb_typeof(response_value) = 'array' then jsonb_array_length(response_value) = 0
+        else false
+      end
     ) then
       raise exception 'Answer every required question before submitting.';
     end if;
 
-    if response_value is not null and char_length(response_value::text) > 20000 then
+    if jsonb_typeof(response_value) = 'string'
+       and char_length(response_value #>> '{}') > 20000 then
       raise exception 'An assessment response exceeds the 20,000-character limit.';
     end if;
 
@@ -284,7 +288,13 @@ begin
     else
       is_right := null;
       earned := 0;
-      pending := true;
+      if response_value is not null and jsonb_typeof(response_value) <> 'null'
+         and not (
+           jsonb_typeof(response_value) = 'string'
+           and nullif(trim(response_value #>> '{}'), '') is null
+         ) then
+        pending := true;
+      end if;
     end if;
 
     insert into public.corcon_assessment_answers(
