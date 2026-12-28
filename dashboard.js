@@ -53,8 +53,53 @@ const DashboardModule = (() => {
     }
   }
 
+  function normalizeTask(task) {
+    return {
+      id: String(task.id || createId()),
+      title: String(task.title || "Untitled task"),
+      date: String(task.date || ""),
+      category: String(task.category || ""),
+      priority: ["High", "Normal", "Low"].includes(task.priority) ? task.priority : "Normal",
+      description: String(task.description || ""),
+      done: Boolean(task.done ?? task.completed),
+      completed: Boolean(task.done ?? task.completed),
+      createdAt: task.createdAt || new Date().toISOString(),
+      updatedAt: task.updatedAt || task.createdAt || new Date().toISOString()
+    };
+  }
+
+  function readPlannerTaskStore() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem("pnra_suite_planner_tasks") || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) { return []; }
+  }
+
+  function hydrateDashboardTasksFromPlanner() {
+    const merged = new Map();
+    readPlannerTaskStore().forEach(task => merged.set(String(task.id), normalizeTask(task)));
+    (Array.isArray(data.tasks) ? data.tasks : []).forEach(task => {
+      const normalized = normalizeTask(task);
+      if (!merged.has(normalized.id)) merged.set(normalized.id, normalized);
+    });
+    data.tasks = [...merged.values()].map(task => ({
+      ...task, done: Boolean(task.done), completed: Boolean(task.done)
+    }));
+    try {
+      localStorage.setItem("pnra_suite_planner_tasks", JSON.stringify(data.tasks));
+    } catch (error) {
+      console.error("Shared study task synchronization failed:", error);
+    }
+  }
+
   function saveData() {
     try {
+      data.tasks = data.tasks.map(task => ({
+        ...normalizeTask(task),
+        done: Boolean(task.completed ?? task.done),
+        completed: Boolean(task.completed ?? task.done)
+      }));
+      localStorage.setItem("pnra_suite_planner_tasks", JSON.stringify(data.tasks));
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       return true;
     } catch (error) {
@@ -207,7 +252,7 @@ const DashboardModule = (() => {
       checkbox.checked = Boolean(task.completed);
 
       checkbox.addEventListener("change", () => {
-        task.completed = checkbox.checked;
+        task.completed = checkbox.checked;\n        task.done = checkbox.checked;\n        task.updatedAt = new Date().toISOString();
 
         if (task.completed) {
           recordActivity(`Completed task: ${task.title}`);
