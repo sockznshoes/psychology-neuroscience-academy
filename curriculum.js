@@ -4095,6 +4095,15 @@
       renderLesson(container, lessonId);
       return true;
     },
+    openCourse: courseId => {
+      const container = document.getElementById("curriculum");
+      const course = courses.find(item => item.id === courseId);
+      if (!container || !course) return false;
+      state.selectedCourse = courseId;
+      state.selectedLesson = null;
+      renderCourse(container);
+      return true;
+    },
 
     getCourses: () => courses,
 
