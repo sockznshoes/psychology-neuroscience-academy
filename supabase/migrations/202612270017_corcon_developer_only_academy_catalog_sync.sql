@@ -21,7 +21,8 @@ begin
     raise exception 'Developer authorization is required to synchronize the Academy assessment catalog.';
   end if;
 
-  if jsonb_typeof(p_catalog) <> 'array'
+  if p_catalog is null
+     or jsonb_typeof(p_catalog) <> 'array'
      or jsonb_array_length(p_catalog) > 1000 then
     raise exception 'The assessment catalog payload is invalid.';
   end if;
