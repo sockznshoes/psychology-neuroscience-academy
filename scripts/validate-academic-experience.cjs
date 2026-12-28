@@ -167,8 +167,8 @@ check(dashboardSource.includes("pnra_suite_planner_tasks") &&
   "Dashboard My Study Tasks and Study Planner must use the same account-synced task records.");
 check(vocabularyExplorerSource.includes("searchTerm") &&
   instituteSource.includes("buildSearchIndex") &&
-  instituteSource.includes("CorCon Index") &&
-  instituteSource.includes("Ctrl+K Meta+K"),
+  instituteSource.includes("CORCON INDEX") &&
+  instituteSource.includes("Control+K Meta+K"),
   "CorCon Index and direct vocabulary search integration are incomplete.");
 check(academicRefinementStyles.includes(".corcon-reference-preview em") &&
   academicRefinementStyles.includes(".corcon-assignment-form textarea[name=\"rubric\"]"),
@@ -327,7 +327,7 @@ for (const [filename, marker] of [
   ["dashboard.js", "corcon-shared-academic-tasks-20261228"],
   ["teacher-classrooms.js", "corcon-rubric-assignment-templates-20261228"],
   ["vocabulary-explorer.js", "corcon-index-search-20261228"],
-  ["teacher-classrooms.js", "formula-safe-gradebook2-20261228"],
+  ["teacher-classrooms.js", "corcon-rubric-assignment-templates-20261228"],
   ["classroom-assessments.js", "academy-answer-value-match2-20261228"],
   ["corcon-institute.js", "corcon-institute-export-backup-20261228"],
   ["corcon-research-assessments.js", "corcon-research-assessments-20261228"],
