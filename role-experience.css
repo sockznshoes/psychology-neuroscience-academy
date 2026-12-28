@@ -1,0 +1,324 @@
+/* ============================================================
+   CORCON DISTINCT ACCOUNT EXPERIENCES
+   Shared Cognitive Prism identity, role-specific information design.
+   ============================================================ */
+
+body[data-corcon-role] .app-header { border-bottom-color: color-mix(in srgb, var(--corcon-gold) 42%, var(--color-border)); }
+body[data-corcon-role] .main-content { min-height: calc(100vh - var(--header-height)); }
+body[data-corcon-role] .sidebar-navigation { gap: 5px; }
+body[data-corcon-role] .sidebar-heading { margin-top: 20px; }
+body[data-corcon-role] .nav-link { min-height: 40px; }
+body[data-corcon-role] .page-section { animation: corcon-role-enter .42s cubic-bezier(.2,.75,.25,1) both; }
+
+body[data-corcon-role="student"] {
+  --corcon-role-accent: #9c7444;
+  --corcon-role-wash: #f8f0e4;
+}
+body[data-corcon-role="teacher"] {
+  --corcon-role-accent: #8c6741;
+  --corcon-role-wash: #f3e9db;
+}
+body[data-corcon-role="developer"] {
+  --corcon-role-accent: #a9824c;
+  --corcon-role-wash: #eee1d4;
+}
+
+body[data-corcon-role="student"] .header-status,
+body[data-corcon-role="teacher"] .header-status,
+body[data-corcon-role="developer"] .header-status {
+  color: var(--color-primary);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.35px;
+}
+
+body[data-corcon-role="student"] .sidebar {
+  background: linear-gradient(180deg, #f4eadc, #eee2d3);
+}
+body[data-corcon-role="teacher"] .sidebar {
+  background: linear-gradient(180deg, #eee3d5, #e9ddce);
+}
+body[data-corcon-role="developer"] .sidebar {
+  background: linear-gradient(180deg, #e8d9cc, #e2d2c5);
+}
+
+.corcon-role-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 270px;
+  margin: 0 0 34px;
+  padding: clamp(26px, 4vw, 48px);
+  border: 1px solid color-mix(in srgb, var(--corcon-gold) 48%, var(--color-border));
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 86% 15%, rgba(169,130,76,.18), transparent 17rem),
+    linear-gradient(120deg, var(--color-surface), var(--corcon-role-wash, var(--color-surface-secondary)));
+  box-shadow: 0 15px 38px rgba(48, 27, 23, .065);
+}
+.corcon-role-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 10%;
+  top: -48%;
+  width: 330px;
+  height: 330px;
+  border: 1px solid rgba(169,130,76,.24);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(169,130,76,.035), 0 0 0 46px rgba(169,130,76,.025);
+}
+.corcon-role-hero-copy { max-width: 760px; }
+.corcon-role-kicker {
+  margin: 0 0 9px;
+  color: var(--corcon-role-accent, var(--corcon-gold));
+  font: 700 9px/1.5 var(--font-interface);
+  letter-spacing: .2em;
+}
+.corcon-role-hero h1 {
+  margin: 0 0 13px;
+  color: var(--color-heading);
+  font: 700 clamp(31px, 4.2vw, 49px)/1.12 var(--font-heading);
+  letter-spacing: -.025em;
+}
+.corcon-role-hero-copy > p:last-of-type {
+  max-width: 690px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: 13px/1.9 var(--font-interface);
+}
+.corcon-role-seal {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 142px;
+  display: grid;
+  place-content: center;
+  width: 142px;
+  height: 142px;
+  border: 1px solid rgba(169,130,76,.66);
+  border-radius: 50%;
+  background: rgba(255,252,246,.55);
+  box-shadow: inset 0 0 0 7px rgba(169,130,76,.08), 0 8px 22px rgba(50,30,25,.05);
+  text-align: center;
+}
+.corcon-role-seal span {
+  color: var(--color-primary);
+  font: 700 39px/.95 var(--font-heading);
+  letter-spacing: -.08em;
+}
+.corcon-role-seal small {
+  margin-top: 8px;
+  color: var(--corcon-role-accent);
+  font: 700 8px/1.4 var(--font-interface);
+  letter-spacing: .19em;
+}
+.corcon-role-seal--developer {
+  border-radius: 32% 32% 48% 48%;
+  transform: rotate(45deg);
+}
+.corcon-role-seal--developer span,
+.corcon-role-seal--developer small { transform: rotate(-45deg); }
+
+.corcon-role-section { margin: 0 0 34px; }
+.corcon-role-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 22px;
+  margin: 0 0 17px;
+}
+.corcon-role-section-heading h2 {
+  margin: 0;
+  color: var(--color-heading);
+  font: 700 clamp(22px, 2.7vw, 29px)/1.25 var(--font-heading);
+}
+.corcon-role-section-heading > p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: 11px/1.8 var(--font-interface);
+}
+.corcon-role-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.corcon-role-action {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 205px;
+  padding: 21px;
+  border: 1px solid var(--corcon-hairline);
+  border-top: 2px solid color-mix(in srgb, var(--corcon-gold) 75%, var(--color-border));
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  box-shadow: 0 5px 17px rgba(41,35,31,.035);
+  transition: transform 260ms cubic-bezier(.2,.75,.25,1), box-shadow 260ms ease, border-color 260ms ease, background 260ms ease;
+}
+.corcon-role-action::after {
+  content: "";
+  position: absolute;
+  right: -39px;
+  bottom: -57px;
+  width: 125px;
+  height: 125px;
+  border: 1px solid rgba(169,130,76,.22);
+  border-radius: 50%;
+  box-shadow: 0 0 0 13px rgba(169,130,76,.035), 0 0 0 27px rgba(169,130,76,.025);
+  transition: transform 360ms ease;
+}
+.corcon-role-action:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--corcon-gold) 60%, var(--color-border));
+  background: linear-gradient(145deg, var(--color-surface), var(--corcon-role-wash, var(--color-surface-secondary)));
+  box-shadow: 0 15px 29px rgba(41,27,22,.085);
+}
+.corcon-role-action:hover::after { transform: scale(1.18); }
+.corcon-role-action-number {
+  color: var(--corcon-role-accent, var(--corcon-gold));
+  font: 700 8px/1.5 var(--font-interface);
+  letter-spacing: .17em;
+}
+.corcon-role-action h3 {
+  margin: 16px 0 8px;
+  color: var(--color-heading);
+  font: 700 19px/1.25 var(--font-heading);
+}
+.corcon-role-action p {
+  margin: 0 0 17px;
+  color: var(--color-text-secondary);
+  font: 10px/1.8 var(--font-interface);
+}
+.corcon-role-action-link {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  color: var(--color-primary);
+  font: 700 9px/1.5 var(--font-interface);
+  letter-spacing: .04em;
+}
+.corcon-role-action--featured {
+  background: linear-gradient(145deg, var(--color-surface), var(--corcon-role-wash, var(--color-surface-secondary)));
+  border-top-color: var(--color-primary);
+}
+.corcon-role-action--featured h3 { font-size: 21px; }
+.corcon-role-action-grid--developer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.corcon-role-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 25px 27px;
+  border-left: 3px solid var(--corcon-gold);
+  background: color-mix(in srgb, var(--color-surface-secondary) 64%, var(--color-surface));
+}
+.corcon-role-note h2 {
+  margin: 0 0 7px;
+  color: var(--color-heading);
+  font: 700 22px/1.3 var(--font-heading);
+}
+.corcon-role-note p:last-child {
+  max-width: 690px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: 10px/1.8 var(--font-interface);
+}
+.corcon-role-note > a,
+.corcon-role-primary-link {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: #fff;
+  font: 700 9px/1.4 var(--font-interface);
+  text-decoration: none;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.corcon-role-note > a:hover,
+.corcon-role-primary-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(88,27,36,.18);
+}
+.corcon-role-primary-link { margin-top: 22px; }
+
+body[data-corcon-role="teacher"] .sidebar .nav-link[href="#teacher-dashboard"],
+body[data-corcon-role="developer"] .sidebar .nav-link[href="#developer-dashboard"] {
+  background: linear-gradient(105deg, var(--color-primary), #79503b);
+  box-shadow: 0 5px 14px rgba(88,27,36,.16);
+  color: #fff;
+}
+body[data-corcon-role="teacher"] .sidebar .nav-link[href="#teacher-dashboard"] span,
+body[data-corcon-role="developer"] .sidebar .nav-link[href="#developer-dashboard"] span { color: #ead8b9; }
+
+body.corcon-student-experience .corcon-student-home { gap: 20px; }
+body.corcon-student-experience .corcon-student-welcome {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid color-mix(in srgb, var(--corcon-gold) 42%, var(--color-border));
+  border-radius: 12px;
+  background: linear-gradient(145deg, var(--color-surface), #f5ecdf);
+  box-shadow: 0 8px 24px rgba(41,35,31,.045);
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+body.corcon-student-experience .corcon-student-welcome:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 28px rgba(41,35,31,.075);
+}
+body.corcon-student-experience .corcon-student-welcome h2 {
+  font: 700 23px/1.25 var(--font-heading);
+}
+body.corcon-student-experience .corcon-student-join-form input {
+  min-height: 46px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: 7px;
+  background: #fffdf8;
+  letter-spacing: .08em;
+}
+body.corcon-student-experience .corcon-student-join-form button {
+  min-height: 43px;
+  border-radius: 7px;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+body.corcon-student-experience .corcon-student-join-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgba(88,27,36,.13);
+}
+
+@keyframes corcon-role-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .corcon-role-action-grid,
+  .corcon-role-action-grid--developer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .corcon-role-section-heading { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 650px) {
+  .corcon-role-hero { align-items: flex-start; flex-direction: column; }
+  .corcon-role-seal { width: 98px; height: 98px; flex-basis: 98px; }
+  .corcon-role-seal span { font-size: 30px; }
+  .corcon-role-action-grid,
+  .corcon-role-action-grid--developer { grid-template-columns: 1fr; }
+  .corcon-role-action { min-height: 170px; }
+  .corcon-role-note { align-items: flex-start; flex-direction: column; }
+  .corcon-role-note > a { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-corcon-role] .page-section { animation: none; }
+  .corcon-role-action, .corcon-role-action::after, .corcon-role-hero, .corcon-student-welcome { transition: none; }
+}
