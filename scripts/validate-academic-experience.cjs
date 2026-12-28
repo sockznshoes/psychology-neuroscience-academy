@@ -18,6 +18,7 @@ const departmentSource = read("academy-departments.js");
 const teacherSource = read("teacher-classrooms.js");
 const loaderSource = read("supabase-auth.js");
 const instituteSource = read("corcon-institute.js");
+const quantitativeSource = read("corcon-quantitative-lab.js");
 
 const silentConsole = { log() {}, info() {}, warn() {}, error() {} };
 const windowStub = {};
@@ -133,6 +134,15 @@ for (const id of instituteLessonIds) {
   check(lessons.some(lesson => lesson.id === id), "Missing CorCon Institute lesson: " + id + ".");
 }
 check(instituteLessonIds.length === 27, "CorCon Institute lesson audit list must contain 27 lessons.");
+check(quantitativeSource.includes("Welch independent-samples t-test") &&
+  quantitativeSource.includes("One-way ANOVA") &&
+  quantitativeSource.includes("Chi-square test of independence") &&
+  quantitativeSource.includes("Simple linear regression") &&
+  quantitativeSource.includes("Simple logistic regression") &&
+  quantitativeSource.includes("Two-group sample-size planning"),
+  "CorCon Quantitative Methods Lab must include all six analysis tools.");
+check(quantitativeSource.includes("window.CorConQuantitativeMath") && quantitativeSource.includes("regularizedBeta") && quantitativeSource.includes("regularizedGammaQ"),
+  "Quantitative Methods Lab must expose its tested probability-distribution functions.");
 check(instituteSource.includes("pnra_corcon_institute_v1") &&
   instituteSource.includes("THE CORCON SIGNATURE METHOD") &&
   instituteSource.includes("CorCon Journal Club") &&
@@ -144,6 +154,8 @@ check(html.includes('id="corcon-institute-app"') &&
   html.includes('href="#corcon-institute"') &&
   html.includes("corcon-institute.css"),
   "CorCon Institute is not connected to the authenticated academy interface.");
+check(loaderSource.includes('"corcon-quantitative-lab.js?v=corcon-quant-lab-20261228"'),
+  "CorCon Quantitative Methods Lab is missing from the authenticated loader or its cache version is stale.");
 check(loaderSource.includes('"corcon-institute.js?v=corcon-institute-export-backup-20261228"'),
   "CorCon Institute is missing from the authenticated loader or its cache version is stale.");
 check(departmentSource.includes("pnra_corcon_institute_v1") &&
@@ -247,7 +259,8 @@ for (const [filename, marker] of [
   ["academy-departments.js", "corcon-institute-backup-20261228"],
   ["teacher-classrooms.js", "formula-safe-gradebook2-20261228"],
   ["classroom-assessments.js", "academy-answer-value-match2-20261228"],
-  ["corcon-institute.js", "corcon-institute-export-backup-20261228"]
+  ["corcon-institute.js", "corcon-institute-export-backup-20261228"],
+  ["corcon-quantitative-lab.js", "corcon-quant-lab-20261228"]
 ]) {
   check(loaderSource.includes(marker), "Authenticated loader cache version is stale for " + filename + ".");
 }
