@@ -1,0 +1,27 @@
+# CorCon video resource verification
+
+**Review date:** December 27, 2026  
+**Scope:** The six recordings added for the Research Integrity and Open Science course.
+
+This review checks that each catalogue entry points to the stated recording and that checkpoint timing labels distinguish publisher chapter markers from estimated placements. The source checks do not guarantee that a third-party platform will keep a video online or that playback will be available in every region or browser.
+
+| Lesson | Recording | Verification source | Checkpoint timing |
+|---|---|---|---|
+| Preregistration and Registered Reports | [UK Reproducibility Network recording](https://www.youtube.com/watch?v=q4yf7Pt4q5c) | [UK Research Integrity Office open-research resource list](https://ukrio.org/ukrio-resources/open-research/) lists the title, UKRN attribution, 2023 date, and 9-minute duration. | Four estimated anchors across the short recording. They are not publisher chapter times. |
+| Reproducible Workflows and Responsible Open Materials | [UK Reproducibility Network recording](https://www.youtube.com/watch?v=cD1hSbHpdKE) | [UK Research Integrity Office open-research resource list](https://ukrio.org/ukrio-resources/open-research/) lists the title, UKRN attribution, 2023 date, and 8-minute duration. | Four estimated anchors across the short recording. They are not publisher chapter times. |
+| Measurement Invariance and Fair Assessment | [University of Iowa lecture recording](https://www.youtube.com/watch?v=rtcTy_SqH3A) | [Jonathan Templin's University of Iowa PSQF 6249 course page](https://jonathantemplin.github.io/Structural-Equation-Modeling-Fall-2025/) lists the November 19, 2025 lecture on Measurement Invariance / Differential Item Functioning. The linked video title identifies Lecture 06 and Jonathan Templin. | Four estimated anchors following the lecture topic sequence. They must not be described as verified chapter times. |
+| Missing-Data Mechanisms and Responsible Analysis | [Tim Curby: Missing Data & Multiple Imputation](https://www.youtube.com/watch?v=_g5G01xOmMo) | The recording description provides chapter markers for types of missing data (0:48), mean imputation (9:18), multiple imputation (20:20), and MCAR/MAR/MNAR (25:42). | Four checkpoints now align to those published chapter markers: 0:48, 9:18, 20:20, and 25:42. |
+| Bayesian Evidence Updating | [Ben Lambert: Explaining the Intuition Behind Bayesian Inference](https://www.youtube.com/watch?v=yvWlpwnT1nw) | [SAGE's author-video resource page for A Student's Guide to Bayesian Statistics](https://study.sagepub.com/lambert/student-resources/the-posterior-the-goal-of-bayesian-inference/author-videos) lists the matching video title. The linked recording explains how prior information and data update the posterior. | Four estimated anchors following the prior, likelihood/data, and posterior sequence. They are not publisher chapter times. |
+| Publication Bias and Evidence Synthesis | [Learn Meta-Analysis: Publication Bias in Meta-Analysis](https://www.youtube.com/watch?v=38AAVQoXaBE) | The recording description identifies the creator and gives chapter markers for publication bias (0:24), funnel plots (2:15), Egger's regression (3:06), trim-and-fill (3:34), and fail-safe N (5:02). | Four checkpoints align to source chapter markers: 0:24, 2:15, 3:34, and 5:02. |
+
+## Timing and instructional safeguards
+
+- A checkpoint marked **chapter** is positioned at a published marker in the recording description.
+- A checkpoint marked **estimated** is a pedagogical placement based on the available topic sequence. It is not presented as a publisher-verified timestamp.
+- Each of these six recordings has four checkpoints: three multiple-choice questions and one written-response prompt.
+- Checkpoint order is aligned to the topic named by its anchor. The video validator checks the two chapter-based banks against their published time arrays and checks that their timing status is chapter.
+- The validator confirms catalogue and checkpoint data structure. It does not play the videos, inspect their full audiovisual content, or replace educator review.
+
+## Remaining playback verification
+
+The GitHub build and structural video checks do not verify live third-party playback. A final browser review should confirm that each embedded video loads, that playback resumes normally after a checkpoint, and that the timeline opens the intended question at the selected timestamp.
