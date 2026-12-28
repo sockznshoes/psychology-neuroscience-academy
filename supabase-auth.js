@@ -35,7 +35,7 @@
     "https://unpkg.com/three@0.137.0/examples/js/loaders/GLTFLoader.js",
     "https://unpkg.com/three@0.137.0/examples/js/loaders/DRACOLoader.js",
     "brain-atlas-companion.js?v=hip-expression-map-20261226b",
-    "academy-departments.js?v=research-and-portfolio-exports-20261227",
+    "academy-departments.js?v=corcon-institute-backup-20261228",
     "corcon-institute.js?v=corcon-institute-index-search-20261228",
     "developer-dashboard.js?v=developer-assessment-panel-layout-20261228",
     "teacher-application.js?v=teacher-destination-pages-20261226",
