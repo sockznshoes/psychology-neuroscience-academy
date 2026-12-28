@@ -667,6 +667,12 @@ const DashboardModule = (() => {
   }
 
   function initialize() {
+    const account = window.CorConAccount;
+    if (account?.isTeacher?.() || account?.isDeveloper?.() || account?.isClassroomStudent?.()) {
+      console.info("Learner study dashboard skipped for this account role.");
+      return;
+    }
+
     loadData();
     buildInterface();
     renderAll();
