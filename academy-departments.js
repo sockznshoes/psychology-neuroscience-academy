@@ -1269,12 +1269,67 @@
     root.append(grid);
   }
 
+  function normalizeAcademicTask(task) {
+    return {
+      id: String(task.id || ("task-" + Date.now() + "-" + Math.random().toString(36).slice(2))),
+      title: String(task.title || "Untitled task"),
+      date: String(task.date || ""),
+      category: String(task.category || ""),
+      priority: ["High", "Normal", "Low"].includes(task.priority) ? task.priority : "Normal",
+      description: String(task.description || ""),
+      done: Boolean(task.done ?? task.completed),
+      completed: Boolean(task.done ?? task.completed),
+      createdAt: task.createdAt || new Date().toISOString(),
+      updatedAt: task.updatedAt || task.createdAt || new Date().toISOString()
+    };
+  }
+
+  function readDashboardTaskData() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem("pnra_dashboard_data") || "null");
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) { return {}; }
+  }
+
+  function mergePlannerTaskStores() {
+    const merged = new Map();
+    load("planner_tasks", []).forEach(task => {
+      const normalized = normalizeAcademicTask(task);
+      merged.set(normalized.id, normalized);
+    });
+    (Array.isArray(readDashboardTaskData().tasks) ? readDashboardTaskData().tasks : []).forEach(task => {
+      const normalized = normalizeAcademicTask(task);
+      if (!merged.has(normalized.id)) merged.set(normalized.id, normalized);
+    });
+    const tasks = [...merged.values()];
+    save("planner_tasks", tasks);
+    const dashboard = readDashboardTaskData();
+    dashboard.tasks = tasks.map(task => ({
+      ...task, done: Boolean(task.done), completed: Boolean(task.done)
+    }));
+    try { localStorage.setItem("pnra_dashboard_data", JSON.stringify(dashboard)); }
+    catch (error) { console.error("Dashboard task synchronization failed:", error); }
+    return tasks;
+  }
+
+  function persistPlannerTaskStores(tasks) {
+    const normalized = tasks.map(normalizeAcademicTask);
+    save("planner_tasks", normalized);
+    const dashboard = readDashboardTaskData();
+    dashboard.tasks = normalized.map(task => ({
+      ...task, done: Boolean(task.done), completed: Boolean(task.done)
+    }));
+    try { localStorage.setItem("pnra_dashboard_data", JSON.stringify(dashboard)); }
+    catch (error) { console.error("Dashboard task synchronization failed:", error); }
+    window.dispatchEvent(new Event("corcon:tasks-updated"));
+  }
+
   function renderPlanner(){
     const root=$("#planner-app");if(!root)return;root.replaceChildren();
     root.append(makeForm([{name:"title",label:"Task or goal",required:true},{name:"date",label:"Target date",type:"date"},{name:"category",label:"Subject or project"},{name:"priority",label:"Priority",type:"select",options:[{value:"Normal",label:"Normal"},{value:"High",label:"High"},{value:"Low",label:"Low"}]},{name:"description",label:"Details",type:"textarea"}],"Add to planner",data=>{
-      const tasks=load("planner_tasks",[]);tasks.push({id:Date.now()+"-"+Math.random().toString(36).slice(2),...data,done:false,createdAt:new Date().toISOString()});save("planner_tasks",tasks);renderPlanner();
+      const tasks=mergePlannerTaskStores();tasks.push(normalizeAcademicTask({id:Date.now()+"-"+Math.random().toString(36).slice(2),...data,done:false,completed:false,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}));persistPlannerTaskStores(tasks);renderPlanner();
     }));
-    const tasks=load("planner_tasks",[]);const panel=document.createElement("section");panel.className="pnra-suite-panel";
+    const tasks=mergePlannerTaskStores();const panel=document.createElement("section");panel.className="pnra-suite-panel";
     const heading=document.createElement("h2");heading.textContent="Your academic tasks";
     const today=new Date();today.setHours(0,0,0,0);
     const todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
@@ -1315,11 +1370,11 @@
         const main=document.createElement("div");main.style.flex="1";
         const label=document.createElement("label");label.className="pnra-suite-check";
         const check=document.createElement("input");check.type="checkbox";check.checked=Boolean(task.done);check.setAttribute("aria-label","Mark "+task.title+" complete");
-        check.addEventListener("change",()=>{const all=load("planner_tasks",[]);const item=all.find(x=>x.id===task.id);if(item)item.done=check.checked;save("planner_tasks",all);renderPlanner();});
+        check.addEventListener("change",()=>{const all=mergePlannerTaskStores();const item=all.find(x=>x.id===task.id);if(item){item.done=check.checked;item.completed=check.checked;item.updatedAt=new Date().toISOString();}persistPlannerTaskStores(all);renderPlanner();});
         const title=document.createElement("span");title.textContent=task.title;label.append(check,title);main.append(label);
         const dateText=task.date?(task.done?"Due "+task.date:task.date<todayKey?"Overdue · "+task.date:task.date<=soonKey?"Due soon · "+task.date:"Due "+task.date):"No target date";
         const meta=document.createElement("p");meta.className="pnra-suite-count";meta.textContent=[dateText,task.priority||"Normal",task.category,task.description].filter(Boolean).join(" · ");main.append(meta);
-        const del=document.createElement("button");del.type="button";del.className="pnra-suite-button secondary";del.textContent="Delete";del.addEventListener("click",()=>{save("planner_tasks",load("planner_tasks",[]).filter(x=>x.id!==task.id));renderPlanner();});
+        const del=document.createElement("button");del.type="button";del.className="pnra-suite-button secondary";del.textContent="Delete";del.addEventListener("click",()=>{persistPlannerTaskStores(mergePlannerTaskStores().filter(x=>x.id!==task.id));renderPlanner();});
         row.append(main,del);list.append(row);
       });
     }
@@ -1332,7 +1387,7 @@
     const videos=window.AcademyLearningLibrary?.getCount?.()||Object.values(window.PNRA_UNIQUE_VIDEO_LIBRARY||{}).reduce((n,a)=>n+a.length,0);
     const watchlist=window.AcademyLearningLibrary?.getWatchlist?.().length||0;
     const exams=window.AcademyExaminationCenter?.getHistory?.().length||0;
-    const tasks=load("planner_tasks",[]),done=tasks.filter(x=>x.done).length;
+    const tasks=mergePlannerTaskStores(),done=tasks.filter(x=>x.done).length;
     const localToday=new Date();localToday.setHours(0,0,0,0);
     const todayKey=[localToday.getFullYear(),String(localToday.getMonth()+1).padStart(2,"0"),String(localToday.getDate()).padStart(2,"0")].join("-");
     const nextWeek=new Date(localToday);nextWeek.setDate(nextWeek.getDate()+7);
