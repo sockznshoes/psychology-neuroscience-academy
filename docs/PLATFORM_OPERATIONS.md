@@ -114,7 +114,7 @@ node scripts/validate-nine-phase-completion.cjs
 
 ## Current curriculum baseline
 
-The structured curriculum currently contains 11 courses, 36 modules, and 76 lessons. The Examination Center stores question-level results and can build a practice set from lessons that a learner previously missed. The accessible lesson catalogue now includes a dedicated Research Integrity and Open Science course. The automated lesson audit checks objectives, instructional sections, examples, key takeaways, vocabulary, and knowledge checks. New course lessons should use the established curriculum factories and preserve globally unique IDs.
+The structured curriculum currently contains 14 courses, 42 modules, and 103 lessons. The vocabulary catalogue contains 343 unique terms across its existing subject categories and academic levels. The Examination Center stores question-level results and can build a practice set from lessons that a learner previously missed. The accessible lesson catalogue includes Research Integrity and Open Science plus three Research-level courses: Advanced Research Design and Methodology, Quantitative Analysis and Statistical Modeling, and Prevention Science and Program Evaluation. The automated lesson audit checks objectives, instructional sections, examples, key takeaways, vocabulary, and knowledge checks. Each of the 27 new Research-level lessons also has a four-question lesson-aligned practice bank. New course lessons should use the established curriculum factories and preserve globally unique IDs.
 
 ## Product coverage audit
 
@@ -159,8 +159,54 @@ The external-only group includes the six Forensic Psychology lessons plus additi
 
 ## Statistics Laboratory update (December 27, 2026)
 
-The Statistics Laboratory now includes validated numeric input, descriptive summaries, sample/population variance conventions, quartiles and IQR, frequency tables, 1.5×IQR screening, Pearson correlation for paired observations, Cohen's d for two independent groups, and a 95% confidence interval for the sample mean. The confidence interval uses two-sided t critical values through 30 degrees of freedom and a clearly disclosed large-sample approximation above 30. Results include interpretation cautions and do not present correlation as causation or outlier flags as automatic deletion instructions.
+The Statistics Laboratory includes validated numeric input, descriptive summaries, sample/population variance conventions, quartiles and IQR, frequency tables, 1.5×IQR screening, Pearson correlation for paired observations, Cohen's d for two independent groups, and a 95% confidence interval for the sample mean. The CorCon Quantitative Methods Lab adds Welch's independent-samples t-test, one-way ANOVA, chi-square independence testing, simple linear regression, simple logistic regression, and approximate two-group sample-size planning. Numerical distribution functions have reference-value regression checks; every tool documents assumptions and interpretation limits. The confidence interval uses two-sided t critical values through 30 degrees of freedom and a clearly disclosed large-sample approximation above 30. Results include interpretation cautions and do not present correlation as causation or outlier flags as automatic deletion instructions.
 
+
+## CorCon signature systems and expanded academic experience (December 28, 2026)
+
+The current source baseline is 14 courses, 42 modules, 103 structured lessons, and 343 unique vocabulary terms. The research expansion adds 27 lessons in three Research-level courses:
+
+- Advanced Research Design and Methodology: 8 lessons.
+- Quantitative Analysis and Statistical Modeling: 10 lessons.
+- Prevention Science and Program Evaluation: 9 lessons.
+
+Every new lesson includes learning objectives, an instructional introduction, at least three teaching sections, an applied example, key takeaways, vocabulary, and an explained four-option knowledge check. The lesson quiz engine registers four additional practice questions per new lesson, for 108 lesson-aligned items.
+
+### The CorCon Inquiry Cycle
+
+CorCon is organized around the signature idea: Two lenses. One evidence trail. The Cortex lens examines mechanisms, cognition, behavior, measurement, and biological processes. The Context lens examines development, relationships, culture, institutions, environments, and systems. The seven-stage CorCon Inquiry Cycle is:
+
+1. Frame the question and scope.
+2. Contextualize the population, setting, and conditions.
+3. Build and appraise the evidence base.
+4. Design a defensible investigation.
+5. Analyze and document decisions.
+6. Interpret findings with appropriate restraint.
+7. Translate evidence into responsible next steps.
+
+### CorCon Institute
+
+The dedicated Institute workspace includes Project Studio, a seven-stage inquiry blueprint, an Evidence Desk, Research Fieldnotes, Journal Club article appraisals, a Synthetic Data Laboratory, and a Methods Compass. A keyboard-accessible CorCon Index searches courses, lessons, and vocabulary with Ctrl/Command+K. Research Laboratory records can be copied into Institute; the original records remain unchanged. Institute data is included in the existing account workspace backup and can also be exported as its own JSON file.
+
+### Quantitative and scholarly tools
+
+The Quantitative Methods Lab provides six additional instructional tools: Welch t-test, one-way ANOVA, chi-square independence test, simple linear regression, simple logistic regression, and approximate two-group sample-size planning. These are educational calculators, not a replacement for a validated statistical package or methodological review.
+
+The APA 7 reference builder supports journal articles, books, chapters in edited books, webpages, reports, datasets, and conference presentations. Its preview formats italics and its copy control supports rich-text and plain-text clipboard output when the browser permits it. Users must still verify the source metadata and final reference against current APA guidance.
+
+### Teacher workflow and accessibility
+
+Teacher classroom assignment creation includes six reusable, editable templates: critical reading/article appraisal, research proposal, data analysis, case synthesis, literature review, and seminar discussion. Each template supplies an editable 20-point rubric, stored with the existing assignment instructions so no new table or migration is needed.
+
+Appearance settings now include comfortable reading mode, reading-width controls, larger text, reduced motion, and stronger focus/content borders. Existing themes and keyboard-focus treatments remain available.
+
+### Data, release, and school-adoption boundaries
+
+The new Institute, quantitative tools, assessment extension, citation features, accessibility preferences, and assignment templates use existing browser modules, routes, and account-storage mechanisms. They do not introduce new Supabase tables or migrations. Their browser-side integration is covered by repository quality checks.
+
+The user-recorded student and teacher workflows demonstrated the visible classroom features, but separate cross-account privacy tests were deferred. Static SQL checks show intended row-level security and RPC boundaries in the source files; they do not prove effective live policy behavior or that all migrations have been applied to the live project. Before school or district reliance, verify live RLS/policies, cross-account isolation, migration history, enrollment abuse controls, identity provisioning, retention/deletion, accessibility, privacy review, incident response, and support ownership.
+
+CorCon is an independent academic learning and research environment. It is not an accredited school or university and does not grant accredited qualifications.
 ## Structural platform audit
 
 The JavaScript validation workflow also runs `scripts/validate-platform-structure.cjs`. This audit checks that:
