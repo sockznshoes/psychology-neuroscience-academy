@@ -3720,6 +3720,12 @@
 
   window.CurriculumModule = {
     initialize,
+    openLesson: lessonId => {
+      const container = document.getElementById("curriculum");
+      if (!container || !getLesson(lessonId) || !lessonContent[lessonId]) return false;
+      renderLesson(container, lessonId);
+      return true;
+    },
 
     getCourses: () => courses,
 
