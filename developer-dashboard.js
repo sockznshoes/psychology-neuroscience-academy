@@ -296,17 +296,6 @@
     root.innerHTML = `
       <div class="corcon-dev-shell">
         <section class="corcon-dev-hero">
-        <section class="corcon-dev-panel" id="corcon-dev-assessment-catalog">
-          <div class="corcon-dev-section-heading">
-            <div>
-              <p class="corcon-dev-eyebrow">CANONICAL CURRICULUM CONTENT</p>
-              <h2>Academy assessment catalog</h2>
-            </div>
-            <button class="corcon-dev-button" id="corcon-dev-assessment-sync" type="button">Sync lesson question bank</button>
-          </div>
-          <p class="corcon-dev-panel-intro">Refresh the shared Academy assessment library from the curriculum question banks. This is a Developer-only publishing action because it updates canonical questions and answer keys used across classrooms.</p>
-          <p id="corcon-dev-assessment-status" class="corcon-dev-feedback" role="status">The catalog has not been synchronized in this session.</p>
-        </section>
 
           <div>
             <p class="corcon-dev-eyebrow">CORTEX / CONTEXT · INTERNAL ADMINISTRATION</p>
@@ -317,6 +306,18 @@
             <span class="corcon-dev-role-dot"></span>
             <span>VERIFIED ${escape(role.toUpperCase())} ACCESS</span>
           </div>
+        </section>
+
+        <section class="corcon-dev-panel" id="corcon-dev-assessment-catalog">
+          <div class="corcon-dev-section-heading">
+            <div>
+              <p class="corcon-dev-eyebrow">CANONICAL CURRICULUM CONTENT</p>
+              <h2>Academy assessment catalog</h2>
+            </div>
+            <button class="corcon-dev-button" id="corcon-dev-assessment-sync" type="button">Sync lesson question bank</button>
+          </div>
+          <p class="corcon-dev-panel-intro">Refresh the shared Academy assessment library from the curriculum question banks. This is a Developer-only publishing action because it updates canonical questions and answer keys used across classrooms.</p>
+          <p id="corcon-dev-assessment-status" class="corcon-dev-feedback" role="status">The catalog has not been synchronized in this session.</p>
         </section>
 
         <section class="corcon-dev-stats" aria-label="Academy overview">
