@@ -1405,7 +1405,45 @@
     return Math.max(...attempts.map(attempt => attempt.percentage));
   }
 
+  function registerQuestionBanks(additionalBanks) {
+    if (!additionalBanks || typeof additionalBanks !== "object" || Array.isArray(additionalBanks)) {
+      throw new TypeError("Question banks must be supplied as an object keyed by lesson ID.");
+    }
+    let registered = 0;
+    for (const [lessonId, questions] of Object.entries(additionalBanks)) {
+      if (!Array.isArray(questions) || questions.length < 1) continue;
+      const validQuestions = questions.filter(question =>
+        question &&
+        typeof question.question === "string" &&
+        question.question.trim() &&
+        Array.isArray(question.answers) &&
+        question.answers.length === 4 &&
+        new Set(question.answers.map(answer => String(answer).trim())).size === 4 &&
+        question.answers.every(answer => typeof answer === "string" && answer.trim()) &&
+        Number.isInteger(question.correct) &&
+        question.correct >= 0 &&
+        question.correct < 4 &&
+        typeof question.explanation === "string" &&
+        question.explanation.trim()
+      );
+      if (validQuestions.length !== questions.length) {
+        console.warn("Question bank registration skipped an invalid lesson bank:", lessonId);
+        continue;
+      }
+      questionBanks[lessonId] = validQuestions.map(question => ({
+        question: question.question.trim(),
+        answers: question.answers.map(answer => answer.trim()),
+        correct: question.correct,
+        explanation: question.explanation.trim()
+      }));
+      delete generatedQuestionCache[lessonId];
+      registered++;
+    }
+    return registered;
+  }
+
   window.AcademyLessonQuizzes = {
+    registerQuestionBanks,
     getQuestionBanks: getAllQuestionBanks,
     getHistory,
     getBestScore,
