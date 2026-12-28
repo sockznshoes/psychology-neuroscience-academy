@@ -12,6 +12,8 @@ const dashboard = read("dashboard.js");
 const scriptShell = read("script.js");
 const auth = read("supabase-auth.js");
 const curriculum = read("curriculum.js");
+const institute = read("corcon-institute.js");
+const quantitative = read("corcon-quantitative-lab.js");
 const lessonExperience = read("lesson-experience.js");
 const vocabularyPractice = read("vocabulary-practice.js");
 const lessonFlashcards = read("lesson-flashcards.js");
@@ -56,6 +58,9 @@ const phaseChecks = [
     phase: 3,
     label: "Structured curriculum and lesson experience",
     ok: curriculum.includes("CurriculumModule") &&
+      curriculum.includes('"advanced-research-methods"') &&
+      curriculum.includes('"quantitative-analysis-modeling"') &&
+      curriculum.includes('"prevention-science-program-evaluation"') &&
       curriculum.includes("getAllLessons") &&
       curriculum.includes("openLesson") &&
       lessonExperience.includes("Previous lesson") &&
@@ -94,6 +99,14 @@ const phaseChecks = [
     label: "Research and scientific-method departments",
     ok: departments.includes("Research design builder") &&
       departments.includes("Literature review evidence matrix") &&
+      institute.includes("THE CORCON SIGNATURE METHOD") &&
+      institute.includes("The Inquiry Cycle") &&
+      institute.includes("CorCon Journal Club") &&
+      institute.includes("Synthetic Data Laboratory") &&
+      institute.includes("Methods Compass") &&
+      quantitative.includes("Welch independent-samples t-test") &&
+      quantitative.includes("One-way ANOVA") &&
+      quantitative.includes("Chi-square test of independence") &&
       departments.includes("Research Data Lab") &&
       departments.includes("Scholarly Resource Shelf") &&
       departments.includes("Research Symposium")
@@ -101,7 +114,9 @@ const phaseChecks = [
   {
     phase: 8,
     label: "Planning, analytics, portfolio, and data portability",
-    ok: departments.includes("corcon-research-workspace-backup.json") &&
+    ok: departments.includes("pnra_corcon_institute_v1") &&
+      institute.includes("corcon-institute-backup.json") &&
+      departments.includes("corcon-research-workspace-backup.json") &&
       departments.includes("corcon-academic-portfolio.md") &&
       departments.includes("corcon-academic-portfolio-data.json") &&
       teacherClassrooms.includes("corcon-export-gradebook") &&
