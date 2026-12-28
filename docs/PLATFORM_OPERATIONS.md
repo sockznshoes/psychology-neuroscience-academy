@@ -132,7 +132,7 @@ The repository already includes several academic-ecosystem tools, so future work
 - Academic Portfolio Studio: `#portfolio-app`
 - Learning activity analytics and workspace backup/import
 
-The structured curriculum contains 76 lessons. The unique individual-video catalogue covers 64 lessons with 225 globally unique recordings. Every individual recording has a linked checkpoint bank; the latest video audit counted 751 questions across the catalogue, with multiple-choice and written-response formats. The remaining 12 lessons are not presented as if they had embedded interactive videos: they have clearly labeled external academic resources instead. Across all 76 lessons, the resource browser currently reports no lesson without at least one curated resource.
+The structured curriculum contains 103 lessons. The current individual-video catalogue covers 64 lessons with 225 globally unique recordings. Every individual recording has a linked checkpoint bank; the video audit counted 751 questions across the catalogue, with multiple-choice and written-response formats. The original 76-lesson curriculum included 12 lessons intentionally supported by curated external academic resources rather than unverified embedded videos. The 27 new Research-level lessons are text-based and assessed; their dedicated video/resource curation remains a future content-expansion task. Do not describe them as video-enabled until recordings, playback, and checkpoint coverage are added and verified.
 
 New checkpoint banks use four spaced questions per newly curated recording: three multiple-choice and one written response. Published chapter markers are distinguished from estimated transcript-aligned positions in the player. Do not describe estimated anchors as publisher-verified timestamps, and do not add guessed IDs or arbitrary checkpoint times. External-only resources are links and do not count toward interactive video coverage.
 
@@ -228,9 +228,9 @@ For the live project, run `docs/SUPABASE_LIVE_SECURITY_AUDIT.sql` in the Supabas
 
 ## Academic experience expansion (December 28, 2026)
 
-The curriculum now contains 11 courses, 36 modules, and 76 lessons. The new **Research Integrity and Open Science** course contains six advanced lessons covering preregistration and registered reports, reproducible workflows and responsible open materials, measurement invariance, missing-data mechanisms, Bayesian evidence updating, and publication bias in evidence synthesis. Each lesson has learning objectives, instructional sections, an applied example, takeaways, a knowledge check, and a dedicated four-question assessment bank.
+The curriculum now contains 14 courses, 42 modules, and 103 lessons. Alongside Research Integrity and Open Science, three additional Research-level courses contain 27 lessons covering preregistration and registered reports, reproducible workflows and responsible open materials, measurement invariance, missing-data mechanisms, Bayesian evidence updating, and publication bias in evidence synthesis. Each lesson has learning objectives, instructional sections, an applied example, takeaways, a knowledge check, and a dedicated four-question assessment bank.
 
-The vocabulary catalogue now contains 305 unique terms across 17 categories and four academic levels. The expansion adds 43 terms across research integrity, psychometrics, missing-data analysis, Bayesian reasoning, and advanced research design. Vocabulary validation checks duplicates, definitions, examples, related concepts, categories, and academic levels.
+The vocabulary catalogue now contains 343 unique terms across its academic categories and levels. Recent additions include causal inference, measurement, statistical modeling, and prevention science. Vocabulary validation checks duplicates, definitions, examples, related concepts, categories, and academic levels.
 
 The lesson workspace now displays a course-sequence panel with the learner's position, a progress bar, completed-lesson count, and previous/next lesson controls. These controls use the curriculum module's public lesson-opening method; they do not change a lesson's completion status.
 
