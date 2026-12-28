@@ -14,7 +14,6 @@ declare
   assessment_id_value uuid;
   question_item jsonb;
   option_item jsonb;
-  option_value jsonb;
   answer_key_item jsonb;
   correct_value jsonb;
   options_value jsonb;
@@ -35,6 +34,20 @@ begin
      or jsonb_typeof(p_assessment) <> 'object'
      or octet_length(p_assessment::text) > 2000000 then
     raise exception 'Assessment data must be a valid object under 2 MB.';
+  end if;
+
+  if jsonb_typeof(p_assessment->'title') is distinct from 'string' then
+    raise exception 'The assessment title must be text.';
+  end if;
+  if jsonb_typeof(p_assessment->'subject') is distinct from 'string' then
+    raise exception 'The assessment subject must be text.';
+  end if;
+  if p_assessment ? 'description' and jsonb_typeof(p_assessment->'description') is distinct from 'string'
+     or p_assessment ? 'topic' and jsonb_typeof(p_assessment->'topic') is distinct from 'string'
+     or p_assessment ? 'academic_level' and jsonb_typeof(p_assessment->'academic_level') is distinct from 'string'
+     or p_assessment ? 'difficulty' and jsonb_typeof(p_assessment->'difficulty') is distinct from 'string'
+     or p_assessment ? 'assessment_type' and jsonb_typeof(p_assessment->'assessment_type') is distinct from 'string' then
+    raise exception 'Assessment details must use text values.';
   end if;
 
   title_value := btrim(coalesce(p_assessment->>'title', ''));
@@ -93,6 +106,10 @@ begin
       raise exception 'Every question must be a JSON object.';
     end if;
 
+    if question_item ? 'question_type'
+       and jsonb_typeof(question_item->'question_type') is distinct from 'string' then
+      raise exception 'Question type must be text.';
+    end if;
     question_type_value := coalesce(question_item->>'question_type', 'multiple_choice');
     if question_type_value not in (
       'multiple_choice', 'multiple_select', 'true_false', 'short_response', 'essay'
@@ -100,13 +117,16 @@ begin
       raise exception 'Unsupported question type.';
     end if;
 
+    if jsonb_typeof(question_item->'prompt') is distinct from 'string' then
+      raise exception 'Every question prompt must be text.';
+    end if;
     prompt_value := btrim(coalesce(question_item->>'prompt', ''));
     if char_length(prompt_value) < 1 or char_length(prompt_value) > 10000 then
       raise exception 'Every question needs a prompt of 1 to 10,000 characters.';
     end if;
 
     if question_item ? 'required' then
-      if jsonb_typeof(question_item->'required') <> 'boolean' then
+      if jsonb_typeof(question_item->'required') is distinct from 'boolean' then
         raise exception 'The required setting must be true or false.';
       end if;
       required_value := (question_item->>'required')::boolean;
@@ -115,7 +135,7 @@ begin
     end if;
 
     if question_item ? 'points' then
-      if jsonb_typeof(question_item->'points') <> 'number' then
+      if jsonb_typeof(question_item->'points') is distinct from 'number' then
         raise exception 'Question points must be a number.';
       end if;
       begin
@@ -133,8 +153,16 @@ begin
     end if;
 
     options_value := coalesce(question_item->'options', '[]'::jsonb);
-    if jsonb_typeof(options_value) <> 'array' then
+    if jsonb_typeof(options_value) is distinct from 'array' then
       raise exception 'Question options must be an array.';
+    end if;
+
+    if question_item ? 'explanation'
+       and jsonb_typeof(question_item->'explanation') is distinct from 'string' then
+      raise exception 'Question explanations must be text.';
+    end if;
+    if char_length(coalesce(question_item->>'explanation', '')) > 5000 then
+      raise exception 'Question explanations cannot exceed 5,000 characters.';
     end if;
 
     correct_value := question_item->'correct_answer';
