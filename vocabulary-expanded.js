@@ -1683,6 +1683,12 @@
       related: ["Sustainability", "Implementation science", "Organizational readiness"]
     },
     {
+      term: "Negative control outcome", category: "Research Methods", level: "Research-level",
+      definition: "An outcome that should not be affected by the exposure or intervention under the proposed causal model, used to probe possible bias or residual confounding.",
+      example: "A study examines whether an exposure is associated with a prespecified outcome that the proposed mechanism cannot plausibly influence, while acknowledging that the control outcome itself must be carefully justified.",
+      related: ["Negative control exposure", "Confounding", "Causal inference"]
+    },
+    {
       term: "Co-design", category: "Prevention Science", level: "Advanced",
       definition: "A collaborative process in which researchers, practitioners, and affected communities contribute to the design or adaptation of an intervention or research process.",
       example: "Students and educators help refine a learning-support tool so that its language, format, and delivery fit the setting.",
