@@ -1411,6 +1411,8 @@
     exportButton.addEventListener("click",()=>{
       const keys=["research_projects","research_designs","research_evidence","research_journal","research_milestones","research_data_analyses","scholarly_resources","research_symposium_submissions","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences","portfolio_profile","portfolio_entries"];
       const data=Object.fromEntries(keys.map(k=>[k,load(k,k==="portfolio_profile"?{}:[])]));
+      try { data.corcon_institute = JSON.parse(localStorage.getItem("pnra_corcon_institute_v1") || "null"); }
+      catch (_) { data.corcon_institute = null; }
       data.examination_center_history=(()=>{try{return JSON.parse(localStorage.getItem("pnra_examination_center_history_v1")||"[]");}catch(_){return [];}})();
       const progressKeys=["pnra_curriculum_v1","pnra_lesson_video_progress_v1","pnra_lesson_video_notes_v1","pnra_video_checkpoint_answers_v1","pnra_vocabulary_practice_v1","pnra_dashboard_data","pnra_library_watchlist_v1","pnra_lesson_applications_v1"];
       data.academy_progress=Object.fromEntries(progressKeys.map(key=>[key,localStorage.getItem(key)]));
@@ -1425,6 +1427,7 @@
       const f=file.files&&file.files[0];if(!f)return;
       try{
         const parsed=JSON.parse(await f.text()),data=parsed.data||parsed;
+        if(data.corcon_institute&&typeof data.corcon_institute==="object"&&!Array.isArray(data.corcon_institute))localStorage.setItem("pnra_corcon_institute_v1",JSON.stringify(data.corcon_institute));
         const allowed=["research_projects","research_designs","research_evidence","research_journal","research_milestones","research_data_analyses","scholarly_resources","research_symposium_submissions","concept_maps","planner_tasks","notebook_entries","saved_citations","preferences","portfolio_profile","portfolio_entries"];
         allowed.forEach(key=>{if(data[key]!==undefined&&(Array.isArray(data[key])||key==="preferences"||key==="portfolio_profile"))save(key,data[key]);});
         if(Array.isArray(data.examination_center_history))localStorage.setItem("pnra_examination_center_history_v1",JSON.stringify(data.examination_center_history));
