@@ -21,3 +21,6 @@ jobs:
           node-version: 22
       - name: Validate learning platform
         run: node scripts/validate-learning-modules.cjs
+
+      - name: Validate academic experience, curriculum expansion, and exports
+        run: node scripts/validate-academic-experience.cjs
