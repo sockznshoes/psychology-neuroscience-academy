@@ -116,7 +116,7 @@ const assessmentDefinitionWriteMigration = sources.find(item => item.file.starts
 if (!assessmentDefinitionWriteMigration) {
   fail("Assessment definition RPC-only write migration 021 is missing.");
 } else {
-  const source = assessmentDefinitionWriteMigration.source.toLowerCase().replace(/\\s+/g, " ");
+  const source = assessmentDefinitionWriteMigration.source.toLowerCase().replace(/\s+/g, " ");
   const requiredGuards = [
     "revoke insert, update, delete on public.corcon_assessments from authenticated",
     "revoke insert, update, delete on public.corcon_assessment_questions from authenticated",
