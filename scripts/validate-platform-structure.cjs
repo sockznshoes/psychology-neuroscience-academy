@@ -60,7 +60,7 @@ check(/<nav\b[^>]*aria-label=/i.test(html), "Primary navigation needs an accessi
 check(loader.includes("supabasePublishableKey"), "Supabase publishable-key configuration is missing.");
 check(!/service_role|service-role|secret_key/i.test(loader), "A service-role or secret-key marker appears in browser-loaded authentication code.");
 check(adminFunction.includes("await userClient.auth.getUser()"), "Admin Edge Function must verify the caller's signed-in session.");
-check(/verifiedRole[^;]*===\s*"developer"/.test(adminFunction), "Admin Edge Function must verify the caller's Developer role before privileged actions.");
+check(/verifiedRole\s*!==\s*"developer"/.test(adminFunction), "Admin Edge Function must verify the caller's Developer role before privileged actions.");
 check(/userId\s*===\s*actor\.id\s*&&\s*role\s*!==\s*"developer"/.test(adminFunction), "Admin Edge Function must prevent a Developer from demoting their own role.");
 check(adminFunction.includes("CorCon must retain at least one Developer account."), "Admin Edge Function must preserve at least one Developer account when changing roles.");
 check(adminFunction.includes('if (status === "suspended")') && adminFunction.includes('if (String(targetRoleForStatus?.role || "").trim().toLowerCase() === "developer")') && adminFunction.includes("A Developer account must be reassigned before it can be suspended."), "Admin Edge Function must block suspension of accounts that still have the Developer role.");
