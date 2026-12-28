@@ -232,6 +232,78 @@
     intro.append(cycle);
     root.append(intro);
 
+    const bridge = panel("Connect your existing Research Laboratory", "Bring existing project records, literature evidence, journal entries, and milestones into the CorCon Inquiry Cycle. The original records are preserved; this creates a working copy in Institute.");
+    const bridgeNote = node("p", "cci-muted", "Import is optional and does not delete or overwrite your existing Research Laboratory records. Review imported material for completeness before relying on it.");
+    const bridgeButton = action("Import saved Research Laboratory work", () => {
+      const readCollection = key => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) { return []; }
+      };
+      const legacyProjects = readCollection("research_projects");
+      const legacyEvidence = readCollection("research_evidence");
+      const legacyJournal = readCollection("research_journal");
+      const legacyMilestones = readCollection("research_milestones");
+      const idMap = new Map();
+      let importedProjects = 0, importedEvidence = 0, importedNotes = 0;
+      legacyProjects.forEach(item => {
+        const sourceId = String(item.id ?? item.projectId ?? "");
+        const existing = state.projects.find(project => project.legacySourceId && project.legacySourceId === sourceId);
+        if (existing) { if (sourceId) idMap.set(sourceId, existing.id); return; }
+        const project = {
+          id: uid(), legacySourceId: sourceId || null,
+          title: String(item.title || item.name || "Imported research project"),
+          discipline: String(item.discipline || item.subject || "Research Methods"),
+          question: String(item.question || item.researchQuestion || item.description || "Imported project record. Review and refine the research question."),
+          createdAt: item.createdAt || item.created || new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          blueprint: {}, status: "Imported"
+        };
+        state.projects.push(project);
+        if (sourceId) idMap.set(sourceId, project.id);
+        importedProjects++;
+      });
+      const fallbackProject = state.projects[0] || null;
+      legacyEvidence.forEach(item => {
+        const sourceId = String(item.id ?? "");
+        if (sourceId && state.evidence.some(record => record.legacySourceId === sourceId)) return;
+        const targetProject = idMap.get(String(item.projectId ?? "")) || fallbackProject?.id || null;
+        state.evidence.push({
+          id: uid(), legacySourceId: sourceId || null, projectId: targetProject,
+          title: String(item.title || item.sourceTitle || "Imported literature source"),
+          citation: String(item.citation || item.reference || ""),
+          type: String(item.type || item.sourceType || "Empirical study"),
+          url: String(item.url || item.identifier || item.doi || ""),
+          contribution: String(item.contribution || item.relevance || item.findings || ""),
+          limitations: String(item.limitations || item.cautions || ""),
+          createdAt: item.addedAt || item.createdAt || new Date().toISOString()
+        });
+        importedEvidence++;
+      });
+      [...legacyJournal.map(item => ({...item, legacyKind:"Research journal"})),
+       ...legacyMilestones.map(item => ({...item, legacyKind:"Research milestone"}))].forEach(item => {
+        const sourceId = String(item.id ?? "");
+        if (sourceId && state.fieldnotes.some(note => note.legacySourceId === sourceId)) return;
+        const text = String(item.entry || item.note || item.description || item.title || "").trim();
+        if (!text) return;
+        state.fieldnotes.push({
+          id: uid(), legacySourceId: sourceId || null,
+          projectId: idMap.get(String(item.projectId ?? "")) || fallbackProject?.id || null,
+          type: String(item.kind || item.type || item.legacyKind || "Imported research note"),
+          body: text, createdAt: item.createdAt || item.date || new Date().toISOString()
+        });
+        importedNotes++;
+      });
+      state.projects.sort((a,b)=>new Date(b.updatedAt||b.createdAt)-new Date(a.updatedAt||a.createdAt));
+      save();
+      bridgeStatus.textContent = "Import complete: " + importedProjects + " projects, " + importedEvidence + " evidence records, and " + importedNotes + " journal/milestone notes copied. Your original Research Laboratory records remain unchanged.";
+      render();
+    }, true);
+    const bridgeStatus = node("p", "cci-save-status", "");
+    bridge.append(bridgeNote, bridgeButton, bridgeStatus);
+    root.append(bridge);
+
     const create = panel("Start a research project", "Create a structured project record. You can leave fields unfinished and build the project over time.");
     const form = node("form", "cci-form cci-project-form");
     form.append(
