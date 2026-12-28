@@ -7,10 +7,10 @@ const corsHeaders = {
   "Content-Type": "application/json"
 };
 
-const json = (body, status = 200) =>
+const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: corsHeaders });
 
-const fail = (message, status = 400) => json({ error: message }, status);
+const fail = (message: string, status = 400) => json({ error: message }, status);
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -24,7 +24,7 @@ Deno.serve(async request => {
   if (!authorization.startsWith("Bearer ")) return fail("A signed-in session is required.", 401);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const readKey = (keyMapName, legacyName) => {
+  const readKey = (keyMapName: string, legacyName: string): string | null => {
     const keyMapRaw = Deno.env.get(keyMapName);
     if (keyMapRaw) {
       try {
@@ -73,17 +73,18 @@ Deno.serve(async request => {
   const actor = authData?.user;
   if (authError || !actor) return fail("Your sign-in session could not be verified.", 401);
 
-  let body;
+  let parsedBody: unknown;
   try {
-    body = await request.json();
+    parsedBody = await request.json();
   } catch {
     return fail("Request body must be valid JSON.");
   }
 
-  if (!body || typeof body !== "object" || Array.isArray(body)) {
+  if (!parsedBody || typeof parsedBody !== "object" || Array.isArray(parsedBody)) {
     return fail("Request body must be an object.");
   }
 
+  const body = parsedBody as Record<string, unknown>;
   const action = String(body.action || "");
 
   if (action === "get_my_teacher_application") {
@@ -111,9 +112,13 @@ Deno.serve(async request => {
     const displayName = String(body.display_name || "").trim();
     const institution = String(body.institution || "").trim();
     const applicationNote = String(body.application_note || "").trim();
-    const subjectAreas = Array.isArray(body.subject_areas)
-      ? body.subject_areas.map(value => String(value).trim()).filter(Boolean).slice(0, 12)
+    const rawSubjectAreas = Array.isArray(body.subject_areas)
+      ? body.subject_areas as unknown[]
       : [];
+    const subjectAreas = rawSubjectAreas
+      .map((value: unknown) => String(value).trim())
+      .filter(value => value.length > 0)
+      .slice(0, 12);
 
     if (displayName.length < 2 || displayName.length > 120) {
       return fail("Enter a name between 2 and 120 characters.");
@@ -121,7 +126,7 @@ Deno.serve(async request => {
     if (institution.length > 180 || applicationNote.length > 3000) {
       return fail("One of the application fields is too long.");
     }
-    if (subjectAreas.some(value => value.length > 80)) {
+    if (subjectAreas.some((value: string) => value.length > 80)) {
       return fail("A subject area is too long.");
     }
 
@@ -169,9 +174,9 @@ Deno.serve(async request => {
   }
 
   if (action === "list_users") {
-    const page = Math.max(1, Math.min(500, Number.parseInt(body.page, 10) || 1));
-    const perPage = Math.max(1, Math.min(100, Number.parseInt(body.per_page, 10) || 50));
-    const search = String(body.search || "").trim().toLowerCase();
+    const page = Math.max(1, Math.min(500, Number.parseInt(String(body.page ?? ''), 10) || 1));
+    const perPage = Math.max(1, Math.min(100, Number.parseInt(String(body.per_page ?? ''), 10) || 50));
+    const search = String(body.search ?? "").trim().toLowerCase();
 
     const { data, error } = await serviceClient.auth.admin.listUsers({ page, perPage });
     if (error) {
