@@ -176,7 +176,7 @@ for (const [filename, marker] of [
   ["vocabulary-expanded.js", "research-integrity-vocabulary-20261227"],
   ["academy-departments.js", "research-and-portfolio-exports-20261227"],
   ["teacher-classrooms.js", "formula-safe-gradebook2-20261228"],
-  ["classroom-assessments.js", "academy-answer-value-match-20261228"]
+  ["classroom-assessments.js", "academy-answer-value-match2-20261228"]
 ]) {
   check(loaderSource.includes(marker), "Authenticated loader cache version is stale for " + filename + ".");
 }
