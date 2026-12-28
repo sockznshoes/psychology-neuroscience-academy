@@ -2528,6 +2528,374 @@
 
   const forensicPsychology = makeCourse("forensic-psychology","Forensic Psychology and Psychology & Law","Psychology","Advanced","Explore the application of psychological science to legal questions, memory evidence, investigative interviewing, assessment, rehabilitation, and prevention.",[makeModule("forensic-foundations","Module 1: Foundations and Legal Evidence","Understand the field and the standards for evaluating psychological evidence.",["Define the scope of forensic psychology.","Explain how psychological science informs legal questions.","Identify ethical responsibilities and limits."],[buildAcademicLesson({"id":"forensic-foundations-law","title":"Foundations of Forensic Psychology and Psychology & Law","description":"How psychological science informs legal questions while respecting the limits of evidence.","vocabulary":["Forensic psychology","Legal psychology","Expert witness","Admissibility","Ecological validity"],"introduction":"Forensic psychology applies psychological research and professional practice to questions arising in legal settings. The field includes assessment, consultation, research, and the study of how people think, remember, decide, and behave within legal systems.","sections":[{"title":"Scope of the field","paragraphs":["Forensic psychologists may work in assessment, treatment, research, consultation, correctional settings, and policy. Legal psychology also studies how psychological processes influence investigations, trials, and legal decision-making."]},{"title":"Science and legal questions","paragraphs":["Legal systems ask questions about evidence, responsibility, reliability, and risk. Psychological science can inform these questions, but scientific conclusions must be translated carefully and must not claim more certainty than the methods support."]},{"title":"Professional boundaries","paragraphs":["Forensic work requires competence, impartiality, clear communication, and awareness of the difference between clinical and forensic roles. An expert's responsibility is to explain evidence and limitations, not to advocate for a preferred legal outcome."]}],"example":"A psychologist asked to explain memory evidence describes what research supports, what remains uncertain, and why one person's recollection cannot be treated as a perfect recording.","question":"What is a central responsibility of a forensic psychologist serving as an expert?","options":["Advocate for whichever side hired them.","Explain relevant psychological evidence and its limitations impartially.","Guarantee the legal outcome.","Replace the court's decision-making role."],"answer":1,"explanation":"Forensic experts should provide competent, impartial explanations and communicate uncertainty and limitations.","objectives":["Explain the central concepts in Foundations of Forensic Psychology and Psychology & Law.","Interpret relevant forensic psychology research and its limitations.","Apply ethical and evidence-informed reasoning to a legal or service scenario."],"takeaways":["Forensic conclusions should be grounded in appropriate evidence and clearly defined questions.","Psychological findings are probabilistic and must be interpreted with context and limitations.","Ethical practice prioritizes impartiality, dignity, transparency, and fairness."]}),buildAcademicLesson({"id":"eyewitness-memory-identification","title":"Eyewitness Memory, Identification, and Reliability","description":"How memory processes and investigative conditions influence eyewitness evidence.","vocabulary":["Eyewitness memory","Encoding","Retrieval","Misinformation effect","Lineup procedure"],"introduction":"Eyewitness evidence can be important in investigations, but memory is reconstructive rather than a perfect recording. Psychological research examines how information is encoded, stored, retrieved, and influenced by later experiences.","sections":[{"title":"Memory processes","paragraphs":["Attention and encoding conditions influence what information is initially noticed. Retrieval can be affected by stress, time, suggestion, expectations, and information encountered after an event. Confidence and accuracy are related in complex ways and should not be treated as identical."]},{"title":"Post-event information","paragraphs":["The misinformation effect describes how later misleading information can alter reports of memory. Interview wording, co-witness discussion, media exposure, and feedback can influence recollection and confidence."]},{"title":"Procedural safeguards","paragraphs":["Fair identification procedures use neutral instructions, appropriate lineup construction, careful documentation, and confidence statements recorded before feedback. Investigators should preserve the original account and avoid leading questions."]}],"example":"An investigator records a witness's initial description before showing any lineup and documents the witness's confidence in their own words.","question":"Which practice best protects the reliability of an eyewitness identification?","options":["Tell the witness which person investigators suspect.","Use neutral instructions and document the initial confidence statement before feedback.","Repeat suggestive questions until the witness is certain.","Discuss other witnesses' identifications first."],"answer":1,"explanation":"Neutral procedures and contemporaneous documentation reduce avoidable suggestion and preserve the witness's initial report.","objectives":["Explain the central concepts in Eyewitness Memory, Identification, and Reliability.","Interpret relevant forensic psychology research and its limitations.","Apply ethical and evidence-informed reasoning to a legal or service scenario."],"takeaways":["Forensic conclusions should be grounded in appropriate evidence and clearly defined questions.","Psychological findings are probabilistic and must be interpreted with context and limitations.","Ethical practice prioritizes impartiality, dignity, transparency, and fairness."]})]),makeModule("forensic-memory-investigation","Module 2: Memory and Investigative Decision-Making","Examine eyewitness memory, interviewing, and the reliability of statements.",["Explain reconstructive memory and suggestion.","Compare information-gathering interview practices.","Identify safeguards against decision bias."],[buildAcademicLesson({"id":"investigative-interviewing-confessions","title":"Investigative Interviewing, Confessions, and Decision Bias","description":"Research on information-gathering interviews, memory, and the risks of unreliable admissions.","vocabulary":["Investigative interviewing","Open-ended question","Confirmation bias","False confession","Corroboration"],"introduction":"Investigative interviewing research examines how questions, social pressure, memory, and decision-making affect the information people provide. Information-gathering approaches prioritize accurate accounts and testable details rather than assuming that a confession is automatically reliable.","sections":[{"title":"Interview structure","paragraphs":["Open-ended prompts allow people to describe events in their own words. Clear follow-up questions can clarify details without introducing facts or implying the answer expected by the interviewer."]},{"title":"Decision-making risks","paragraphs":["Confirmation bias can lead investigators to interpret ambiguous information in ways that support an early theory. Pressure, fatigue, misunderstanding, and situational vulnerability can also affect the reliability of statements."]},{"title":"Corroboration and safeguards","paragraphs":["A statement should be evaluated alongside independent evidence, the conditions under which it was obtained, and alternative explanations. Recording procedures, access to appropriate support, and transparent documentation strengthen accountability."]}],"example":"An interviewer begins with an open invitation to describe an event, records the response, and checks important details against independent evidence.","question":"What is the strongest reason to seek independent corroboration of a confession?","options":["A confession is always unreliable.","Corroboration helps test whether the statement is supported by evidence independent of the statement itself.","Corroboration replaces the need to examine interview conditions.","A statement becomes accurate when repeated."],"answer":1,"explanation":"Independent corroboration helps evaluate reliability and guards against treating an admission as self-validating.","objectives":["Explain the central concepts in Investigative Interviewing, Confessions, and Decision Bias.","Interpret relevant forensic psychology research and its limitations.","Apply ethical and evidence-informed reasoning to a legal or service scenario."],"takeaways":["Forensic conclusions should be grounded in appropriate evidence and clearly defined questions.","Psychological findings are probabilistic and must be interpreted with context and limitations.","Ethical practice prioritizes impartiality, dignity, transparency, and fairness."]})]),makeModule("forensic-assessment-prevention","Module 3: Assessment, Rehabilitation, and Prevention","Evaluate forensic assessment, risk research, support, and prevention.",["Interpret forensic assessment evidence.","Explain the limits of risk estimates.","Evaluate rehabilitation and prevention ethically."],[buildAcademicLesson({"id":"forensic-assessment-expert-evidence","title":"Forensic Assessment, Psychological Testing, and Expert Evidence","description":"How structured assessment and careful communication support legal decision-making.","vocabulary":["Forensic assessment","Psychometrics","Structured professional judgment","Expert testimony","Base rate"],"introduction":"Forensic assessment addresses a defined legal or service question using methods appropriate to that purpose. It may involve interviews, records, validated instruments, behavioral information, and collateral sources, depending on the referral question and professional standards.","sections":[{"title":"Assessment planning","paragraphs":["A sound assessment begins by clarifying the referral question, the limits of available information, the relevant population, and the intended use of findings. Measures should be appropriate for the question and the person being assessed."]},{"title":"Interpreting results","paragraphs":["Reliability, validity, response style, cultural context, and base rates affect interpretation. A score should not be treated as a complete description of a person or as a guarantee of future behavior."]},{"title":"Communicating evidence","paragraphs":["Expert reports distinguish observations, test results, inferences, and limitations. Clear explanations avoid jargon where possible and distinguish scientific conclusions from legal determinations."]}],"example":"An expert report explains what a test can measure, why it was selected, and what conclusions cannot be drawn from its score.","question":"Why should a forensic assessment report distinguish observations from inferences?","options":["To make the report longer.","To show which statements are directly supported by information and which involve interpretation.","To avoid discussing limitations.","To guarantee that a court accepts the opinion."],"answer":1,"explanation":"Separating observations from inferences makes reasoning transparent and allows readers to evaluate the strength of conclusions.","objectives":["Explain the central concepts in Forensic Assessment, Psychological Testing, and Expert Evidence.","Interpret relevant forensic psychology research and its limitations.","Apply ethical and evidence-informed reasoning to a legal or service scenario."],"takeaways":["Forensic conclusions should be grounded in appropriate evidence and clearly defined questions.","Psychological findings are probabilistic and must be interpreted with context and limitations.","Ethical practice prioritizes impartiality, dignity, transparency, and fairness."]}),buildAcademicLesson({"id":"risk-assessment-rehabilitation","title":"Risk Assessment, Rehabilitation, and Evidence-Based Practice","description":"How researchers evaluate risk-related evidence and support fair, individualized decisions.","vocabulary":["Risk assessment","Protective factor","Dynamic factor","Structured professional judgment","Recidivism"],"introduction":"Forensic risk research studies factors associated with outcomes in defined populations and contexts. Risk estimates are probabilistic, not certainties about an individual, and should be used only for appropriate purposes with safeguards against bias and misuse.","sections":[{"title":"Risk and protective factors","paragraphs":["Static factors describe historical information that does not change, while dynamic factors may change over time. Protective factors and strengths can inform support planning. No single factor determines an individual's future."]},{"title":"Assessment approaches","paragraphs":["Structured professional judgment uses defined evidence-informed domains while allowing trained professionals to consider relevant context. Tools require validation for the populations and purposes in which they are used."]},{"title":"Rehabilitation and evaluation","paragraphs":["Rehabilitation research evaluates whether interventions improve relevant outcomes, for whom, and under what conditions. Fair practice monitors implementation, access, unintended effects, and the possibility that measures perform differently across groups."]}],"example":"A review team evaluates whether a support program improves outcomes over time and whether its results are consistent across the groups it serves.","question":"Which statement best describes a risk assessment result?","options":["It guarantees what one person will do.","It is a probabilistic estimate that must be interpreted within its validation context and limitations.","It replaces individualized professional judgment.","It is independent of the population in which it was developed."],"answer":1,"explanation":"Risk estimates describe probabilities in defined contexts and must not be treated as deterministic predictions.","objectives":["Explain the central concepts in Risk Assessment, Rehabilitation, and Evidence-Based Practice.","Interpret relevant forensic psychology research and its limitations.","Apply ethical and evidence-informed reasoning to a legal or service scenario."],"takeaways":["Forensic conclusions should be grounded in appropriate evidence and clearly defined questions.","Psychological findings are probabilistic and must be interpreted with context and limitations.","Ethical practice prioritizes impartiality, dignity, transparency, and fairness."]}),buildAcademicLesson({"id":"victimology-prevention-ethics","title":"Victimology, Prevention, and Ethical Legal Practice","description":"How research centers affected people, prevention, access to support, and ethical systems.","vocabulary":["Victimology","Trauma-informed practice","Secondary victimization","Prevention science","Procedural justice"],"introduction":"Victimology studies experiences and consequences of victimization, responses by institutions, and ways to improve support and prevention. Responsible scholarship recognizes people's dignity, avoids sensationalism, and does not reduce individuals to the events they have experienced.","sections":[{"title":"Understanding impact and context","paragraphs":["Research considers psychological, social, developmental, and practical effects, while recognizing that people respond differently. Support needs are shaped by context, access to resources, and how institutions respond."]},{"title":"Prevention and support","paragraphs":["Prevention science evaluates strategies that reduce risk and strengthen protective conditions. Trauma-informed practice emphasizes safety, choice, collaboration, trust, and empowerment without assuming that every person has the same needs."]},{"title":"Ethics and procedural justice","paragraphs":["Ethical legal practice respects autonomy, privacy, fairness, and access to understandable information. Procedural justice concerns whether people experience decision-making processes as respectful, neutral, and trustworthy."]}],"example":"A service organization evaluates whether its referral process is accessible, respectful, confidential, and responsive to different support needs.","question":"Which principle is most consistent with trauma-informed practice?","options":["Assume every person responds to an experience in the same way.","Prioritize choice, safety, collaboration, and respect for individual needs.","Require people to share more information than necessary.","Treat privacy as optional."],"answer":1,"explanation":"Trauma-informed practice emphasizes safety, choice, collaboration, trust, and respect for individual variation.","objectives":["Explain the central concepts in Victimology, Prevention, and Ethical Legal Practice.","Interpret relevant forensic psychology research and its limitations.","Apply ethical and evidence-informed reasoning to a legal or service scenario."],"takeaways":["Forensic conclusions should be grounded in appropriate evidence and clearly defined questions.","Psychological findings are probabilistic and must be interpreted with context and limitations.","Ethical practice prioritizes impartiality, dignity, transparency, and fairness."]})])]);
 
+
+  /*
+   * RESEARCH INTEGRITY AND OPEN SCIENCE
+   *
+   * Advanced course on transparent research practice, measurement,
+   * missing data, Bayesian reasoning, and evidence synthesis.
+   */
+  const researchIntegrity = makeCourse(
+    "research-integrity-open-science",
+    "Research Integrity and Open Science",
+    "Research Methods",
+    "Advanced",
+    "Study transparent research practice, reproducibility, measurement fairness, responsible missing-data analysis, Bayesian evidence, and publication bias.",
+    [
+      makeModule(
+        "research-transparency",
+        "Module 1: Transparent and Reproducible Research",
+        "Plan, document, and communicate research decisions transparently.",
+        [
+          "Distinguish confirmatory plans from exploratory analyses.",
+          "Describe reproducible workflows and responsible data stewardship."
+        ],
+        [
+          makeLesson(
+            "preregistration-registered-reports",
+            "Preregistration and Registered Reports",
+            "Understand how researchers make planned methods and analytic decisions visible before interpreting outcomes.",
+            [
+              "Explain the purpose and limits of preregistration.",
+              "Distinguish confirmatory analyses from exploratory analyses.",
+              "Describe how registered reports change the timing of peer review."
+            ],
+            ["Preregistration", "Registered report", "Confirmatory analysis", "Exploratory analysis", "Researcher degrees of freedom"],
+            "Scientific research requires judgment at many stages. Decisions about exclusions, measures, outcomes, and statistical models can influence findings. Preregistration and registered reports make important decisions more transparent, helping readers understand which analyses were planned in advance and which emerged during the research process.",
+            [
+              {
+                title: "Preregistration as a time-stamped plan",
+                paragraphs: [
+                  "A preregistration records a research question, hypotheses, design, measures, sample-size rationale, exclusion rules, and planned analyses before researchers examine the relevant outcome data. A useful plan is specific enough that another researcher can identify what was intended, while acknowledging that some decisions may need to change.",
+                  "Preregistration does not guarantee a good design, eliminate bias, or make a study correct. Its value is that it creates a public record of intentions. Researchers should explain deviations, amendments, and unforeseen circumstances rather than quietly rewriting the original plan."
+                ]
+              },
+              {
+                title: "Confirmatory and exploratory reasoning",
+                paragraphs: [
+                  "Confirmatory analyses test predictions specified before the outcome data are examined. Exploratory analyses investigate patterns, develop hypotheses, or examine unexpected results. Both can be scientifically useful, but they answer different questions and should be labelled accurately.",
+                  "An exploratory result can motivate a future confirmatory study. Re-labelling an analysis as planned after seeing the results obscures the distinction and can exaggerate how strongly the evidence supports the original prediction."
+                ]
+              },
+              {
+                title: "Registered reports",
+                paragraphs: [
+                  "In a registered-report publication model, a journal reviews a research question and proposed methods before the results are known. When a protocol receives in-principle acceptance, publication is generally based on the importance of the question and the quality of the proposed method, provided the approved plan is followed and reporting requirements are met.",
+                  "This approach can reduce incentives to favour surprising or statistically significant outcomes. It does not remove the need for careful execution, transparent reporting, or critical evaluation of the final evidence."
+                ]
+              }
+            ],
+            "A team plans a study of retrieval practice. Before collecting outcome data, it records the primary hypothesis, sample-size rationale, outcome measure, exclusion criteria, and analysis plan. After noticing an unexpected pattern, the team reports that additional analysis as exploratory and explains how it arose.",
+            [
+              "Preregistration records planned research decisions before outcome analysis.",
+              "Confirmatory and exploratory analyses are both useful but support different claims.",
+              "Deviations from a plan should be documented and explained.",
+              "Registered reports review methods before results are known."
+            ],
+            {
+              prompt: "A researcher notices an unexpected association after inspecting the data. What is the most transparent way to report it?",
+              options: [
+                "Describe it as a preregistered hypothesis.",
+                "Omit it because exploratory results have no scientific value.",
+                "Label it as exploratory and explain how the analysis was developed.",
+                "Change the original preregistration without documenting the change."
+              ],
+              answer: 2,
+              explanation: "Exploratory findings can generate valuable hypotheses, but their origin should be reported accurately rather than presented as a prediction made before data inspection."
+            }
+          ),
+          makeLesson(
+            "reproducible-workflows-open-materials",
+            "Reproducible Workflows and Responsible Open Materials",
+            "Learn how documentation, code, data stewardship, and version control support research reproducibility.",
+            [
+              "Explain reproducibility and distinguish it from related concepts.",
+              "Identify core components of a documented analysis workflow.",
+              "Describe ethical limits on sharing research materials and data."
+            ],
+            ["Reproducible workflow", "Data provenance", "Codebook", "FAIR data principles", "Data minimization"],
+            "A research result is easier to evaluate when the path from question to conclusion is documented. Reproducible workflows allow a researcher or qualified reviewer to understand how data were processed and how reported results were produced. Open science encourages useful sharing, but openness must be balanced with privacy, consent, security, and legal obligations.",
+            [
+              {
+                title: "Reproducibility and related concepts",
+                paragraphs: [
+                  "Terminology varies across disciplines, but reproducibility commonly refers to obtaining consistent results when the same data and analytic procedures are used again. Replication usually involves collecting new data to examine whether a finding is observed again. Both are important, and neither is guaranteed by simply sharing a spreadsheet or code file.",
+                  "A reproducible workflow records the sequence of data preparation, analysis, and reporting steps. It should make clear which files are raw, which are processed, what software or package versions were used, and how each output was generated."
+                ]
+              },
+              {
+                title: "Documentation and provenance",
+                paragraphs: [
+                  "A codebook explains variables, labels, coding rules, units, and missing-value conventions. Data provenance records where information came from and how it changed over time. Version control helps document changes to code, documents, and analytic decisions so that collaborators can identify when and why a change occurred.",
+                  "A well-organized project separates source data from derived files, avoids undocumented manual edits, and includes a readme that explains the folder structure and steps needed to reproduce the analysis. These practices also help a future researcher understand work after the original team has moved on."
+                ]
+              },
+              {
+                title: "Responsible openness",
+                paragraphs: [
+                  "FAIR data principles encourage research outputs to be findable, accessible under appropriate conditions, interoperable, and reusable. FAIR does not mean that every dataset must be openly downloadable. Access controls, data-use agreements, controlled repositories, and secure analysis environments may be necessary.",
+                  "Data minimization means collecting and retaining only information needed for a legitimate purpose. Researchers must consider informed consent, identifiability, sensitive attributes, retention periods, and the risk that apparently anonymous records could be linked to other information."
+                ]
+              }
+            ],
+            "A team shares its analysis code, a codebook, software details, and a synthetic example dataset. The original participant-level file remains in an approved restricted environment because consent and privacy obligations do not permit unrestricted public release.",
+            [
+              "Reproducibility depends on transparent records of data processing and analysis.",
+              "Codebooks and provenance records explain what variables mean and how files changed.",
+              "Version control helps make analytic changes traceable.",
+              "Responsible open science respects privacy, consent, security, and data minimization."
+            ],
+            {
+              prompt: "Which practice best combines reproducibility with participant privacy?",
+              options: [
+                "Publish all raw participant records without checking consent.",
+                "Share documented code and non-identifying materials while restricting sensitive data appropriately.",
+                "Delete the analysis code after the article is accepted.",
+                "Keep undocumented manual changes in a private spreadsheet."
+              ],
+              answer: 1,
+              explanation: "Transparent code and documentation can support reproducibility while access controls protect participant information where unrestricted sharing is not justified."
+            }
+          )
+        ]
+      ),
+      makeModule(
+        "measurement-and-data-quality",
+        "Module 2: Measurement Fairness and Data Quality",
+        "Evaluate whether measures support appropriate comparisons and how missing data affect conclusions.",
+        [
+          "Explain measurement invariance and differential item functioning.",
+          "Compare common missing-data mechanisms and responsible analytic responses."
+        ],
+        [
+          makeLesson(
+            "measurement-invariance-fair-assessment",
+            "Measurement Invariance and Fair Assessment",
+            "Examine whether a measure represents a construct comparably across groups or occasions.",
+            [
+              "Define measurement invariance and its main levels.",
+              "Explain the purpose of differential item functioning analysis.",
+              "Describe why group comparisons require measurement evidence."
+            ],
+            ["Measurement invariance", "Configural invariance", "Metric invariance", "Scalar invariance", "Differential item functioning"],
+            "Psychological measures are used to compare people, groups, and changes over time. Such comparisons are meaningful only when the measure functions appropriately for the intended purpose. Measurement invariance research asks whether a measurement model has a sufficiently similar structure across groups or occasions, rather than assuming that identical questions necessarily measure a construct in the same way.",
+            [
+              {
+                title: "The levels of measurement invariance",
+                paragraphs: [
+                  "Configural invariance examines whether the same general factor pattern is supported across groups. Metric invariance examines whether factor loadings are sufficiently comparable, supporting comparisons of relationships involving the latent construct. Scalar invariance examines whether item intercepts are sufficiently comparable and is commonly relevant to interpreting latent-mean differences.",
+                  "These levels build on different assumptions. Evidence for one level does not automatically establish every stronger level. Researchers should report the model, estimation method, fit evidence, decision criteria, and any partial-invariance decisions rather than treating a single index as a universal pass-or-fail rule."
+                ]
+              },
+              {
+                title: "Differential item functioning",
+                paragraphs: [
+                  "Differential item functioning occurs when people from different groups who have the same level of the underlying construct have different probabilities of responding to a particular item in a specified way. It can signal that an item behaves differently after accounting for the construct being measured.",
+                  "An item flagged for differential functioning is not automatically biased in every setting. Researchers need to examine the item wording, context, construct definition, sample, statistical method, and substantive meaning before deciding how it should be interpreted or revised."
+                ]
+              },
+              {
+                title: "Fair interpretation and context",
+                paragraphs: [
+                  "Measurement invariance supports some cross-group comparisons, but statistical evidence alone does not establish that a measure is culturally fair, accessible, or appropriate for every purpose. Content validity, translation quality, response processes, sampling, and the consequences of decisions also matter.",
+                  "Fair assessment is an ongoing process. Researchers should describe the population in which a measure was evaluated, avoid extending results beyond the evidence, and examine whether interpretation changes across contexts or groups."
+                ]
+              }
+            ],
+            "A research team wants to compare average scores on a translated well-being questionnaire across two language groups. Before interpreting a mean difference, the team evaluates whether the factor structure and relevant item parameters are sufficiently comparable and examines items that may function differently.",
+            [
+              "Measurement invariance concerns comparability of a measure across groups or occasions.",
+              "Configural, metric, and scalar invariance address progressively different constraints.",
+              "Differential item functioning identifies item-level differences conditional on the measured construct.",
+              "Fair interpretation requires substantive, cultural, and methodological judgment in addition to model fit."
+            ],
+            {
+              prompt: "Which level of invariance is most directly concerned with comparable item intercepts?",
+              options: [
+                "Configural invariance.",
+                "Metric invariance.",
+                "Scalar invariance.",
+                "Test-retest reliability."
+              ],
+              answer: 2,
+              explanation: "Scalar invariance constrains item intercepts, which is especially relevant when researchers interpret latent-mean differences."
+            }
+          ),
+          makeLesson(
+            "missing-data-mechanisms-responsible-analysis",
+            "Missing Data Mechanisms and Responsible Analysis",
+            "Understand why observations are missing and how missingness can influence estimates and uncertainty.",
+            [
+              "Distinguish MCAR, MAR, and MNAR mechanisms.",
+              "Explain why complete-case analysis may be biased or inefficient.",
+              "Describe the role and limits of imputation and sensitivity analysis."
+            ],
+            ["Missing completely at random", "Missing at random", "Missing not at random", "Missingness mechanism", "Multiple imputation", "Sensitivity analysis"],
+            "Missing observations are common in psychological and social research. A missing value is not simply an empty cell: the process that produced it can influence estimates, precision, and interpretation. Responsible analysis begins by describing the extent and pattern of missingness, considering plausible mechanisms, and explaining the assumptions behind any method used.",
+            [
+              {
+                title: "Three broad missing-data mechanisms",
+                paragraphs: [
+                  "Missing completely at random (MCAR) means that the probability an observation is missing is unrelated to observed or unobserved data. Missing at random (MAR) means that missingness may depend on observed information but not on the missing value itself after conditioning on the observed data included in the model. Missing not at random (MNAR) means that missingness still depends on unobserved information, including the unobserved value, after that conditioning.",
+                  "These mechanisms describe assumptions about a data-generating process. They are not labels that can usually be established with certainty from a single statistical test. Researchers should use study knowledge, observed patterns, and sensitivity analyses to assess how plausible different assumptions may be."
+                ]
+              },
+              {
+                title: "Consequences of ignoring missingness",
+                paragraphs: [
+                  "Complete-case analysis discards any record with a missing value on variables required for a particular analysis. Under some conditions it can produce unbiased estimates, but it may reduce statistical power and can introduce bias when the missingness process is related to relevant variables.",
+                  "Simple replacement methods, such as filling every missing value with a mean, generally understate uncertainty and can distort relationships. The appropriate response depends on the research question, design, variables, and assumptions rather than on a one-size-fits-all rule."
+                ]
+              },
+              {
+                title: "Imputation and sensitivity analysis",
+                paragraphs: [
+                  "Multiple imputation creates several plausible completed datasets, analyzes each one, and combines results while accounting for variation between imputations. Its validity depends on an appropriate imputation model, relevant auxiliary variables, and assumptions about the missingness process.",
+                  "Sensitivity analysis asks whether conclusions change under alternative plausible assumptions, including scenarios in which missingness may depend on unobserved values. Researchers should report the amount and pattern of missing data, the method used, the variables included, and limitations that remain."
+                ]
+              }
+            ],
+            "In a longitudinal study, participants with fewer observed follow-up visits differ on measured baseline characteristics. Analysts describe missingness, include relevant observed predictors in an imputation model when justified, and examine whether conclusions change under alternative assumptions about unobserved outcomes.",
+            [
+              "MCAR, MAR, and MNAR refer to different assumptions about why values are missing.",
+              "Missingness mechanisms cannot usually be classified with certainty from a simple test.",
+              "Complete-case analysis and simple mean replacement can create problems.",
+              "Multiple imputation and sensitivity analysis require explicit assumptions and transparent reporting."
+            ],
+            {
+              prompt: "What does MAR mean in a missing-data model?",
+              options: [
+                "Missingness may depend on observed data but not on the missing value after conditioning on included observed information.",
+                "Every missing value is caused by random typographical errors.",
+                "Missingness always depends directly on the unobserved value.",
+                "Researchers can safely delete every incomplete record."
+              ],
+              answer: 0,
+              explanation: "Under MAR, missingness may be associated with observed information, but after conditioning on the observed variables in the model, it does not depend on the unobserved value."
+            }
+          )
+        ]
+      ),
+      makeModule(
+        "evidence-and-publication",
+        "Module 3: Bayesian Evidence and Research Synthesis",
+        "Interpret uncertainty, compare evidence, and understand selection processes in published research.",
+        [
+          "Explain Bayesian updating and posterior predictive evaluation.",
+          "Identify publication and reporting processes that can distort the research record."
+        ],
+        [
+          makeLesson(
+            "bayesian-evidence-updating",
+            "Bayesian Evidence Updating",
+            "Explore how prior information and observed data combine to update uncertainty about hypotheses or parameters.",
+            [
+              "Explain the roles of prior distributions, likelihoods, and posterior distributions.",
+              "Interpret posterior predictive checks and prior sensitivity.",
+              "Distinguish Bayesian updating from a frequentist p-value."
+            ],
+            ["Bayesian updating", "Likelihood function", "Posterior distribution", "Posterior predictive check", "Bayes factor"],
+            "Statistical reasoning is not limited to one framework. Bayesian inference describes how uncertainty about a parameter or hypothesis can be updated by combining prior information with a model for the observed data. Its conclusions depend on the question, likelihood, prior assumptions, model adequacy, and the way uncertainty is communicated.",
+            [
+              {
+                title: "Prior, likelihood, and posterior",
+                paragraphs: [
+                  "A prior distribution represents uncertainty about a parameter or hypothesis before considering the current data within the stated model. The likelihood describes how compatible different parameter values are with the observed data under that model. The posterior distribution combines the prior and likelihood using Bayes' rule.",
+                  "A posterior distribution is not simply a probability that a fixed parameter has changed. It describes uncertainty conditional on the model, prior, and observed information. Different defensible priors may yield different results, especially when data are limited or weakly informative."
+                ]
+              },
+              {
+                title: "Model checking and sensitivity",
+                paragraphs: [
+                  "Posterior predictive checks compare features of data generated under the fitted model with features of the observed data. They can reveal aspects of model misfit, though no single check proves that a model is correct. Researchers should also examine whether conclusions are sensitive to reasonable alternative priors and modeling decisions.",
+                  "A Bayes factor compares how well two specified models predict the observed data, averaging over their parameter priors. It is not interchangeable with a p-value, and it depends on the models and prior distributions being compared."
+                ]
+              },
+              {
+                title: "Communicating Bayesian results",
+                paragraphs: [
+                  "Researchers can report posterior intervals, probabilities for substantively defined regions, predicted outcomes, and model comparisons. Reports should state the prior choices, likelihood, computational method, checks, and assumptions needed to interpret the results.",
+                  "Bayesian methods do not remove uncertainty or guarantee an objective answer. They make the role of prior assumptions explicit and provide a coherent framework for updating uncertainty when the model is appropriate."
+                ]
+              }
+            ],
+            "A researcher estimates the association between a learning strategy and task performance. The analysis reports the prior, posterior interval, sensitivity to alternative priors, and a posterior predictive check rather than presenting one posterior estimate as certain.",
+            [
+              "Bayesian updating combines a prior distribution with a likelihood to obtain a posterior.",
+              "Posterior conclusions are conditional on the specified model and prior assumptions.",
+              "Posterior predictive checks can reveal aspects of model misfit.",
+              "Bayes factors compare specified models and are not p-values."
+            ],
+            {
+              prompt: "Which statement best describes a posterior distribution?",
+              options: [
+                "A distribution that summarizes uncertainty after combining a prior and likelihood under a model.",
+                "A list of observations collected before a study begins.",
+                "A guarantee that a research hypothesis is true.",
+                "A value that is independent of model and prior assumptions."
+              ],
+              answer: 0,
+              explanation: "The posterior combines prior information and the likelihood of the observed data, conditional on the specified model."
+            }
+          ),
+          makeLesson(
+            "publication-bias-evidence-synthesis",
+            "Publication Bias and Evidence Synthesis",
+            "Evaluate how selective dissemination and study differences affect reviews and meta-analytic conclusions.",
+            [
+              "Explain publication bias and selective outcome reporting.",
+              "Describe small-study effects and their possible explanations.",
+              "Identify safeguards for systematic reviews and meta-analyses."
+            ],
+            ["Selective reporting", "Small-study effects", "Publication bias", "Multiverse analysis", "Robustness check"],
+            "The published research literature is not a neutral sample of every study conducted. Decisions about which studies are submitted, accepted, reported, or emphasized can influence the evidence base. Systematic reviews and meta-analyses can organize findings, but their conclusions depend on the quality, completeness, comparability, and selection of the studies they include.",
+            [
+              {
+                title: "Selection in the research record",
+                paragraphs: [
+                  "Publication bias occurs when the probability that a study becomes publicly available is related to the direction, magnitude, or statistical significance of its findings. Selective reporting can also occur within a published study when only some measured outcomes or analyses are emphasized.",
+                  "A literature review based only on visible published results may overstate the consistency or magnitude of an effect. Researchers should consider registries, protocols, dissertations, reports, preprints, and other appropriate sources while evaluating the quality and relevance of each record."
+                ]
+              },
+              {
+                title: "Small-study effects and heterogeneity",
+                paragraphs: [
+                  "Small-study effects describe situations in which smaller studies tend to report different or larger effects than larger studies. Publication bias is one possible explanation, but differences in study quality, populations, intervention intensity, measurement, and sampling variation may also contribute.",
+                  "Heterogeneity refers to variation in results across studies. A pooled estimate does not make studies identical, and a mean effect may obscure important differences in design or population. Analysts should investigate heterogeneity and avoid treating a single summary statistic as universally applicable."
+                ]
+              },
+              {
+                title: "Transparent evidence synthesis",
+                paragraphs: [
+                  "A systematic review specifies an explicit question, eligibility criteria, search approach, screening process, extraction plan, and method for evaluating study quality or risk of bias. A meta-analysis statistically combines results when doing so is meaningful and defensible.",
+                  "Sensitivity analyses examine whether conclusions change under reasonable alternative decisions, such as eligibility rules or analytic models. Reviewers should document search dates, report exclusions transparently, assess missing evidence where possible, and distinguish the strength of the evidence from the precision of a pooled estimate."
+                ]
+              }
+            ],
+            "A review team finds that small studies report larger associations than several later, larger studies. Instead of assuming publication bias is the only explanation, the team checks study design, population differences, measurement, risk of bias, and the sensitivity of the pooled estimate.",
+            [
+              "Publication bias can make the available literature unrepresentative of all conducted research.",
+              "Selective reporting can distort the record within individual studies.",
+              "Small-study effects have several possible explanations and require careful assessment.",
+              "Systematic reviews should use transparent protocols and investigate heterogeneity and sensitivity."
+            ],
+            {
+              prompt: "Why should reviewers avoid interpreting every small-study effect as proof of publication bias?",
+              options: [
+                "Smaller studies are always more accurate.",
+                "Small-study effects can also reflect differences in study quality, design, populations, or sampling variation.",
+                "Publication bias cannot influence scientific knowledge.",
+                "A pooled estimate automatically corrects for study differences."
+              ],
+              answer: 1,
+              explanation: "Publication bias is one possible cause, but study differences and sampling variation can also produce small-study effects."
+            }
+          )
+        ]
+      )
+    ]
+  );
+
   const courses = [
     foundationsPsychology,
     biologicalPsychology,
@@ -2538,7 +2906,8 @@
     socialPsychology,
     personalityPsychology,
     clinicalPsychology,
-    forensicPsychology
+    forensicPsychology,
+    researchIntegrity
   ];
 
   /*
