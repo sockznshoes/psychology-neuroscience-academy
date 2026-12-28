@@ -36,12 +36,12 @@
     "https://unpkg.com/three@0.137.0/examples/js/loaders/GLTFLoader.js",
     "https://unpkg.com/three@0.137.0/examples/js/loaders/DRACOLoader.js",
     "brain-atlas-companion.js?v=hip-expression-map-20261226b",
-    "academy-departments.js?v=corcon-institute-backup-20261228",
+    "academy-departments.js?v=corcon-full-academic-experience-20261228",
     "corcon-institute.js?v=corcon-institute-export-backup-20261228",
     "corcon-quantitative-lab.js?v=corcon-quant-lab-20261228",
     "developer-dashboard.js?v=developer-assessment-panel-layout-20261228",
     "teacher-application.js?v=teacher-destination-pages-20261226",
-    "teacher-classrooms.js?v=formula-safe-gradebook2-20261228",
+    "teacher-classrooms.js?v=corcon-rubric-assignment-templates-20261228",
     "classroom-assessments.js?v=academy-answer-value-match2-20261228",
     "classroom-learning.js?v=student-data-error-guards-20261227"
   ];
