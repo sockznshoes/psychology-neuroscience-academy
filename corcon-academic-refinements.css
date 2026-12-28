@@ -1,0 +1,105 @@
+/* CorCon academic and educator refinements */
+.corcon-citation-fields {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:14px 0;
+}
+.corcon-citation-fields label {
+  display:grid;
+  gap:6px;
+  min-width:0;
+  color:var(--color-text-secondary);
+  font-size:11px;
+  line-height:1.5;
+}
+.corcon-citation-fields input {
+  width:100%;
+  min-width:0;
+  min-height:42px;
+  padding:10px 12px;
+  border:1px solid var(--color-border-dark);
+  border-radius:6px;
+  background:var(--color-form-bg);
+  color:var(--color-text);
+  font:12px/1.5 Arial,sans-serif;
+}
+.corcon-citation-fields input:focus {
+  outline:3px solid color-mix(in srgb,var(--color-warning) 35%,transparent);
+  outline-offset:1px;
+}
+.corcon-reference-preview {
+  margin:12px 0;
+  padding:18px 20px;
+  border:1px solid var(--color-border);
+  border-left:4px solid var(--color-warning);
+  border-radius:7px;
+  background:var(--color-surface-secondary);
+  color:var(--color-text);
+}
+.corcon-reference-preview p:first-child {
+  max-width:85ch;
+  margin:0;
+  padding-left:2rem;
+  text-indent:-2rem;
+  font-size:12px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+.corcon-reference-preview em { font-style:italic; }
+.corcon-reference-preview .corcon-reference-note {
+  margin:12px 0 0;
+  padding:0;
+  color:var(--color-text-secondary);
+  font-size:10px;
+  line-height:1.7;
+  text-indent:0;
+}
+.corcon-reference-builder textarea[readonly] {
+  display:block;
+  width:100%;
+  min-height:84px;
+  margin:10px 0;
+  padding:12px;
+  border:1px solid var(--color-border-dark);
+  border-radius:6px;
+  background:var(--color-form-bg);
+  color:var(--color-text);
+  font:12px/1.7 Arial,sans-serif;
+}
+.corcon-reference-builder button:disabled { opacity:.45; cursor:not-allowed; }
+.pnra-reading-width-select {
+  display:block;
+  width:min(100%,320px);
+  min-height:40px;
+  margin-top:6px;
+  padding:8px 10px;
+  border:1px solid var(--color-border-dark);
+  border-radius:6px;
+  background:var(--color-form-bg);
+  color:var(--color-text);
+}
+.corcon-assignment-form select,
+.corcon-assignment-form input,
+.corcon-assignment-form textarea {
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+.corcon-assignment-form select {
+  min-height:42px;
+  padding:9px 11px;
+  border:1px solid var(--color-border-dark);
+  border-radius:6px;
+  background:var(--color-form-bg);
+  color:var(--color-text);
+}
+.corcon-assignment-form label {
+  display:grid;
+  gap:7px;
+}
+.corcon-assignment-form textarea[name="rubric"] { min-height:118px; }
+@media(max-width:700px) {
+  .corcon-citation-fields { grid-template-columns:1fr; }
+  .corcon-reference-preview { padding:14px; }
+}
