@@ -92,7 +92,7 @@ begin
       select 1
       from public.corcon_assessment_questions question
       where question.assessment_id = assignment_row.assessment_id
-        and question.id::text = submitted.item->>'question_id'
+        and lower(question.id::text) = lower(submitted.item->>'question_id')
     )
   ) then
     raise exception 'A submitted answer references a question outside this assessment.';
@@ -258,9 +258,9 @@ $function$;
   end if;
 
   if exists (
-    select submitted.item->>'question_id'
+    select lower(submitted.item->>'question_id')
     from jsonb_array_elements(p_answers) as submitted(item)
-    group by submitted.item->>'question_id'
+    group by lower(submitted.item->>'question_id')
     having count(*) > 1
   ) then
     raise exception 'A question can only be answered once per submission.';
