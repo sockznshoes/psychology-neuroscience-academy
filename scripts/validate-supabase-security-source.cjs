@@ -112,6 +112,24 @@ if (!assessmentDefinitionMigration) {
   }
 }
 
+const assessmentDefinitionWriteMigration = sources.find(item => item.file.startsWith("202612270021_"));
+if (!assessmentDefinitionWriteMigration) {
+  fail("Assessment definition RPC-only write migration 021 is missing.");
+} else {
+  const source = assessmentDefinitionWriteMigration.source.toLowerCase().replace(/\\s+/g, " ");
+  const requiredGuards = [
+    "revoke insert, update, delete on public.corcon_assessments from authenticated",
+    "revoke insert, update, delete on public.corcon_assessment_questions from authenticated",
+    "on public.corcon_assessments as restrictive for insert to authenticated with check (false)",
+    "on public.corcon_assessments as restrictive for update to authenticated using (false) with check (false)",
+    "on public.corcon_assessment_questions as restrictive for insert to authenticated with check (false)",
+    "on public.corcon_assessment_questions as restrictive for update to authenticated using (false) with check (false)"
+  ];
+  for (const guard of requiredGuards) {
+    if (!source.includes(guard)) fail("Migration 021 is missing an assessment-definition write guard: " + guard);
+  }
+}
+
 const createdTables = new Set();
 const enabledTables = new Set();
 const policyTables = new Set();
