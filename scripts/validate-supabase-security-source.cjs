@@ -54,7 +54,7 @@ const assessmentWriteMigration = sources.find(item => item.file.startsWith("2026
 if (!assessmentWriteMigration) {
   fail("Assessment RPC write-boundary migration 018 is missing.");
 } else {
-  const normalized = assessmentWriteMigration.source.toLowerCase().replace(/\\s+/g, " ");
+  const normalized = assessmentWriteMigration.source.toLowerCase().replace(/\s+/g, " ");
   const requiredGuards = [
     "on public.classroom_assessment_assignments as restrictive for insert to authenticated with check (false)",
     "on public.classroom_assessment_assignments as restrictive for update to authenticated using (false) with check (false)",
