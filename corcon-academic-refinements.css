@@ -103,3 +103,19 @@
   .corcon-citation-fields { grid-template-columns:1fr; }
   .corcon-reference-preview { padding:14px; }
 }
+
+/* CorCon two-lens teaching panels */
+.corcon-two-lens-panel { border-top:3px solid var(--color-primary); }
+.corcon-two-lens-panel > p { color:var(--color-text-secondary); font-size:11px; line-height:1.8; }
+.corcon-lens-reading-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.corcon-lens-reading-grid article { min-width:0; padding:16px; border:1px solid var(--color-border); border-radius:7px; background:var(--color-surface-secondary); }
+.corcon-lens-reading-grid article:first-child { border-top:3px solid var(--color-primary); }
+.corcon-lens-reading-grid article:last-child { border-top:3px solid var(--color-warning); }
+.corcon-lens-reading-grid h4 { margin:4px 0 8px; color:var(--color-heading); font:700 15px Georgia,serif; }
+.corcon-lens-reading-grid article > p:last-child { color:var(--color-text-secondary); font-size:11px; line-height:1.85; }
+.corcon-lens-label { margin:0; font:700 9px Arial,sans-serif; letter-spacing:1.7px; }
+.lesson-further-reading ul { display:grid; gap:12px; padding-left:20px; }
+.lesson-further-reading li { padding-left:3px; line-height:1.7; }
+.lesson-further-reading li a { color:var(--color-primary); font-weight:700; text-decoration-thickness:1px; text-underline-offset:2px; }
+.lesson-further-reading li p { margin:4px 0; color:var(--color-text-secondary); font-size:11px; line-height:1.75; }
+@media(max-width:680px) { .corcon-lens-reading-grid { grid-template-columns:1fr; } }
