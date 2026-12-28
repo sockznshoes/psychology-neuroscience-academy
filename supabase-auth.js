@@ -24,7 +24,7 @@
     "lesson-video-checkpoints-expanded.js?v=research-integrity-checkpoints-20261228",
     "lesson-videos.js?v=curriculum-resource-coverage-20261227",
     "lesson-video-timeline.js",
-    "lesson-flashcards.js",
+    "lesson-flashcards.js?v=accessible-toggle-state-20261228",
     "lesson-quizzes.js?v=research-integrity-assessments-20261227",
     "examination-center.js?v=exam-review-filters-20261226",
     "vocabulary.js",
