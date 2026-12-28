@@ -174,6 +174,7 @@ declare
   answer_item jsonb;
   response_value jsonb;
   correct_value jsonb;
+  response_option jsonb;
   is_right boolean;
   earned numeric;
   all_total numeric := 0;
@@ -248,6 +249,10 @@ begin
       else answer_item->'response'
     end;
 
+    if jsonb_typeof(response_value) = 'null' then
+      response_value := null;
+    end if;
+
     if question.required and (
       response_value is null
       or jsonb_typeof(response_value) = 'null'
@@ -263,9 +268,54 @@ begin
       raise exception 'Answer every required question before submitting.';
     end if;
 
-    if jsonb_typeof(response_value) = 'string'
-       and char_length(response_value #>> '{}') > 20000 then
-      raise exception 'An assessment response exceeds the 20,000-character limit.';
+    if response_value is not null then
+      if question.question_type = 'true_false' then
+        if jsonb_typeof(response_value) is distinct from 'boolean' then
+          raise exception 'A true/false response must be a Boolean value.';
+        end if;
+      elsif question.question_type = 'multiple_choice' then
+        if jsonb_typeof(response_value) not in ('string', 'number')
+           or not exists(
+             select 1
+             from jsonb_array_elements(question.options) as choice_rows(choice_value)
+             where choice_value->'value' = response_value
+           ) then
+          raise exception 'A multiple-choice response must match one listed option.';
+        end if;
+      elsif question.question_type = 'multiple_select' then
+        if jsonb_typeof(response_value) is distinct from 'array' then
+          raise exception 'A multiple-select response must be an array.';
+        end if;
+
+        for response_option in select value from jsonb_array_elements(response_value)
+        loop
+          if jsonb_typeof(response_option) not in ('string', 'number')
+             or not exists(
+               select 1
+               from jsonb_array_elements(question.options) as choice_rows(choice_value)
+               where choice_value->'value' = response_option
+             ) then
+            raise exception 'Every multiple-select response must match a listed option.';
+          end if;
+        end loop;
+
+        if (
+          select count(*) from (
+            select value
+            from jsonb_array_elements(response_value)
+            group by value
+          ) unique_responses
+        ) <> jsonb_array_length(response_value) then
+          raise exception 'A multiple-select response cannot repeat an option.';
+        end if;
+      elsif question.question_type in ('short_response', 'essay') then
+        if jsonb_typeof(response_value) is distinct from 'string' then
+          raise exception 'A written assessment response must be text.';
+        end if;
+        if char_length(response_value #>> '{}') > 20000 then
+          raise exception 'An assessment response exceeds the 20,000-character limit.';
+        end if;
+      end if;
     end if;
 
     correct_value := question.correct_answer;
@@ -279,11 +329,11 @@ begin
         raise exception 'A multiple-select response has an invalid format.';
       end if;
       is_right := response_value is not null and
-        (select coalesce(array_agg(value order by value), array[]::text[])
-         from jsonb_array_elements_text(response_value) as response_values(value))
+        (select coalesce(jsonb_agg(value order by value), '[]'::jsonb)
+         from jsonb_array_elements(response_value) as response_values(value))
         =
-        (select coalesce(array_agg(value order by value), array[]::text[])
-         from jsonb_array_elements_text(correct_value) as correct_values(value));
+        (select coalesce(jsonb_agg(value order by value), '[]'::jsonb)
+         from jsonb_array_elements(correct_value) as correct_values(value));
       earned := case when is_right then question.points else 0 end;
     else
       is_right := null;
