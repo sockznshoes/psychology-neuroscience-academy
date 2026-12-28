@@ -132,7 +132,7 @@ if (!submissionIntegrityMigration) {
     "a question can only be answered once per submission",
     "a submitted answer references a question outside this assessment",
     "group by lower(submitted.item->>'question_id')",
-    "lower(question.id::text) = lower(submitted.item->>'question_id')"
+    "lower(question_row.id::text) = lower(submitted.item->>'question_id')"
   ];
   for (const check of requiredIntegrityChecks) {
     if (!source.includes(check)) {
