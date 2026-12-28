@@ -296,6 +296,18 @@
     root.innerHTML = `
       <div class="corcon-dev-shell">
         <section class="corcon-dev-hero">
+        <section class="corcon-dev-panel" id="corcon-dev-assessment-catalog">
+          <div class="corcon-dev-section-heading">
+            <div>
+              <p class="corcon-dev-eyebrow">CANONICAL CURRICULUM CONTENT</p>
+              <h2>Academy assessment catalog</h2>
+            </div>
+            <button class="corcon-dev-button" id="corcon-dev-assessment-sync" type="button">Sync lesson question bank</button>
+          </div>
+          <p class="corcon-dev-panel-intro">Refresh the shared Academy assessment library from the curriculum question banks. This is a Developer-only publishing action because it updates canonical questions and answer keys used across classrooms.</p>
+          <p id="corcon-dev-assessment-status" class="corcon-dev-feedback" role="status">The catalog has not been synchronized in this session.</p>
+        </section>
+
           <div>
             <p class="corcon-dev-eyebrow">CORTEX / CONTEXT · INTERNAL ADMINISTRATION</p>
             <h2>Developer Workspace</h2>
@@ -414,6 +426,25 @@
     });
 
     $("#corcon-dev-users-refresh")?.addEventListener("click", () => loadUsers(usersPage));
+    $("#corcon-dev-assessment-sync")?.addEventListener("click", async event => {
+      const button = event.currentTarget;
+      if (!window.CorConAccount?.isDeveloper?.()) return;
+      if (!window.CorConAssessmentUI?.syncAcademyCatalog) {
+        statusMessage("#corcon-dev-assessment-status", "The assessment catalog module is not ready. Reload the page and try again.", "error");
+        return;
+      }
+      button.disabled = true;
+      statusMessage("#corcon-dev-assessment-status", "Synchronizing the Academy lesson question bank…");
+      try {
+        const count = await window.CorConAssessmentUI.syncAcademyCatalog($("#corcon-dev-assessment-status"));
+        statusMessage("#corcon-dev-assessment-status", count + " lesson assessment(s) synchronized to the shared Academy catalog.", "success");
+      } catch (error) {
+        statusMessage("#corcon-dev-assessment-status", error.message || "The Academy assessment catalog could not be synchronized.", "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+
     $("#corcon-dev-teacher-refresh")?.addEventListener("click", loadTeacherApplications);
     $("#corcon-dev-users-previous")?.addEventListener("click", () => loadUsers(Math.max(1, usersPage - 1)));
     $("#corcon-dev-users-next")?.addEventListener("click", () => loadUsers(usersPage + 1));
