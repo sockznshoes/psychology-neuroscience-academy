@@ -1205,6 +1205,266 @@
       example: "A prevention program maps staff training and workshops to immediate participation measures and later changes in access to support.",
       related: ["Program evaluation", "Implementation science", "Theory of change"]
     }
+
+    // RESEARCH INTEGRITY, MEASUREMENT, AND ADVANCED ANALYSIS
+    {
+      term: "Registered report", category: "Research Integrity", level: "Advanced",
+      definition: "A publication format in which a research question and proposed methods are peer reviewed before the results are known, with publication decisions made in principle on the basis of the question and protocol.",
+      example: "A journal provisionally accepts a study after reviewing its design, then evaluates the completed work against the approved protocol.",
+      related: ["Preregistration", "Confirmatory analysis", "Publication bias"]
+    },
+    {
+      term: "Reproducible workflow", category: "Research Integrity", level: "Intermediate",
+      definition: "A documented and organized sequence of data-processing, analytical, and reporting steps that allows the same data and procedures to be examined again.",
+      example: "A project includes source data, a codebook, versioned analysis scripts, software details, and instructions for generating its tables.",
+      related: ["Reproducibility", "Data provenance", "Version control"]
+    },
+    {
+      term: "Data provenance", category: "Research Integrity", level: "Advanced",
+      definition: "A record of the origin, transformations, handling, and movement of data throughout a research project.",
+      example: "A data log records when a survey file was imported, which variables were recoded, and which script produced the analysis dataset.",
+      related: ["Reproducible workflow", "Data management", "Audit trail"]
+    },
+    {
+      term: "Codebook", category: "Research Methods", level: "Intermediate",
+      definition: "A document describing dataset variables, labels, coding rules, units, valid values, and missing-value conventions.",
+      example: "A survey codebook explains that a response value of 99 represents a missing response rather than a high score.",
+      related: ["Operational definition", "Data dictionary", "Measurement"]
+    },
+    {
+      term: "FAIR data principles", category: "Research Integrity", level: "Advanced",
+      definition: "Guidelines encouraging research data and outputs to be findable, accessible under appropriate conditions, interoperable, and reusable.",
+      example: "A research group deposits metadata in a repository and provides controlled access to sensitive participant data.",
+      related: ["Open science", "Data stewardship", "Data minimization"]
+    },
+    {
+      term: "Data minimization", category: "Research Ethics", level: "Intermediate",
+      definition: "The practice of collecting, retaining, and sharing only the information necessary for a clearly defined and legitimate research purpose.",
+      example: "A study collects age bands instead of full birth dates because exact dates are not needed for its research question.",
+      related: ["Privacy", "Informed consent", "Data governance"]
+    },
+    {
+      term: "Measurement invariance", category: "Psychometrics", level: "Advanced",
+      definition: "Evidence that a measurement model operates sufficiently similarly across groups, settings, or occasions to support a specified comparison.",
+      example: "Researchers test whether a well-being scale measures the same latent construct across two language groups before comparing group means.",
+      related: ["Configural invariance", "Metric invariance", "Scalar invariance"]
+    },
+    {
+      term: "Configural invariance", category: "Psychometrics", level: "Research-level",
+      definition: "A level of measurement invariance in which the same general factor pattern is supported across the groups or occasions being compared.",
+      example: "A scale is evaluated to determine whether the same items are associated with the same factors in two samples.",
+      related: ["Measurement invariance", "Metric invariance", "Factor analysis"]
+    },
+    {
+      term: "Metric invariance", category: "Psychometrics", level: "Research-level",
+      definition: "A level of measurement invariance in which factor loadings are constrained to be sufficiently comparable across groups or occasions.",
+      example: "A researcher tests whether items relate to a latent anxiety construct with comparable strength across two language groups.",
+      related: ["Measurement invariance", "Configural invariance", "Scalar invariance"]
+    },
+    {
+      term: "Scalar invariance", category: "Psychometrics", level: "Research-level",
+      definition: "A level of measurement invariance that additionally evaluates whether item intercepts are sufficiently comparable across groups or occasions.",
+      example: "A team examines scalar invariance before interpreting a latent-mean difference between two populations.",
+      related: ["Measurement invariance", "Metric invariance", "Latent variable"]
+    },
+    {
+      term: "Differential item functioning", category: "Psychometrics", level: "Research-level",
+      definition: "A measurement condition in which people from different groups, matched on the underlying construct, have different probabilities of responding to a particular item.",
+      example: "An assessment item is examined because equally able respondents in two groups show different response patterns after controlling for the latent trait.",
+      related: ["Measurement invariance", "Item response theory", "Assessment fairness"]
+    },
+    {
+      term: "Missing completely at random", category: "Statistics", level: "Advanced",
+      definition: "A missing-data mechanism in which the probability that a value is missing is unrelated to observed or unobserved data in the model.",
+      example: "A technical file-transfer error removes a random set of records without relation to participants or their responses.",
+      related: ["Missing at random", "Missing not at random", "Missingness mechanism"]
+    },
+    {
+      term: "Missing at random", category: "Statistics", level: "Advanced",
+      definition: "A missing-data mechanism in which missingness may depend on observed information but, conditional on that information, does not depend on the missing value itself.",
+      example: "Follow-up response probability differs by recorded baseline age, and age is included in the missing-data model.",
+      related: ["Missing completely at random", "Missing not at random", "Multiple imputation"]
+    },
+    {
+      term: "Missing not at random", category: "Statistics", level: "Research-level",
+      definition: "A missing-data mechanism in which missingness still depends on unobserved information, including the missing value, after conditioning on observed data.",
+      example: "People with especially high unobserved stress scores may be less likely to complete a stress questionnaire.",
+      related: ["Missingness mechanism", "Sensitivity analysis", "Missing at random"]
+    },
+    {
+      term: "Multiple imputation", category: "Statistics", level: "Advanced",
+      definition: "A missing-data procedure that creates multiple plausible completed datasets, analyzes each dataset, and combines estimates while accounting for within- and between-imputation uncertainty.",
+      example: "An analyst imputes missing questionnaire items several times using a model with relevant observed predictors, then pools the estimates.",
+      related: ["Missing at random", "Missing data", "Sensitivity analysis"]
+    },
+    {
+      term: "Sensitivity analysis", category: "Research Methods", level: "Advanced",
+      definition: "A set of analyses examining whether conclusions remain similar under reasonable alternative assumptions, models, or analytic decisions.",
+      example: "A review tests whether its pooled result changes when studies with a high risk of bias are excluded.",
+      related: ["Robustness check", "Missing data", "Model specification"]
+    },
+    {
+      term: "Bayesian updating", category: "Statistics", level: "Advanced",
+      definition: "The process of combining prior information with the likelihood of observed data to obtain an updated probability distribution under a specified model.",
+      example: "A researcher updates uncertainty about an intervention effect after collecting new outcome data.",
+      related: ["Prior distribution", "Likelihood function", "Posterior distribution"]
+    },
+    {
+      term: "Likelihood function", category: "Statistics", level: "Advanced",
+      definition: "A function describing how compatible observed data are with different parameter values under a specified statistical model.",
+      example: "An analyst compares the likelihood of the observed responses across candidate values of a model parameter.",
+      related: ["Bayesian updating", "Maximum likelihood estimation", "Posterior distribution"]
+    },
+    {
+      term: "Posterior predictive check", category: "Statistics", level: "Research-level",
+      definition: "A model-evaluation procedure comparing characteristics of observed data with corresponding characteristics of data simulated from a fitted Bayesian model.",
+      example: "Researchers compare the observed distribution of response times with response-time distributions generated from the fitted model.",
+      related: ["Posterior distribution", "Model fit", "Bayesian updating"]
+    },
+    {
+      term: "Selective reporting", category: "Research Integrity", level: "Advanced",
+      definition: "The preferential presentation or omission of particular outcomes, analyses, or findings from a study or research record.",
+      example: "A report emphasizes the one significant outcome while leaving several measured outcomes unmentioned.",
+      related: ["Publication bias", "Outcome switching", "Preregistration"]
+    },
+    {
+      term: "Small-study effects", category: "Statistics", level: "Research-level",
+      definition: "A pattern in which findings from smaller studies differ systematically from those of larger studies, potentially for several methodological or dissemination-related reasons.",
+      example: "A meta-analysis observes larger estimated associations in small samples and investigates design differences and possible dissemination bias.",
+      related: ["Publication bias", "Meta-analysis", "Heterogeneity"]
+    },
+    {
+      term: "P-hacking", category: "Research Integrity", level: "Advanced",
+      definition: "The use of undisclosed or flexible analytic decisions aimed at obtaining a statistically significant result, increasing the risk of misleading evidence.",
+      example: "A researcher repeatedly changes outcome definitions and exclusions but reports only the analysis that crosses a significance threshold.",
+      related: ["Analytic flexibility", "Selective reporting", "Researcher degrees of freedom"]
+    },
+    {
+      term: "HARKing", category: "Research Integrity", level: "Research-level",
+      definition: "Hypothesizing after the results are known, then presenting a post hoc explanation as though it had been specified before examining the data.",
+      example: "After observing a subgroup pattern, an author describes that pattern as the study's original prediction without disclosing its exploratory origin.",
+      related: ["Exploratory analysis", "Preregistration", "P-hacking"]
+    },
+    {
+      term: "Analytic flexibility", category: "Research Integrity", level: "Advanced",
+      definition: "The range of reasonable choices researchers can make about data processing, model specification, exclusions, and outcome analysis.",
+      example: "A researcher documents alternative defensible models and explains why the primary model was selected.",
+      related: ["Researcher degrees of freedom", "Preregistration", "Robustness check"]
+    },
+    {
+      term: "Multiverse analysis", category: "Statistics", level: "Research-level",
+      definition: "An approach that evaluates how results vary across a set of defensible analytic choices rather than reporting only one specification.",
+      example: "A team compares results across prespecified reasonable coding, exclusion, and model decisions.",
+      related: ["Analytic flexibility", "Specification curve analysis", "Robustness check"]
+    },
+    {
+      term: "Specification curve analysis", category: "Statistics", level: "Research-level",
+      definition: "A method that displays estimates from many theoretically defensible model specifications to show how conclusions depend on analytic choices.",
+      example: "An analyst plots effect estimates from alternative covariate sets and outcome codings to assess the stability of an association.",
+      related: ["Multiverse analysis", "Sensitivity analysis", "Model specification"]
+    },
+    {
+      term: "Robustness check", category: "Research Methods", level: "Intermediate",
+      definition: "An additional analysis used to examine whether a finding persists under a reasonable alternative method or assumption.",
+      example: "A researcher tests whether an association remains similar when an influential observation is handled using a justified alternative rule.",
+      related: ["Sensitivity analysis", "Multiverse analysis", "Research transparency"]
+    },
+    {
+      term: "Bayes factor", category: "Statistics", level: "Research-level",
+      definition: "A ratio comparing the marginal likelihood of observed data under two specified models, with each marginal likelihood averaging over its parameter prior.",
+      example: "A research report compares how well the observed data are predicted by a null model and a model representing a specified effect.",
+      related: ["Bayesian inference", "Model comparison", "Prior distribution"]
+    },
+    {
+      term: "Model comparison", category: "Statistics", level: "Advanced",
+      definition: "The evaluation of competing statistical or explanatory models using criteria appropriate to the research question and assumptions.",
+      example: "Researchers compare candidate models using predictive performance and theoretical interpretability rather than relying on fit alone.",
+      related: ["Bayes factor", "Information criterion", "Posterior predictive check"]
+    },
+    {
+      term: "Calibration", category: "Psychometrics", level: "Advanced",
+      definition: "The degree to which predicted probabilities or scores correspond to observed frequencies or outcomes in the population where they are evaluated.",
+      example: "Among cases assigned a predicted probability near 0.3, calibration is examined by checking whether the outcome occurs at a similar rate in an appropriate sample.",
+      related: ["Predictive validity", "Base rate", "Positive predictive value"]
+    },
+    {
+      term: "Positive predictive value", category: "Statistics", level: "Advanced",
+      definition: "The proportion of positive test results that are true positives in a specified population and context.",
+      example: "A screening study calculates the share of positive screens that are confirmed by an appropriate reference assessment.",
+      related: ["Sensitivity", "Specificity", "Base rate"]
+    },
+    {
+      term: "False-positive rate", category: "Statistics", level: "Advanced",
+      definition: "The proportion of people without a target condition or outcome who are incorrectly classified as positive by a test or decision rule.",
+      example: "A diagnostic evaluation examines how often a measure flags people who do not meet the reference criterion.",
+      related: ["Specificity", "Sensitivity", "Positive predictive value"]
+    },
+    {
+      term: "Generalizability theory", category: "Psychometrics", level: "Research-level",
+      definition: "A measurement framework that partitions observed-score variation into multiple sources, such as persons, items, raters, and occasions, to evaluate dependability.",
+      example: "A team estimates how much rating variability is associated with raters versus differences among the people being assessed.",
+      related: ["Reliability", "Measurement error", "Inter-rater reliability"]
+    },
+    {
+      term: "Multilevel modeling", category: "Statistics", level: "Advanced",
+      definition: "A family of statistical models that represents data organized into nested or clustered levels, allowing relevant variation to be modeled at more than one level.",
+      example: "A study models student outcomes while accounting for students nested within classrooms and schools.",
+      related: ["Hierarchical data", "Intraclass correlation coefficient", "Random effects"]
+    },
+    {
+      term: "Intraclass correlation coefficient", category: "Statistics", level: "Research-level",
+      definition: "A family of coefficients describing the degree of similarity or clustering of measurements within groups, often used to quantify reliability or between-group variation.",
+      example: "A school study estimates how much variation in test scores is associated with differences between classrooms.",
+      related: ["Multilevel modeling", "Reliability", "Cluster sampling"]
+    },
+    {
+      term: "Propensity score", category: "Statistics", level: "Research-level",
+      definition: "The estimated probability of receiving a particular exposure or treatment given measured baseline covariates.",
+      example: "In an observational study, analysts estimate each participant's probability of receiving a program using recorded pre-intervention characteristics.",
+      related: ["Confounding", "Matching", "Causal inference"]
+    },
+    {
+      term: "Regression discontinuity design", category: "Research Methods", level: "Research-level",
+      definition: "A quasi-experimental design that estimates a treatment effect near a threshold where treatment assignment changes according to a continuous assignment variable.",
+      example: "Researchers compare outcomes for observations just above and below an eligibility cutoff, assessing whether other determinants change smoothly at that threshold.",
+      related: ["Quasi-experimental design", "Causal inference", "Assignment mechanism"]
+    },
+    {
+      term: "Interrupted time-series design", category: "Research Methods", level: "Advanced",
+      definition: "A quasi-experimental approach that examines changes in the level or trend of repeated outcome measurements following a clearly defined intervention or event.",
+      example: "Analysts compare a series of monthly outcomes before and after a policy change while considering pre-existing trends and concurrent events.",
+      related: ["Quasi-experimental design", "Autocorrelation", "Program evaluation"]
+    },
+    {
+      term: "Difference-in-differences", category: "Statistics", level: "Research-level",
+      definition: "A quasi-experimental estimator comparing the before-to-after change in an outcome for a treated group with the corresponding change in a comparison group.",
+      example: "A policy evaluation contrasts outcome changes in participating and non-participating regions while assessing whether the parallel-trends assumption is plausible.",
+      related: ["Parallel trends assumption", "Causal inference", "Quasi-experimental design"]
+    },
+    {
+      term: "Parallel trends assumption", category: "Statistics", level: "Research-level",
+      definition: "The difference-in-differences assumption that, in the absence of the intervention, treated and comparison groups would have followed similar outcome trends over the relevant period.",
+      example: "A policy study examines pre-intervention trends and contextual evidence to assess whether the groups appear to have followed comparable trajectories.",
+      related: ["Difference-in-differences", "Causal inference", "Pre-trend"]
+    },
+    {
+      term: "Missingness mechanism", category: "Statistics", level: "Advanced",
+      definition: "The process or assumptions describing how the probability that data are missing relates to observed and unobserved variables.",
+      example: "An analyst considers whether follow-up nonresponse may depend on recorded baseline characteristics or on the unobserved outcome itself.",
+      related: ["Missing completely at random", "Missing at random", "Missing not at random"]
+    },
+    {
+      term: "Experience sampling method", category: "Research Methods", level: "Advanced",
+      definition: "A research approach that gathers repeated reports of experiences, contexts, or behaviors close to the time they occur in everyday life.",
+      example: "Participants receive brief prompts during the day to report current activity, context, and mood.",
+      related: ["Ecological momentary assessment", "Longitudinal study", "Within-person variation"]
+    },
+    {
+      term: "Ecological momentary assessment", category: "Research Methods", level: "Research-level",
+      definition: "A method of collecting repeated real-time or near-real-time measures in natural settings to reduce reliance on distant retrospective reports.",
+      example: "A study collects short repeated reports of stress and context during ordinary daily activities.",
+      related: ["Experience sampling method", "Recall bias", "Within-person variation"]
+    },
   ];
 
   if (!window.AcademyVocabulary ||
