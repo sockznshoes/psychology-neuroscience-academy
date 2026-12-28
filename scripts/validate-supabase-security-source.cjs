@@ -147,6 +147,29 @@ if (!submissionIntegrityMigration) {
   }
 }
 
+const manualGradingMigration = sources.find(item => item.file.startsWith("202612280023_"));
+if (!manualGradingMigration) {
+  fail("Manual assessment grading boundary migration 023 is missing.");
+} else {
+  const source = manualGradingMigration.source.toLowerCase();
+  const requiredGradingGuards = [
+    "only submitted assessment attempts can be manually graded",
+    "only written-response questions can be manually graded",
+    "the answer does not belong to this assigned assessment",
+    "for update",
+    "question.question_type in ('short_response', 'essay')",
+    "grant execute on function public.corcon_grade_assessment_answer(uuid, numeric, text) to authenticated"
+  ];
+  for (const guard of requiredGradingGuards) {
+    if (!source.includes(guard)) {
+      fail("Migration 023 is missing a manual-grading integrity check: " + guard);
+    }
+  }
+  if (!source.includes("revoke all on function public.corcon_grade_assessment_answer(uuid, numeric, text) from public, anon")) {
+    fail("Migration 023 must revoke public and anonymous execution of the manual-grading RPC.");
+  }
+}
+
 const assessmentDefinitionWriteMigration = sources.find(item => item.file.startsWith("202612270021_"));
 if (!assessmentDefinitionWriteMigration) {
   fail("Assessment definition RPC-only write migration 021 is missing.");
