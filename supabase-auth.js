@@ -13,7 +13,7 @@
 
   const APP_SCRIPTS = [
     "script.js?v=teacher-destination-routes-20261226",
-    "dashboard.js?v=dashboard-review-recommendations-20261226",
+    "dashboard.js?v=corcon-shared-academic-tasks-20261228",
     "curriculum.js?v=corcon-research-institute-20261228",
     "learner-progress-sync.js?v=clear-progress-fix-20261226",
     "lesson-experience.js?v=course-overview-navigation-20261228",
@@ -36,7 +36,7 @@
     "https://unpkg.com/three@0.137.0/examples/js/loaders/GLTFLoader.js",
     "https://unpkg.com/three@0.137.0/examples/js/loaders/DRACOLoader.js",
     "brain-atlas-companion.js?v=hip-expression-map-20261226b",
-    "academy-departments.js?v=corcon-full-academic-experience-20261228",
+    "academy-departments.js?v=corcon-shared-academic-tasks-20261228",
     "corcon-institute.js?v=corcon-institute-export-backup-20261228",
     "corcon-quantitative-lab.js?v=corcon-quant-lab-20261228",
     "developer-dashboard.js?v=developer-assessment-panel-layout-20261228",
