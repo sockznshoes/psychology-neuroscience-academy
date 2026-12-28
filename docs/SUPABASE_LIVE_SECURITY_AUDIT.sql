@@ -175,16 +175,18 @@ order by table_name;
 select
   p.proname as function_name,
   p.prosecdef as security_definer,
-  position('corcon_is_developer' in lower(pg_get_functiondef(p.oid))) > 0
-    as contains_developer_role_guard,
-  position('only submitted assessment attempts' in lower(pg_get_functiondef(p.oid))) > 0
-    as enforces_submitted_attempt_for_manual_grading,
-  position('only written-response questions' in lower(pg_get_functiondef(p.oid))) > 0
-    as restricts_manual_grading_to_written_questions,
-  position('a question can only be answered once' in lower(pg_get_functiondef(p.oid))) > 0
-    as rejects_duplicate_question_ids,
-  position('correct_index' in lower(pg_get_functiondef(p.oid))) > 0
-    as stores_academy_correct_option_value
+  case p.proname
+    when 'corcon_submit_assessment' then
+      position('a question can only be answered once' in lower(pg_get_functiondef(p.oid))) > 0
+      and position('references a question outside this assessment' in lower(pg_get_functiondef(p.oid))) > 0
+    when 'corcon_grade_assessment_answer' then
+      position('only submitted assessment attempts' in lower(pg_get_functiondef(p.oid))) > 0
+      and position('only written-response questions' in lower(pg_get_functiondef(p.oid))) > 0
+    when 'corcon_sync_academy_assessments' then
+      position('corcon_is_developer' in lower(pg_get_functiondef(p.oid))) > 0
+      and position('correct_index' in lower(pg_get_functiondef(p.oid))) > 0
+    else false
+  end as expected_guard_present
 from pg_proc p
 join pg_namespace n on n.oid = p.pronamespace
 where n.nspname = 'public'
