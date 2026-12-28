@@ -368,7 +368,7 @@
       const csvCell=value=>{
         const text=String(value??"");
         // spreadsheet-formula-injection guard: keep formula-like cells as text.
-        const safe=/^[\u0000-\u0020\u007f]*[=+\-@]/.test(text)?"'"+text:text;
+        const safe=/^[\s\u0000-\u001f\u007f]*[=+\-@]/.test(text)?"'"+text:text;
         return '"'+safe.replace(/"/g,'""')+'"';
       };
       const rows=[["Student","Assignment","Submission status","Submitted at","Grade out of 100","Feedback","Due date"]];
