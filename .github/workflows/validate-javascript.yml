@@ -44,6 +44,8 @@ jobs:
 
       - name: Audit academic learning experience and exports
         run: node scripts/validate-academic-experience.cjs
+      - name: Audit CorCon quantitative methods and numerical reference values
+        run: node scripts/validate-corcon-quantitative-lab.cjs
 
       - name: Audit generated lesson study sets
         run: node scripts/validate-study-sets.cjs
