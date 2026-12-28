@@ -38,6 +38,18 @@ const expectedTables = [
 ];
 
 const allSql = sources.map(item => item.source).join("\n");
+const catalogSyncMigration = sources.find(item => item.file.startsWith("202612270017_"));
+if (!catalogSyncMigration) {
+  fail("Developer-only Academy assessment catalog sync migration 017 is missing.");
+} else {
+  if (!catalogSyncMigration.source.includes("not public.corcon_is_developer()")) {
+    fail("Academy assessment catalog synchronization must require the Developer role.");
+  }
+  if (catalogSyncMigration.source.includes("not public.corcon_is_teacher()")) {
+    fail("Teacher role must not authorize canonical Academy assessment catalog synchronization.");
+  }
+}
+
 const createdTables = new Set();
 const enabledTables = new Set();
 const policyTables = new Set();
