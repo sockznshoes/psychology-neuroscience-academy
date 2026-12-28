@@ -1,8 +1,54 @@
 -- CorCon Academy: read-only live Supabase security inventory
 -- Run in Supabase SQL Editor after confirming the latest migrations are applied.
 -- This script reads schema metadata only. It does not modify application data.
+-- It checks the complete current application table set, including
+-- classroom_assessment_assignments (which was omitted from the earlier inventory).
 
--- 1. Check row-level security status for CorCon-owned public tables.
+-- 1. Expected application tables: existence, RLS, and policy coverage.
+with expected_tables(table_name) as (
+  values
+    ('user_roles'),
+    ('teacher_applications'),
+    ('user_learning_profiles'),
+    ('classrooms'),
+    ('classroom_memberships'),
+    ('classroom_assignments'),
+    ('assignment_submissions'),
+    ('classroom_lessons'),
+    ('classroom_announcements'),
+    ('classroom_discussions'),
+    ('classroom_discussion_posts'),
+    ('corcon_assessments'),
+    ('corcon_assessment_questions'),
+    ('classroom_assessment_assignments'),
+    ('corcon_assessment_attempts'),
+    ('corcon_assessment_answers'),
+    ('corcon_user_profiles'),
+    ('corcon_learner_progress'),
+    ('corcon_learner_notes'),
+    ('corcon_student_lesson_progress'),
+    ('corcon_student_lesson_responses')
+)
+select
+  e.table_name,
+  c.oid is not null as table_exists,
+  coalesce(c.relrowsecurity, false) as row_level_security_enabled,
+  coalesce(c.relforcerowsecurity, false) as force_row_level_security,
+  (
+    select count(*)
+    from pg_policies p
+    where p.schemaname = 'public'
+      and p.tablename = e.table_name
+  ) as policy_count
+from expected_tables e
+left join pg_class c
+  on c.relnamespace = 'public'::regnamespace
+  and c.relname = e.table_name
+  and c.relkind in ('r', 'p')
+order by e.table_name;
+
+-- 2. Inventory any additional application tables using CorCon/classroom
+-- naming conventions, so newly added tables do not silently escape review.
 select
   n.nspname as schema_name,
   c.relname as table_name,
@@ -14,23 +60,17 @@ where n.nspname = 'public'
   and c.relkind in ('r', 'p')
   and (
     c.relname like 'corcon_%'
+    or c.relname like 'classroom_%'
     or c.relname in (
       'user_roles',
       'user_learning_profiles',
-      'classrooms',
-      'classroom_memberships',
-      'classroom_assignments',
-      'assignment_submissions',
-      'classroom_lessons',
-      'classroom_announcements',
-      'classroom_discussions',
-      'classroom_discussion_posts',
-      'teacher_applications'
+      'teacher_applications',
+      'assignment_submissions'
     )
   )
 order by c.relname;
 
--- 2. Inspect effective policy definitions for those tables.
+-- 3. Inspect effective policy definitions for all application tables.
 select
   schemaname,
   tablename,
@@ -44,41 +84,50 @@ from pg_policies
 where schemaname = 'public'
   and (
     tablename like 'corcon_%'
+    or tablename like 'classroom_%'
     or tablename in (
       'user_roles',
       'user_learning_profiles',
-      'classrooms',
-      'classroom_memberships',
-      'classroom_assignments',
-      'assignment_submissions',
-      'classroom_lessons',
-      'classroom_announcements',
-      'classroom_discussions',
-      'classroom_discussion_posts',
-      'teacher_applications'
+      'teacher_applications',
+      'assignment_submissions'
     )
   )
 order by tablename, policyname;
 
--- 3. Inspect SECURITY DEFINER functions, fixed search paths, and ACLs.
+-- 4. Inspect SECURITY DEFINER functions, pinned settings, and effective execute
+-- privileges for anon/authenticated. PUBLIC execute is shown separately.
 select
   n.nspname as schema_name,
   p.proname as function_name,
   pg_get_function_identity_arguments(p.oid) as arguments,
+  pg_get_userbyid(p.proowner) as function_owner,
   p.prosecdef as security_definer,
   p.proconfig as function_settings,
-  p.proacl as function_acl
+  p.proacl as function_acl,
+  exists (
+    select 1
+    from aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) acl
+    where acl.grantee = 0
+      and acl.privilege_type = 'EXECUTE'
+  ) as public_can_execute,
+  has_function_privilege('anon', p.oid, 'EXECUTE') as anon_can_execute,
+  has_function_privilege('authenticated', p.oid, 'EXECUTE') as authenticated_can_execute
 from pg_proc p
 join pg_namespace n on n.oid = p.pronamespace
 where n.nspname = 'public'
   and p.prosecdef = true
   and p.proname like 'corcon_%'
-order by p.proname;
+order by p.proname, pg_get_function_identity_arguments(p.oid);
 
 -- Review output for:
--- - Any CorCon table with row_level_security_enabled = false.
--- - Policies that grant broader access than intended.
+-- - Any expected table where table_exists is false.
+-- - Any expected table where row_level_security_enabled is false.
+-- - Unexpected application tables that have RLS disabled.
+-- - Tables with no policies, or policies broader than their intended audience.
 -- - SECURITY DEFINER functions without a fixed search_path.
--- - Function ACLs that still grant EXECUTE to PUBLIC or anon unexpectedly.
--- This inventory is not a substitute for attempting cross-account access
--- with separate student, teacher, and developer test accounts.
+-- - Any function with public_can_execute or anon_can_execute = true unless
+--   a separately documented public/anonymous use is intentional.
+--
+-- This inventory is not a substitute for cross-account authorization tests
+-- using separate student, teacher, and developer test accounts. Catalog
+-- inspection alone cannot prove that users cannot access another account's data.
