@@ -11,10 +11,12 @@ This feature is intentionally split between the public website and Supabase's pr
 ## Required Supabase setup
 
 1. Open the CorCon Supabase project.
-2. Open **SQL Editor** and run the migration file above. The migration deliberately stops if the existing `public.user_roles(user_id, role)` table is not present in the expected shape.
-3. Deploy the latest `corcon-admin` Edge Function from `supabase/functions/corcon-admin/index.ts`. The current version includes the Developer-account suspension safeguard; redeploy it after pulling the latest repository code.
-4. The student-facing application form is added to Settings. Developers can review applications in the Developer Dashboard once the function is deployed.
-5. In the Edge Functions secrets/environment view, verify that Supabase has supplied `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEYS`, and `SUPABASE_SECRET_KEYS` to the runtime. Legacy projects may instead expose `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`; the function supports both naming schemes.
+2. Check the project's migration history before running SQL. Migration 001 is the role-administration prerequisite, but it is not the complete application database setup. Apply every missing migration in numeric order through migration 025, using the exact files in `supabase/migrations/`. Do not rerun migrations already recorded as applied.
+3. If migrations 001-024 are already applied, run `supabase/migrations/202612280025_corcon_classroom_join_rate_limit.sql` once in **SQL Editor**. It adds database-enforced throttling for repeated failed classroom codes.
+4. Verify that your own `public.user_roles` row has role `developer`. The website label alone is not proof of the database role used by the protected Edge Function.
+5. Deploy the latest `corcon-admin` Edge Function from `supabase/functions/corcon-admin/index.ts`. The current version includes the Developer-account suspension safeguard; redeploy it after pulling the latest repository code.
+6. The student-facing application form is added to Settings. Developers can review applications in the Developer Dashboard once the function is deployed.
+7. In the Edge Functions secrets/environment view, verify that Supabase has supplied `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEYS`, and `SUPABASE_SECRET_KEYS` to the runtime. Legacy projects may instead expose `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`; the function supports both naming schemes.
 
 These are Supabase-provided environment variables. Do not try to create custom secrets whose names begin with `SUPABASE_`; Supabase reserves that prefix. The function reads the default publishable and secret keys from the built-in key maps when the legacy variables are unavailable. Never paste a secret key into `index.html`, browser JavaScript, GitHub files, or a public environment variable.
 
