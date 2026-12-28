@@ -28,3 +28,5 @@ jobs:
 
       - name: Validate academic experience, curriculum expansion, and exports
         run: node scripts/validate-academic-experience.cjs
+      - name: Validate teacher and student classroom experience
+        run: node scripts/validate-classroom-experience.cjs
