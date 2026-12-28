@@ -49,3 +49,5 @@ jobs:
         run: node scripts/validate-study-sets.cjs
       - name: Audit all remaining department applications
         run: node scripts/validate-departments.cjs
+      - name: Audit nine-phase feature coverage
+        run: node scripts/validate-nine-phase-completion.cjs
