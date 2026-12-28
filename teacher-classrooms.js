@@ -360,6 +360,42 @@
       </article>`;
     }).join(""):'<p class="corcon-classroom-muted">No assignments have been created for this classroom yet.</p>';
 
+    const exportGradebook=document.getElementById("corcon-export-gradebook");
+    const exportStatus=document.getElementById("corcon-gradebook-export-status");
+    exportGradebook?.addEventListener("click",()=>{
+      const csvCell=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+      const rows=[["Student","Assignment","Submission status","Submitted at","Grade out of 100","Feedback","Due date"]];
+      members.forEach((member,index)=>{
+        published.forEach(assignment=>{
+          const submission=submissions.find(item=>item.assignment_id===assignment.id&&item.student_id===member.student_id);
+          rows.push([
+            studentName(member,index),
+            assignment.title,
+            submission?"Submitted":"Not submitted",
+            submission?.submitted_at?new Date(submission.submitted_at).toISOString():"",
+            submission?.grade===null||!submission?"":submission.grade,
+            submission?.feedback||"",
+            assignment.due_at?new Date(assignment.due_at).toISOString():""
+          ]);
+        });
+      });
+      const csv="\uFEFF"+rows.map(row=>row.map(csvCell).join(",")).join("\r\n");
+      const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement("a");
+      const classroomLabel=document.querySelector(".corcon-classroom-detail-head h2")?.textContent||"classroom";
+      const filename=classroomLabel.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"classroom";
+      link.href=url;
+      link.download="corcon-"+filename+"-gradebook.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+      if(exportStatus)exportStatus.textContent=rows.length>1
+        ?"CSV gradebook prepared with "+(rows.length-1)+" student-assignment records. Written response text is not included."
+        :"No student-assignment records are available yet. A header-only CSV was prepared.";
+    });
+
     gradebookTarget.querySelectorAll("[data-grade-form]").forEach(form=>{
       form.addEventListener("submit",async event=>{
         event.preventDefault();
@@ -457,6 +493,8 @@
         </section>
         <section class="corcon-classroom-view" data-classroom-view="grading"><h3>Grading & Gradebook</h3>
           <p class="corcon-classroom-muted">Review submitted responses, record grades out of 100, and provide individual feedback.</p>
+          <div class="corcon-classroom-actions"><button type="button" class="corcon-classroom-secondary" id="corcon-export-gradebook">Export gradebook CSV</button></div>
+          <p class="corcon-classroom-status" id="corcon-gradebook-export-status" role="status" aria-live="polite"></p>
           <div id="corcon-classroom-gradebook-list" class="corcon-classroom-assignments"><p class="corcon-classroom-muted">Loading student work…</p></div>
         </section>
       </section>`;
