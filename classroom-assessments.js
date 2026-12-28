@@ -40,15 +40,16 @@ function lessonCatalog(){
    questions:qs.map(q=>({question:q.question||q.prompt||"",answers:Array.isArray(q.answers)?q.answers:[],correct:Number(q.correct??0),explanation:q.explanation||""}))};
  });
 }
-async function syncCatalog(root){
- const target=root.querySelector("[data-assessment-sync-status]");
- status(target,"Preparing the Independent Learner question bank…");
- const catalog=lessonCatalog();
- if(!catalog.length){status(target,"The lesson question bank is not available yet. Reload the academy and try again.","error");return;}
- const {data,error}=await db().rpc("corcon_sync_academy_assessments",{p_catalog:catalog});
- if(error){status(target,"Library sync failed: "+error.message,"error");return;}
- status(target,"Academy library synchronized: "+data+" lesson assessment(s) are available.","success");
- await loadTeacher(root,root.dataset.classroomId);
+async function syncCatalog(target){
+  if(!target)throw new Error("The catalog status area is unavailable.");
+  if(!account()?.isDeveloper?.())throw new Error("Developer access is required to update the shared Academy assessment catalog.");
+  status(target,"Preparing the trusted Independent Learner question bank…");
+  const catalog=lessonCatalog();
+  if(!catalog.length)throw new Error("The lesson question bank is not available yet. Reload the academy and try again.");
+  const {data,error}=await db().rpc("corcon_sync_academy_assessments",{p_catalog:catalog});
+  if(error)throw new Error(error.message||"The Academy assessment catalog could not be synchronized.");
+  status(target,"Academy catalog synchronized: "+data+" lesson assessment(s) are available.","success");
+  return Number(data)||0;
 }
 function mountTeacher(detail,room){
  if(!detail||!room||detail.querySelector('[data-classroom-tab="assessments"]'))return;
@@ -64,9 +65,8 @@ function mountTeacher(detail,room){
   <div class="corcon-assessment-layout">
    <section class="corcon-assessment-panel">
     <h4>Academy assessment library</h4>
-    <p class="corcon-assessment-muted">Synchronize the current Independent Learner lesson question banks to make them available to this classroom.</p>
-    <div class="corcon-assessment-actions"><button type="button" class="corcon-classroom-primary" data-assessment-sync>Sync Academy question bank</button><button type="button" class="corcon-classroom-secondary" data-assessment-reload>Refresh library</button></div>
-    <p class="corcon-assessment-status" data-assessment-sync-status role="status"></p>
+     <p class="corcon-assessment-muted">The shared Academy question bank is maintained centrally by a Developer. Teachers can assign published Academy assessments here or create their own classroom assessments.</p>
+     <div class="corcon-assessment-actions"><button type="button" class="corcon-classroom-secondary" data-assessment-reload>Refresh library</button></div>
     <div data-assessment-library>Loading assessment library…</div>
    </section>
    <section class="corcon-assessment-panel">
@@ -106,7 +106,6 @@ function mountTeacher(detail,room){
  </section>`);
  const section=host.querySelector('[data-classroom-view="assessments"]');
  section.dataset.classroomId=room.id;
- section.querySelector("[data-assessment-sync]").addEventListener("click",()=>syncCatalog(section));
  section.querySelector("[data-assessment-reload]").addEventListener("click",()=>loadTeacher(section,room.id));
  section.querySelector("[data-add-question]").addEventListener("click",()=>{
   const n=section.querySelectorAll("[data-builder-question]").length+1;
@@ -335,5 +334,5 @@ function renderAttempt(card,attempt){
   const refreshButton=button.cloneNode(true);button.replaceWith(refreshButton);refreshButton.hidden=false;refreshButton.textContent="Refresh assessment status";refreshButton.disabled=false;refreshButton.addEventListener("click",()=>renderStudent());
  });
 }
-window.CorConAssessmentUI=Object.freeze({mountTeacher,refreshTeacher:(room)=>{const root=document.querySelector('[data-classroom-view="assessments"]');return root?loadTeacher(root,room.id):Promise.resolve();},renderStudent});
+window.CorConAssessmentUI=Object.freeze({mountTeacher,refreshTeacher:(room)=>{const root=document.querySelector('[data-classroom-view="assessments"]');return root?loadTeacher(root,room.id):Promise.resolve();},syncAcademyCatalog:syncCatalog,renderStudent});
 })();
