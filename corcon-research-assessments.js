@@ -41,7 +41,7 @@
     const sectionIndex = [];
     lessons.forEach(lesson => {
       (lesson.content?.sections || []).forEach(section => {
-        if (section.title) sectionIndex.push({ title: compact(section.title, 120), lessonId: lesson.id });
+        if (section.title) sectionIndex.push({ title: compact(section.title, 120), lessonId: lesson.id, summary: compact((section.paragraphs || []).join(" "), 190) });
       });
     });
 
@@ -65,19 +65,21 @@
         });
       }
 
-      sections.slice(0, 3).forEach((section, sectionIndex) => {
-        const summary = compact((section.paragraphs || []).join(" "), 245);
+      sections.slice(0, 3).forEach((section, sectionNumber) => {
+        const summary = compact((section.paragraphs || []).join(" "), 190);
         if (!section.title || summary.length < 45) return;
-        const candidateTitles = sectionIndex
-          ? sectionIndexPool(lessonId, section.title, sectionIndex)
-          : sectionIndexPool(lessonId, section.title, sectionIndex);
-        if (candidateTitles.length < 3) return;
+        const distractors = sectionSummaryPool(lessonId, sectionNumber, summary);
+        if (distractors.length < 3) return;
+        const answers = distractors.slice(0, 3);
+        const correctPosition = hash(lessonId + ":answer-position:" + sectionNumber) % 4;
+        answers.splice(correctPosition, 0, summary);
         bank.push({
-          question: "Which lesson-section heading best matches this passage? " + summary,
-          answers: [compact(section.title, 120), ...candidateTitles.slice(0, 3)],
-          correct: 0,
-          explanation: "The passage is drawn from the lesson section titled “" +
-            compact(section.title, 120) + "”. The heading identifies the topic being explained."
+          question: "Which statement best captures the central point of the section “" +
+            compact(section.title, 120) + "”?",
+          answers,
+          correct: correctPosition,
+          explanation: "This statement accurately summarizes the lesson section “" +
+            compact(section.title, 120) + "”: " + summary
         });
       });
 
@@ -85,17 +87,21 @@
       else console.warn("[CorCon assessments] Expected four lesson-aligned questions:", lessonId, bank.length);
     }
 
-    function sectionIndexPool(lessonId, correctTitle, offset) {
-      const candidates = sectionIndex.filter(item =>
-        item.lessonId !== lessonId && item.title.toLowerCase() !== correctTitle.toLowerCase()
-      );
-      const seed = hash(lessonId + ":" + offset);
+    function sectionSummaryPool(lessonId, offset, correctSummary) {
+      const seen = new Set([correctSummary.toLowerCase()]);
+      const candidates = sectionIndex
+        .filter(item => item.lessonId !== lessonId && item.summary.length >= 45)
+        .map(item => item.summary)
+        .filter(summary => {
+          const normalized = summary.toLowerCase();
+          if (seen.has(normalized)) return false;
+          seen.add(normalized);
+          return true;
+        });
+      const seed = hash(lessonId + ":section-summary:" + offset);
       const selected = [];
       for (let i = 0; i < candidates.length && selected.length < 3; i++) {
-        const candidate = candidates[(seed + i * 7) % candidates.length];
-        if (!selected.some(title => title.toLowerCase() === candidate.title.toLowerCase())) {
-          selected.push(candidate.title);
-        }
+        selected.push(candidates[(seed + i * 7) % candidates.length]);
       }
       return selected;
     }
