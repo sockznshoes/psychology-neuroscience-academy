@@ -85,6 +85,19 @@ begin
     raise exception 'This assessment is no longer available to this classroom.';
   end if;
 
+  if exists (
+    select 1
+    from jsonb_array_elements(p_answers) as submitted(item)
+    where not exists (
+      select 1
+      from public.corcon_assessment_questions question
+      where question.assessment_id = assignment_row.assessment_id
+        and question.id::text = submitted.item->>'question_id'
+    )
+  ) then
+    raise exception 'A submitted answer references a question outside this assessment.';
+  end if;
+
   for question in
     select source_question.*
     from public.corcon_assessment_questions source_question
@@ -251,19 +264,6 @@ $function$;
     having count(*) > 1
   ) then
     raise exception 'A question can only be answered once per submission.';
-  end if;
-
-  if exists (
-    select 1
-    from jsonb_array_elements(p_answers) as submitted(item)
-    where not exists (
-      select 1
-      from public.corcon_assessment_questions question
-      where question.assessment_id = assignment_row.assessment_id
-        and question.id::text = submitted.item->>'question_id'
-    )
-  ) then
-    raise exception 'A submitted answer references a question outside this assessment.';
   end if;
 
 
