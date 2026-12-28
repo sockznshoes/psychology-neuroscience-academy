@@ -122,6 +122,31 @@ if (!assessmentDefinitionMigration) {
   }
 }
 
+const submissionIntegrityMigration = sources.find(item => item.file.startsWith("202612280022_"));
+if (!submissionIntegrityMigration) {
+  fail("Assessment submission question-ID integrity migration 022 is missing.");
+} else {
+  const source = submissionIntegrityMigration.source.toLowerCase();
+  const requiredIntegrityChecks = [
+    "every submitted answer must include a valid question id and response",
+    "a question can only be answered once per submission",
+    "a submitted answer references a question outside this assessment",
+    "group by submitted.item->>'question_id'",
+    "question.id::text = submitted.item->>'question_id'"
+  ];
+  for (const check of requiredIntegrityChecks) {
+    if (!source.includes(check)) {
+      fail("Migration 022 is missing a submitted question-ID integrity check: " + check);
+    }
+  }
+  if (!source.includes("revoke all on function public.corcon_submit_assessment(uuid, jsonb) from public, anon")) {
+    fail("Migration 022 must revoke public and anonymous execution of the submit RPC.");
+  }
+  if (!source.includes("grant execute on function public.corcon_submit_assessment(uuid, jsonb) to authenticated")) {
+    fail("Migration 022 must grant the submit RPC to authenticated users.");
+  }
+}
+
 const assessmentDefinitionWriteMigration = sources.find(item => item.file.startsWith("202612270021_"));
 if (!assessmentDefinitionWriteMigration) {
   fail("Assessment definition RPC-only write migration 021 is missing.");
