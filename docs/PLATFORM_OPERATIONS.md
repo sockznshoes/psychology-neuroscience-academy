@@ -91,7 +91,7 @@ node scripts/validate-departments.cjs
 
 ## Current curriculum baseline
 
-The structured curriculum currently contains 10 courses, 33 modules, and 70 lessons. The Examination Center stores question-level results and can build a practice set from lessons that a learner previously missed. The automated lesson audit checks objectives, instructional sections, examples, key takeaways, vocabulary, and knowledge checks. New course lessons should use the established curriculum factories and preserve globally unique IDs.
+The structured curriculum currently contains 11 courses, 36 modules, and 76 lessons. The Examination Center stores question-level results and can build a practice set from lessons that a learner previously missed. The accessible lesson catalogue now includes a dedicated Research Integrity and Open Science course. The automated lesson audit checks objectives, instructional sections, examples, key takeaways, vocabulary, and knowledge checks. New course lessons should use the established curriculum factories and preserve globally unique IDs.
 
 ## Product coverage audit
 
@@ -109,11 +109,11 @@ The repository already includes several academic-ecosystem tools, so future work
 - Academic Portfolio Studio: `#portfolio-app`
 - Learning activity analytics and workspace backup/import
 
-The structured curriculum contains 70 lessons. The unique individual-video catalogue covers 58 lessons with 219 globally unique recordings. Every individual recording has a linked checkpoint bank; the latest video audit counted 727 questions across the catalogue, with multiple-choice and written-response formats. The remaining 12 lessons are not presented as if they had embedded interactive videos: they have clearly labeled external academic resources instead. Across all 70 lessons, the resource browser currently reports no lesson without at least one curated resource.
+The structured curriculum contains 76 lessons. The unique individual-video catalogue covers 64 lessons with 225 globally unique recordings. Every individual recording has a linked checkpoint bank; the latest video audit counted 751 questions across the catalogue, with multiple-choice and written-response formats. The remaining 12 lessons are not presented as if they had embedded interactive videos: they have clearly labeled external academic resources instead. Across all 70 lessons, the resource browser currently reports no lesson without at least one curated resource.
 
 New checkpoint banks use four spaced questions per newly curated recording: three multiple-choice and one written response. Published chapter markers are distinguished from estimated transcript-aligned positions in the player. Do not describe estimated anchors as publisher-verified timestamps, and do not add guessed IDs or arbitrary checkpoint times. External-only resources are links and do not count toward interactive video coverage.
 
-The external-only group includes the six Forensic Psychology lessons plus additional Social Psychology, Personality Psychology, and Clinical Psychology lessons. These include university course pages, public research resources, and professional association guidance. The video validator checks unique recording IDs, catalogue-to-curriculum alignment, checkpoint-bank linkage, question structure, and the 58-lesson validation scope. It does not independently verify playback availability or replace educator review.
+The external-only group includes the six Forensic Psychology lessons plus additional Social Psychology, Personality Psychology, and Clinical Psychology lessons. These include university course pages, public research resources, and professional association guidance. The video validator checks unique recording IDs, catalogue-to-curriculum alignment, checkpoint-bank linkage, question structure, and the 64-lesson validation scope. It does not independently verify playback availability or replace educator review.
 
 ## Release discipline
 
@@ -125,7 +125,7 @@ The external-only group includes the six Forensic Psychology lessons plus additi
 
 ## Curriculum resource coverage update (December 27, 2026)
 
-- The individual-video catalogue now targets 58 of the 70 structured curriculum lessons.
+- The individual-video catalogue now targets 64 of the 76 structured curriculum lessons.
 - Newly integrated checkpointed lessons cover attitudes and persuasion, personality traits and the person-situation interaction, and clinical classification.
 - Each new recording has four spaced checkpoints: three multiple-choice questions and one written-response prompt.
 - Published chapter-marker checkpoints are distinguished from transcript-sequence estimates. Estimated anchors are explicitly labeled in the player.
@@ -155,3 +155,26 @@ The workflow also runs `scripts/validate-supabase-security-source.cjs`, which ch
 ## Live Supabase security verification
 
 For the live project, run `docs/SUPABASE_LIVE_SECURITY_AUDIT.sql` in the Supabase SQL Editor. It is read-only and inventories CorCon table RLS status, effective policy definitions, and SECURITY DEFINER function settings and ACLs. Review the output for unexpected public or anonymous grants. This inventory still needs to be followed by cross-account authorization tests using separate student, teacher, and developer test accounts; source inspection and catalog inspection alone cannot prove isolation.
+
+
+## Academic experience expansion (December 28, 2026)
+
+The curriculum now contains 11 courses, 36 modules, and 76 lessons. The new **Research Integrity and Open Science** course contains six advanced lessons covering preregistration and registered reports, reproducible workflows and responsible open materials, measurement invariance, missing-data mechanisms, Bayesian evidence updating, and publication bias in evidence synthesis. Each lesson has learning objectives, instructional sections, an applied example, takeaways, a knowledge check, and a dedicated four-question assessment bank.
+
+The vocabulary catalogue now contains 305 unique terms across 17 categories and four academic levels. The expansion adds 43 terms across research integrity, psychometrics, missing-data analysis, Bayesian reasoning, and advanced research design. Vocabulary validation checks duplicates, definitions, examples, related concepts, categories, and academic levels.
+
+The lesson workspace now displays a course-sequence panel with the learner's position, a progress bar, completed-lesson count, and previous/next lesson controls. These controls use the curriculum module's public lesson-opening method; they do not change a lesson's completion status.
+
+## Research, portfolio, and teacher exports
+
+- Research Studio: **Export research workspace backup** creates a JSON file containing research projects, designs, literature evidence, journal entries, milestones, data analyses, scholarly resources, and symposium drafts. It is an export of the current browser/account-synced workspace records, not a server-side archival service. The file may contain private work and should be stored securely.
+- Academic Portfolio Studio: supports the existing standalone HTML export plus Markdown and structured JSON exports. Portfolio content is user-entered and curriculum-derived; lesson completion is not an official grade, transcript, credential, or independent validation of research claims.
+- Teacher Workspace: the classroom **Grading & Gradebook** view offers a CSV export of published classroom assignments, student display names, submission status, timestamps, grades, feedback, and due dates. The export is scoped to the selected classroom data already loaded for the authorized teacher. It intentionally excludes student-written response text.
+
+These exports do not create public links or change database permissions. Teachers and learners remain responsible for handling downloaded files according to classroom and privacy requirements.
+
+## Expanded academic-experience regression check
+
+The JavaScript workflow runs `scripts/validate-academic-experience.cjs`. It initializes the curriculum, vocabulary, and question-bank modules in an isolated audit environment and checks course/module/lesson totals, unique identifiers, vocabulary completeness and uniqueness, the six new lesson structures, explicit question-bank presence, answer-option integrity, and the lesson-navigation, research-export, portfolio-export, teacher-CSV privacy, and loader cache-version markers.
+
+The latest video baseline is 64 video-integrated lessons, 225 globally unique recordings, and 751 linked video checkpoints/questions. The new Research Integrity course has one curated video per lesson, with three multiple-choice checkpoints and one written-response checkpoint per video. Checkpoint anchors identified as estimated follow the linked recording's topic sequence; they are not publisher-verified chapter times. The video audit verifies data linkage and structure, not that every external platform will remain available or that each playback timestamp is exact.
