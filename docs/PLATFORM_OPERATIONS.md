@@ -50,7 +50,7 @@ If earlier migrations have not been applied, apply the migration files in numeri
 
 Until migration 009 is applied, curriculum progress remains saved locally and through the existing private account-data bridge. The new teacher-visible progress summary will show as unavailable rather than blocking sign-in or lessons.
 
-## Classroom and assessment migrations 010-017
+## Classroom and assessment migrations 010-018
 
 These migrations extend the classroom student portal, structured lessons, assessment review, teacher analytics, and answer-release privacy. They are separate from GitHub commits and must be applied in order after the earlier migrations.
 
@@ -64,10 +64,11 @@ These migrations extend the classroom student portal, structured lessons, assess
 | 015 | `202612270015_corcon_nonempty_assignment_submission.sql` | Rejects blank or whitespace-only written assignment submissions at the database RPC boundary. |
 | 016 | `202612270016_corcon_assessment_attempt_concurrency_and_expiry.sql` | Serializes simultaneous attempt starts per student and preserves manual grading when timed attempts expire. |
 | 017 | `202612270017_corcon_developer_only_academy_catalog_sync.sql` | Restricts changes to the shared Academy assessment catalog and answer keys to Developer accounts. |
+| 018 | `202612270018_corcon_assessment_rpc_write_boundaries.sql` | Blocks direct client writes to assessment assignments and submitted answers so ownership and grading changes use validated RPCs. |
 
-**Important:** migration 014 corrects an answer-release gap in migration 012. Apply it before allowing students to use the assessment review feature. It does not change a teacher's release setting; it enforces that setting at the database RPC boundary. Migration 015 also makes the written-assignment submission RPC reject empty or whitespace-only responses, even if a request bypasses the website form. Migration 016 prevents simultaneous start requests from exceeding an assessment's attempt limit and keeps expired written-response questions in the teacher grading queue. Migration 017 makes canonical Academy assessment synchronization a Developer-only publishing operation; teachers can still assign published Academy assessments and create their own assessments.
+**Important:** migration 014 corrects an answer-release gap in migration 012. Apply it before allowing students to use the assessment review feature. It does not change a teacher's release setting; it enforces that setting at the database RPC boundary. Migration 015 also makes the written-assignment submission RPC reject empty or whitespace-only responses, even if a request bypasses the website form. Migration 016 prevents simultaneous start requests from exceeding an assessment's attempt limit and keeps expired written-response questions in the teacher grading queue. Migration 017 makes canonical Academy assessment synchronization a Developer-only publishing operation; teachers can still assign published Academy assessments and create their own assessments. Migration 018 blocks direct insert, update, and delete access to classroom assessment assignments, and direct updates to submitted answers; the existing ownership-checked assignment and grading RPCs remain the supported write paths.
 
-If migrations 001-016 are already applied, apply migration 017 alone. If migrations 009-017 are all pending and 001-008 are already applied, apply 009, 010, 011, 012, 013, 014, 015, 016, and 017 in that exact order. If any earlier migration is pending, resolve the earlier sequence first. Do not assume that a file being present in GitHub means its SQL has run in Supabase.
+If migrations 001-017 are already applied, apply migration 018 alone. If migrations 009-018 are all pending and 001-008 are already applied, apply 009, 010, 011, 012, 013, 014, 015, 016, 017, and 018 in that exact order. If any earlier migration is pending, resolve the earlier sequence first. Do not assume that a file being present in GitHub means its SQL has run in Supabase.
 
 
 ## Academy assessment catalog publishing
@@ -78,9 +79,11 @@ Migration 017 replaces the old teacher-authorized synchronization rule with a De
 
 This change restricts future catalog writes. It does not independently verify the existing catalog records or restore any previously altered records. Review the live database and compare existing Academy assessment content against the source-controlled lesson banks before treating historical records as verified.
 
+Migration 018 closes a separate direct-table-write bypass. The Teacher Workspace creates classroom assessment assignments only through `corcon_assign_assessment` and grades written answers only through `corcon_grade_assessment_answer`. Restrictive RLS policies now prevent authenticated clients from inserting, changing, or deleting assignment rows directly, and from updating submitted answer rows directly. SECURITY DEFINER RPCs continue to perform those writes after enforcing their own caller and ownership checks.
+
 ## Database security regression checks
 
-The CorCon structural quality workflow also inspects the SQL source of migrations 009-017. It guards the private learner-notes and comprehension-response boundaries, owner-scoped student progress and assessment review, classroom-scoped teacher analytics, answer-key and explanation release settings, non-empty assignment submissions, serialized assessment attempt starts, and Developer-only writes to the shared Academy question bank. These are source-level regression checks, not a live Supabase penetration test and not proof that the migrations have been applied.
+The CorCon structural quality workflow also inspects the SQL source of migrations 009-018. It guards the private learner-notes and comprehension-response boundaries, owner-scoped student progress and assessment review, classroom-scoped teacher analytics, answer-key and explanation release settings, non-empty assignment submissions, serialized assessment attempt starts, Developer-only writes to the shared Academy question bank, and restrictive assessment assignment/answer write guards. These are source-level regression checks, not a live Supabase penetration test and not proof that the migrations have been applied.
 
 ## Quality checks
 
