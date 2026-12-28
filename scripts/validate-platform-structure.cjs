@@ -63,7 +63,7 @@ check(adminFunction.includes("await userClient.auth.getUser()"), "Admin Edge Fun
 check(/verifiedRole[^;]*===\s*"developer"/.test(adminFunction), "Admin Edge Function must verify the caller's Developer role before privileged actions.");
 check(/userId\s*===\s*actor\.id\s*&&\s*role\s*!==\s*"developer"/.test(adminFunction), "Admin Edge Function must prevent a Developer from demoting their own role.");
 check(adminFunction.includes("CorCon must retain at least one Developer account."), "Admin Edge Function must preserve at least one Developer account when changing roles.");
-check(/targetRoleForStatus[\s\S]{0,250}===\s*"developer"[\s\S]{0,120}status[^;]*suspended/i.test(adminFunction), "Admin Edge Function must block suspension of accounts that still have the Developer role.");
+check(adminFunction.includes('if (status === "suspended")') && adminFunction.includes('if (String(targetRoleForStatus?.role || "").trim().toLowerCase() === "developer")') && adminFunction.includes("A Developer account must be reassigned before it can be suspended."), "Admin Edge Function must block suspension of accounts that still have the Developer role.");
 
 for (const file of styles) check(read(file).length > 1000, "Core stylesheet is unexpectedly small: " + file);
 console.log("[platform-audit] Sidebar destinations: " + navLinks.length);
