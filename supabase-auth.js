@@ -26,6 +26,7 @@
     "lesson-video-timeline.js",
     "lesson-flashcards.js?v=accessible-toggle-state-20261228",
     "lesson-quizzes.js?v=research-integrity-assessments-20261227",
+    "corcon-research-assessments.js?v=corcon-research-assessments-20261228",
     "examination-center.js?v=exam-review-filters-20261226",
     "vocabulary.js",
     "vocabulary-expanded.js?v=corcon-research-glossary-20261228",
