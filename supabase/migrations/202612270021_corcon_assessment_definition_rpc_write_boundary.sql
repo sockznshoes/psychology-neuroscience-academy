@@ -23,6 +23,14 @@ revoke insert, update, delete
   on public.corcon_assessment_questions
   from authenticated;
 
+revoke insert, update, delete
+  on public.classroom_assessment_assignments
+  from authenticated;
+
+revoke update
+  on public.corcon_assessment_answers
+  from authenticated;
+
 create policy corcon_assessments_insert_guard
   on public.corcon_assessments
   as restrictive
