@@ -239,7 +239,7 @@ begin
       if jsonb_typeof(correct_value) is distinct from 'boolean' then
         raise exception 'A true/false question must have a Boolean answer key.';
       end if;
-      options_value := '[]'::jsonb;
+      options_value := '[{"value":true,"label":"True"},{"value":false,"label":"False"}]'::jsonb;
     else
       correct_value := null;
       options_value := '[]'::jsonb;
