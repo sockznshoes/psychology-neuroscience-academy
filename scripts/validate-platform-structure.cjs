@@ -8,6 +8,8 @@ const exists = file => fs.existsSync(path.join(root, file));
 const check = (condition, message) => { if (!condition) errors.push(message); };
 const html = read("index.html");
 const loader = read("supabase-auth.js");
+const adminFunction = read("supabase/functions/corcon-admin/index.ts");
+
 const styles = ["style.css", "auth.css", "developer-dashboard.css"];
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1]);
 const idCounts = new Map();
@@ -57,6 +59,12 @@ check(/<main\b/i.test(html) && html.includes('id="main-content"'), "Main content
 check(/<nav\b[^>]*aria-label=/i.test(html), "Primary navigation needs an accessible label.");
 check(loader.includes("supabasePublishableKey"), "Supabase publishable-key configuration is missing.");
 check(!/service_role|service-role|secret_key/i.test(loader), "A service-role or secret-key marker appears in browser-loaded authentication code.");
+check(adminFunction.includes("await userClient.auth.getUser()"), "Admin Edge Function must verify the caller's signed-in session.");
+check(/verifiedRole[^;]*===\s*"developer"/.test(adminFunction), "Admin Edge Function must verify the caller's Developer role before privileged actions.");
+check(/userId\s*===\s*actor\.id\s*&&\s*role\s*!==\s*"developer"/.test(adminFunction), "Admin Edge Function must prevent a Developer from demoting their own role.");
+check(adminFunction.includes("CorCon must retain at least one Developer account."), "Admin Edge Function must preserve at least one Developer account when changing roles.");
+check(/targetRoleForStatus[\s\S]{0,250}===\s*"developer"[\s\S]{0,120}status[^;]*suspended/i.test(adminFunction), "Admin Edge Function must block suspension of accounts that still have the Developer role.");
+
 for (const file of styles) check(read(file).length > 1000, "Core stylesheet is unexpectedly small: " + file);
 console.log("[platform-audit] Sidebar destinations: " + navLinks.length);
 console.log("[platform-audit] Page sections: " + sections.length);
@@ -64,6 +72,7 @@ console.log("[platform-audit] Application mounts: " + mounts.length);
 console.log("[platform-audit] Referenced local scripts: " + localScripts.size);
 console.log("[platform-audit] Referenced local stylesheets: " + localStyles.size);
 console.log("[platform-audit] SQL migration files: " + migrationFiles.length);
+console.log("[platform-audit] Admin Edge Function security invariants: 5");
 for (const error of errors) console.error("[platform-audit] ERROR: " + error);
 if (errors.length) process.exit(1);
 console.log("[platform-audit] Structural platform audit passed.");
