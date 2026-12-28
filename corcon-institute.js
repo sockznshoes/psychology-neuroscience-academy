@@ -237,7 +237,7 @@
     const bridgeButton = action("Import saved Research Laboratory work", () => {
       const readCollection = key => {
         try {
-          const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+          const parsed = JSON.parse(localStorage.getItem("pnra_suite_" + key) || "[]");
           return Array.isArray(parsed) ? parsed : [];
         } catch (_) { return []; }
       };
