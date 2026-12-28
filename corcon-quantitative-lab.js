@@ -405,5 +405,13 @@
     drawFields();
   }
 
+  window.CorConQuantitativeMath = {
+    regularizedBeta,
+    regularizedGammaQ,
+    twoSidedTP: tTwoSidedP,
+    fUpperP,
+    inverseNormal
+  };
+
   document.addEventListener("corcon:academy-ready", mount, { once: true });
 })();
