@@ -1,0 +1,126 @@
+# CorCon Academy: Nine-Phase Completion Matrix
+
+**Review date:** December 28, 2026  
+**Scope:** Source-controlled product features and automated release checks.
+
+The repository explicitly records the academic-experience expansion as phases 3–9, but the original numbered phase titles are not stored as a standalone roadmap. This matrix makes the nine delivered product workstreams explicit using the current application structure. It is an evidence-based completion map, not a claim that every phase has been independently tested with live user accounts.
+
+## Phase 1: Product foundation, identity, and application shell
+
+**Status: Implemented**
+
+The application has its responsive page shell, authenticated entry, primary navigation, accessible main-content landmark, shared design system, and approved Cognitive Prism identity.
+
+**Where it appears:** Public landing/sign-in screen and the application shell after sign-in.
+
+**Evidence:** `index.html`, `style.css`, `auth.css`, `supabase-auth.js`, and `corcon-cognitive-prism.webp`.
+
+## Phase 2: Learner dashboard, navigation, and saved workspace
+
+**Status: Implemented**
+
+The learner workspace has a dashboard, persistent academic task management, routed application sections, and account-linked private storage. The authenticated bootstrap restores the signed-in account's private `pnra_*` data and synchronizes subsequent changes.
+
+**Where it appears:** Dashboard, account controls, Study Planner, and the relevant academic workspace sections.
+
+**Evidence:** `dashboard.js`, `script.js`, `supabase-auth.js`, and `learner-progress-sync.js`.
+
+## Phase 3: Structured curriculum and lesson experience
+
+**Status: Implemented**
+
+The curriculum contains **11 courses, 36 modules, and 76 lessons**. Lesson records include instructional content and learning supports such as objectives, examples, takeaways, vocabulary, and knowledge checks. The lesson workspace includes course-sequence navigation, lesson progress, and previous/next lesson controls.
+
+**Where it appears:** Curriculum → course → module → lesson.
+
+**Evidence:** `curriculum.js`, `lesson-experience.js`, `lesson-application.js`, and `scripts/validate-learning-modules.cjs`.
+
+## Phase 4: Academic vocabulary and active-recall practice
+
+**Status: Implemented**
+
+The vocabulary catalogue contains **305 unique terms across 17 categories and four academic levels**. Learners can study interactive flip cards, review definitions and examples, mark terms for review, and use spaced-repetition sessions.
+
+**Where it appears:** Vocabulary Explorer, Flashcard Studio, and lesson Study panels.
+
+**Evidence:** `vocabulary.js`, `vocabulary-expanded.js`, `vocabulary-practice.js`, and `lesson-flashcards.js`.
+
+## Phase 5: Embedded video learning and interactive checkpoints
+
+**Status: Implemented within the verified-resource scope**
+
+The video catalogue covers **64 of the 76 curriculum lessons**, with **225 unique recordings and 751 linked checkpoint questions**. Checkpoints include multiple-choice and written-response formats. The player and timeline support opening the selected checkpoint and distinguishing publisher chapter markers from estimated topic-aligned placements.
+
+The other **12 lessons are intentionally resource-only**, with curated academic links instead of unverified video IDs or invented checkpoint timestamps. They remain part of the 76-lesson curriculum and are not represented as having embedded video.
+
+**Where it appears:** Open a video-enabled lesson and use its Video Learning panel and checkpoint timeline; resource-only lessons show their curated external academic resources.
+
+**Evidence:** `lesson-video-catalog.js`, `lesson-video-checkpoints.js`, `lesson-video-checkpoints-expanded.js`, `lesson-videos.js`, `lesson-video-timeline.js`, and `scripts/validate-video-library.cjs`.
+
+## Phase 6: Lesson quizzes, examinations, and classroom assessments
+
+**Status: Implemented**
+
+Lesson question banks and the Examination Center support knowledge checks, question-level results, and practice based on previously missed material. The classroom assessment system supports teacher-created and Academy assessments, student attempts, controlled result release, written-response grading, and validated submission paths.
+
+The source-controlled database sequence contains migrations **001–024**, including server-side answer validation, assessment ownership boundaries, manual-grading safeguards, and Academy answer-value alignment.
+
+**Where it appears:** Lesson Knowledge Checks, Examination Center, Student Portal assignments, and Teacher Workspace → Assessments / Grading.
+
+**Evidence:** `lesson-quizzes.js`, `examination-center.js`, `classroom-assessments.js`, `supabase/migrations/`, and `scripts/validate-supabase-security-source.cjs`.
+
+## Phase 7: Research, reference, and scientific-method departments
+
+**Status: Implemented**
+
+The academy includes research planning and evidence tools, a literature-review evidence matrix, research journal and milestones, citation building, scholarly resources, a Research Data Lab, an interactive brain atlas, psychology and neuroscience reference collections, case studies, and concept mapping.
+
+The Statistics Laboratory supports descriptive statistics, distribution summaries, Pearson correlation, Cohen's d, and a confidence interval for a sample mean, with interpretation cautions.
+
+**Where it appears:** Research Laboratory, Statistics Laboratory, Academic Library, Researcher Database, Case Study Library, Interactive Brain Atlas, Concept Maps, and Knowledge Base.
+
+**Evidence:** `academy-departments.js`, `brain-atlas-companion.js`, and `scripts/validate-departments.cjs`.
+
+## Phase 8: Planning, analytics, portfolio, and academic data portability
+
+**Status: Implemented**
+
+The platform includes the Academic Planner, Academic Notebook, learning analytics, workspace backup/import, and Academic Portfolio Studio. Portfolio work can be exported as standalone HTML, Markdown, and JSON. Research workspaces can be backed up as JSON, and teacher gradebook CSV exports exclude private student response text and guard against spreadsheet formula injection.
+
+**Where it appears:** Study Planner, Academic Notebook, Progress Analytics, Academic Portfolio, and Teacher Workspace → Grading & Gradebook.
+
+**Evidence:** `academy-departments.js`, `learner-progress-sync.js`, `teacher-classrooms.js`, and `scripts/validate-academic-experience.cjs`.
+
+## Phase 9: Student and educator portals, administration, security, and release
+
+**Status: Implemented in source; live account-isolation checks remain separate**
+
+The role-aware application includes student, teacher, and developer experiences. Teacher tools include classroom management, rosters, assignments, grading, gradebook export, lesson publishing, announcements, discussions, and classroom/student analytics. Student tools include classroom enrollment, lessons, announcements, discussions, assignment submission, progress, and assessment review.
+
+Administrative actions use a signed-in session and the protected `corcon-admin` Edge Function. The database source includes row-level security policies and validated RPC boundaries. GitHub Actions checks the curriculum, modules, videos, assessments, vocabulary, exports, classroom flows, migrations, and browser-loaded JavaScript.
+
+**Where it appears:** Students & Educators entry flow, Student Portal, Teacher Workspace, and Developer Workspace.
+
+**Evidence:** `teacher-application.js`, `teacher-classrooms.js`, `classroom-learning.js`, `developer-dashboard.js`, `supabase/functions/corcon-admin/index.ts`, and `supabase/migrations/`.
+
+## What should be different in the live academy
+
+The completed phases do not require nine separate website themes or a new brand. They make the existing CorCon application a fuller academic system:
+
+1. The current burgundy, antique-gold, and ivory identity remains intact.
+2. The Dashboard and Curriculum lead into a structured 11-course, 76-lesson learning pathway.
+3. Lessons have study supports, flip-card practice, quizzes, and video checkpoints where a verified recording is available.
+4. Vocabulary, research, statistics, citations, notes, planning, analytics, and portfolio work are connected as academic tools rather than disconnected placeholders.
+5. Educator and student accounts see role-appropriate classroom workspaces, while developer actions remain restricted.
+6. Learner progress and workspace data can be retained with the signed-in account and exported in the supported formats.
+
+## Verification boundaries still to close
+
+Automated source and build checks are not the same as live end-to-end verification. The final operational checks are:
+
+- Confirm the deployed site loads in a normal browser and test a real sign-in.
+- Verify the live Supabase migration history and effective security policies.
+- Test isolation with separate student, teacher, and developer test accounts.
+- Play representative embedded recordings and confirm that video playback resumes correctly after each checkpoint.
+
+These checks require live browser and account access. They do not justify changing working application features or asking the user to rerun migrations that have already been applied.
