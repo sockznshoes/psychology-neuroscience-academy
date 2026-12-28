@@ -423,7 +423,7 @@
     regularizedGammaQ,
     twoSidedTP: tTwoSidedP,
     fUpperP,
-    inverseNormal
+    inverseNormal: inverseNormalQuantile
   };
 
   document.addEventListener("corcon:academy-ready", mount, { once: true });
