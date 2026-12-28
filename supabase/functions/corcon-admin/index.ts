@@ -258,6 +258,17 @@ Deno.serve(async request => {
     if (!["active", "suspended"].includes(status)) return fail("Status must be active or suspended.");
     if (userId === actor.id && status === "suspended") return fail("You cannot suspend your own active session.");
 
+    if (status === "suspended") {
+      const { data: targetRoleForStatus, error: targetRoleStatusError } = await serviceClient
+        .from("user_roles").select("role").eq("user_id", userId).maybeSingle();
+      if (targetRoleStatusError) {
+        return fail("The target account role could not be checked before suspension.", 500);
+      }
+      if (String(targetRoleForStatus?.role || "").trim().toLowerCase() === "developer") {
+        return fail("A Developer account must be reassigned before it can be suspended.", 409);
+      }
+    }
+
     const { data, error } = await serviceClient.auth.admin.updateUserById(userId, {
       ban_duration: status === "suspended" ? "876000h" : "none"
     });
