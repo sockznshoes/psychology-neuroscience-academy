@@ -338,6 +338,10 @@ if (!library || !banks) {
     );
   }
 
+  if (!engineSource.includes("onError: event =>") || !engineSource.includes("This video owner does not allow playback inside CorCon.") || !engineSource.includes("Open the original source")) {
+    fail("The video player must handle unavailable embeds and offer a safe original-source fallback.");
+  }
+
   report("Curriculum lessons: " + curriculumSet.size);
   report("Individual video placements: " + allVideos.length);
   report("Globally unique recordings: " + uniqueIds.size);
