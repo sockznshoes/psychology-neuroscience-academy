@@ -127,6 +127,11 @@ for (const [courseId, expectedLessons] of researchInstituteCourses) {
       check(Boolean(lesson.content?.example), "Missing applied example: " + label);
       check(Array.isArray(lesson.content?.keyTakeaways) && lesson.content.keyTakeaways.length >= 3, "Insufficient takeaways: " + label);
       check(Boolean(lesson.content?.question?.prompt && lesson.content.question.explanation), "Missing knowledge check or explanation: " + label);
+      check(Boolean(lesson.content?.corconLenses?.cortex && lesson.content?.corconLenses?.context),
+        "Missing CorCon Cortex/Context lens prompts: " + label);
+      check(Array.isArray(lesson.content?.furtherReading) && lesson.content.furtherReading.length >= 3,
+        "Missing curated scholarly further reading: " + label);
+
       check(Array.isArray(lesson.content?.question?.options) && lesson.content.question.options.length === 4,
         "Research-level knowledge check must have four options: " + label);
       check(Number.isInteger(lesson.content?.question?.answer) &&
