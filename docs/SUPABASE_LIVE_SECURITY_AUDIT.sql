@@ -67,7 +67,8 @@ where n.nspname = 'public'
       'user_roles',
       'user_learning_profiles',
       'teacher_applications',
-      'assignment_submissions'
+      'assignment_submissions',
+      'user_app_data'
     )
   )
 order by c.relname;
@@ -91,7 +92,8 @@ where schemaname = 'public'
       'user_roles',
       'user_learning_profiles',
       'teacher_applications',
-      'assignment_submissions'
+      'assignment_submissions',
+      'user_app_data'
     )
   )
 order by tablename, policyname;
@@ -168,11 +170,25 @@ from (
 ) as assessment_tables(table_name)
 order by table_name;
 
+-- 7. Check table-level privileges for the private browser/account-data bridge.
+-- Authenticated users need the operations used by their own account sync; RLS
+-- must still scope each row to auth.uid(). Anonymous access should be false.
+select
+  has_table_privilege('authenticated', 'public.user_app_data', 'SELECT') as authenticated_can_select,
+  has_table_privilege('authenticated', 'public.user_app_data', 'INSERT') as authenticated_can_insert,
+  has_table_privilege('authenticated', 'public.user_app_data', 'UPDATE') as authenticated_can_update,
+  has_table_privilege('authenticated', 'public.user_app_data', 'DELETE') as authenticated_can_delete,
+  has_table_privilege('anon', 'public.user_app_data', 'SELECT') as anon_can_select,
+  has_table_privilege('anon', 'public.user_app_data', 'INSERT') as anon_can_insert,
+  has_table_privilege('anon', 'public.user_app_data', 'UPDATE') as anon_can_update,
+  has_table_privilege('anon', 'public.user_app_data', 'DELETE') as anon_can_delete;
+
 -- Review output for:
 -- - The four student assessment RPCs should be SECURITY DEFINER, owned by
 --   the trusted database owner, with PUBLIC/anon execution false and
 --   authenticated execution true.
 -- - Any expected table where table_exists is false.
+-- - user_app_data should exist with RLS enabled, owner-scoped policies, and no anon privileges.
 -- - Any expected table where row_level_security_enabled is false.
 -- - Unexpected application tables that have RLS disabled.
 -- - Tables with no policies, or policies broader than their intended audience.
