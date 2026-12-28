@@ -2,6 +2,8 @@
 
 ## Product structure
 
+See [`NINE_PHASE_COMPLETION_MATRIX.md`](NINE_PHASE_COMPLETION_MATRIX.md) for the nine-workstream feature map, evidence, user-facing locations, and remaining live-verification boundaries.
+
 CorCon is organized as two connected experiences:
 
 - **Independent Learners:** self-directed courses, lessons, vocabulary, video learning, examinations, research tools, academic resources, and portfolio work.
