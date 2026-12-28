@@ -291,7 +291,8 @@ async function renderStudent(){
    if(error){box.textContent="Review unavailable: "+error.message;reviewButton.disabled=false;return;}
    box.dataset.loaded="yes";reviewButton.disabled=false;
    box.innerHTML=(data||[]).map((q,index)=>{
-    const options=q.options||[];let answer="";
+     const options=q.question_type==="true_false"&&(!Array.isArray(q.options)||!q.options.length)
+      ?[{value:true,label:"True"},{value:false,label:"False"}]:(q.options||[]);let answer="";
     if(q.answer_revealed!==true)answer="Your teacher has not enabled answer explanations for this assessment.";
     else if(q.question_type==="multiple_choice"||q.question_type==="true_false")answer=options.find(o=>String(o.value)===String(q.correct_answer))?.label??String(q.correct_answer);
     else if(q.question_type==="multiple_select"){const keys=Array.isArray(q.correct_answer)?q.correct_answer:[];answer=keys.map(key=>options.find(o=>String(o.value)===String(key))?.label??String(key)).join(", ");}
@@ -306,7 +307,8 @@ function renderAttempt(card,attempt){
  button.hidden=true;
  const questions=attempt.questions||[];
  work.innerHTML='<form class="corcon-assessment-form" data-student-attempt><p class="corcon-assessment-muted">Attempt '+esc(attempt.attempt_number)+' of '+esc(attempt.max_attempts)+(attempt.time_limit_minutes?" · "+esc(attempt.time_limit_minutes)+" minute limit":"")+'</p>'+questions.map((q,i)=>{
-  const options=q.options||[];
+   const options=q.question_type==="true_false"&&(!Array.isArray(q.options)||!q.options.length)
+    ?[{value:true,label:"True"},{value:false,label:"False"}]:(q.options||[]);
   let controls="";
   if(q.question_type==="multiple_choice"||q.question_type==="true_false"){
    controls=options.map((o,j)=>'<label><input type="radio" name="q_'+esc(q.id)+'" value="'+esc(JSON.stringify(o.value))+'" required> '+esc(o.label)+'</label>').join("");
@@ -320,20 +322,20 @@ function renderAttempt(card,attempt){
  const form=work.querySelector("[data-student-attempt]");
  form.addEventListener("submit",async e=>{
   e.preventDefault();const submit=form.querySelector('[type="submit"]');submit.disabled=true;status(form.querySelector("[data-submit-status]"),"Submitting your answers…");
-  const answers=questions.map(q=>{
-   const name="q_"+q.id,radios=form.querySelectorAll('input[name="'+name+'"][type="radio"]'),checks=form.querySelectorAll('input[name="'+name+'"][type="checkbox"]');
-   let response=null;
-   if(radios.length){const selected=[...radios].find(x=>x.checked);if(selected){try{response=JSON.parse(selected.value);}catch(_){response=selected.value;}}}
-   else if(checks.length){response=[...checks].filter(x=>x.checked).map(x=>{try{return JSON.parse(x.value);}catch(_){return x.value;}});}
-   else{const field=form.elements[name];response=field?.value?.trim()||null;}
-   return {question_id:q.id,response};
+   const answers=questions.map(q=>{
+    const name="q_"+q.id,radios=form.querySelectorAll('input[name="'+name+'"][type="radio"]'),checks=form.querySelectorAll('input[name="'+name+'"][type="checkbox"]');
+    let response=null;
+    if(radios.length){const selected=[...radios].find(x=>x.checked);if(selected){try{response=JSON.parse(selected.value);}catch(_){response=selected.value;}}}
+    else if(checks.length){response=[...checks].filter(x=>x.checked).map(x=>{try{return JSON.parse(x.value);}catch(_){return x.value;}});}
+    else{const field=form.elements[name];response=field?.value?.trim()||null;}
+    return {question_id:q.id,response};
+   });
    const unanswered=answers.find((answer,index)=>{
     if(questions[index]?.required!==true)return false;
     const response=answer.response;
     return response===null||response===undefined||(typeof response==="string"&&!response.trim())||(Array.isArray(response)&&response.length===0);
    });
    if(unanswered){status(form.querySelector("[data-submit-status]"),"Answer every required question before submitting.","error");submit.disabled=false;return;}
-  });
   const {data,error}=await db().rpc("corcon_submit_assessment",{p_attempt_id:attempt.attempt_id,p_answers:answers});
   if(error){status(form.querySelector("[data-submit-status]"),error.message,"error");submit.disabled=false;return;}
   form.innerHTML='<h4>Assessment submitted</h4><p>'+(data.percentage===null?"Your objective answers have been scored. Written responses are awaiting teacher review.":"Score: "+esc(data.score)+" / "+esc(data.total_points)+" · "+esc(data.percentage)+"%")+'</p><p class="corcon-assessment-muted">'+(data.manual_grading_pending?"Your teacher will grade the written responses.":"Your result has been recorded.")+'</p>';
