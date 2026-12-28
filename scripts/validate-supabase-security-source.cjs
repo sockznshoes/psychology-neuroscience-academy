@@ -120,6 +120,8 @@ if (!assessmentDefinitionWriteMigration) {
   const requiredGuards = [
     "revoke insert, update, delete on public.corcon_assessments from authenticated",
     "revoke insert, update, delete on public.corcon_assessment_questions from authenticated",
+    "revoke insert, update, delete on public.classroom_assessment_assignments from authenticated",
+    "revoke update on public.corcon_assessment_answers from authenticated",
     "on public.corcon_assessments as restrictive for insert to authenticated with check (false)",
     "on public.corcon_assessments as restrictive for update to authenticated using (false) with check (false)",
     "on public.corcon_assessment_questions as restrictive for insert to authenticated with check (false)",
