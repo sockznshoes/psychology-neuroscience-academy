@@ -90,3 +90,6 @@
 .corcon-institute-cta { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:10px 15px; border-radius:5px; background:var(--color-primary); color:white; font:700 10px Arial,sans-serif; text-decoration:none; }
 .corcon-institute-cta:hover { filter:brightness(1.1); }
 @media(max-width:680px) { .cci-search-launch::after { display:none; } .cci-search-dialog { padding:17px; } .corcon-signature-entry { align-items:flex-start; flex-direction:column; padding:18px; } }
+
+/* The closed CorCon Index must stay out of the document flow. */
+.cci-search-overlay[hidden] { display:none!important; }
