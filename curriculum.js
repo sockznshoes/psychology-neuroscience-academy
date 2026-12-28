@@ -2896,6 +2896,535 @@
     ]
   );
 
+  /*
+   * CORCON RESEARCH INSTITUTE CURRICULUM
+   *
+   * Research-level courses extend the foundational curriculum with
+   * methods, quantitative reasoning, and prevention-science application.
+   * Existing course, module, and lesson identifiers remain unchanged.
+   */
+  function buildResearchCourse(id, title, department, description, modules) {
+    return makeCourse(
+      id, title, department, "Research-level", description,
+      modules.map(module => makeModule(
+        module.id, module.title, module.description, module.objectives,
+        module.lessons.map(lesson => makeLesson(
+          lesson.id, lesson.title, lesson.description, lesson.objectives,
+          lesson.vocabulary, lesson.introduction,
+          lesson.sections.map(section => ({ title: section.title, paragraphs: section.paragraphs })),
+          lesson.example, lesson.takeaways, lesson.question
+        ))
+      ))
+    );
+  }
+
+  const advancedResearchMethods = buildResearchCourse(
+    "advanced-research-methods",
+    "Advanced Research Design and Methodology",
+    "Research Methods",
+    "Develop defensible research questions, construct models, select designs, evaluate measurement, and integrate qualitative and quantitative evidence.",
+    [
+      {
+        id: "adv-methods-theory-design",
+        title: "Module 1: From Theory to Defensible Design",
+        description: "Translate complex questions into researchable designs while making assumptions and boundaries explicit.",
+        objectives: ["Translate theories into testable research questions.", "Distinguish constructs, indicators, and operational definitions.", "Evaluate sampling and measurement choices.", "Explain how design choices constrain interpretation."],
+        lessons: [
+          {
+            id: "theory-driven-research-questions",
+            title: "Theory-Driven Questions and Conceptual Models",
+            description: "Move from a broad topic to a question that specifies constructs, relationships, populations, and a plausible explanatory model.",
+            objectives: ["Distinguish a topic, problem statement, research question, and hypothesis.", "Use a conceptual model to make proposed relationships explicit.", "Identify assumptions and competing explanations."],
+            vocabulary: ["Conceptual model", "Construct", "Mediating variable", "Moderating variable", "Theory"],
+            introduction: "A strong research question is not simply an interesting topic written as a sentence. It identifies what is to be understood, which concepts are involved, the population or setting to which the question refers, and what kind of evidence could meaningfully address it. Theory helps explain why a relationship is expected, while a conceptual model makes the proposed structure inspectable.",
+            sections: [
+              { title: "From topic to problem", paragraphs: ["A topic such as memory or social influence is too broad to guide a study. A research problem identifies a gap, disagreement, practical uncertainty, or limitation in the available evidence. A focused question then specifies the constructs, population, context, and relationship of interest.", "Feasibility is part of question quality. A question should be answerable with appropriate measures and methods, within realistic limits, without claiming that a convenient sample represents every population."] },
+              { title: "Conceptual models", paragraphs: ["A conceptual model describes how variables or processes may relate. It can distinguish a predictor, outcome, mediator, moderator, confounder, and contextual factor. These labels describe roles in a proposed explanation, not properties that are automatically established by a statistical model.", "A mediator represents a proposed pathway through which an exposure or predictor may relate to an outcome. A moderator describes a condition under which the size or direction of a relationship may differ. Both require a clear theoretical rationale and a design capable of supporting the intended interpretation."] },
+              { title: "Hypotheses and alternatives", paragraphs: ["A hypothesis states an expected pattern in a way that can be evaluated. Good hypotheses are specific enough to distinguish supporting from disconfirming evidence. Researchers should also identify plausible alternatives, including selection effects, reverse direction, measurement artifacts, and omitted contextual variables.", "Exploratory questions can be valuable when a field is immature. The important distinction is transparency: exploratory patterns should not be described as though they were fully specified predictions made before the data were examined."] }
+            ],
+            example: "A project about study habits becomes: among first-year university students enrolled in an introductory course, is the frequency of retrieval-practice sessions associated with performance on a delayed course-concept assessment, after accounting for prior knowledge and study time?",
+            takeaways: ["A research question specifies constructs, population, context, and the kind of evidence needed.", "Conceptual models make assumed relationships visible and open to critique.", "Competing explanations should be considered before results are interpreted."],
+            question: { prompt: "What is the main purpose of a conceptual model in research planning?", options: ["To guarantee that a hypothesis will be supported.", "To make proposed constructs and relationships explicit.", "To replace decisions about measurement and design.", "To ensure that every variable has a causal effect."], answer: 1, explanation: "A conceptual model makes the proposed structure of relationships explicit. It supports planning and critique but does not guarantee that the relationships are correct or causal." }
+          },
+          {
+            id: "construct-operationalization-validity",
+            title: "Constructs, Operationalization, and Validity",
+            description: "Examine how abstract concepts are translated into observable indicators and how evidence supports interpretations of scores.",
+            objectives: ["Distinguish a construct from its operational definition and indicator.", "Explain construct underrepresentation and construct-irrelevant variance.", "Evaluate whether a measure fits the proposed interpretation."],
+            vocabulary: ["Operational definition", "Construct validity", "Construct underrepresentation", "Construct-irrelevant variance", "Indicator"],
+            introduction: "Psychological and behavioral constructs are often abstract: attention, trust, working memory, social support, or self-regulation cannot be observed directly in the same way as a recorded response. Researchers therefore select indicators and define how observations will represent the construct. The validity question concerns whether the evidence supports the intended interpretation and use, not whether an instrument carries a permanent label of being valid.",
+            sections: [
+              { title: "Operationalization", paragraphs: ["An operational definition explains how a concept will be observed or measured in a particular study. A construct may be represented by task performance, structured observation, questionnaire responses, physiological indicators, or a combination of sources. Each operationalization captures some aspects and omits others.", "Operationalization should be justified by the research question and theory. Convenience alone is not a sufficient rationale, especially when a measure was developed for a different population, language, age range, or setting."] },
+              { title: "Sources of validity evidence", paragraphs: ["Evidence may concern content coverage, response processes, internal structure, relationships with other variables, and consequences of score use. No single correlation or reliability coefficient establishes all aspects of validity. A measure may perform consistently while still measuring a narrow or unintended feature.", "Construct underrepresentation occurs when important parts of a construct are omitted. Construct-irrelevant variance occurs when scores are influenced by factors unrelated to the intended construct, such as confusing wording, unequal access, or unnecessary language demands."] },
+              { title: "Interpretation boundaries", paragraphs: ["Researchers should state what a score can support and what it cannot. A task score may support an inference about performance under that task's conditions, but not automatically a broad claim about a person's ability in every setting.", "Validity is an argument supported by accumulated evidence and appropriate use. It should be reconsidered when instruments, populations, purposes, or contexts change."] }
+            ],
+            example: "A short timed vocabulary task may index rapid word recognition under specific conditions, but it should not be treated as a complete measure of language ability or general intelligence.",
+            takeaways: ["A construct is not identical to the instrument used to measure it.", "Validity concerns evidence for a proposed score interpretation and use.", "Researchers must identify omitted construct content and irrelevant sources of score variation."],
+            question: { prompt: "Which statement best describes construct validity?", options: ["A measure produces exactly the same score for every person.", "Evidence supports the intended interpretation of scores as representing a construct.", "A measure contains many items regardless of their relevance.", "A measure has been used in a previous publication."], answer: 1, explanation: "Construct validity concerns the evidence supporting an interpretation of scores as representing the intended construct for a specified use." }
+          },
+          {
+            id: "sampling-representativeness-selection",
+            title: "Sampling, Representativeness, and Selection",
+            description: "Evaluate target populations, sampling frames, recruitment processes, and the limits of generalization.",
+            objectives: ["Distinguish a target population, sampling frame, and analytic sample.", "Explain probability and nonprobability sampling trade-offs.", "Identify selection processes that may limit generalizability."],
+            vocabulary: ["Target population", "Sampling frame", "Selection bias", "Probability sampling", "Nonresponse"],
+            introduction: "Sampling determines which observations enter a study and therefore shapes what the results can reasonably describe. A large sample does not automatically represent a target population. Researchers must understand how people or observations were identified, invited, eligible, enrolled, retained, and included in analysis.",
+            sections: [
+              { title: "Population and frame", paragraphs: ["The target population is the group to which a study intends its conclusions to apply. A sampling frame is the source used to identify eligible units. The recruited sample may differ from the frame because of nonresponse, eligibility rules, access barriers, or willingness to participate.", "A mismatch between a sampling frame and the target population can create coverage error. Researchers should describe the setting and recruitment process precisely enough that readers can assess who had an opportunity to participate."] },
+              { title: "Sampling strategies", paragraphs: ["Probability sampling uses a known random selection mechanism and can support design-based estimates when implemented appropriately. Stratified, cluster, and multistage designs can improve efficiency or coverage, but the analysis must account for unequal selection probabilities and clustering where relevant.", "Nonprobability approaches, including convenience, purposive, and volunteer sampling, may be appropriate for exploratory, qualitative, or hard-to-reach research. Their limitations should be described rather than hidden behind a large sample size or an assumed margin of error."] },
+              { title: "Selection and generalization", paragraphs: ["Selection bias arises when inclusion or retention relates to variables relevant to the research question. It can affect associations as well as estimates of prevalence or average outcomes. Attrition may also create differences between participants who remain and those who leave.", "Generalizability is an argument, not a property granted by sample size. It depends on the population, context, measurement, recruitment, study conditions, and the similarity between the study and the intended application."] }
+            ],
+            example: "A voluntary online survey distributed through one university's psychology club may describe respondents from that recruitment channel, but cannot automatically estimate attitudes among all university students.",
+            takeaways: ["Describe the target population, frame, recruitment, eligibility, and analytic sample separately.", "Probability and nonprobability designs answer different sampling needs.", "Generalization requires evidence and context, not merely a large n."],
+            question: { prompt: "Why does a large convenience sample not automatically represent a wider population?", options: ["Large samples cannot be analyzed statistically.", "Selection into the sample may systematically differ from the target population.", "Convenience samples always have fewer than 100 observations.", "Representation depends only on the number of survey questions."], answer: 1, explanation: "A large sample can still reflect systematic selection or coverage differences. Sample size alone does not remove those processes." }
+          },
+          {
+            id: "reliability-measurement-error",
+            title: "Reliability, Measurement Error, and Score Precision",
+            description: "Interpret reliability evidence and distinguish measurement consistency from validity and precision.",
+            objectives: ["Explain random and systematic measurement error.", "Compare internal consistency, test-retest, and inter-rater reliability.", "Describe how reliability constrains score interpretation."],
+            vocabulary: ["Reliability", "Measurement error", "Internal consistency", "Test-retest reliability", "Inter-rater reliability"],
+            introduction: "Measurements contain uncertainty. Reliability evidence describes aspects of score consistency under specified conditions, while measurement theory asks how observed scores relate to underlying attributes and error. Reliability is important, but it does not show that a measure captures the intended construct.",
+            sections: [
+              { title: "Kinds of error and consistency", paragraphs: ["Random error introduces unpredictable variation; systematic error shifts measurements in a consistent direction. Both can affect interpretation, but they have different implications for design and analysis. Standardized administration may reduce some avoidable variation without eliminating all error.", "Internal consistency concerns relationships among items intended to measure a shared domain. Test-retest evidence concerns stability across occasions when stability is expected. Inter-rater reliability concerns agreement or consistency among observers or coders. The appropriate evidence depends on the intended measurement process."] },
+              { title: "Reliability coefficients", paragraphs: ["A reliability coefficient is conditional on the sample, instrument, score range, administration, and assumptions used to estimate it. A coefficient should not be treated as a universal constant belonging to an instrument regardless of use.", "High internal consistency can arise when items are redundant. It does not prove unidimensionality, content coverage, or validity. For observational coding, agreement statistics should be chosen with awareness of category prevalence and the distinction between agreement and consistency."] },
+              { title: "Precision and responsible reporting", paragraphs: ["Classical measurement models often express an observed score as a true-score component plus error. This model is a useful framework, not a claim that researchers can directly observe a person's true score. Standard errors of measurement can communicate uncertainty around individual scores under specified assumptions.", "Researchers should report how measures were administered, scored, adapted, and checked. Reliability evidence from a prior study may be informative, but it does not replace evidence in the current context."] }
+            ],
+            example: "Two trained raters code the same set of classroom interactions. The research team calculates an appropriate agreement statistic, reviews disagreements, refines the coding manual, and documents the training process.",
+            takeaways: ["Reliability concerns consistency under specified conditions.", "High reliability does not establish validity or eliminate systematic error.", "Reliability evidence should be relevant to the sample, measure, and intended use."],
+            question: { prompt: "Which conclusion is justified by a high reliability estimate?", options: ["The scale measures the intended construct perfectly.", "The score is consistent in the conditions represented by the estimate.", "The measure is free of bias in every population.", "The study's hypothesis is correct."], answer: 1, explanation: "Reliability evidence supports a claim about score consistency under specified conditions, not perfect measurement, unbiasedness, or a correct hypothesis." }
+          }
+        ]
+      },
+      {
+        id: "adv-methods-validity-integration",
+        title: "Module 2: Design Logic, Causal Claims, and Integration",
+        description: "Select designs and interpret evidence while accounting for causal limitations and multiple forms of data.",
+        objectives: ["Compare experimental, quasi-experimental, qualitative, and mixed-methods designs.", "Identify threats to internal and external validity.", "Explain how integration strengthens or complicates an inference."],
+        lessons: [
+          {
+            id: "experimental-quasi-experimental-design",
+            title: "Experimental and Quasi-Experimental Designs",
+            description: "Compare randomized allocation with nonrandomized comparison strategies and identify the assumptions each design requires.",
+            objectives: ["Explain the role of random assignment.", "Distinguish random sampling from random assignment.", "Identify common quasi-experimental comparison strategies."],
+            vocabulary: ["Random assignment", "Random sampling", "Control group", "Quasi-experiment", "Comparison condition"],
+            introduction: "Research design determines how observations are generated and what comparisons can support. Experiments manipulate an exposure or condition, while quasi-experimental designs evaluate interventions or exposures without full random assignment. Neither label alone guarantees a credible causal conclusion.",
+            sections: [
+              { title: "Random assignment and comparison", paragraphs: ["Random assignment allocates eligible participants or units to conditions using a chance mechanism. When implemented with adequate concealment, adherence, and analysis, it can balance measured and unmeasured baseline factors in expectation. It does not guarantee exact balance in every realized sample.", "Random sampling is different: it concerns how units are selected from a population. A study can use random assignment with a convenience sample, or probability sampling without manipulating any condition. The two processes answer different questions."] },
+              { title: "Quasi-experimental strategies", paragraphs: ["Common quasi-experimental approaches include interrupted time series, difference-in-differences, regression discontinuity, and matched comparison designs. Each relies on assumptions about trends, assignment rules, comparability, measurement, or the absence of unmeasured changes that could explain the result.", "The design should be described in terms of its identifying assumptions. Naming a method is not enough; readers need to know why the comparison is credible and what would make it fail."] },
+              { title: "Implementation and analysis", paragraphs: ["Researchers should document adherence, contamination, attrition, co-interventions, implementation timing, and deviations from the planned protocol. The analysis should match the assignment mechanism and unit of intervention.", "When randomization is infeasible or unethical, transparent quasi-experimental work can still inform decisions. Claims should remain proportional to the design and supported sensitivity checks."] }
+            ],
+            example: "A school system introduces a new study-support programme in one semester. Researchers compare outcome trends across several earlier and later semesters and assess whether other policy or calendar changes could explain the shift.",
+            takeaways: ["Random assignment and random sampling are distinct.", "Quasi-experimental designs depend on explicit identifying assumptions.", "Implementation, attrition, and co-interventions are part of the design evidence."],
+            question: { prompt: "What does random assignment primarily help with in an experiment?", options: ["Guaranteeing that the sample represents every population.", "Creating condition groups by chance to reduce systematic baseline differences in expectation.", "Ensuring that every participant follows the protocol.", "Eliminating the need to measure outcomes."], answer: 1, explanation: "Random assignment supports comparability of groups in expectation. It does not guarantee representativeness, adherence, or perfect measurement." }
+          },
+          {
+            id: "causal-inference-confounding",
+            title: "Causal Inference, Confounding, and Alternative Explanations",
+            description: "Examine what is required to interpret an observed relationship as a causal effect.",
+            objectives: ["Distinguish association from causation.", "Explain confounding and reverse causation.", "Describe counterfactual reasoning and design-based identification."],
+            vocabulary: ["Confounding", "Counterfactual", "Causal effect", "Selection bias", "Identification"],
+            introduction: "An association describes how variables vary together. A causal claim concerns what would happen to an outcome under different exposure or intervention conditions. Because the same unit cannot simultaneously experience every alternative condition at the same time, causal reasoning depends on design, assumptions, and a defensible comparison.",
+            sections: [
+              { title: "Counterfactual framework", paragraphs: ["A causal effect can be conceptualized by comparing potential outcomes under alternative conditions for the same unit. Only one potential outcome is observed for a unit in a particular setting, creating the fundamental challenge of causal inference.", "Randomized experiments address this challenge through design-based comparison. Observational studies may use adjustment, matching, instruments, natural experiments, or longitudinal strategies, but each approach relies on assumptions that should be explained."] },
+              { title: "Confounding and selection", paragraphs: ["A confounder is a variable related to both the exposure and outcome that can create or distort an observed association if not appropriately addressed. The correct adjustment set depends on the causal structure; controlling every available variable can introduce bias, especially when conditioning on a collider or a consequence of the exposure.", "Reverse causation occurs when the outcome influences the presumed exposure, or when direction is ambiguous. Selection into a study can also create associations that do not reflect the target population relationship."] },
+              { title: "Causal diagrams and sensitivity", paragraphs: ["Directed acyclic graphs can make causal assumptions explicit and help identify plausible adjustment sets. A graph is not proof; it is a representation of substantive assumptions that can be debated and revised.", "Sensitivity analyses examine how conclusions change under alternative assumptions, measurement choices, model specifications, or plausible unmeasured confounding. A careful report distinguishes what the analysis estimates from what its interpretation requires."] }
+            ],
+            example: "A cross-sectional association between time spent studying and course grades may reflect study time, but prior knowledge, course difficulty, access to support, and motivation may influence both study behavior and performance.",
+            takeaways: ["Association alone does not identify a causal effect.", "Confounding, reverse causation, and selection are plausible alternative explanations.", "Causal claims require explicit assumptions and design-appropriate evidence."],
+            question: { prompt: "Why is an observed association insufficient by itself to establish causation?", options: ["Associations cannot be measured numerically.", "Alternative explanations such as confounding, reverse direction, and selection may produce the pattern.", "Causation can only be studied in neuroscience.", "A large sample automatically converts association into causation."], answer: 1, explanation: "Observed associations may arise through multiple pathways. Causal interpretation requires design and assumptions that address alternatives." }
+          },
+          {
+            id: "qualitative-methods-reflexivity",
+            title: "Qualitative Research, Reflexivity, and Credibility",
+            description: "Understand how qualitative inquiry studies meaning, experience, interaction, and context through transparent analytic processes.",
+            objectives: ["Compare common qualitative approaches.", "Explain reflexivity and positionality.", "Evaluate credibility, transferability, and analytic transparency."],
+            vocabulary: ["Reflexivity", "Positionality", "Thematic analysis", "Purposive sampling", "Transferability"],
+            introduction: "Qualitative research is suited to questions about meaning, experience, language, interaction, and processes within context. It is not a less rigorous version of quantitative research. Its rigor depends on coherence between the question, sampling, data generation, analytic approach, reflexivity, and the evidence presented.",
+            sections: [
+              { title: "Approaches and data", paragraphs: ["Interviews, observations, documents, focus groups, and digital materials can provide qualitative data. Thematic analysis, grounded theory, interpretive phenomenological analysis, ethnography, and discourse approaches differ in their aims and analytic assumptions.", "Researchers should explain why a particular approach fits the question. A method name should not be used as decoration when the actual sampling, coding, and interpretation procedures do not match its principles."] },
+              { title: "Reflexivity and positionality", paragraphs: ["Reflexivity involves considering how the researcher's standpoint, relationships, assumptions, institutional position, and analytic decisions shape the research process. Positionality statements are not confessions or credentials; they help readers understand the conditions under which evidence was produced and interpreted.", "Reflexive practice can include analytic memos, transparent code development, peer discussion, attention to disconfirming cases, and documentation of changes in interpretation."] },
+              { title: "Credibility and transferability", paragraphs: ["Credibility concerns whether interpretations are well supported by the material and analytic process. Thick description can help readers judge transferability to other settings. Dependability and confirmability concern the transparency and traceability of the research process.", "A quotation does not automatically prove a theme. Researchers should show how interpretations were developed, how variation was handled, and where evidence does not fit the dominant account."] }
+            ],
+            example: "A qualitative study of students' experiences with online learning uses purposive recruitment across varied study contexts, documents interview procedures, develops and revises themes, and reports both common and contrasting accounts.",
+            takeaways: ["Qualitative rigor depends on coherence and a transparent analytic trail.", "Reflexivity makes the researcher's role and assumptions visible.", "Interpretations should be supported by evidence, including variation and disconfirming cases."],
+            question: { prompt: "What is the purpose of reflexivity in qualitative research?", options: ["To remove the researcher from the process entirely.", "To examine how the researcher's standpoint and decisions shape data generation and interpretation.", "To replace transparent methods with personal opinion.", "To prove that every participant has the same experience."], answer: 1, explanation: "Reflexivity makes the researcher's role, assumptions, and decisions visible so readers can evaluate how interpretations were produced." }
+          },
+          {
+            id: "mixed-methods-integration",
+            title: "Mixed-Methods Design and Integration",
+            description: "Plan a coherent combination of qualitative and quantitative strands rather than simply collecting two kinds of data.",
+            objectives: ["Distinguish convergent, explanatory sequential, and exploratory sequential designs.", "Identify integration points.", "Interpret convergence, complementarity, and divergence."],
+            vocabulary: ["Mixed methods", "Convergent design", "Explanatory sequential design", "Joint display", "Integration"],
+            introduction: "Mixed-methods research combines qualitative and quantitative approaches to address a question that cannot be adequately answered by either strand alone. The defining feature is purposeful integration. A project that contains survey results and interview quotations without connecting them analytically is not necessarily a coherent mixed-methods design.",
+            sections: [
+              { title: "Design structures", paragraphs: ["In a convergent design, qualitative and quantitative data are collected in a similar phase and brought together during interpretation. In an explanatory sequential design, quantitative findings guide a later qualitative phase that explores patterns or unexpected results. In an exploratory sequential design, qualitative work informs later measurement or quantitative testing.", "The order, priority, timing, and point of integration should be specified in advance where possible. Researchers should explain which strand addresses each part of the question and why the combination adds value."] },
+              { title: "Integration strategies", paragraphs: ["Integration can occur through connecting samples, building one phase from another, merging datasets, embedding one strand within another, or using joint displays to compare results. The strategy should be selected because it answers a substantive question.", "A joint display can place statistical patterns beside qualitative themes and show how each informs interpretation. The display should preserve the differences between types of evidence instead of forcing them into artificial agreement."] },
+              { title: "Divergent findings", paragraphs: ["Results may converge, complement one another, or diverge. Divergence is not automatically a failure: it may reveal measurement limits, subgroup differences, context effects, or different meanings of the same construct.", "Researchers should report contradictory findings transparently and consider whether the strands addressed the same construct, period, population, and level of analysis."] }
+            ],
+            example: "A survey finds that students who report more retrieval practice have higher delayed scores. Follow-up interviews explore how students schedule practice and whether access to quiet study spaces changes how strategies are used.",
+            takeaways: ["Mixed methods requires planned integration, not merely two data types.", "Design sequence and priority should follow the research question.", "Divergent results can reveal important contextual or measurement differences."],
+            question: { prompt: "What makes a study genuinely mixed-methods?", options: ["It includes both a survey and a bibliography.", "It purposefully integrates qualitative and quantitative strands to address the research question.", "It uses two statistical tests.", "It reports quotations after a numerical result without analysis."], answer: 1, explanation: "Purposeful integration is central to mixed-methods research; collecting two data types alone is insufficient." }
+          }
+        ]
+      }
+    ]
+  );
+
+  const quantitativeResearch = buildResearchCourse(
+    "quantitative-analysis-modeling",
+    "Quantitative Analysis and Statistical Modeling",
+    "Statistics",
+    "Move from descriptive summaries to defensible inference, regression, clustered-data analysis, missing-data reasoning, power, and evidence synthesis.",
+    [
+      {
+        id: "quant-reasoning-inference",
+        title: "Module 1: Statistical Reasoning and Group Comparisons",
+        description: "Understand distributions, uncertainty, estimation, and the logic of common comparison procedures.",
+        objectives: ["Describe distributions before modeling.", "Interpret confidence intervals, effects, and tests together.", "Match comparison methods to the study design."],
+        lessons: [
+          {
+            id: "distribution-shape-robust-summary",
+            title: "Distributions, Shape, and Robust Summaries",
+            description: "Inspect data structure and select summaries that communicate center, spread, skew, and unusual observations.",
+            objectives: ["Describe center, spread, and shape.", "Compare mean, median, and robust summaries.", "Explain why outlier screening requires contextual judgment."],
+            vocabulary: ["Distribution", "Skewness", "Interquartile range", "Robust statistic", "Outlier"],
+            introduction: "Statistical analysis should begin with understanding the observations and how they are distributed. A single average can conceal multimodality, skew, floor or ceiling effects, clustering, and data-quality problems. Descriptive summaries help researchers decide what models are plausible and what limitations should be reported.",
+            sections: [
+              { title: "Shape and center", paragraphs: ["The mean is sensitive to extreme values, while the median is resistant to their influence. Skewness describes asymmetry, but distribution shape is richer than one coefficient. Histograms, density plots, boxplots, and raw-data displays can reveal patterns that summary tables obscure.", "Researchers should consider whether a distribution is bounded, discrete, zero-inflated, or composed of subgroups. A normal approximation may be useful in some settings, but it should not be assumed simply because a familiar test is available."] },
+              { title: "Spread and robust summaries", paragraphs: ["Standard deviation summarizes spread around the mean under its conventional definition. The interquartile range describes the middle half of ordered observations and is less affected by extreme tails. Median absolute deviation and trimmed summaries can be useful when distributions are asymmetric or contain influential observations.", "Robust summaries do not make data problems disappear. They change which aspects of a distribution are emphasized and should be selected to match the scientific question."] },
+              { title: "Investigating unusual observations", paragraphs: ["An observation outside a screening fence is a prompt for investigation, not proof of error. Researchers should check data entry, measurement conditions, eligibility, and whether the value is plausible in the population being studied.", "Removing an observation solely because it changes a result can bias inference. Any exclusion rule should be justified, documented, and ideally specified before outcome analysis, with sensitivity analyses when decisions materially affect conclusions."] }
+            ],
+            example: "A response-time dataset has a long right tail. The analyst reports the median and interquartile range, inspects the full distribution, and compares conclusions with a justified alternative summary.",
+            takeaways: ["Visualize and describe the data before selecting a model.", "Mean and standard deviation are not always the most informative summaries.", "Outlier rules flag observations for investigation rather than automatic deletion."],
+            question: { prompt: "Why might a median and interquartile range be useful for a strongly skewed distribution?", options: ["They are less influenced by extreme tail values than the mean and standard deviation.", "They guarantee the distribution is normal.", "They remove all measurement error.", "They establish that differences are statistically significant."], answer: 0, explanation: "The median and interquartile range are resistant summaries that can better represent center and spread when a distribution is strongly skewed." }
+          },
+          {
+            id: "estimation-confidence-effect-size",
+            title: "Estimation, Confidence Intervals, and Effect Sizes",
+            description: "Interpret estimates and uncertainty without reducing scientific conclusions to a significance threshold.",
+            objectives: ["Distinguish a point estimate from its uncertainty.", "Interpret confidence intervals carefully.", "Explain why effect size and practical importance are not interchangeable with p-values."],
+            vocabulary: ["Point estimate", "Confidence interval", "Effect size", "Standard error", "Statistical significance"],
+            introduction: "Statistical inference uses sample data to estimate quantities and describe uncertainty. A p-value is not the probability that a hypothesis is true, and a confidence interval is not a range that contains a fixed proportion of individual observations. Researchers should interpret estimates, uncertainty, design, and substantive meaning together.",
+            sections: [
+              { title: "Estimates and sampling variation", paragraphs: ["A point estimate summarizes the sample-based estimate of a population quantity or model parameter. Different samples would generally produce different estimates, even when drawn from the same process. Standard errors describe sampling variability under the model and design assumptions.", "A confidence interval is generated by a procedure with a stated long-run coverage property under its assumptions. The interval should be interpreted in relation to the estimator, sampling design, model, and assumptions used to construct it."] },
+              { title: "Effect sizes", paragraphs: ["Effect sizes express a magnitude in original or standardized units. A mean difference may be easier to interpret in the scale's original units, while standardized effects can support comparison across studies with compatible constructs and measurement choices.", "A small effect can matter in a large population or over time, while a large standardized effect may not be practically important in a particular setting. Practical importance depends on context, costs, benefits, uncertainty, and consequences."] },
+              { title: "P-values and evidence", paragraphs: ["A p-value describes how incompatible the observed data, or more extreme data, would be with a specified statistical model under a null hypothesis. It does not measure the probability that the null hypothesis is true or the probability that the result is due to chance.", "Researchers should avoid binary interpretations of results just above or below a conventional threshold. Reporting the estimate, interval, data quality, analysis choices, and plausible alternative explanations gives readers a fuller basis for judgment."] }
+            ],
+            example: "Two studies estimate a similar small improvement in a memory score. One has a narrower interval because it is more precise; neither result should be interpreted without considering the scale, population, design, and practical meaning.",
+            takeaways: ["Report the estimate and uncertainty, not only a threshold decision.", "Confidence intervals depend on the procedure and its assumptions.", "Effect size, statistical significance, and practical importance answer different questions."],
+            question: { prompt: "What does a p-value represent under a specified null model?", options: ["The probability that the research hypothesis is true.", "The probability of the observed data or more extreme data under the model and null hypothesis.", "The probability that the result will replicate exactly.", "The proportion of participants who experienced the outcome."], answer: 1, explanation: "A p-value is conditional on the null model. It is not the probability that a hypothesis is true or that a result will replicate." }
+          },
+          {
+            id: "t-tests-anova-design-match",
+            title: "t-Tests, ANOVA, and Design-Matched Comparisons",
+            description: "Choose comparison procedures based on group structure, repeated observations, and the research question.",
+            objectives: ["Distinguish independent and paired comparisons.", "Explain the purpose of ANOVA.", "Recognize dependence and multiple-comparison concerns."],
+            vocabulary: ["Independent-samples t-test", "Paired-samples t-test", "ANOVA", "Repeated measures", "Post-hoc comparison"],
+            introduction: "Group-comparison procedures evaluate differences in outcomes under defined designs. The correct method depends on whether observations are independent, paired, repeated, clustered, or otherwise dependent. Selecting a test by the number of groups alone ignores a central feature of the data-generating process.",
+            sections: [
+              { title: "Independent and paired designs", paragraphs: ["An independent-samples comparison is intended for separate groups whose observations are independent under the design. A paired comparison is used when observations are meaningfully linked, such as repeated measurements of the same unit or matched pairs.", "The pairing structure should be preserved in the analysis. Treating repeated observations as independent can underestimate uncertainty because within-unit dependence is ignored."] },
+              { title: "Analysis of variance", paragraphs: ["ANOVA partitions variation to assess whether group means differ beyond what would be expected under a specified model. A significant omnibus result indicates that not all modeled means are equal; it does not identify every pair that differs or explain why differences occurred.", "Post-hoc comparisons and planned contrasts should follow the research question and account for multiplicity where appropriate. Effect estimates and intervals are needed to communicate magnitude and uncertainty."] },
+              { title: "Assumptions and alternatives", paragraphs: ["Common assumptions include an appropriate outcome scale, correct specification of independent units, and model-specific distributional or variance conditions. Diagnostics and design knowledge should guide assessment rather than relying exclusively on a single formal test.", "When assumptions are seriously violated or the outcome structure differs, researchers may need robust, nonparametric, generalized, or resampling-based alternatives. The alternative should still target a clearly stated estimand."] }
+            ],
+            example: "A study measures the same students before and after a workshop. A paired analysis respects the within-student link; treating the two measurements as independent would discard important design information.",
+            takeaways: ["The independence structure determines the comparison procedure.", "An omnibus ANOVA does not identify every pairwise difference.", "Assumptions and estimands matter more than choosing a familiar test by habit."],
+            question: { prompt: "Which analysis best matches two measurements taken from the same participants?", options: ["An independent-samples t-test that treats all scores as unrelated.", "A paired-samples comparison that preserves within-person pairing.", "A chi-square test of independent categories in every case.", "A one-way ANOVA that assumes all observations are unrelated."], answer: 1, explanation: "Paired methods account for the relationship between repeated measurements from the same participants." }
+          },
+          {
+            id: "multiple-testing-model-selection",
+            title: "Multiple Testing, Model Selection, and Analytic Flexibility",
+            description: "Understand how repeated testing and unreported analytic choices affect the interpretation of statistical evidence.",
+            objectives: ["Explain family-wise error and false discovery rate.", "Identify sources of analytic flexibility.", "Describe transparent approaches to planned and exploratory analyses."],
+            vocabulary: ["Multiplicity", "Family-wise error rate", "False discovery rate", "Model selection", "Analytic flexibility"],
+            introduction: "A research dataset can support many outcomes, subgroups, transformations, covariates, and models. When analysts try many options and report only the most favorable result, the reported evidence can appear stronger than the full analytic process warrants. Transparency about the analysis pathway is therefore part of research quality.",
+            sections: [
+              { title: "Multiplicity", paragraphs: ["When many hypotheses are tested, the chance of at least one false positive can increase. Family-wise error procedures aim to control the probability of one or more false rejections within a defined family. False discovery rate procedures target the expected proportion of false discoveries among rejected hypotheses under specified conditions.", "The appropriate approach depends on the purpose and structure of the analysis. Not every exploratory analysis requires the same adjustment, but readers should know how many tests were considered and how conclusions were selected."] },
+              { title: "Model selection", paragraphs: ["Choosing predictors or transformations based on the same data used for inference can make standard errors, p-values, and confidence intervals overly optimistic if the selection process is ignored. Stepwise selection and repeated subgroup searches can be especially difficult to interpret.", "Theory-driven specification, validation data, cross-validation for predictive goals, and transparent sensitivity analyses can help. Prediction and explanation are different tasks and should not be judged with identical criteria."] },
+              { title: "Transparency and reporting", paragraphs: ["Researchers should distinguish primary, secondary, and exploratory analyses and report deviations from plans. Preregistration can make confirmatory intentions visible but does not prevent every analytic decision or guarantee a sound method.", "A complete analytic record includes outcomes considered, transformations, exclusions, model comparisons, stopping rules, and decisions made after seeing data. Honest reporting allows readers to evaluate the whole evidence trail."] }
+            ],
+            example: "An analyst tests five outcomes across four subgroups and several model specifications. Reporting only the smallest p-value would conceal the search process; a transparent report describes the families of analyses and labels exploratory findings.",
+            takeaways: ["Many tests and model choices change the context for interpreting evidence.", "Prediction, explanation, and confirmation require different analytic strategies.", "Transparent reporting includes analytic decisions that did not produce the preferred result."],
+            question: { prompt: "What is a central purpose of reporting exploratory analyses separately from confirmatory analyses?", options: ["To make exploratory work seem less useful.", "To show which analyses were planned and which were developed after examining the data.", "To avoid describing the sample.", "To guarantee that all reported hypotheses are correct."], answer: 1, explanation: "Separating planned and exploratory work helps readers understand when hypotheses and analytic decisions were formed." }
+          }
+        ]
+      },
+      {
+        id: "quant-models-synthesis",
+        title: "Module 2: Modeling Complex Data and Evidence",
+        description: "Extend analysis to prediction, clustered observations, missingness, precision, and research synthesis.",
+        objectives: ["Interpret regression models and assumptions.", "Recognize nested and incomplete data structures.", "Plan adequate precision and transparent evidence synthesis."],
+        lessons: [
+          {
+            id: "linear-regression-diagnostics",
+            title: "Linear Regression and Model Diagnostics",
+            description: "Interpret conditional associations and evaluate whether a linear model is an adequate representation of the data.",
+            objectives: ["Interpret intercepts, slopes, and model predictions.", "Distinguish association from causal effects in regression.", "Use residual diagnostics to assess model limitations."],
+            vocabulary: ["Regression coefficient", "Residual", "Homoscedasticity", "Multicollinearity", "Extrapolation"],
+            introduction: "Linear regression models the expected value of a continuous outcome as a linear function of predictors. It is widely used because coefficients can be interpretable and models can be extended, but its usefulness depends on the research question, data structure, assumptions, and scope of interpretation.",
+            sections: [
+              { title: "Coefficients and conditional meaning", paragraphs: ["A slope describes the modeled change in the expected outcome associated with a one-unit change in a predictor, holding other included predictors constant. The intercept represents the expected outcome when predictors equal zero, which may or may not be substantively meaningful.", "A regression coefficient is a conditional association unless the design and assumptions justify a causal interpretation. Adding covariates changes the conditional comparison and can introduce bias if variables are selected without a causal rationale."] },
+              { title: "Diagnostics", paragraphs: ["Residual plots can reveal nonlinearity, unequal variance, outliers, and patterns that the model fails to capture. Multicollinearity can make individual coefficients unstable even when the model predicts reasonably well.", "Diagnostics are tools for understanding model limitations, not a checklist that mechanically proves correctness. Researchers should connect each diagnostic to the design and substantive interpretation."] },
+              { title: "Prediction and scope", paragraphs: ["A model may describe the sample well but perform poorly in new data. Prediction should be evaluated with suitable validation, and the validation procedure should prevent information leakage between training and evaluation data.", "Extrapolation beyond observed predictor ranges is risky because the assumed relationship may not continue. Reports should describe the model population, predictor range, outcome definition, and uncertainty."] }
+            ],
+            example: "A regression predicts a delayed recall score from the number of retrieval sessions and prior knowledge. The coefficient for practice sessions is interpreted conditional on prior knowledge, not as automatic proof of a causal treatment effect.",
+            takeaways: ["Regression coefficients are conditional on the model specification.", "Residual and collinearity diagnostics reveal different model limitations.", "Prediction outside observed data requires caution and validation."],
+            question: { prompt: "What does a regression slope usually describe in a multiple linear regression?", options: ["A guaranteed causal effect of the predictor.", "The modeled change in expected outcome per unit predictor change, holding included predictors constant.", "The probability that the model is true.", "The proportion of participants with missing data."], answer: 1, explanation: "The coefficient is a model-based conditional association. Causal interpretation requires additional design and assumptions." }
+          },
+          {
+            id: "logistic-regression-categorical-outcomes",
+            title: "Logistic Regression and Categorical Outcomes",
+            description: "Model binary or categorical outcomes and interpret odds, probabilities, and model limits carefully.",
+            objectives: ["Explain the logit link for a binary outcome.", "Distinguish odds from probability.", "Interpret model coefficients and predicted probabilities."],
+            vocabulary: ["Logistic regression", "Odds", "Odds ratio", "Logit", "Predicted probability"],
+            introduction: "Logistic regression is commonly used when an outcome has two categories. It models the log odds of an outcome as a function of predictors, allowing researchers to examine conditional associations without assuming that the outcome itself is normally distributed.",
+            sections: [
+              { title: "Odds and probabilities", paragraphs: ["Probability is the proportion or chance of an event, ranging from zero to one. Odds compare the probability that an event occurs with the probability that it does not. An odds ratio compares odds across conditions and should not be described as a risk ratio unless special conditions make the approximation appropriate.", "The logistic function converts a linear predictor into a probability between zero and one. The relation between a coefficient and a probability difference depends on the other predictor values and the baseline probability."] },
+              { title: "Interpreting coefficients", paragraphs: ["Exponentiating a logistic regression coefficient gives an odds ratio for a one-unit predictor change, conditional on the other model terms. Confidence intervals and predicted probabilities can make results easier to understand.", "An odds ratio is not a universal individual prediction. It is conditional on the model, sample, covariates, outcome definition, and relevant assumptions."] },
+              { title: "Model evaluation", paragraphs: ["Researchers should assess calibration, discrimination, influential observations, separation, and the consequences of classification thresholds. A model can discriminate between groups while producing poorly calibrated probabilities.", "For prediction, evaluate performance on data not used to fit the model. For explanation, specify the estimand and justify predictor selection based on theory and design."] }
+            ],
+            example: "A study models the probability that a participant completes an optional follow-up survey. The team reports predicted probabilities at meaningful predictor values and explains that the odds ratio is not a risk ratio.",
+            takeaways: ["Logistic regression models log odds for a categorical outcome.", "Odds, odds ratios, and probabilities are different quantities.", "Calibration and out-of-sample evaluation matter for prediction."],
+            question: { prompt: "Which statement about an odds ratio is correct?", options: ["It is always identical to a risk ratio.", "It compares odds between conditions and is not automatically a probability difference.", "It is a measure of sample size.", "It proves that a predictor caused the outcome."], answer: 1, explanation: "Odds ratios compare odds. They are not automatically risk ratios or causal effects." }
+          },
+          {
+            id: "multilevel-clustered-data",
+            title: "Multilevel Models and Clustered Observations",
+            description: "Recognize nested data and account for dependence when observations share people, classrooms, sites, or time periods.",
+            objectives: ["Identify hierarchical and repeated-measures data.", "Explain intraclass correlation.", "Describe why standard errors may be affected by clustering."],
+            vocabulary: ["Multilevel model", "Cluster", "Intraclass correlation", "Random intercept", "Within-cluster dependence"],
+            introduction: "Many psychological and educational datasets are structured. Repeated observations may be nested within people, students within classrooms, or classrooms within institutions. Treating all observations as independent can misrepresent uncertainty and obscure variation at different levels.",
+            sections: [
+              { title: "Levels and dependence", paragraphs: ["Clustered observations share conditions or characteristics. Students in the same classroom may experience a common teacher or learning environment, while repeated observations from one participant share stable personal features.", "The intraclass correlation describes the proportion of modeled variation associated with differences between clusters under a specified model. Even modest clustering can matter when clusters contain many observations."] },
+              { title: "Model structure", paragraphs: ["A random-intercept model allows baseline outcome levels to vary across clusters. Random slopes can allow predictor relationships to vary across clusters when data and theory support that complexity.", "The number of clusters, balance of cluster sizes, missingness, and sampling structure influence model performance. A large number of individuals within only a few clusters does not necessarily provide strong information about cluster-level effects."] },
+              { title: "Interpretation", paragraphs: ["Within-cluster and between-cluster relationships may differ. A single coefficient can conceal those distinctions unless predictors are decomposed or the model is specified appropriately.", "Reports should identify the unit of analysis, clustering level, model structure, and assumptions. The design, not just the software command, determines whether the analysis is defensible."] }
+            ],
+            example: "A multi-school study measures student outcomes. Students share classrooms and schools, so the analysis considers the nested structure rather than treating every student as an entirely independent observation.",
+            takeaways: ["Nested data contain dependence that may affect uncertainty.", "Multilevel models can represent variation at multiple levels.", "The number and structure of clusters matter for inference."],
+            question: { prompt: "Why can ignoring classroom clustering distort a student-outcome analysis?", options: ["It always changes the sample mean to zero.", "Students within a classroom may have correlated outcomes, so independence assumptions can be violated.", "It makes every outcome categorical.", "It eliminates all between-student variation."], answer: 1, explanation: "Shared classroom conditions can make outcomes dependent, affecting standard errors and the interpretation of variation." }
+          },
+          {
+            id: "missing-data-sensitivity",
+            title: "Missing Data and Sensitivity Analysis",
+            description: "Distinguish missingness mechanisms and evaluate the assumptions behind common approaches to incomplete data.",
+            objectives: ["Differentiate MCAR, MAR, and MNAR.", "Explain why complete-case analysis can be biased.", "Describe imputation and sensitivity-analysis principles."],
+            vocabulary: ["Missing completely at random", "Missing at random", "Missing not at random", "Multiple imputation", "Sensitivity analysis"],
+            introduction: "Missing data are a feature of the research process and may contain information about participation, measurement, or the outcome itself. The consequences depend on why values are missing, the analysis, and the assumptions used to address them. No single missing-data technique is universally correct.",
+            sections: [
+              { title: "Missingness mechanisms", paragraphs: ["Missing completely at random means missingness is unrelated to observed or unobserved data under the formal model. Missing at random means missingness may depend on observed information but not on the missing value after conditioning on that information. Missing not at random means missingness still depends on unobserved values after the observed information is considered.", "These mechanisms are assumptions about the data-generating process, not labels that can usually be proven from the observed dataset alone. Subject-matter knowledge and information about the collection process are essential."] },
+              { title: "Approaches and assumptions", paragraphs: ["Complete-case analysis uses records with complete values for the variables in a model. It can be unbiased under some conditions, but may lose precision or introduce selection bias when completeness relates to relevant variables.", "Multiple imputation creates several plausible completed datasets based on an explicit model, analyzes each dataset, and combines estimates to reflect imputation uncertainty. Its credibility depends on including useful predictors and specifying a model compatible with the data structure and missingness assumptions."] },
+              { title: "Sensitivity and transparency", paragraphs: ["Sensitivity analyses explore how conclusions change under alternative assumptions, such as departures from MAR. Pattern-mixture and selection models are examples of frameworks that can be used to examine MNAR scenarios, though they require careful specification.", "Researchers should report the amount and pattern of missingness, reasons if known, variables used in imputation, assumptions, diagnostics, and sensitivity results. Missing values should not be silently replaced with a single convenient number."] }
+            ],
+            example: "In a longitudinal study, participants with lower observed baseline engagement are more likely to miss a follow-up assessment. The analysis documents this pattern, uses a justified imputation model, and tests sensitivity to alternative assumptions.",
+            takeaways: ["MCAR, MAR, and MNAR describe assumptions about the missingness process.", "Complete-case analysis is not automatically unbiased or automatically invalid.", "Transparent assumptions and sensitivity analyses are central to responsible handling of missing data."],
+            question: { prompt: "Which statement about MAR is most accurate?", options: ["Missingness depends only on the unobserved value in every case.", "After conditioning on observed information, missingness does not depend on the missing value under the model.", "No data are missing.", "MAR can always be proven from the observed data alone."], answer: 1, explanation: "MAR is defined conditionally on observed information. It is an assumption that cannot generally be confirmed from observed data alone." }
+          },
+          {
+            id: "power-precision-sample-planning",
+            title: "Power, Precision, and Sample-Size Planning",
+            description: "Plan sample sizes around meaningful effects, uncertainty, design structure, and transparent assumptions.",
+            objectives: ["Distinguish power from precision.", "Identify inputs to a sample-size rationale.", "Explain why post hoc observed power is not a useful substitute for uncertainty."],
+            vocabulary: ["Statistical power", "Precision", "Minimum detectable effect", "Type I error", "Type II error"],
+            introduction: "Sample-size planning is a design decision, not a search for the smallest number that produces a significant result. Planning should consider the primary estimand, plausible effect sizes, variability, desired precision, design, missingness, multiplicity, and practical constraints.",
+            sections: [
+              { title: "Power and errors", paragraphs: ["Statistical power is the probability that a specified procedure rejects a null hypothesis under a particular alternative model and assumptions. Type I error concerns false rejection under the null; Type II error concerns failure to reject under a specified alternative.", "Power is not a fixed property of a study independent of effect size, outcome variability, significance level, design, analysis, or missingness. A power calculation should state the assumptions that make it meaningful."] },
+              { title: "Precision planning", paragraphs: ["Precision focuses on the expected width of an interval or uncertainty around an estimate. A study may be planned to estimate a population quantity within a target margin, rather than to test a single hypothesis.", "For clustered, repeated, or unequal-probability designs, sample-size planning must reflect design effects and the number of independent units. Recruiting many individuals into very few clusters may not provide the precision expected from a simple independent sample."] },
+              { title: "Transparent rationale", paragraphs: ["A defensible rationale uses a meaningful effect or precision target, credible variability estimates, planned analysis, and realistic recruitment or attrition assumptions. Sensitivity scenarios can show how design conclusions change when assumptions are uncertain.", "Observed power calculated from the effect estimate after the study does not add useful information beyond the estimate and its uncertainty. Researchers should report confidence intervals and the limitations of the realized sample."] }
+            ],
+            example: "A team plans a study around a smallest effect that would meaningfully change a teaching decision, considers plausible outcome variability and attrition, and evaluates how many classrooms as well as students are needed.",
+            takeaways: ["Power depends on a specified alternative and design assumptions.", "Precision-based planning can be more directly aligned with estimation goals.", "Post hoc observed power should not replace effect estimates and confidence intervals."],
+            question: { prompt: "Which information is essential to a transparent power calculation?", options: ["Only the desired final p-value.", "The target effect, variability, analysis, error rate, and design assumptions.", "A guarantee that the hypothesis will be supported.", "The number of charts planned for the report."], answer: 1, explanation: "Power depends on the specified effect, variability, procedure, error rate, and design; these assumptions must be explicit." }
+          },
+          {
+            id: "systematic-review-meta-analysis",
+            title: "Systematic Reviews and Meta-Analysis",
+            description: "Understand transparent evidence synthesis, study eligibility, heterogeneity, and the limits of pooled estimates.",
+            objectives: ["Distinguish a systematic review from a meta-analysis.", "Describe screening, extraction, and risk-of-bias appraisal.", "Interpret heterogeneity and pooled effects cautiously."],
+            vocabulary: ["Systematic review", "Meta-analysis", "Heterogeneity", "Risk of bias", "Pooled estimate"],
+            introduction: "A systematic review uses explicit methods to identify, select, appraise, and synthesize research addressing a defined question. A meta-analysis statistically combines compatible effect estimates when the studies and data justify pooling. A review can be systematic without a meta-analysis, and a pooled estimate does not erase meaningful differences among studies.",
+            sections: [
+              { title: "Protocol and search", paragraphs: ["A review question defines population, exposure or intervention, comparator, outcome, study design, and setting as relevant to the field. Eligibility criteria, databases, search strings, dates, screening procedures, and extraction plans should be documented.", "A reproducible search strategy reduces selective inclusion. Grey literature, registry records, language restrictions, and publication status can affect what is found and should be considered in relation to the review question."] },
+              { title: "Appraisal and synthesis", paragraphs: ["Risk-of-bias appraisal examines design-specific weaknesses that may distort study findings. It should be connected to the synthesis rather than used as a decorative quality score.", "Meta-analysis requires compatible outcomes and effect measures, attention to dependence, and an explicit model. Fixed-effect and random-effects models answer different questions and rely on different assumptions about the distribution of effects."] },
+              { title: "Heterogeneity and interpretation", paragraphs: ["Statistical heterogeneity reflects variation in effect estimates beyond what a simple sampling model would predict, but its measures do not explain why studies differ. Clinical, methodological, and contextual heterogeneity require substantive interpretation.", "Publication bias and small-study effects can distort the available evidence. Funnel plots or statistical tests are imperfect diagnostics, especially with few studies. A pooled estimate should be accompanied by uncertainty, study context, and limits on generalization."] }
+            ],
+            example: "A review of school-based memory interventions defines eligible age groups and outcomes, searches several databases, appraises study design, and only pools results when the measures and designs are sufficiently comparable.",
+            takeaways: ["Systematic methods make evidence identification and selection transparent.", "Meta-analysis is appropriate only when synthesis assumptions are defensible.", "Heterogeneity and publication bias require interpretation, not automatic statistical fixes."],
+            question: { prompt: "Which statement correctly distinguishes a systematic review from meta-analysis?", options: ["A systematic review always includes a pooled statistical estimate.", "A meta-analysis statistically combines compatible estimates; a systematic review can synthesize evidence without pooling.", "A meta-analysis removes all study bias.", "A systematic review uses only one database by definition."], answer: 1, explanation: "Meta-analysis is a statistical synthesis method that may be included in a systematic review when pooling is justified." }
+          }
+        ]
+      }
+    ]
+  );
+
+  const preventionScience = buildResearchCourse(
+    "prevention-science-program-evaluation",
+    "Prevention Science and Program Evaluation",
+    "Prevention Science",
+    "Study developmental pathways, risk and protective factors, intervention theory, implementation, evaluation, and responsible translation of evidence into practice.",
+    [
+      {
+        id: "prevention-theory-pathways",
+        title: "Module 1: Understanding Risk, Protection, and Prevention",
+        description: "Build prevention reasoning from developmental, ecological, and evidence-informed models.",
+        objectives: ["Distinguish risk markers, causal factors, and protective processes.", "Use ecological and developmental frameworks.", "Connect theory to a plausible prevention strategy."],
+        lessons: [
+          {
+            id: "prevention-ecological-framework",
+            title: "Ecological Frameworks and Levels of Prevention",
+            description: "Examine how individual, relational, institutional, community, and policy conditions interact across development.",
+            objectives: ["Describe ecological levels of influence.", "Explain how influences can interact across levels.", "Distinguish universal, selective, and indicated prevention."],
+            vocabulary: ["Ecological framework", "Universal prevention", "Selective prevention", "Indicated prevention", "Systems approach"],
+            introduction: "Prevention science studies how to reduce the likelihood or impact of adverse outcomes and strengthen conditions that support wellbeing. An ecological approach recognizes that outcomes are shaped by interactions among individuals, relationships, organizations, communities, and broader policies. This avoids explanations that place responsibility solely on individuals while ignoring the environments in which behavior develops.",
+            sections: [
+              { title: "Levels of influence", paragraphs: ["Individual factors may include knowledge, skills, developmental stage, and access to support. Relational contexts include family, peers, and trusted adults. Institutional and community conditions include school climate, service access, organizational practices, and local resources.", "Policy and cultural conditions shape opportunities, constraints, and the distribution of resources. Effects can move across levels: an individual program may depend on school staffing, community partnerships, and policy support to reach participants consistently."] },
+              { title: "Prevention categories", paragraphs: ["Universal prevention is offered to a whole population or setting without selecting people by risk. Selective prevention targets groups with elevated exposure to risk factors. Indicated prevention focuses on people showing early signs or markers associated with an outcome, without assuming a formal diagnosis.", "These categories describe how a prevention strategy is targeted. They do not automatically establish effectiveness, fairness, or appropriateness. Targeting decisions should consider evidence, stigma, access, and potential unintended effects."] },
+              { title: "Systems thinking", paragraphs: ["Systems approaches identify how resources, routines, relationships, and feedback processes interact. A program may fail not because its theory is wrong, but because it is difficult to deliver, inaccessible, poorly supported, or misaligned with local conditions.", "Mapping the setting helps researchers identify leverage points and dependencies. It also encourages evaluation of whether an intervention changes the intended process and whether the surrounding system can sustain it."] }
+            ],
+            example: "A universal classroom belonging programme may be supported by educator training, clear referral pathways, family communication, and district policy rather than relying only on student-facing lessons.",
+            takeaways: ["Psychological outcomes are influenced by multiple ecological levels.", "Universal, selective, and indicated prevention describe targeting approaches.", "Implementation conditions and system relationships influence whether prevention can work."],
+            question: { prompt: "What is a central insight of an ecological prevention framework?", options: ["Outcomes are determined only by individual choices.", "Individual, relational, institutional, community, and policy contexts can interact.", "Programs are effective whenever they are universal.", "Evaluation is unnecessary when a theory is plausible."], answer: 1, explanation: "Ecological frameworks examine interactions across levels rather than locating outcomes only within individuals." }
+          },
+          {
+            id: "risk-protective-factors-development",
+            title: "Risk Factors, Protective Factors, and Developmental Pathways",
+            description: "Differentiate risk markers, causal mechanisms, protective factors, and resilience processes across time.",
+            objectives: ["Distinguish a risk marker from a causal factor.", "Explain cumulative and interacting influences.", "Describe protective processes and resilience without deterministic labels."],
+            vocabulary: ["Risk factor", "Protective factor", "Resilience", "Developmental pathway", "Cumulative risk"],
+            introduction: "Risk and protective factors are concepts used to organize evidence about conditions associated with outcomes. A risk factor does not make an outcome inevitable, and a protective factor does not guarantee that an outcome will not occur. Development is probabilistic, dynamic, and shaped by changing interactions among people and contexts.",
+            sections: [
+              { title: "Association and mechanism", paragraphs: ["A risk marker may predict an outcome without being a cause. It may indicate another process, share a common cause, or reflect the conditions under which an outcome is observed. Causal claims require stronger evidence and a defensible account of mechanisms.", "Developmental pathways describe sequences and interactions over time. A pathway can include changing exposures, transitions, relationships, opportunities, and responses to earlier experiences. It should not be treated as an inevitable chain."] },
+              { title: "Protection and resilience", paragraphs: ["Protective factors may reduce exposure, weaken the association between risk and outcomes, or support recovery and adaptation. Examples can include supportive relationships, accessible services, stable learning environments, and opportunities for skill development.", "Resilience is better understood as a process or pattern of adaptation under particular conditions than as a fixed trait. It does not mean that adversity has no effect or that individuals should be expected to manage difficult conditions without support."] },
+              { title: "Measurement and equity", paragraphs: ["Risk and protective factors must be measured with attention to reliability, validity, context, and unequal exposure. A factor associated with an outcome in one population may operate differently elsewhere.", "Prevention research should avoid stigmatizing labels and should examine structural conditions, resource access, and potential consequences of classifying groups as high risk."] }
+            ],
+            example: "A longitudinal study examines whether access to a consistent supportive adult is associated with educational engagement over time, while considering prior resources and school context.",
+            takeaways: ["Prediction is not proof of causation.", "Protective processes can change pathways but do not guarantee outcomes.", "Risk classifications should be contextualized and evaluated for fairness and unintended consequences."],
+            question: { prompt: "Which statement best reflects a probabilistic view of risk factors?", options: ["A risk factor makes an outcome inevitable.", "A risk factor is associated with increased likelihood under specified conditions but does not determine an individual outcome.", "A protective factor prevents every adverse outcome.", "Risk factors have identical effects in every population."], answer: 1, explanation: "Risk factors alter probability within a context; they do not determine an inevitable outcome for an individual." }
+          },
+          {
+            id: "etiology-developmental-mechanisms",
+            title: "Etiology, Developmental Mechanisms, and Multi-Level Explanation",
+            description: "Integrate biological, psychological, relational, and environmental evidence when evaluating explanations of outcomes.",
+            objectives: ["Define etiology as a multi-factor explanatory question.", "Distinguish mechanism, correlate, and consequence.", "Evaluate developmental and contextual evidence."],
+            vocabulary: ["Etiology", "Mechanism", "Correlate", "Developmental cascade", "Bidirectionality"],
+            introduction: "Etiology concerns the origins and development of an outcome or pattern. In psychological science, explanations often involve interacting biological, cognitive, emotional, behavioral, relational, and environmental processes. A single factor rarely captures the full pathway, and evidence must be interpreted in relation to timing and context.",
+            sections: [
+              { title: "Mechanisms and levels", paragraphs: ["A mechanism is a process through which a factor may influence another variable or outcome. A correlate is associated with an outcome but may not lie on a causal pathway. A consequence occurs after an outcome or process and may then feed back into later development.", "Multi-level explanation can connect neural, cognitive, interpersonal, organizational, and social processes without assuming that one level automatically explains another. Cross-level claims require measures and designs that link the proposed processes."] },
+              { title: "Time and reciprocal influence", paragraphs: ["Developmental cascades describe how changes in one domain may influence later processes in another domain. Relationships can also be bidirectional: behavior may shape environments, and environments may shape behavior.", "Longitudinal data can clarify temporal order, but time precedence alone does not prove causation. Repeated measurement, careful confounder reasoning, and appropriate models are needed to evaluate developmental explanations."] },
+              { title: "Competing explanations", paragraphs: ["A credible etiological account considers alternative causes, measurement artifacts, selection, shared causes, and differences in exposure or opportunity. Researchers should be explicit about which parts of a proposed pathway are measured and which remain theoretical.", "Prevention strategies should target modifiable mechanisms supported by evidence, while avoiding overconfidence where the causal pathway remains uncertain."] }
+            ],
+            example: "A research team studies how school climate, peer relationships, and self-regulation relate to attendance over time, measuring each domain repeatedly rather than treating one cross-sectional association as a complete explanation.",
+            takeaways: ["Etiological explanations often require multiple levels and time points.", "Mechanisms, correlates, and consequences are different concepts.", "Longitudinal order helps reasoning but does not alone establish causation."],
+            question: { prompt: "Why should researchers distinguish a correlate from a mechanism?", options: ["Every correlate is automatically causal.", "A correlate may track an outcome without explaining the process that produces it.", "Mechanisms cannot be studied empirically.", "A correlate is always measured after an outcome."], answer: 1, explanation: "An association may be useful for prediction but does not necessarily explain how or why an outcome develops." }
+          },
+          {
+            id: "prevention-theory-of-change",
+            title: "Theory of Change and Intervention Logic",
+            description: "Build an explicit pathway from program resources and activities to mechanisms and intended outcomes.",
+            objectives: ["Distinguish activities, outputs, mechanisms, and outcomes.", "Develop a logic model.", "Identify assumptions and contextual dependencies."],
+            vocabulary: ["Theory of change", "Logic model", "Mechanism of action", "Output", "Outcome"],
+            introduction: "A prevention program should be more than a list of activities. A theory of change explains why specific resources and activities are expected to activate mechanisms that lead to short-, medium-, and long-term outcomes. Making this logic explicit helps identify what should be measured and where a program may fail.",
+            sections: [
+              { title: "Program logic", paragraphs: ["Inputs include staffing, materials, partnerships, training, and funding. Activities are what a program delivers. Outputs describe immediate products such as sessions delivered or participants reached. Outcomes concern changes in knowledge, access, behavior, systems, or longer-term conditions.", "A logic model connects these elements but should not imply that every arrow is guaranteed. Each link contains assumptions about implementation, participant experience, context, and mechanisms."] },
+              { title: "Mechanisms of action", paragraphs: ["A mechanism of action specifies the process through which an intervention is expected to produce change. For example, an educator-support program may aim to improve consistent feedback, which could strengthen student engagement under some conditions.", "Mechanisms should be measurable or at least linked to observable indicators. If the proposed mechanism does not change, researchers may need to reconsider delivery, theory, measurement, or the fit between the program and context."] },
+              { title: "Assumptions and adaptation", paragraphs: ["Assumptions include access, acceptability, capacity, staff support, safety, and continuity. Contextual barriers should be mapped before implementation rather than treated as surprises after a program fails.", "A theory of change should be revisited as evidence accumulates. Adaptation should preserve the core mechanism while documenting what was changed, why, for whom, and with what consequences."] }
+            ],
+            example: "A school-wide peer-support initiative defines training and supervision as inputs, facilitated sessions as activities, participation as an output, improved help-seeking knowledge as a short-term outcome, and stronger connection pathways as a longer-term aim.",
+            takeaways: ["Activities and outputs are not the same as outcomes.", "A theory of change makes mechanisms and assumptions explicit.", "Adaptation should be documented and linked to the intervention's intended mechanism."],
+            question: { prompt: "What does a theory of change primarily explain?", options: ["Only how much a program costs.", "Why and through which mechanisms program activities are expected to contribute to outcomes.", "Why evaluation can be skipped.", "How to guarantee a long-term outcome."], answer: 1, explanation: "A theory of change connects activities to mechanisms and outcomes while identifying assumptions and contextual dependencies." }
+          }
+        ]
+      },
+      {
+        id: "prevention-implementation-evaluation",
+        title: "Module 2: Implementation, Evaluation, and Translation",
+        description: "Evaluate whether an intervention is delivered as intended, produces meaningful outcomes, and can be sustained responsibly.",
+        objectives: ["Distinguish efficacy, effectiveness, and implementation outcomes.", "Plan process and outcome evaluation.", "Translate evidence with attention to context and equity."],
+        lessons: [
+          {
+            id: "evidence-informed-intervention-adaptation",
+            title: "Evidence-Informed Intervention Selection and Adaptation",
+            description: "Evaluate intervention evidence and adapt programs without losing the mechanisms that make them plausible.",
+            objectives: ["Assess fit between program evidence and local context.", "Distinguish core components from adaptable features.", "Document adaptation and potential unintended effects."],
+            vocabulary: ["Evidence-informed practice", "Fidelity", "Adaptation", "Core component", "Cultural responsiveness"],
+            introduction: "An intervention that worked in one study or setting may not transfer automatically to another. Evidence-informed selection considers study quality, target population, outcomes, implementation conditions, and local needs. Adaptation may be necessary, but changes should be documented and evaluated rather than assumed harmless.",
+            sections: [
+              { title: "Evidence and fit", paragraphs: ["Researchers and practitioners should examine who participated in the supporting studies, how the program was delivered, which outcomes were measured, how long follow-up lasted, and what comparison was used. A statistically significant result may still have limited practical relevance or uncertain transferability.", "Fit includes language, accessibility, local resources, organizational readiness, and the needs identified by the people affected. Programs should not be selected solely because they are branded as evidence-based."] },
+              { title: "Fidelity and adaptation", paragraphs: ["Fidelity concerns whether core elements were delivered as intended. Adaptation changes materials, examples, format, timing, or delivery to improve relevance or feasibility. Some components may be flexible, while others are central to the proposed mechanism.", "An adaptation log records what changed, who participated in the decision, why the change was made, and how it might affect the mechanism or outcome. This helps distinguish responsive implementation from undocumented drift."] },
+              { title: "Equity and unintended effects", paragraphs: ["An intervention can produce unequal access or unintended burdens even when its average outcome appears positive. Evaluation should examine who is reached, who is excluded, whether participation is voluntary and accessible, and whether the program creates stigma or inequitable surveillance.", "Co-design and consultation with relevant communities can improve fit, but participation should be meaningful and respectful rather than tokenistic."] }
+            ],
+            example: "A classroom strategy developed in a university setting is adapted for a smaller school by changing delivery schedules while retaining the active retrieval and feedback components, then evaluating reach, acceptability, and learning outcomes.",
+            takeaways: ["Evidence must be judged for fit with the intended population and context.", "Adaptation should preserve and document core mechanisms where possible.", "Evaluate reach, equity, and unintended effects alongside average outcomes."],
+            question: { prompt: "Why document intervention adaptations?", options: ["To conceal differences from the original program.", "To show what changed, why it changed, and how the changes may affect the intervention mechanism.", "To guarantee that the adapted program is effective.", "To avoid measuring implementation."], answer: 1, explanation: "An adaptation log makes implementation decisions transparent and supports interpretation of whether the program's core mechanism was preserved." }
+          },
+          {
+            id: "implementation-science-outcomes",
+            title: "Implementation Science and Implementation Outcomes",
+            description: "Study how evidence-informed programs are adopted, delivered, integrated, and sustained in real-world systems.",
+            objectives: ["Distinguish implementation outcomes from participant outcomes.", "Define acceptability, adoption, appropriateness, feasibility, fidelity, and sustainability.", "Identify multi-level implementation barriers and facilitators."],
+            vocabulary: ["Implementation science", "Acceptability", "Adoption", "Feasibility", "Sustainability"],
+            introduction: "Implementation science investigates methods for integrating evidence-informed interventions into real-world settings. A program can be effective under controlled conditions but fail to reach people when organizations lack capacity, staff support, resources, or fit. Implementation outcomes help explain whether and how a program becomes part of routine practice.",
+            sections: [
+              { title: "Implementation outcomes", paragraphs: ["Acceptability concerns whether stakeholders consider an intervention agreeable. Adoption concerns the decision or action to begin using it. Appropriateness concerns perceived fit with the setting or problem. Feasibility concerns whether it can be carried out in that context.", "Fidelity, penetration, cost, and sustainability provide additional information about delivery and integration. These outcomes are distinct from participant outcomes such as knowledge, behavior, or wellbeing, although they can influence them."] },
+              { title: "Determinants and frameworks", paragraphs: ["Implementation is shaped by characteristics of the intervention, individuals, inner setting, outer setting, and process. Staff beliefs, leadership support, workflow, policy, funding, training, and community partnerships can all affect uptake.", "Frameworks can organize determinants and strategies, but should not replace context-specific analysis. The research team should specify which barrier is targeted by each implementation strategy and how change will be measured."] },
+              { title: "Sustainability", paragraphs: ["Sustainability concerns whether beneficial practices and their outcomes continue over time, including after temporary project support ends. It can depend on staffing, budgets, leadership transitions, data systems, and continued relevance to the setting.", "A sustainability plan should be developed early. It should consider who owns the work, how resources will be maintained, which components can be adapted, and how quality will be monitored."] }
+            ],
+            example: "A district adopts a learning-support program. Researchers measure educator acceptability, school-level adoption, delivery fidelity, student reach, implementation cost, and whether the program continues after initial coaching ends.",
+            takeaways: ["Implementation outcomes are different from participant outcomes.", "Programs depend on organizational, individual, and policy conditions.", "Sustainability requires planned ownership, resources, and ongoing learning."],
+            question: { prompt: "Which measure is an implementation outcome rather than a participant outcome?", options: ["Change in a participant's delayed recall score.", "Educator acceptability of the program.", "Change in a student's vocabulary knowledge.", "Participant-reported confidence after an activity."], answer: 1, explanation: "Acceptability concerns stakeholder views of the intervention and is an implementation outcome." }
+          },
+          {
+            id: "process-outcome-evaluation",
+            title: "Process, Outcome, and Impact Evaluation",
+            description: "Distinguish whether a program was delivered, whether intended outcomes changed, and whether broader effects are plausible.",
+            objectives: ["Compare process, outcome, and impact evaluation.", "Specify indicators and measurement time points.", "Explain how evaluation findings support program improvement."],
+            vocabulary: ["Process evaluation", "Outcome evaluation", "Impact evaluation", "Indicator", "Program reach"],
+            introduction: "Evaluation asks different questions at different stages. Process evaluation examines what was delivered, to whom, and under what conditions. Outcome evaluation examines changes in specified outcomes. Impact evaluation asks whether changes can be attributed to the intervention relative to a credible counterfactual or comparison.",
+            sections: [
+              { title: "Process evaluation", paragraphs: ["Process indicators may include reach, dose, fidelity, participation, acceptability, feasibility, and adaptation. They help distinguish a weak intervention theory from incomplete or inconsistent delivery.", "A program can be delivered as planned without producing the expected outcome. Conversely, a promising outcome pattern may occur even when delivery differs from the original plan. Process and outcome evidence should be interpreted together."] },
+              { title: "Outcome and impact evaluation", paragraphs: ["Outcome evaluation requires clearly specified outcomes, reliable measures, appropriate time points, and attention to unintended effects. Short-term changes do not necessarily imply durable or broader impact.", "Impact evaluation needs a defensible comparison strategy. Randomization may be appropriate in some situations; quasi-experimental methods may be needed when random allocation is not feasible or ethical. Each design requires its own assumptions."] },
+              { title: "Use of findings", paragraphs: ["Evaluation should be designed for a decision context: improve delivery, allocate resources, adapt a program, or decide whether further testing is warranted. Stakeholders need understandable reporting that includes limitations and uncertainty.", "A null or mixed result can still be informative. It may reveal implementation barriers, measurement problems, insufficient follow-up, heterogeneous effects, or a theory that needs revision."] }
+            ],
+            example: "A mentoring program evaluation reports how many students were reached, whether meetings occurred as planned, changes in a predefined engagement measure, and limitations in attributing those changes to the program.",
+            takeaways: ["Process evaluation describes delivery and reach.", "Outcome evaluation examines specified changes; impact evaluation addresses attribution.", "Evaluation is useful when findings connect to real decisions and report limitations."],
+            question: { prompt: "What is a central question of process evaluation?", options: ["Was the program delivered, to whom, and under what conditions?", "Did the program cause every long-term societal change?", "Which hypothesis is philosophically most appealing?", "Can results be reported without measuring implementation?"], answer: 0, explanation: "Process evaluation examines delivery, reach, participation, fidelity, adaptation, and context." }
+          },
+          {
+            id: "prevention-program-evaluation-design",
+            title: "Evaluation Designs for Prevention Programs",
+            description: "Select evaluation strategies that match program roll-out, ethical constraints, and the strength of causal inference needed.",
+            objectives: ["Compare randomized and quasi-experimental evaluation options.", "Identify outcome timing and comparison needs.", "Explain ethical and practical trade-offs."],
+            vocabulary: ["Stepped-wedge design", "Interrupted time series", "Difference-in-differences", "Regression discontinuity", "Natural experiment"],
+            introduction: "Prevention programs are often introduced across schools, organizations, communities, or service systems where individual randomization may be impractical. Evaluation design should be selected according to the program, unit of delivery, rollout process, ethical considerations, and decision being made.",
+            sections: [
+              { title: "Randomized and staged designs", paragraphs: ["Cluster randomization can be suitable when a program is delivered to whole classrooms, schools, or sites. A stepped-wedge design introduces an intervention to clusters in a randomized sequence, with all clusters eventually receiving it, but requires careful handling of time trends and the design's assumptions.", "Randomization should not be treated as an automatic ethical solution. Genuine uncertainty, consent, fairness, potential harm, and access to essential services must be considered."] },
+              { title: "Quasi-experimental options", paragraphs: ["Interrupted time series evaluates whether outcome levels or trends change after an intervention, using repeated observations before and after implementation. Difference-in-differences compares changes between intervention and comparison groups and depends on a parallel-trends assumption.", "Regression discontinuity can use a prespecified threshold for program eligibility, while natural experiments exploit external changes not fully controlled by researchers. These approaches require detailed examination of assignment mechanisms and threats to identification."] },
+              { title: "Design and context", paragraphs: ["The unit of assignment may differ from the unit of measurement. Researchers must account for clustering, contamination, implementation timing, concurrent policy changes, and spillover between groups.", "A design should be feasible and proportionate to the question. Transparent reporting of assumptions and sensitivity analyses is essential when the design cannot eliminate all alternative explanations."] }
+            ],
+            example: "A district rolls out an educator-support program across schools in stages. A researcher considers cluster randomization or a carefully designed comparison of outcome trends while documenting concurrent changes.",
+            takeaways: ["Evaluation designs should fit the unit and timing of program delivery.", "Quasi-experimental designs depend on identifying assumptions.", "Ethics, access, spillover, and concurrent changes are design considerations."],
+            question: { prompt: "What assumption is central to a basic difference-in-differences interpretation?", options: ["The groups must have identical sample sizes.", "Without the intervention, the groups would have followed parallel outcome trends.", "The outcome must be normally distributed in every setting.", "No group can experience any change over time."], answer: 1, explanation: "The parallel-trends assumption supports interpreting the difference in changes as an intervention-related contrast, subject to other assumptions." }
+          },
+          {
+            id: "knowledge-translation-sustainability",
+            title: "Knowledge Translation, Communication, and Sustainability",
+            description: "Communicate research so different audiences can use it without overstating certainty or stripping away context.",
+            objectives: ["Distinguish dissemination from implementation and knowledge translation.", "Adapt communication to the audience while preserving evidence limitations.", "Plan sustainability and feedback."],
+            vocabulary: ["Knowledge translation", "Dissemination", "Knowledge mobilization", "Evidence-informed decision", "Sustainability"],
+            introduction: "Research has value when findings can be interpreted and used responsibly. Knowledge translation involves synthesis, exchange, adaptation, and application of evidence with stakeholders. It is not simply simplifying a result into a headline; it requires preserving uncertainty, context, and the conditions under which evidence applies.",
+            sections: [
+              { title: "Audiences and evidence products", paragraphs: ["Researchers, educators, practitioners, policymakers, families, and community members may need different formats and levels of detail. A technical report, evidence brief, infographic, presentation, and facilitated discussion can serve different purposes.", "Audience adaptation should not distort the direction, magnitude, or uncertainty of findings. Communication should identify the population, intervention, comparison, outcome, follow-up, and important limitations."] },
+              { title: "Exchange and co-production", paragraphs: ["Knowledge exchange is more than one-way dissemination. Stakeholders can help define relevant questions, interpret findings, identify barriers, and shape adaptation. Their involvement should be meaningful and transparent.", "Evidence-informed decisions combine research evidence with context, expertise, values, resources, and the preferences of affected communities. Research findings do not eliminate the need for judgment or accountability."] },
+              { title: "Sustainability and feedback", paragraphs: ["Sustained use may require organizational ownership, workforce development, funding, leadership support, monitoring, and plans for staff turnover. A program that depends on one enthusiastic champion may not be stable over time.", "Feedback systems help identify whether a program remains useful and equitable as settings change. Sustainability should include the ability to stop, revise, or replace an intervention when evidence or context no longer supports it."] }
+            ],
+            example: "A research team prepares a short evidence brief for school leaders and a detailed methods appendix for researchers, with both products stating the population, outcome, uncertainty, and limits of causal interpretation.",
+            takeaways: ["Knowledge translation is two-way and context-sensitive.", "Audience-friendly communication must preserve uncertainty and limitations.", "Sustainability requires ownership, resources, monitoring, and willingness to adapt."],
+            question: { prompt: "What is an important feature of responsible knowledge translation?", options: ["Removing uncertainty so findings sound decisive.", "Adapting communication while preserving the evidence, context, and limitations.", "Using the same format for every audience.", "Treating research findings as a substitute for stakeholder judgment."], answer: 1, explanation: "Responsible translation makes evidence usable while retaining important limits and the context in which findings were obtained." }
+          }
+        ]
+      }
+    ]
+  );
+
   const courses = [
     foundationsPsychology,
     biologicalPsychology,
@@ -2907,7 +3436,10 @@
     personalityPsychology,
     clinicalPsychology,
     forensicPsychology,
-    researchIntegrity
+    researchIntegrity,
+    advancedResearchMethods,
+    quantitativeResearch,
+    preventionScience
   ];
 
   /*
