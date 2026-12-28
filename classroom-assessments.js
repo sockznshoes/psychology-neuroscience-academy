@@ -246,7 +246,7 @@ async function reviewAttempt(button,attemptId){
   const q=a.corcon_assessment_questions||{},response=JSON.stringify(a.response??"");
   const manual=["short_response","essay"].includes(q.question_type);
   const optionRows=Array.isArray(q.options)?q.options:[];
-  const optionLabel=value=>optionRows.find(option=>String(option.value)===String(value))?.label??String(value);
+  const optionLabel=value=>{const match=optionRows.find(option=>String(option.value)===String(value));if(match)return match.label;const index=Number(value);return Number.isInteger(index)&&optionRows[index]?optionRows[index].label:String(value);};
   let correctLabel="";
   if(q.question_type==="multiple_choice")correctLabel=optionLabel(q.correct_answer);
   else if(q.question_type==="multiple_select")correctLabel=(Array.isArray(q.correct_answer)?q.correct_answer:[]).map(optionLabel).join(", ");
