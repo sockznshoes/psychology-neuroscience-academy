@@ -100,7 +100,10 @@ if (!assessmentDefinitionMigration) {
     "answer option values must be unique within a question",
     "a multiple-choice answer key must match one listed option",
     "every multiple-select answer key must match a listed option",
-    "question points must be between 0.01 and 1,000"
+    "question points must be between 0.01 and 1,000",
+    "options_value :=",
+    '"label":"true"',
+    '"label":"false"'
   ];
   for (const fragment of requiredValidation) {
     if (!definition.includes(fragment)) {
