@@ -20,6 +20,9 @@ const loaderSource = read("supabase-auth.js");
 const instituteSource = read("corcon-institute.js");
 const researchAssessmentSource = read("corcon-research-assessments.js");
 const quantitativeSource = read("corcon-quantitative-lab.js");
+const vocabularyExplorerSource = read("vocabulary-explorer.js");
+const academicRefinementStyles = read("corcon-academic-refinements.css");
+const pageHtml = read("index.html");
 
 const silentConsole = { log() {}, info() {}, warn() {}, error() {} };
 const windowStub = {};
@@ -155,6 +158,24 @@ check(quantitativeSource.includes("Welch independent-samples t-test") &&
   "CorCon Quantitative Methods Lab must include all six analysis tools.");
 check(quantitativeSource.includes("window.CorConQuantitativeMath") && quantitativeSource.includes("regularizedBeta") && quantitativeSource.includes("regularizedGammaQ"),
   "Quantitative Methods Lab must expose its tested probability-distribution functions.");
+check(vocabularyExplorerSource.includes("searchTerm") &&
+  instituteSource.includes("buildSearchIndex") &&
+  instituteSource.includes("CorCon Index") &&
+  instituteSource.includes("Ctrl+K Meta+K"),
+  "CorCon Index and direct vocabulary search integration are incomplete.");
+check(academicRefinementStyles.includes(".corcon-reference-preview em") &&
+  academicRefinementStyles.includes(".corcon-assignment-form textarea[name=\"rubric\"]"),
+  "Academic citation and teacher rubric styling is missing.");
+check(departmentSource.includes("readingMode") &&
+  departmentSource.includes("readingWidth") &&
+  departmentSource.includes("highContrast") &&
+  departmentSource.includes("pnra-reading-mode") &&
+  departmentSource.includes("pnra-high-contrast"),
+  "Comfortable reading, width, or high-contrast accessibility preferences are incomplete.");
+check(instituteSource.includes("pnra_suite_") &&
+  instituteSource.includes("legacySourceId") &&
+  instituteSource.includes("original Research Laboratory records remain unchanged"),
+  "Research Laboratory copy-import bridge is missing or does not preserve the source records.");
 check(instituteSource.includes("pnra_corcon_institute_v1") &&
   instituteSource.includes("THE CORCON SIGNATURE METHOD") &&
   instituteSource.includes("CorCon Journal Club") &&
@@ -162,9 +183,11 @@ check(instituteSource.includes("pnra_corcon_institute_v1") &&
   instituteSource.includes("Methods Compass") &&
   instituteSource.includes("buildSearchIndex"),
   "CorCon Institute signature research features or private workspace persistence are incomplete.");
-check(html.includes('id="corcon-institute-app"') &&
-  html.includes('href="#corcon-institute"') &&
-  html.includes("corcon-institute.css"),
+check(pageHtml.includes('id="corcon-institute-app"') &&
+  pageHtml.includes('href="#corcon-institute"') &&
+  pageHtml.includes("corcon-institute.css") &&
+  pageHtml.includes("corcon-quantitative-lab.css") &&
+  pageHtml.includes("corcon-academic-refinements.css"),
   "CorCon Institute is not connected to the authenticated academy interface.");
 check(loaderSource.includes('"corcon-quantitative-lab.js?v=corcon-quant-lab-20261228"'),
   "CorCon Quantitative Methods Lab is missing from the authenticated loader or its cache version is stale.");
@@ -263,12 +286,39 @@ check(csvHandler.includes("spreadsheet-formula-injection") &&
   csvHandler.includes(`?"'"+text:text`),
   "Gradebook CSV export must neutralize spreadsheet formula-like cells.");
 
+
+for (const template of [
+  "critical-reading", "research-proposal", "data-analysis",
+  "case-synthesis", "literature-review", "seminar"
+]) {
+  check(teacherSource.includes('"' + template + '"'),
+    "Teacher assignment template is missing: " + template + ".");
+}
+check(teacherSource.includes("EVALUATION RUBRIC") &&
+  teacherSource.includes("combinedInstructions") &&
+  teacherSource.includes("10,000 characters"),
+  "Teacher assignment rubrics must be included in the published instructions within the existing field limit.");
+for (const sourceType of [
+  "Journal article", "Book", "Chapter in an edited book", "Webpage",
+  "Report", "Research dataset", "Conference paper or presentation"
+]) {
+  check(departmentSource.includes(sourceType),
+    "APA 7 reference builder is missing source type: " + sourceType + ".");
+}
+check(departmentSource.includes("ClipboardItem") &&
+  departmentSource.includes("text/html") &&
+  departmentSource.includes("text/plain") &&
+  departmentSource.includes("Formatted reference preview"),
+  "APA 7 citation preview and rich-text/plain-text copying are incomplete.");
+
 for (const [filename, marker] of [
   ["curriculum.js", "corcon-research-institute-20261228"],
   ["lesson-experience.js", "course-overview-navigation-20261228"],
   ["lesson-quizzes.js", "research-integrity-assessments-20261227"],
   ["vocabulary-expanded.js", "corcon-research-glossary-20261228"],
-  ["academy-departments.js", "corcon-institute-backup-20261228"],
+  ["academy-departments.js", "corcon-full-academic-experience-20261228"],
+  ["teacher-classrooms.js", "corcon-rubric-assignment-templates-20261228"],
+  ["vocabulary-explorer.js", "corcon-index-search-20261228"],
   ["teacher-classrooms.js", "formula-safe-gradebook2-20261228"],
   ["classroom-assessments.js", "academy-answer-value-match2-20261228"],
   ["corcon-institute.js", "corcon-institute-export-backup-20261228"],
@@ -288,6 +338,6 @@ if (errors.length) {
   console.log("[academic-experience] " + terms.length + " unique vocabulary terms across " +
     (vocabulary?.getCategories?.().length || 0) + " categories validated.");
   console.log("[academic-experience] " + questionCount + " question records and all six new dedicated lesson banks validated.");
-  console.log("[academic-experience] Lesson journey, research exports, portfolio formats, teacher CSV privacy, and cache versions validated.");
+  console.log("[academic-experience] Research workspaces, practice banks, APA tools, teacher templates, accessibility options, portfolio formats, data backup, and cache versions validated.");
   console.log("[academic-experience] All academic experience checks passed.");
 }
