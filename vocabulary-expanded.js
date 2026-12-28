@@ -1204,7 +1204,7 @@
       definition: "A structured representation linking a program's resources and activities to its expected outputs and short-, medium-, and long-term outcomes.",
       example: "A prevention program maps staff training and workshops to immediate participation measures and later changes in access to support.",
       related: ["Program evaluation", "Implementation science", "Theory of change"]
-    }
+    },
 
     // RESEARCH INTEGRITY, MEASUREMENT, AND ADVANCED ANALYSIS
     {
