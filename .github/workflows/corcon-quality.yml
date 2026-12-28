@@ -21,6 +21,10 @@ jobs:
           node-version: 22
       - name: Validate learning platform
         run: node scripts/validate-learning-modules.cjs
+      - name: Validate platform routes, assets, mounts, and migrations
+        run: node scripts/validate-platform-structure.cjs
+      - name: Validate Supabase security migration source
+        run: node scripts/validate-supabase-security-source.cjs
 
       - name: Validate academic experience, curriculum expansion, and exports
         run: node scripts/validate-academic-experience.cjs
