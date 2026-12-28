@@ -2904,8 +2904,30 @@
    * methods, quantitative reasoning, and prevention-science application.
    * Existing course, module, and lesson identifiers remain unchanged.
    */
+  const CORCON_RESEARCH_READINGS = {
+    "advanced-research-methods": [
+      { title: "Standards for Educational and Psychological Testing", citation: "American Educational Research Association, American Psychological Association, & National Council on Measurement in Education. (2014).", url: "https://www.testingstandards.net/", note: "Reference framework for validity, reliability, fairness, and responsible score interpretation." },
+      { title: "Causal diagrams for epidemiologic research", citation: "Greenland, S., Pearl, J., & Robins, J. M. (1999). Epidemiology, 10(1), 37-48.", url: "https://doi.org/10.1097/00001648-199901000-00008", note: "A foundational treatment of causal diagrams and the assumptions behind covariate adjustment." },
+      { title: "Best Practices for Mixed Methods Research in the Health Sciences", citation: "National Institutes of Health, Office of Behavioral and Social Sciences Research.", url: "https://obssr.od.nih.gov/training/online-training-resources/mixed-methods-research", note: "Guidance on planning, integrating, and reporting qualitative and quantitative research strands." },
+      { title: "EQUATOR Network reporting guidelines", citation: "Enhancing the QUAlity and Transparency Of health Research.", url: "https://www.equator-network.org/", note: "A directory of reporting guidance matched to research design and study type." }
+    ],
+    "quantitative-analysis-modeling": [
+      { title: "The ASA Statement on p-Values: Context, Process, and Purpose", citation: "Wasserstein, R. L., & Lazar, N. A. (2016). The American Statistician, 70(2), 129-133.", url: "https://doi.org/10.1080/00031305.2016.1154108", note: "Explains how p-values should and should not be interpreted in scientific reporting." },
+      { title: "Calculating and reporting effect sizes to facilitate cumulative science", citation: "Lakens, D. (2013). Frontiers in Psychology, 4, 863.", url: "https://doi.org/10.3389/fpsyg.2013.00863", note: "Practical discussion of effect sizes, uncertainty, and transparent reporting." },
+      { title: "Multiple imputation for missing data in epidemiological and clinical research", citation: "Sterne, J. A. C., et al. (2009). BMJ, 338, b2393.", url: "https://doi.org/10.1136/bmj.b2393", note: "Explains missing-data assumptions and the use of multiple imputation." },
+      { title: "Cochrane Handbook for Systematic Reviews of Interventions", citation: "Cochrane Collaboration. Current online edition.", url: "https://training.cochrane.org/handbook/current", note: "Methods guidance for systematic reviews, synthesis, bias assessment, and meta-analysis." },
+      { title: "PRISMA 2020 statement", citation: "Page, M. J., et al. (2021). BMJ, 372, n71.", url: "https://doi.org/10.1136/bmj.n71", note: "Reporting guideline for systematic reviews and evidence syntheses." }
+    ],
+    "prevention-science-program-evaluation": [
+      { title: "Outcomes for Implementation Research: Conceptual Distinctions, Measurement Challenges, and Research Agenda", citation: "Proctor, E., et al. (2011). Administration and Policy in Mental Health, 38, 65-76.", url: "https://doi.org/10.1007/s10488-010-0319-7", note: "Defines implementation outcomes such as acceptability, adoption, appropriateness, feasibility, fidelity, and sustainability." },
+      { title: "Process evaluation of complex interventions: Medical Research Council guidance", citation: "Moore, G. F., et al. (2015). BMJ, 350, h1258.", url: "https://doi.org/10.1136/bmj.h1258", note: "Guidance for evaluating implementation, mechanisms, and context in complex interventions." },
+      { title: "Developing and evaluating complex interventions: Updating Medical Research Council guidance", citation: "Skivington, K., et al. (2021). BMJ, 374, n2061.", url: "https://doi.org/10.1136/bmj.n2061", note: "Framework for intervention development, feasibility, evaluation, and implementation." },
+      { title: "CDC Program Evaluation Framework", citation: "Centers for Disease Control and Prevention.", url: "https://www.cdc.gov/evaluation/php/evaluation-framework/index.html", note: "Practical framework for engaging stakeholders, describing programs, gathering evidence, and using evaluation findings." }
+    ]
+  };
+
   function buildResearchCourse(id, title, department, description, modules) {
-    return makeCourse(
+    const course = makeCourse(
       id, title, department, "Research-level", description,
       modules.map(module => makeModule(
         module.id, module.title, module.description, module.objectives,
@@ -2917,6 +2939,11 @@
         ))
       ))
     );
+    const readings = CORCON_RESEARCH_READINGS[id] || [];
+    course.modules.forEach(module => module.lessons.forEach(lesson => {
+      lesson.content.furtherReading = readings;
+    }));
+    return course;
   }
 
   const advancedResearchMethods = buildResearchCourse(
