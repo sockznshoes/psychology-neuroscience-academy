@@ -657,10 +657,97 @@
     render();
   }
 
+  let globalSearchRoot = null;
+  function buildSearchIndex() {
+    const records = [];
+    const curriculum = window.CurriculumModule;
+    (curriculum?.getCourses?.() || []).forEach(course => {
+      records.push({ kind: "Course", title: course.title, detail: course.department + " · " + course.level, route: "curriculum", courseId: course.id });
+      (course.modules || []).forEach(module => (module.lessons || []).forEach(lesson => {
+        records.push({ kind: "Lesson", title: lesson.title, detail: course.title + " · " + module.title, route: "curriculum", courseId: course.id, lessonId: lesson.id });
+      }));
+    });
+    (window.AcademyVocabulary?.getTerms?.() || []).forEach(term => {
+      records.push({ kind: "Vocabulary", title: term.term, detail: term.category + " · " + term.level, route: "flashcards", term: term.term });
+    });
+    return records;
+  }
+
+  function installGlobalSearch() {
+    if (globalSearchRoot || !document.querySelector(".header-status")) return;
+    const launch = node("button", "cci-search-launch", "Search CorCon");
+    launch.type = "button";
+    launch.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
+    document.querySelector(".header-status").append(launch);
+
+    const overlay = node("div", "cci-search-overlay");
+    overlay.hidden = true;
+    overlay.innerHTML = '<section class="cci-search-dialog" role="dialog" aria-modal="true" aria-labelledby="cci-search-title"><div class="cci-search-heading"><div><p class="cci-kicker">CORCON INDEX</p><h2 id="cci-search-title">Find a concept, course, or lesson</h2></div><button type="button" class="cci-search-close" aria-label="Close search">×</button></div><label class="cci-search-input-label" for="cci-search-input">Search the academy</label><input id="cci-search-input" type="search" autocomplete="off" placeholder="Try: memory, regression, neuroscience…" /><p class="cci-search-hint">Keyboard shortcut: Ctrl/⌘ + K · Esc closes search</p><div class="cci-search-results" id="cci-search-results" role="listbox" aria-label="Search results"></div></section>';
+    document.body.append(overlay);
+    globalSearchRoot = overlay;
+    const input = overlay.querySelector("#cci-search-input");
+    const results = overlay.querySelector("#cci-search-results");
+    const close = () => { overlay.hidden = true; launch.focus(); };
+    overlay.querySelector(".cci-search-close").addEventListener("click", close);
+    overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
+    function drawResults() {
+      results.replaceChildren();
+      const query = input.value.trim().toLowerCase();
+      if (query.length < 2) {
+        results.append(node("p", "cci-search-empty", "Enter at least two characters to search courses, lessons, and the academic glossary."));
+        return;
+      }
+      const index = buildSearchIndex();
+      const matches = index.filter(item => (item.title + " " + item.detail).toLowerCase().includes(query)).slice(0, 35);
+      if (!matches.length) {
+        results.append(node("p", "cci-search-empty", "No matching result. Try a broader scientific term or another spelling."));
+        return;
+      }
+      matches.forEach(item => {
+        const button = node("button", "cci-search-result");
+        button.type = "button";
+        button.setAttribute("role", "option");
+        const type = node("span", "cci-search-kind", item.kind);
+        const title = node("strong", "", item.title);
+        const detail = node("small", "", item.detail);
+        button.append(type, title, detail);
+        button.addEventListener("click", () => {
+          close();
+          if (item.courseId) {
+            document.querySelector('a[href="#curriculum"]')?.click();
+            if (item.lessonId) {
+              window.CurriculumModule?.openCourse(item.courseId);
+              window.CurriculumModule?.openLesson(item.lessonId);
+            } else window.CurriculumModule?.openCourse(item.courseId);
+          } else if (item.kind === "Vocabulary") {
+            window.CorConSearchSelection = { type: "vocabulary", term: item.term };
+            document.querySelector('a[href="#flashcards"]')?.click();
+          }
+        });
+        results.append(button);
+      });
+    }
+    input.addEventListener("input", drawResults);
+    launch.addEventListener("click", () => {
+      overlay.hidden = false;
+      input.value = "";
+      drawResults();
+      input.focus();
+    });
+    document.addEventListener("keydown", event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        launch.click();
+      } else if (event.key === "Escape" && !overlay.hidden) close();
+    });
+    drawResults();
+  }
+
   function initialize() {
     const root = $("#corcon-institute-app");
     if (!root || root.dataset.initialized === "true") return;
     root.dataset.initialized = "true";
+    installGlobalSearch();
     render();
     console.info("[CorCon Institute] Research Studio, Journal Club, Simulation Lab, and Methods Compass initialized.");
   }
