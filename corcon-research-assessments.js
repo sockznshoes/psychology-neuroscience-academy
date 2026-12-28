@@ -101,7 +101,7 @@
       const seed = hash(lessonId + ":section-summary:" + offset);
       const selected = [];
       for (let i = 0; i < candidates.length && selected.length < 3; i++) {
-        selected.push(candidates[(seed + i * 7) % candidates.length]);
+        selected.push(candidates[(seed + i) % candidates.length]);
       }
       return selected;
     }
