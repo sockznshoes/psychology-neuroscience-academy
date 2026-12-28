@@ -102,3 +102,50 @@ body[data-corcon-role="individual"] .sidebar-heading { color:#8b6843; }
 @media(prefers-reduced-motion:reduce) {
   .corcon-role-action,.dashboard-card,.dashboard-stat-card,.dashboard-feature-panel { animation:none; }
 }
+
+
+/* DARK THEME SIDEBAR CONTRAST FIX
+   Theme tokens own the sidebar palette. Role-specific light gradients must
+   never override a selected dark theme. */
+body[data-theme$="-dark"] .sidebar,
+body[data-theme$="-dark"][data-corcon-role] .sidebar {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-sidebar) 94%, var(--color-surface)),
+    var(--color-sidebar)
+  ) !important;
+  color: var(--color-text) !important;
+  border-right-color: var(--color-border) !important;
+}
+body[data-theme$="-dark"] .sidebar-heading,
+body[data-theme$="-dark"][data-corcon-role] .sidebar-heading {
+  color: var(--color-text-secondary) !important;
+}
+body[data-theme$="-dark"] .sidebar-heading::after {
+  background: var(--color-border) !important;
+}
+body[data-theme$="-dark"] .sidebar .nav-link,
+body[data-theme$="-dark"][data-corcon-role] .sidebar .nav-link {
+  color: var(--color-text) !important;
+  background-color: transparent;
+}
+body[data-theme$="-dark"] .sidebar .nav-link span,
+body[data-theme$="-dark"][data-corcon-role] .sidebar .nav-link span {
+  color: var(--color-text-secondary) !important;
+}
+body[data-theme$="-dark"] .sidebar .nav-link:hover,
+body[data-theme$="-dark"] .sidebar .nav-link:focus-visible {
+  color: var(--color-heading) !important;
+  background: color-mix(in srgb, var(--color-surface-secondary) 88%, transparent) !important;
+  border-color: var(--color-border) !important;
+}
+body[data-theme$="-dark"] .sidebar .nav-link.active,
+body[data-theme$="-dark"] .sidebar .nav-link[aria-current="page"] {
+  color: var(--color-heading) !important;
+  background: color-mix(in srgb, var(--color-primary) 18%, var(--color-surface)) !important;
+  border-color: color-mix(in srgb, var(--color-primary) 42%, var(--color-border)) !important;
+}
+body[data-theme$="-dark"] .sidebar .nav-link.active span,
+body[data-theme$="-dark"] .sidebar .nav-link[aria-current="page"] span {
+  color: var(--color-heading) !important;
+}
