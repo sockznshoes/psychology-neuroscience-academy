@@ -170,7 +170,32 @@ from (
 ) as assessment_tables(table_name)
 order by table_name;
 
--- 7. Check table-level privileges for the private browser/account-data bridge.
+-- 7. Check that the newest assessment RPCs still contain their intended
+-- role, payload, and question-type guards after migrations 022-024.
+select
+  p.proname as function_name,
+  p.prosecdef as security_definer,
+  position('corcon_is_developer' in lower(pg_get_functiondef(p.oid))) > 0
+    as contains_developer_role_guard,
+  position('only submitted assessment attempts' in lower(pg_get_functiondef(p.oid))) > 0
+    as enforces_submitted_attempt_for_manual_grading,
+  position('only written-response questions' in lower(pg_get_functiondef(p.oid))) > 0
+    as restricts_manual_grading_to_written_questions,
+  position('a question can only be answered once' in lower(pg_get_functiondef(p.oid))) > 0
+    as rejects_duplicate_question_ids,
+  position('question_item->''answers'' -> correct_index' in lower(pg_get_functiondef(p.oid))) > 0
+    as stores_academy_correct_option_value
+from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'public'
+  and p.proname in (
+    'corcon_submit_assessment',
+    'corcon_grade_assessment_answer',
+    'corcon_sync_academy_assessments'
+  )
+order by p.proname;
+
+-- 8. Check table-level privileges for the private browser/account-data bridge.
 -- Authenticated users need the operations used by their own account sync; RLS
 -- must still scope each row to auth.uid(). Anonymous access should be false.
 select
