@@ -103,7 +103,7 @@ The source tree contains role checks, owner-scoped row-level security policies, 
 - Live cross-account privacy and authorization tests for separate Student A, Student B, Teacher, and Developer identities.
 - A live Supabase inventory confirming expected tables, effective RLS policies, and function grants.
 - Confirmation that all required migrations are applied to the target live project.
-- Enrollment join-code rate limiting and abuse monitoring.
+- Enrollment join-code rate limiting is implemented in migration 025 at the signed-in account level, but remains pending live application and verification. IP/device-level abuse monitoring and centralized alerting remain outstanding.
 - Review of identity provisioning, data retention and deletion, exports, backups, incident response, and support ownership.
 - Accessibility and privacy/legal review for the intended deployment context.
 
