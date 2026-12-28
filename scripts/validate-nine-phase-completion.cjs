@@ -102,8 +102,8 @@ const phaseChecks = [
       examinationCenter.toLowerCase().includes("practice") &&
       classroomAssessments.includes('rpc("corcon_submit_assessment"') &&
       classroomAssessments.includes('rpc("corcon_grade_assessment_answer"') &&
-      researchAssessments.includes("108") === false &&
       researchAssessments.includes("questionCount") &&
+      researchAssessments.includes("sectionSummaryPool") &&
       exists("supabase/migrations/202612280024_corcon_academy_answer_value_alignment.sql")
   },
   {
@@ -124,7 +124,8 @@ const phaseChecks = [
       institute.includes("Journal Club") &&
       departments.includes("Research Data Lab") &&
       departments.includes("Scholarly Resource Shelf") &&
-      departments.includes("Research Symposium")
+      departments.includes("Research Symposium") &&
+      ["Journal article","Book","Chapter in an edited book","Webpage","Report","Research dataset","Conference paper or presentation"].every(type=>departments.includes(type))
   },
   {
     phase: 8,
@@ -135,6 +136,9 @@ const phaseChecks = [
       departments.includes("corcon-academic-portfolio.md") &&
       departments.includes("corcon-academic-portfolio-data.json") &&
       teacherClassrooms.includes("corcon-export-gradebook") &&
+      ["critical-reading","research-proposal","data-analysis","case-synthesis","literature-review","seminar"].every(template=>teacherClassrooms.includes(template)) &&
+      teacherClassrooms.includes("EVALUATION RUBRIC") &&
+      departments.includes("readingMode") && departments.includes("readingWidth") && departments.includes("highContrast") &&
       teacherClassrooms.includes("critical-reading") &&
       teacherClassrooms.includes("research-proposal") &&
       teacherClassrooms.includes("EVALUATION RUBRIC") &&
