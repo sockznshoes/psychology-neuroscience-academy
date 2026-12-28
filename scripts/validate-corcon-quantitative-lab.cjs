@@ -47,7 +47,7 @@ for (const marker of [
   "Simple logistic regression",
   "Two-group sample-size planning",
   "data-cqm-example",
-  "Causal inference"
+  "causation"
 ]) {
   check(source.includes(marker), "Quantitative Methods Lab feature marker is missing: " + marker + ".");
 }
