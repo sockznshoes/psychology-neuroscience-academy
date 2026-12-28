@@ -3,16 +3,16 @@
 /*
  * Psychology & Neuroscience Research Academy
  * Comprehensive Curriculum Module
- * Version: 3.4.0
+ * Version: 3.5.0
  *
  * EXPANSION
  * - Preserves the original ten Foundations of Psychology lesson IDs.
  * - Adds 24 structured lessons across four additional courses.
- * - Adds six lessons across three Biological Psychology modules.
+ * - Adds six lessons across three Biological Psychology modules.\n * - Adds advanced research methods, quantitative modeling, and prevention science curricula.
  * - Adds 12 structured lessons across Social Psychology and Personality Psychology.
  * - Adds six structured lessons in Clinical Psychology and Psychopathology.
  * - Adds six structured lessons in Forensic Psychology and Psychology & Law.
- * - Expands the curriculum to ten structured courses.
+ * - Expands the curriculum with three research-level courses and 27 lessons.
  * - Structured departments, courses, modules, and lessons.
  * - Individual learning objectives and vocabulary.
  * - Instructional content, applied examples, and key takeaways.
