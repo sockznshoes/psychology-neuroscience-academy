@@ -492,10 +492,25 @@
         <section class="corcon-classroom-view" data-classroom-view="assignments"><h3>Assignments & Submissions</h3>
           <form class="corcon-assignment-form" id="corcon-create-assignment">
             <strong>Create a classroom assignment</strong>
+            <label>Start from a CorCon assignment template
+              <select id="corcon-assignment-template" name="template">
+                <option value="">Start from a blank assignment</option>
+                <option value="critical-reading">Critical reading &amp; article appraisal</option>
+                <option value="research-proposal">Research proposal</option>
+                <option value="data-analysis">Data analysis &amp; interpretation</option>
+                <option value="case-synthesis">Case study synthesis</option>
+                <option value="literature-review">Literature review synthesis</option>
+                <option value="seminar">Seminar discussion brief</option>
+              </select>
+            </label>
             <input name="title" required minlength="2" maxlength="180" placeholder="Assignment title">
-            <textarea name="instructions" maxlength="10000" placeholder="Instructions for students"></textarea>
+            <textarea name="instructions" maxlength="8500" placeholder="Instructions for students"></textarea>
+            <label>Evaluation rubric (visible to students)
+              <textarea name="rubric" maxlength="3500" placeholder="List criteria and describe what strong work demonstrates."></textarea>
+            </label>
             <input name="resource_url" type="url" maxlength="2000" placeholder="Optional lesson or resource URL">
             <label>Due date <input name="due_at" type="datetime-local"></label>
+            <p class="corcon-classroom-muted">Templates provide a starting structure. Edit the instructions and rubric to match the course, level, accessibility needs, and learning objectives.</p>
             <button class="corcon-classroom-primary" type="submit">Publish assignment</button><p class="corcon-classroom-status" id="corcon-assignment-status"></p>
           </form>
           <div id="corcon-classroom-assignment-overview" class="corcon-classroom-assignments"><p class="corcon-classroom-muted">Loading assignments…</p></div>
@@ -570,16 +585,66 @@
       if(error){button.disabled=false;alert("Classroom could not be archived: "+error.message);return;}
       selectedClassroomId=null;detail.hidden=true;tiles.hidden=false;await renderTiles();
     });
-    detail.querySelector("#corcon-create-assignment").addEventListener("submit",async event=>{
+    const assignmentTemplates={
+      "critical-reading":{
+        title:"Critical Reading & Article Appraisal",
+        instructions:"Purpose: Evaluate a scholarly source by examining its question, theoretical context, methods, evidence, and limitations.\n\n1. Provide the full source citation and identify the research question.\n2. Summarize the theoretical or conceptual framework.\n3. Describe the design, sample, measures, and analytic approach.\n4. Summarize the findings without extending beyond what the authors report.\n5. Evaluate at least two strengths and two limitations.\n6. Explain how the source informs or challenges a broader research question.\n7. Identify one question that remains unanswered.\n\nUse your own words. Distinguish the authors' claims from your evaluation and cite the source accurately.",
+        rubric:"Research question and conceptual clarity: 0–4 points\nMethod and sample description: 0–4 points\nAccurate summary of findings: 0–4 points\nCritical evaluation of strengths and limitations: 0–4 points\nCitation quality and organization: 0–4 points"
+      },
+      "research-proposal":{
+        title:"Research Proposal",
+        instructions:"Purpose: Develop a feasible, evidence-informed research proposal. This is a planning exercise, not permission to recruit participants or collect data.\n\n1. State the research problem and specific question.\n2. Summarize relevant literature and identify the knowledge gap.\n3. Present a theoretical rationale and testable hypothesis or qualitative aims.\n4. Specify the proposed design, population, sampling approach, variables, and measures.\n5. Explain the analysis plan and how uncertainty will be communicated.\n6. Identify ethical considerations, privacy protections, and required review.\n7. Discuss limitations, feasibility, and alternative explanations.\n\nDo not contact participants or collect identifiable or sensitive data as part of this assignment.",
+        rubric:"Research question and rationale: 0–4 points\nEvidence synthesis and theory: 0–4 points\nDesign, sampling, and measurement alignment: 0–4 points\nAnalysis and interpretation plan: 0–4 points\nEthics, limitations, and feasibility: 0–4 points"
+      },
+      "data-analysis":{
+        title:"Data Analysis & Interpretation",
+        instructions:"Purpose: Analyze the supplied course dataset and communicate what the results do and do not establish. Use only the dataset attached or provided by the instructor.\n\n1. Identify the research question, variables, and units of analysis.\n2. Describe the sample and inspect distributions or category counts.\n3. Justify the statistical method in relation to the design and data structure.\n4. Report the estimate, uncertainty, and relevant effect-size information.\n5. Include an appropriate table or figure with clear labels.\n6. Interpret the result in plain language.\n7. Discuss assumptions, limitations, missing data, and plausible alternative explanations.\n\nDo not describe an association as causal without a design and assumptions that justify that interpretation.",
+        rubric:"Data description and quality checks: 0–4 points\nMethod choice and justification: 0–4 points\nAccuracy of calculations and presentation: 0–4 points\nInterpretation and uncertainty: 0–4 points\nLimitations and responsible conclusions: 0–4 points"
+      },
+      "case-synthesis":{
+        title:"Case Study Evidence Synthesis",
+        instructions:"Purpose: Integrate information from a fictional educational or research case using a contextual, evidence-informed framework.\n\n1. Identify the central question presented by the case.\n2. Separate observable information from assumptions and interpretations.\n3. Organize relevant biological, cognitive, developmental, relational, and environmental context where appropriate.\n4. Compare at least two plausible explanations supported by the supplied evidence.\n5. Identify what additional information would be needed before drawing stronger conclusions.\n6. Discuss limitations, uncertainty, and ethical considerations.\n7. Recommend appropriate research or support questions without making a diagnosis.\n\nUse only the fictional case materials supplied for this exercise. Do not add real identifying information.",
+        rubric:"Accurate case summary and evidence separation: 0–4 points\nCortex and Context integration: 0–4 points\nComparison of explanations: 0–4 points\nUncertainty and information gaps: 0–4 points\nEthical, contextual, and evidence-based reasoning: 0–4 points"
+      },
+      "literature-review":{
+        title:"Literature Review Synthesis",
+        instructions:"Purpose: Synthesize a body of scholarly literature around a focused question. This is not a sequence of unrelated article summaries.\n\n1. Define the question and scope of the review.\n2. Explain the source-selection approach and inclusion boundaries.\n3. Organize sources into themes, methods, or competing explanations.\n4. Compare similarities and differences in populations, measures, and findings.\n5. Evaluate the strength and limitations of the available evidence.\n6. Identify agreements, disagreements, and unresolved gaps.\n7. Explain what future research would help resolve the uncertainty.\n\nCite sources and make clear when a statement comes from a source versus your synthesis.",
+        rubric:"Question and review scope: 0–4 points\nSource selection and documentation: 0–4 points\nCross-source synthesis: 0–4 points\nCritical evaluation and research gaps: 0–4 points\nCitation accuracy and academic organization: 0–4 points"
+      },
+      "seminar":{
+        title:"Research Seminar Discussion",
+        instructions:"Purpose: Prepare a focused, evidence-based contribution to an academic discussion.\n\n1. State the central idea or question in one or two sentences.\n2. Present one claim supported by a credible source or course reading.\n3. Explain the evidence and identify an important limitation.\n4. Connect the topic to a second concept, method, or context.\n5. Pose one open-ended question that invites critical discussion.\n6. Respond respectfully to alternative interpretations and distinguish disagreement from evidence quality.",
+        rubric:"Clear central claim: 0–4 points\nUse of relevant evidence: 0–4 points\nCritical attention to limitations: 0–4 points\nConceptual connection: 0–4 points\nDiscussion question and academic communication: 0–4 points"
+      }
+    };
+    const assignmentForm=detail.querySelector("#corcon-create-assignment");
+    const templateSelect=assignmentForm.querySelector("#corcon-assignment-template");
+    templateSelect.addEventListener("change",()=>{
+      const template=assignmentTemplates[templateSelect.value];
+      if(!template)return;
+      const title=assignmentForm.querySelector('[name="title"]');
+      const instructions=assignmentForm.querySelector('[name="instructions"]');
+      const rubric=assignmentForm.querySelector('[name="rubric"]');
+      if(!title.value.trim()||title.value==="Untitled assignment")title.value=template.title;
+      instructions.value=template.instructions;
+      rubric.value=template.rubric;
+      setStatus(detail.querySelector("#corcon-assignment-status"),"Template loaded. Review and adapt the instructions and rubric before publishing.","info");
+    });
+    assignmentForm.addEventListener("submit",async event=>{
       event.preventDefault();
-      const form=event.currentTarget,values=new FormData(form),button=form.querySelector("button");
+      const form=event.currentTarget,values=new FormData(form),button=form.querySelector('button[type="submit"]');
       const feedback=detail.querySelector("#corcon-assignment-status");
       const currentUser=user(),due=String(values.get("due_at")||"");
+      const coreInstructions=String(values.get("instructions")||"").trim();
+      const rubric=String(values.get("rubric")||"").trim();
+      const combinedInstructions=coreInstructions+(rubric?"\n\nEVALUATION RUBRIC\n"+rubric:"");
+      if(combinedInstructions.length>10000){setStatus(feedback,"Instructions and rubric together must be no more than 10,000 characters.","error");return;}
+      if(!coreInstructions){setStatus(feedback,"Add assignment instructions before publishing.","error");return;}
       button.disabled=true;setStatus(feedback,"Publishing assignment…");
       const {error}=await client().from("classroom_assignments").insert({
         classroom_id:room.id,teacher_id:currentUser.id,
         title:String(values.get("title")||"").trim(),
-        instructions:String(values.get("instructions")||"").trim(),
+        instructions:combinedInstructions,
         resource_url:String(values.get("resource_url")||"").trim(),
         due_at:due?new Date(due).toISOString():null,published:true
       });
