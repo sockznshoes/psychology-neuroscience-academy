@@ -253,7 +253,9 @@ const DashboardModule = (() => {
       checkbox.checked = Boolean(task.completed);
 
       checkbox.addEventListener("change", () => {
-        task.completed = checkbox.checked;\n        task.done = checkbox.checked;\n        task.updatedAt = new Date().toISOString();
+        task.completed = checkbox.checked;
+        task.done = checkbox.checked;
+        task.updatedAt = new Date().toISOString();
 
         if (task.completed) {
           recordActivity(`Completed task: ${task.title}`);
