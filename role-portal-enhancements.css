@@ -1,0 +1,104 @@
+/* CORCON ROLE-SPECIFIC VISUAL SYSTEM */
+body[data-corcon-role="individual"] {
+  --corcon-role-accent: #987044;
+  --corcon-role-wash: #f7efdf;
+}
+body[data-corcon-role="student"] {
+  --corcon-role-accent: #a27b4d;
+  --corcon-role-wash: #f4eadb;
+}
+body[data-corcon-role="teacher"] {
+  --corcon-role-accent: #795344;
+  --corcon-role-wash: #eee4d8;
+}
+body[data-corcon-role="developer"] {
+  --corcon-role-accent: #8b663b;
+  --corcon-role-wash: #e9ded1;
+}
+body[data-corcon-role="individual"] .sidebar {
+  background: linear-gradient(180deg,#f5ecde,#eee1d0);
+}
+body[data-corcon-role="student"] .sidebar {
+  background: linear-gradient(180deg,#f0e6d9,#e8dccd);
+}
+body[data-corcon-role="teacher"] .sidebar {
+  background: linear-gradient(180deg,#eee4d9,#e6d9cc);
+}
+body[data-corcon-role="developer"] .sidebar {
+  background: linear-gradient(180deg,#e9ddd1,#dfd0c3);
+}
+.corcon-role-hero--individual {
+  background:
+    radial-gradient(circle at 86% 14%,rgba(152,112,68,.2),transparent 17rem),
+    linear-gradient(118deg,#fffaf1,#f4eadb 72%,#efe1ce);
+}
+.corcon-role-hero--student {
+  background:
+    radial-gradient(circle at 85% 12%,rgba(162,123,77,.2),transparent 16rem),
+    linear-gradient(118deg,#fffaf3,#f2e7d8 72%,#eadac8);
+}
+.corcon-role-hero--teacher {
+  background:
+    radial-gradient(circle at 84% 15%,rgba(121,83,68,.16),transparent 17rem),
+    linear-gradient(118deg,#fffaf4,#eee3d7 72%,#e8d8ca);
+}
+.corcon-role-hero--developer {
+  background:
+    radial-gradient(circle at 84% 15%,rgba(139,102,59,.2),transparent 17rem),
+    linear-gradient(118deg,#fffaf2,#eee1d4 72%,#e6d5c5);
+}
+.corcon-role-seal--individual {
+  border-radius: 30% 30% 48% 48%;
+  transform: rotate(-8deg);
+}
+.corcon-role-seal--individual span,
+.corcon-role-seal--individual small { transform: rotate(8deg); }
+.corcon-account-identity {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:center;
+  gap:3px;
+  margin-left:auto;
+  padding:6px 12px;
+  border-left:1px solid color-mix(in srgb,var(--corcon-gold) 45%,transparent);
+  min-width:0;
+}
+.corcon-account-identity-label {
+  color:var(--corcon-role-accent,var(--corcon-gold));
+  font:700 8px/1.3 var(--font-interface);
+  letter-spacing:.14em;
+}
+.corcon-account-identity strong {
+  max-width:190px;
+  overflow:hidden;
+  color:var(--color-heading);
+  font:700 11px/1.4 var(--font-interface);
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.corcon-role-action,
+.dashboard-card,
+.dashboard-stat-card,
+.dashboard-feature-panel {
+  animation: corcon-card-arrive .48s cubic-bezier(.2,.75,.25,1) both;
+  animation-delay:var(--corcon-stagger,0ms);
+}
+.corcon-role-action:focus-visible,
+.nav-link:focus-visible {
+  outline:3px solid color-mix(in srgb,var(--corcon-gold) 75%,transparent);
+  outline-offset:3px;
+}
+body[data-corcon-role="teacher"] .sidebar-heading { color:#765b4c; }
+body[data-corcon-role="developer"] .sidebar-heading { color:#755a3c; }
+body[data-corcon-role="individual"] .sidebar-heading { color:#8b6843; }
+@keyframes corcon-card-arrive {
+  from { opacity:0; transform:translateY(9px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media(max-width:720px) {
+  .corcon-account-identity { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .corcon-role-action,.dashboard-card,.dashboard-stat-card,.dashboard-feature-panel { animation:none; }
+}
