@@ -98,7 +98,7 @@ The CorCon structural quality workflow also inspects the SQL source of migration
 GitHub Actions runs two quality workflows:
 
 - **Validate academy JavaScript:** syntax checks, video catalogue and checkpoint coverage, vocabulary completeness, Learning Library and Examination Center checks, lesson study-set coverage and interactive flashcard accessibility (keyboard operation, visible focus, and announced flip state), and department application checks.
-- **CorCon Quality Checks:** verifies curriculum structure, unique course/module/lesson identifiers, lesson objectives and content, local asset references, account-sync integration, and required database migration files. It also runs the classroom experience regression audit for teacher Lesson Studio, announcements, discussions, classroom/student analytics, student lessons, private comprehension responses, and validated assignment submission flows.
+- **CorCon Quality Checks:** verifies curriculum structure, unique course/module/lesson identifiers, lesson objectives and content, local asset references, account-sync integration, and required database migration files. It also runs classroom regression checks and `scripts/validate-nine-phase-completion.cjs`, which checks all nine documented feature workstreams against the current application source.
 
 Run the local checks from the repository root:
 
@@ -108,6 +108,8 @@ node scripts/validate-video-library.cjs
 node scripts/validate-vocabulary.cjs
 node scripts/validate-study-sets.cjs
 node scripts/validate-departments.cjs
+node scripts/validate-classroom-experience.cjs
+node scripts/validate-nine-phase-completion.cjs
 ```
 
 ## Current curriculum baseline
