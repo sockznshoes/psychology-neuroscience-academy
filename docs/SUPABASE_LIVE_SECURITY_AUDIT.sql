@@ -3,6 +3,8 @@
 -- This script reads schema metadata only. It does not modify application data.
 -- It checks the complete current application table set, including
 -- classroom_assessment_assignments (which was omitted from the earlier inventory).
+-- Current assessment submission-integrity work is migration 022; this audit
+-- verifies its four student RPCs remain authenticated-only.
 
 -- 1. Expected application tables: existence, RLS, and policy coverage.
 with expected_tables(table_name) as (
@@ -119,7 +121,32 @@ where n.nspname = 'public'
   and p.proname like 'corcon_%'
 order by p.proname, pg_get_function_identity_arguments(p.oid);
 
--- 5. Inspect effective table privileges for assessment data. After migrations
+-- 5. Verify the four student assessment RPCs have the intended effective grants.
+-- These functions are SECURITY DEFINER and must not be callable by anon/PUBLIC.
+select
+  p.proname as function_name,
+  pg_get_userbyid(p.proowner) as function_owner,
+  p.prosecdef as security_definer,
+  exists (
+    select 1
+    from aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) acl
+    where acl.grantee = 0
+      and acl.privilege_type = 'EXECUTE'
+  ) as public_can_execute,
+  has_function_privilege('anon', p.oid, 'EXECUTE') as anon_can_execute,
+  has_function_privilege('authenticated', p.oid, 'EXECUTE') as authenticated_can_execute
+from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'public'
+  and p.proname in (
+    'corcon_start_assessment',
+    'corcon_submit_assessment',
+    'corcon_student_assessment_review',
+    'corcon_student_assessment_results'
+  )
+order by p.proname;
+
+-- 6. Inspect effective table privileges for assessment data. After migrations
 -- 018 and 021, authenticated should have SELECT but no direct INSERT/UPDATE/
 -- DELETE on definitions, questions, assignments, or submitted answer rows.
 select
@@ -142,6 +169,9 @@ from (
 order by table_name;
 
 -- Review output for:
+-- - The four student assessment RPCs should be SECURITY DEFINER, owned by
+--   the trusted database owner, with PUBLIC/anon execution false and
+--   authenticated execution true.
 -- - Any expected table where table_exists is false.
 -- - Any expected table where row_level_security_enabled is false.
 -- - Unexpected application tables that have RLS disabled.
