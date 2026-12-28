@@ -42,7 +42,7 @@ Supported actions:
 - `review_teacher_application`
 - `submit_teacher_application` (self-service only)
 
-Role choices are restricted to `student`, `teacher`, and `developer`. The function prevents an administrator from demoting their own Developer role and prevents removal of the final Developer account.
+Role choices are restricted to `student`, `teacher`, and `developer`. The function prevents an administrator from demoting their own Developer role, prevents removal of the final Developer account, and blocks suspension of any account that still has the Developer role. To suspend a non-final Developer account, another Developer must first reassign it to a non-Developer role.
 
 ## Deployment note
 
