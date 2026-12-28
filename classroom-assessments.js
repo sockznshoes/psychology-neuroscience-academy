@@ -310,12 +310,13 @@ function renderAttempt(card,attempt){
    const options=q.question_type==="true_false"&&(!Array.isArray(q.options)||!q.options.length)
     ?[{value:true,label:"True"},{value:false,label:"False"}]:(q.options||[]);
   let controls="";
+   const requiredAttr=q.required===false?"":" required";
   if(q.question_type==="multiple_choice"||q.question_type==="true_false"){
-   controls=options.map((o,j)=>'<label><input type="radio" name="q_'+esc(q.id)+'" value="'+esc(JSON.stringify(o.value))+'" required> '+esc(o.label)+'</label>').join("");
+   controls=options.map((o,j)=>'<label><input type="radio" name="q_'+esc(q.id)+'" value="'+esc(JSON.stringify(o.value))+'"' +requiredAttr+'> '+esc(o.label)+'</label>').join("");
   }else if(q.question_type==="multiple_select"){
    controls=options.map(o=>'<label><input type="checkbox" name="q_'+esc(q.id)+'" value="'+esc(JSON.stringify(o.value))+'"> '+esc(o.label)+'</label>').join("");
   }else{
-   controls='<textarea name="q_'+esc(q.id)+'" required maxlength="20000" placeholder="Write your response…"></textarea>';
+   controls='<textarea name="q_'+esc(q.id)+'"'+requiredAttr+' maxlength="20000" placeholder="Write your response…"></textarea>';
   }
   return '<section class="corcon-assessment-question"><h5>Question '+(i+1)+' · '+esc(q.points)+' point(s)</h5><strong>'+esc(q.prompt)+'</strong>'+controls+'</section>';
  }).join("")+'<button class="corcon-classroom-primary" type="submit">Submit assessment</button><p class="corcon-assessment-status" data-submit-status></p></form>';
