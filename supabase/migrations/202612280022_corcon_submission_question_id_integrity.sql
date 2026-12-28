@@ -53,7 +53,7 @@ begin
     where jsonb_typeof(submitted.item) is distinct from 'object'
        or jsonb_typeof(submitted.item->'question_id') is distinct from 'string'
        or (submitted.item->>'question_id') !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
-       or not (submitted.item ? 'response')
+       or jsonb_exists(submitted.item, 'response') is not true
   ) then
     raise exception 'Every submitted answer must include a valid question ID and response.';
   end if;
