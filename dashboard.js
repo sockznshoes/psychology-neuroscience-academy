@@ -50,7 +50,7 @@ const DashboardModule = (() => {
       }
     } catch (error) {
       console.error("Dashboard data loading failed:", error);
-    }
+    }    hydrateDashboardTasksFromPlanner();
   }
 
   function normalizeTask(task) {
@@ -586,8 +586,14 @@ const DashboardModule = (() => {
     data.tasks.unshift({
       id: createId(),
       title,
+      date: "",
+      category: "",
+      priority: "Normal",
+      description: "",
       completed: false,
-      createdAt: new Date().toISOString()
+      done: false,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
     });
 
     elements.taskInput.value = "";
@@ -661,6 +667,11 @@ const DashboardModule = (() => {
     loadData();
     buildInterface();
     renderAll();
+    window.addEventListener("corcon:tasks-updated", () => {
+      data.tasks = readPlannerTaskStore().map(normalizeTask);
+      saveData();
+      renderTasks();
+    });
     window.addEventListener("corcon:progress-changed", () => { renderStatistics(); renderLearningOverview(); });
     window.addEventListener("corcon:exam-completed", renderLearningOverview);
     window.setTimeout(renderLearningOverview, 0);
