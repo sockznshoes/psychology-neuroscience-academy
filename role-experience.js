@@ -102,7 +102,7 @@
       event.preventDefault();
       const destination = link.dataset.teacherDestination;
       const route = link.getAttribute("href").slice(1);
-      if (!window.Router?.navigate?.(route)) return;
+      if (typeof Router === "undefined" || !Router.navigate(route)) return;
       const hub = window.CorConTeacherClassrooms;
       if (hub?.navigateTo) {
         link.setAttribute("aria-busy", "true");
@@ -235,7 +235,7 @@
       lessons: "teacher-lessons", announcements: "teacher-announcements", discussions: "teacher-discussions"
     }[item[0]])));
     if (!requested || requested === "dashboard" || requested === "teacher-dashboard" || !validTeacherRoutes.has(requested)) {
-      window.Router?.navigate?.("teacher-dashboard");
+      if (typeof Router !== "undefined") Router.navigate("teacher-dashboard");
     }
   }
 
@@ -247,7 +247,7 @@
     developerLanding();
     const requested = window.location.hash.slice(1);
     const allowed = new Set(["developer-dashboard", "settings", "curriculum", "library", "academic-library", "corcon-institute", "research", "statistics", "encyclopedia", "neuroscience", "brain-atlas", "researchers", "case-studies", "knowledge-base"]);
-    if (!allowed.has(requested)) window.Router?.navigate?.("developer-dashboard");
+    if (!allowed.has(requested) && typeof Router !== "undefined") Router.navigate("developer-dashboard");
   }
 
   function applyExperience() {
