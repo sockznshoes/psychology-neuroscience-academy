@@ -219,7 +219,30 @@
       nav.querySelectorAll("a").forEach(link => { link.hidden = link.getAttribute("href") !== "#dashboard"; });
       nav.querySelectorAll(".sidebar-heading").forEach(item => { item.hidden = true; });
     }
-    $("#dashboard")?.classList.add("corcon-student-dashboard");
+    const dashboard = $("#dashboard");
+    dashboard?.classList.add("corcon-student-dashboard");
+    if (dashboard && !$(".corcon-role-hero--student", dashboard)) {
+      const eyebrow = $(".eyebrow", dashboard);
+      const heading = $("h1", dashboard);
+      const description = $(".welcome-description", dashboard);
+      const hero = document.createElement("header");
+      hero.className = "corcon-role-hero corcon-role-hero--student";
+      const copy = document.createElement("div");
+      copy.className = "corcon-role-hero-copy";
+      if (eyebrow) copy.append(eyebrow);
+      const kicker = document.createElement("p");
+      kicker.className = "corcon-role-kicker";
+      kicker.textContent = "YOUR CLASSROOM, YOUR NEXT STEP";
+      copy.append(kicker);
+      if (heading) copy.append(heading);
+      if (description) copy.append(description);
+      const seal = document.createElement("div");
+      seal.className = "corcon-role-seal";
+      seal.setAttribute("aria-hidden", "true");
+      seal.innerHTML = "<span>CC</span><small>STUDENT</small>";
+      hero.append(copy, seal);
+      dashboard.prepend(hero);
+    }
   }
 
   function setupTeacher() {
