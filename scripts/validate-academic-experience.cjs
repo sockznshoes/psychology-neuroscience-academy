@@ -60,6 +60,7 @@ const terms = vocabulary?.getTerms?.() || [];
 const banks = quizApi?.getQuestionBanks?.() || {};
 
 check(typeof curriculum?.openLesson === "function", "Curriculum public lesson-navigation API is missing.");
+check(typeof curriculum?.openCourse === "function", "Curriculum public course-overview navigation API is missing.");
 check(courses.length >= 11, "Expected at least 11 structured courses; found " + courses.length + ".");
 check(lessons.length >= 76, "Expected at least 76 structured lessons; found " + lessons.length + ".");
 check(terms.length >= 305, "Expected at least 305 academic vocabulary terms; found " + terms.length + ".");
@@ -131,7 +132,8 @@ check(questionCount >= 323, "Expected at least 323 accessible assessment questio
 check(lessonExperienceSource.includes("function addLessonJourney") &&
   lessonExperienceSource.includes("Course lesson navigation") &&
   lessonExperienceSource.includes("Previous lesson") &&
-  lessonExperienceSource.includes("Next lesson"),
+  lessonExperienceSource.includes("Next lesson") &&
+  lessonExperienceSource.includes("curriculum.openCourse(current.courseId)"),
   "Course-sequence lesson navigation is incomplete.");
 
 for (const key of [
@@ -164,8 +166,8 @@ check(Boolean(csvHandler) && !csvHandler.includes("response_text"),
   "Gradebook CSV export must not include private written-response text.");
 
 for (const [filename, marker] of [
-  ["curriculum.js", "research-integrity-course-20261227"],
-  ["lesson-experience.js", "course-lesson-navigation-20261227"],
+  ["curriculum.js", "course-overview-navigation-20261228"],
+  ["lesson-experience.js", "course-overview-navigation-20261228"],
   ["lesson-quizzes.js", "research-integrity-assessments-20261227"],
   ["vocabulary-expanded.js", "research-integrity-vocabulary-20261227"],
   ["academy-departments.js", "research-and-portfolio-exports-20261227"],
