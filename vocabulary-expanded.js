@@ -326,18 +326,6 @@
       related: ["Statistical power", "Effect size", "Sample size"]
     },
     {
-      term: "Type I error", category: "Statistics", level: "Intermediate",
-      definition: "An error in which a statistical test rejects a null hypothesis that is true under the specified model.",
-      example: "A study concludes that an intervention has an effect when the null model is actually true.",
-      related: ["Type II error", "False positive", "Significance level"]
-    },
-    {
-      term: "Type II error", category: "Statistics", level: "Intermediate",
-      definition: "An error in which a statistical test fails to reject a null hypothesis that is false under the specified model.",
-      example: "A study does not detect a real effect because the data provide insufficient evidence under the chosen test.",
-      related: ["Type I error", "False negative", "Statistical power"]
-    },
-    {
       term: "Null hypothesis", category: "Statistics", level: "Foundational",
       definition: "A statistical statement that specifies a reference condition, often no difference or no association, against which data are evaluated.",
       example: "A null hypothesis may state that the average scores in two study conditions are equal in the population.",
@@ -1410,12 +1398,6 @@
       definition: "A family of statistical models that represents data organized into nested or clustered levels, allowing relevant variation to be modeled at more than one level.",
       example: "A study models student outcomes while accounting for students nested within classrooms and schools.",
       related: ["Hierarchical data", "Intraclass correlation coefficient", "Random effects"]
-    },
-    {
-      term: "Intraclass correlation coefficient", category: "Statistics", level: "Research-level",
-      definition: "A family of coefficients describing the degree of similarity or clustering of measurements within groups, often used to quantify reliability or between-group variation.",
-      example: "A school study estimates how much variation in test scores is associated with differences between classrooms.",
-      related: ["Multilevel modeling", "Reliability", "Cluster sampling"]
     },
     {
       term: "Propensity score", category: "Statistics", level: "Research-level",
