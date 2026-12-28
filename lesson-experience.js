@@ -203,6 +203,66 @@
       .lesson-application-rubric-item input { margin-top: 4px; accent-color: #4e0000; }
       @media(max-width: 600px) { .lesson-application-intro, .lesson-application-objectives, .lesson-application-card, .lesson-application-rubric { padding: 15px; } }
 
+      .lesson-journey {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) auto;
+        gap: 12px;
+        align-items: center;
+        margin: 18px 0;
+        padding: 15px 17px;
+        border: 1px solid #ded3c5;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+      .lesson-journey-copy { min-width: 0; }
+      .lesson-journey-kicker {
+        margin: 0 0 4px;
+        color: #8b6a43;
+        font: 700 9px/1.5 system-ui, sans-serif;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+      }
+      .lesson-journey-title {
+        margin: 0;
+        color: #4e0000;
+        font: 700 15px/1.4 "Book Antiqua", Georgia, serif;
+      }
+      .lesson-journey-progress {
+        width: 100%;
+        height: 8px;
+        margin-top: 9px;
+        accent-color: #6e2938;
+      }
+      .lesson-journey-meta {
+        margin: 5px 0 0;
+        color: #766c63;
+        font: 11px/1.5 system-ui, sans-serif;
+      }
+      .lesson-journey-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 7px;
+      }
+      .lesson-journey-button {
+        padding: 9px 12px;
+        border: 1px solid #6e2938;
+        border-radius: 6px;
+        background: #6e2938;
+        color: #fffdf8;
+        font: 700 10px system-ui, sans-serif;
+        cursor: pointer;
+      }
+      .lesson-journey-button.secondary {
+        background: transparent;
+        color: #6e2938;
+      }
+      .lesson-journey-button:disabled { opacity: .45; cursor: not-allowed; }
+      @media(max-width:650px) {
+        .lesson-journey { grid-template-columns: 1fr; }
+        .lesson-journey-actions { justify-content: flex-start; }
+      }
+
       .lesson-tab-panel:focus {
         outline: none;
       }
@@ -373,6 +433,71 @@
     );
   }
 
+  function addLessonJourney(workspace, lessonId) {
+    const curriculum = window.CurriculumModule;
+    if (!lessonId || typeof curriculum?.openLesson !== "function") return;
+    const current = getCurriculumLessons().find(item => item.id === lessonId);
+    if (!current) return;
+
+    const courseLessons = getCurriculumLessons().filter(item => item.courseId === current.courseId);
+    const index = courseLessons.findIndex(item => item.id === lessonId);
+    if (index < 0) return;
+
+    const completed = new Set(curriculum.getCompletedLessons?.() || []);
+    const journey = document.createElement("section");
+    journey.className = "lesson-journey";
+    journey.setAttribute("aria-label", "Course lesson navigation");
+
+    const copy = document.createElement("div");
+    copy.className = "lesson-journey-copy";
+    const kicker = document.createElement("p");
+    kicker.className = "lesson-journey-kicker";
+    kicker.textContent = current.courseTitle + " · " + current.moduleTitle;
+    const title = document.createElement("h3");
+    title.className = "lesson-journey-title";
+    title.textContent = "Lesson " + (index + 1) + " of " + courseLessons.length + " · " + current.title;
+    const progress = document.createElement("progress");
+    progress.className = "lesson-journey-progress";
+    progress.max = courseLessons.length;
+    progress.value = index + 1;
+    progress.setAttribute("aria-label", "Position in course");
+    const meta = document.createElement("p");
+    meta.className = "lesson-journey-meta";
+    const courseCompleted = courseLessons.filter(item => completed.has(item.id)).length;
+    meta.textContent = courseCompleted + " of " + courseLessons.length + " lessons in this course marked complete.";
+    copy.append(kicker, title, progress, meta);
+
+    const actions = document.createElement("div");
+    actions.className = "lesson-journey-actions";
+    const previous = document.createElement("button");
+    previous.type = "button";
+    previous.className = "lesson-journey-button secondary";
+    previous.textContent = "Previous lesson";
+    previous.disabled = index === 0;
+    previous.addEventListener("click", () => curriculum.openLesson(courseLessons[index - 1].id));
+
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "lesson-journey-button";
+    next.textContent = index === courseLessons.length - 1 ? "Return to course" : "Next lesson";
+    next.addEventListener("click", () => {
+      if (index === courseLessons.length - 1) curriculum.openLesson(courseLessons[0].id);
+      else curriculum.openLesson(courseLessons[index + 1].id);
+    });
+
+    const overview = document.createElement("button");
+    overview.type = "button";
+    overview.className = "lesson-journey-button secondary";
+    overview.textContent = "Course overview";
+    overview.addEventListener("click", () => {
+      const back = workspace.querySelector("#lesson-back");
+      back?.click();
+    });
+    actions.append(previous, overview, next);
+    journey.append(copy, actions);
+    workspace.appendChild(journey);
+  }
+
   function organizeLesson(workspace) {
     if (workspace.dataset.lessonExperienceReady === "true") {
       return;
@@ -473,6 +598,7 @@
       }
     }
 
+    addLessonJourney(workspace, lessonId);
     workspace.dataset.lessonExperienceReady = "true";
 
     console.info(
