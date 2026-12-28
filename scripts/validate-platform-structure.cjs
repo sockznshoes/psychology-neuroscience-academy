@@ -76,6 +76,9 @@ console.log("[platform-audit] Referenced local stylesheets: " + localStyles.size
 console.log("[platform-audit] SQL migration files: " + migrationFiles.length);
 check(!assessmentUi.includes("data-assessment-sync"), "Teacher classroom UI must not expose a shared Academy catalog mutation control.");
 check(!/from\(["']classroom_assessment_assignments["']\)\s*\.\s*(insert|update|delete)\s*\(/i.test(assessmentUi), "Teacher assessment UI must not bypass the validated assignment RPC with direct table writes.");
+check(!/from\(["']corcon_assessments["']\)\s*\.\s*(insert|update|delete)\s*\(/i.test(assessmentUi), "Teacher assessment UI must not write assessment definitions outside the validated create RPC.");
+check(!/from\(["']corcon_assessment_questions["']\)\s*\.\s*(insert|update|delete)\s*\(/i.test(assessmentUi), "Teacher assessment UI must not write answer-key question rows directly.");
+check(!assessmentUi.includes("Sync Academy question bank above"), "Teacher assessment empty state must not refer to the removed catalog sync control.");
 check(assessmentUi.includes('rpc("corcon_assign_assessment"'), "Teacher assessment assignment must use the ownership-checked assignment RPC.");
 check(!/from\(["']corcon_assessment_answers["']\)\s*\.\s*update\s*\(/i.test(assessmentUi), "Teacher assessment UI must not directly rewrite submitted answer records.");
 check(assessmentUi.includes('rpc("corcon_grade_assessment_answer"'), "Teacher grading must use the validated grading RPC.");
