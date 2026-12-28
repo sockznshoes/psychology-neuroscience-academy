@@ -172,6 +172,35 @@ if (!academyAnswerValueMigration) {
   }
 }
 
+const classroomJoinRateLimitMigration = sources.find(item => item.file.startsWith("202612280025_"));
+if (!classroomJoinRateLimitMigration) {
+  fail("Classroom join-code rate-limit migration 025 is missing.");
+} else {
+  const source = classroomJoinRateLimitMigration.source.toLowerCase().replace(/\\s+/g, " ");
+  const requiredJoinGuards = [
+    "create table if not exists public.corcon_classroom_join_attempts",
+    "alter table public.corcon_classroom_join_attempts enable row level security",
+    "revoke all on table public.corcon_classroom_join_attempts from public, anon, authenticated",
+    "pg_advisory_xact_lock(hashtextextended(current_user_id::text, 0))",
+    "failed_attempts_value >= 5",
+    "now() + interval '15 minutes'",
+    "return null",
+    "delete from public.corcon_classroom_join_attempts",
+    "grant execute on function public.corcon_join_classroom(text) to authenticated"
+  ];
+  for (const guard of requiredJoinGuards) {
+    if (!source.includes(guard)) {
+      fail("Migration 025 is missing a classroom join-rate-limit guard: " + guard);
+    }
+  }
+  if (!source.includes("set row_security = off")) {
+    fail("Migration 025 must keep the SECURITY DEFINER enrollment function independent of recursive row policies.");
+  }
+  if (!source.includes("revoke all on function public.corcon_join_classroom(text) from public, anon")) {
+    fail("Migration 025 must revoke public and anonymous execution of the classroom join RPC.");
+  }
+}
+
 const manualGradingMigration = sources.find(item => item.file.startsWith("202612280023_"));
 if (!manualGradingMigration) {
   fail("Manual assessment grading boundary migration 023 is missing.");
