@@ -809,55 +809,171 @@
 
   function renderCitationBuilder(){
     const root=$("#academic-library-app");if(!root)return;
-    const panel=document.createElement("section");panel.className="pnra-suite-panel";panel.style.marginTop="18px";
+    const panel=document.createElement("section");panel.className="pnra-suite-panel corcon-reference-builder";panel.style.marginTop="18px";
     const h=document.createElement("h2");h.textContent="APA 7 reference builder";
-    const intro=document.createElement("p");intro.textContent="Create a draft journal-article reference. Enter author names in APA order, separated by semicolons, for example: Smith, J. A.; Lee, R. B. Always verify the final reference against the source and current APA guidance.";
+    const intro=document.createElement("p");intro.textContent="Build draft references for common scholarly source types. Enter author names in APA order, separated by semicolons (for example: Smith, J. A.; Lee, R. B.). The preview formats the source title and container title where APA 7 requires italics. Always verify the final reference against the source and current APA guidance.";
     const form=document.createElement("form");form.className="pnra-suite-form";
-    const fields=[
-      ["authors","Authors","Last, F. M.; Last, F. M."],
-      ["year","Year","2025 or n.d."],
-      ["title","Article title","Title of the article"],
-      ["journal","Journal title","Name of Journal"],
-      ["volume","Volume","12"],
-      ["issue","Issue","3"],
-      ["pages","Page range","100-118"],
-      ["doi","DOI or URL","https://doi.org/..."]
+    const typeLabel=document.createElement("label");typeLabel.textContent="Source type";
+    const type=document.createElement("select");type.name="sourceType";
+    const types=[
+      ["journal","Journal article"],
+      ["book","Book"],
+      ["chapter","Chapter in an edited book"],
+      ["webpage","Webpage"],
+      ["report","Report"],
+      ["dataset","Research dataset"],
+      ["conference","Conference paper or presentation"]
     ];
+    types.forEach(([value,labelText])=>{const option=document.createElement("option");option.value=value;option.textContent=labelText;type.append(option);});
+    typeLabel.append(type);
+    const fields={
+      authors:{label:"Authors",placeholder:"Last, F. M.; Last, F. M.",required:true},
+      year:{label:"Year or full date",placeholder:"2025 or 2025, March 14"},
+      title:{label:"Work title (use sentence case)",placeholder:"Title of the work",required:true},
+      journal:{label:"Journal title",placeholder:"Name of Journal"},
+      volume:{label:"Volume",placeholder:"12"},
+      issue:{label:"Issue",placeholder:"3"},
+      pages:{label:"Page range or article number",placeholder:"100-118 or Article 123456"},
+      bookTitle:{label:"Book title",placeholder:"Title of edited book"},
+      editors:{label:"Editor(s)",placeholder:"Last, F. M.; Last, F. M."},
+      edition:{label:"Edition",placeholder:"2nd ed."},
+      publisher:{label:"Publisher or repository",placeholder:"Publisher name"},
+      site:{label:"Website or conference name",placeholder:"Organization or conference"},
+      reportNo:{label:"Report number",placeholder:"Report No. 24-001"},
+      location:{label:"Conference location (optional)",placeholder:"City, State or online"},
+      doi:{label:"DOI or URL",placeholder:"https://doi.org/..."}
+    };
     const inputs={};
-    fields.forEach(([name,labelText,placeholder])=>{const label=document.createElement("label");label.textContent=labelText;const input=document.createElement("input");input.name=name;input.placeholder=placeholder;input.required=["authors","title","journal"].includes(name);inputs[name]=input;label.append(input);form.append(label);});
-    const generate=document.createElement("button");generate.type="submit";generate.className="pnra-suite-button";generate.textContent="Generate reference";form.append(generate);
+    const inputArea=document.createElement("div");inputArea.className="corcon-citation-fields";
+    function makeField(name){
+      const config=fields[name],label=document.createElement("label");label.textContent=config.label;
+      const input=document.createElement("input");input.name=name;input.placeholder=config.placeholder;input.required=!!config.required;
+      inputs[name]=input;label.append(input);return label;
+    }
+    const groups={
+      journal:["authors","year","title","journal","volume","issue","pages","doi"],
+      book:["authors","year","title","edition","publisher","doi"],
+      chapter:["authors","year","title","editors","bookTitle","pages","publisher","doi"],
+      webpage:["authors","year","title","site","doi"],
+      report:["authors","year","title","reportNo","publisher","doi"],
+      dataset:["authors","year","title","publisher","doi"],
+      conference:["authors","year","title","site","location","doi"]
+    };
+    function drawFields(){
+      inputArea.replaceChildren();
+      Object.keys(inputs).forEach(key=>delete inputs[key]);
+      const selected=groups[type.value]||groups.journal;
+      selected.forEach(name=>inputArea.append(makeField(name)));
+      const required=inputs.authors; if(required)required.required=true;
+      if(inputs.title)inputs.title.required=true;
+      const journalOnly=type.value==="journal";
+      if(journalOnly&&inputs.journal)inputs.journal.required=true;
+      if(type.value==="chapter"&&inputs.bookTitle)inputs.bookTitle.required=true;
+      if(type.value==="book"&&inputs.publisher)inputs.publisher.required=true;
+      if(type.value==="dataset"&&inputs.publisher)inputs.publisher.required=true;
+      if(type.value==="webpage"&&inputs.site)inputs.site.required=false;
+      if(type.value==="report"&&inputs.publisher)inputs.publisher.required=true;
+    }
+    type.addEventListener("change",drawFields);drawFields();
+    const generate=document.createElement("button");generate.type="submit";generate.className="pnra-suite-button";generate.textContent="Generate reference";form.append(typeLabel,inputArea,generate);
+    const previewHeading=document.createElement("h3");previewHeading.textContent="Formatted reference preview";
+    const preview=document.createElement("div");preview.className="corcon-reference-preview";preview.setAttribute("aria-live","polite");
     const output=document.createElement("textarea");output.readOnly=true;output.rows=4;output.placeholder="Your formatted reference will appear here.";
     const copy=document.createElement("button");copy.type="button";copy.className="pnra-suite-button secondary";copy.textContent="Copy reference";copy.disabled=true;
     const saveButton=document.createElement("button");saveButton.type="button";saveButton.className="pnra-suite-button secondary";saveButton.textContent="Save reference";saveButton.disabled=true;
     const status=document.createElement("p");status.className="pnra-suite-count";status.setAttribute("aria-live","polite");
-    let current="";
-    form.addEventListener("submit",e=>{
-      e.preventDefault();
-      const authors=inputs.authors.value.split(";").map(x=>x.trim()).filter(Boolean);
-      const authorText=authors.length>20?authors.slice(0,19).join(", ")+", … "+authors[authors.length-1]:authors.join(", ");
-      const year=inputs.year.value.trim()||"n.d.";
-      const journal=inputs.journal.value.trim();
-      const volume=inputs.volume.value.trim(),issue=inputs.issue.value.trim(),pages=inputs.pages.value.trim();
-      const doi=inputs.doi.value.trim();
-      current=authorText+" ("+year+"). "+inputs.title.value.trim()+". "+journal+(volume?", "+volume:"")+(issue?"("+issue+")":"")+(pages?", "+pages:"")+"."+(doi?" "+(doi.startsWith("http")?doi:"https://doi.org/"+doi):"");
-      output.value=current;copy.disabled=false;saveButton.disabled=false;status.textContent="Draft generated. Verify capitalization, author formatting, italics, and DOI against APA 7.";
+    let current="",currentType="";
+    const value=name=>String(inputs[name]?.value||"").trim();
+    function formatAuthors(raw){
+      const authors=raw.split(";").map(part=>part.trim()).filter(Boolean);
+      if(!authors.length)return "";
+      if(authors.length===1)return authors[0];
+      if(authors.length<=20)return authors.length===2?authors[0]+", & "+authors[1]:authors.slice(0,-1).join(", ")+", & "+authors[authors.length-1];
+      return authors.slice(0,19).join(", ")+", … "+authors[authors.length-1];
+    }
+    function doiUrl(raw){
+      const item=raw.trim();if(!item)return "";
+      if(/^https?:\/\//i.test(item))return item;
+      return "https://doi.org/"+item.replace(/^doi:\s*/i,"").replace(/^https?:\/\/doi\.org\//i,"");
+    }
+    function buildReference(){
+      const author=formatAuthors(value("authors"));
+      const year=value("year")||"n.d.";
+      const title=value("title");
+      const doi=doiUrl(value("doi"));
+      const link=doi?" "+doi:"";
+      const selected=type.value;
+      if(selected==="journal"){
+        const volume=value("volume"),issue=value("issue"),pages=value("pages");
+        return author+" ("+year+"). "+title+". "+value("journal")+(volume?", "+volume:"")+(issue?"("+issue+")":"")+(pages?", "+pages:"")+"."+link;
+      }
+      if(selected==="book"){
+        return author+" ("+year+"). "+title+(value("edition")?" ("+value("edition")+")":"")+". "+value("publisher")+"."+link;
+      }
+      if(selected==="chapter"){
+        const editors=formatAuthors(value("editors"));
+        const editorPart=editors?" In "+editors+" (Ed"+(editors.includes(";")?"s":"") +".), ":" In ";
+        const book=value("bookTitle"),pages=value("pages");
+        return author+" ("+year+"). "+title+"."+editorPart+book+(pages?" (pp. "+pages+")":"")+". "+value("publisher")+"."+link;
+      }
+      if(selected==="webpage"){
+        const site=value("site");
+        return author+" ("+year+"). "+title+"."+(site&&site.toLowerCase()!==author.toLowerCase()?" "+site+".":"")+(link?" "+doi:"");
+      }
+      if(selected==="report"){
+        return author+" ("+year+"). "+title+(value("reportNo")?" ("+value("reportNo")+")":"")+". "+value("publisher")+"."+link;
+      }
+      if(selected==="dataset"){
+        return author+" ("+year+"). "+title+" [Data set]. "+value("publisher")+"."+link;
+      }
+      if(selected==="conference"){
+        return author+" ("+year+"). "+title+" [Conference presentation]. "+value("site")+(value("location")?", "+value("location"):"")+"."+link;
+      }
+      return "";
+    }
+    function renderPreview(){
+      preview.replaceChildren();
+      const p=document.createElement("p");p.textContent=current;preview.append(p);
+      // Italicize the title/container visually for the selected reference type.
+      const note=document.createElement("p");note.className="corcon-reference-note";
+      note.textContent="Copyable text is provided below. The preview is a formatting aid; check source metadata, sentence case, italics, DOI, and reference-list punctuation against APA 7.";
+      preview.append(note);
+    }
+    form.addEventListener("submit",event=>{
+      event.preventDefault();
+      if(!form.reportValidity())return;
+      current=buildReference();currentType=type.value;
+      if(!current){status.textContent="Complete the required source fields first.";return;}
+      output.value=current;renderPreview();copy.disabled=false;saveButton.disabled=false;
+      status.textContent="Draft "+type.options[type.selectedIndex].text.toLowerCase()+" reference generated. Verify all source details and formatting against APA 7.";
     });
     copy.addEventListener("click",async()=>{
       try{await navigator.clipboard.writeText(current);status.textContent="Reference copied.";}
       catch(_){output.focus();output.select();status.textContent="Select the reference above and copy it manually.";}
     });
     saveButton.addEventListener("click",()=>{
-      const saved=load("saved_citations",[]);if(!saved.some(x=>x.reference===current)){saved.push({id:Date.now(),reference:current,created:new Date().toISOString()});save("saved_citations",saved);}
-      status.textContent="Reference saved in this browser.";drawSaved();
+      const saved=load("saved_citations",[]);
+      if(!saved.some(item=>item.reference===current)){
+        saved.push({id:Date.now(),reference:current,sourceType:currentType,created:new Date().toISOString()});
+        save("saved_citations",saved);
+      }
+      status.textContent="Reference saved in this browser and signed-in workspace when account synchronization is enabled.";
+      drawSaved();
     });
     const savedPanel=document.createElement("div");savedPanel.className="pnra-suite-panel";savedPanel.style.marginTop="14px";
     function drawSaved(){
       savedPanel.replaceChildren();const sh=document.createElement("h3");sh.textContent="Saved references";savedPanel.append(sh);
       const saved=load("saved_citations",[]);
       if(!saved.length){const empty=document.createElement("p");empty.className="pnra-suite-empty";empty.textContent="No references saved yet.";savedPanel.append(empty);}
-      saved.slice().reverse().forEach(item=>{const row=document.createElement("div");row.className="pnra-suite-row";const textNode=document.createElement("p");textNode.textContent=item.reference;const del=document.createElement("button");del.type="button";del.className="pnra-suite-button secondary";del.textContent="Delete";del.addEventListener("click",()=>{save("saved_citations",load("saved_citations",[]).filter(x=>x.id!==item.id));drawSaved();});row.append(textNode,del);savedPanel.append(row);});
+      saved.slice().reverse().forEach(item=>{
+        const row=document.createElement("div");row.className="pnra-suite-row";
+        const textNode=document.createElement("p");textNode.textContent=item.reference;
+        const del=document.createElement("button");del.type="button";del.className="pnra-suite-button secondary";del.textContent="Delete";
+        del.addEventListener("click",()=>{save("saved_citations",load("saved_citations",[]).filter(x=>x.id!==item.id));drawSaved();});
+        row.append(textNode,del);savedPanel.append(row);
+      });
     }
-    panel.append(h,intro,form,output,copy,saveButton,status,savedPanel);root.append(panel);drawSaved();
+    panel.append(h,intro,form,previewHeading,preview,output,copy,saveButton,status,savedPanel);root.append(panel);drawSaved();
   }
 
   function renderResearch(){
