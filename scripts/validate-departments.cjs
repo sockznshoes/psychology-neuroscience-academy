@@ -3,7 +3,7 @@ const fs=require("node:fs");
 const html=fs.readFileSync("index.html","utf8");
 const authenticatedLoader=fs.readFileSync("supabase-auth.js","utf8");
 const source=fs.readFileSync("academy-departments.js","utf8");
-const ids=["encyclopedia","neuroscience","brain-atlas","research","statistics","academic-library","researchers","case-studies","concept-maps","knowledge-base","notebook","planner","analytics","portfolio","settings"];
+const ids=["encyclopedia","neuroscience","brain-atlas","research","corcon-institute","statistics","academic-library","researchers","case-studies","concept-maps","knowledge-base","notebook","planner","analytics","portfolio","settings"];
 const errors=[];
 for(const id of ids)if(!html.includes('id="'+id+'-app"'))errors.push("Missing application mount: "+id);
 if(!html.includes('src="academy-departments.js')&&!authenticatedLoader.includes('"academy-departments.js'))errors.push("Department suite script is not loaded by the authenticated module loader.");
@@ -33,4 +33,4 @@ if(!source.includes("AcademyVocabularyPractice")||!source.includes("AcademyLesso
 if(!source.includes("academy_progress")||!source.includes("pnra_video_checkpoint_answers_v1"))errors.push("Full learning-progress backup and restore is incomplete.");
 if(errors.length){errors.forEach(x=>console.error("[department-audit]",x));process.exit(1);}
 console.log("[department-audit] All "+ids.length+" department mounts are connected.");
-console.log("[department-audit] Research, statistics, citation, atlas, case analysis, planner, and workspace tools detected.");
+console.log("[department-audit] Research, CorCon Institute, statistics, citation, atlas, case analysis, planner, and workspace tools detected.");
