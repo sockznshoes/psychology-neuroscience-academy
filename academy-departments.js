@@ -495,7 +495,7 @@
   const configs = {
     encyclopedia: {title:"Psychology Encyclopedia",subtitle:"Long-form explanations of psychological concepts, theories, and mechanisms.",data:records.encyclopedia,kind:"entry"},
     neuroscience: {title:"Neuroscience Center",subtitle:"Explore brain structures, neural systems, cells, and chemical signalling.",data:records.neuroscience,kind:"entry"},
-    researchers: {title:"Researcher Database",subtitle:"A starting index of influential contributors and their scholarly work.",data:records.researchers,kind:"entry"},
+    researchers: {title:"Researcher Database",subtitle:"Explore influential contributors across psychology, neuroscience, developmental science, research methods, and prevention science. Use the linked scholarly search to locate original publications and verify author identity.",data:records.researchers,kind:"researcher"},
     "case-studies": {title:"Case Study Library",subtitle:"Fictional educational vignettes for research reasoning. These are not clinical cases.",data:records.cases,kind:"case"},
     "academic-library": {title:"Academic Library",subtitle:"A curated gateway to scholarly databases, open repositories, and research guidance.",data:records.library,kind:"resource"},
     "knowledge-base": {title:"Knowledge Base",subtitle:"A cross-disciplinary reference index connecting concepts and related ideas.",data:records.encyclopedia.concat(records.neuroscience),kind:"entry"}
@@ -524,6 +524,15 @@
       article.append(response,saveResponse,saved);
     } else if (kind === "resource") {
       const a = document.createElement("a"); a.href = extra; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "Visit resource";
+      article.append(a);
+    } else if (kind === "researcher") {
+      if (extra) {
+        const rel = document.createElement("p"); rel.className = "pnra-suite-related"; rel.textContent = "Research themes: " + extra; article.append(rel);
+      }
+      const a = document.createElement("a");
+      a.href = "https://scholar.google.com/scholar?q=" + encodeURIComponent(title);
+      a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.textContent = "Find scholarly publications";
       article.append(a);
     } else if (extra) {
       const rel = document.createElement("p"); rel.className = "pnra-suite-related"; rel.textContent = "Related: " + extra; article.append(rel);
