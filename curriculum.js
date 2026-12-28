@@ -2940,8 +2940,26 @@
       ))
     );
     const readings = CORCON_RESEARCH_READINGS[id] || [];
+    const lensFramework = {
+      "advanced-research-methods": {
+        cortex: "What construct, cognitive or behavioral process, measurement decision, or proposed mechanism is being examined? How is it represented in the study design?",
+        context: "Which population, developmental stage, recruitment setting, language, culture, institutional conditions, or social relationships shape the meaning and limits of the research question?"
+      },
+      "quantitative-analysis-modeling": {
+        cortex: "What data-generating process, measurement model, distribution, or parameter is the analysis trying to describe? What assumptions connect the observed values to the construct?",
+        context: "How do sampling, clustering, missingness, study design, population composition, and the decision context affect the estimates and their interpretation?"
+      },
+      "prevention-science-program-evaluation": {
+        cortex: "Which developmental, cognitive, emotional, behavioral, or relational mechanisms might a prevention strategy influence, and what evidence would indicate change?",
+        context: "Which family, school, community, organizational, cultural, economic, and policy conditions enable or constrain prevention, implementation, access, and sustainability?"
+      }
+    }[id];
     course.modules.forEach(module => module.lessons.forEach(lesson => {
       lesson.content.furtherReading = readings;
+      lesson.content.corconLenses = {
+        cortex: lensFramework.cortex + " Apply this lens to: " + lesson.title + ".",
+        context: lensFramework.context + " Apply this lens to: " + lesson.title + "."
+      };
     }));
     return course;
   }
@@ -4458,6 +4476,25 @@
                 `).join("")}
               </ul>
             </section>
+
+            ${content.corconLenses ? `
+              <section class="lesson-panel corcon-two-lens-panel">
+                <h3>The CorCon two-lens reading</h3>
+                <p>Use both lenses before deciding what the evidence means. Neither lens replaces the other.</p>
+                <div class="corcon-lens-reading-grid">
+                  <article>
+                    <p class="corcon-lens-label">CORTEX LENS</p>
+                    <h4>Examine the process</h4>
+                    <p>${escapeHTML(content.corconLenses.cortex)}</p>
+                  </article>
+                  <article>
+                    <p class="corcon-lens-label">CONTEXT LENS</p>
+                    <h4>Examine the conditions</h4>
+                    <p>${escapeHTML(content.corconLenses.context)}</p>
+                  </article>
+                </div>
+              </section>
+            ` : ""}
 
             ${Array.isArray(content.furtherReading) && content.furtherReading.length ? `
               <section class="lesson-panel lesson-further-reading">
