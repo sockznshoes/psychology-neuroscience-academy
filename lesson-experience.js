@@ -481,7 +481,7 @@
     next.className = "lesson-journey-button";
     next.textContent = index === courseLessons.length - 1 ? "Return to course" : "Next lesson";
     next.addEventListener("click", () => {
-      if (index === courseLessons.length - 1) curriculum.openLesson(courseLessons[0].id);
+      if (index === courseLessons.length - 1) curriculum.openCourse(current.courseId);
       else curriculum.openLesson(courseLessons[index + 1].id);
     });
 
@@ -490,8 +490,7 @@
     overview.className = "lesson-journey-button secondary";
     overview.textContent = "Course overview";
     overview.addEventListener("click", () => {
-      const back = workspace.querySelector("#lesson-back");
-      back?.click();
+      curriculum.openCourse(current.courseId);
     });
     actions.append(previous, overview, next);
     journey.append(copy, actions);
