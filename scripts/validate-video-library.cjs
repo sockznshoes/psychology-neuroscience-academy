@@ -287,6 +287,25 @@ if (!library || !banks) {
     }
   }
 
+  // These two recordings expose publisher-provided chapter markers. Keep
+  // each checkpoint on its corresponding chapter boundary and label it as
+  // chapter-based rather than estimated.
+  const publishedChapterAnchors = {
+    "_g5G01xOmMo": [48, 558, 1220, 1542],
+    "38AAVQoXaBE": [24, 135, 214, 302]
+  };
+
+  for (const [videoId, expectedTimes] of Object.entries(publishedChapterAnchors)) {
+    const questions = banks[videoId] || [];
+    const actualTimes = questions.map(question => question.time);
+    if (JSON.stringify(actualTimes) !== JSON.stringify(expectedTimes)) {
+      fail("Published chapter checkpoints do not match the source markers: " + videoId);
+    }
+    if (questions.some(question => question.timingBasis !== "chapter")) {
+      fail("Published chapter checkpoints are incorrectly labeled as estimated: " + videoId);
+    }
+  }
+
   const bankedVideoIds = new Set([...bankIds, ...legacyVideoIds]);
   const missingVideos = allVideos.filter(video => !bankedVideoIds.has(video.videoId));
   const coverage = allVideos.length
