@@ -192,6 +192,9 @@
       metrics.append(metric);
     });
     root.append(metrics);
+    const instituteTools = node("div", "cci-workspace-actions");
+    instituteTools.append(action("Export Institute workspace backup", () => window.CorConInstitute?.exportBackup?.(), true));
+    root.append(instituteTools);
 
     const tabs = node("nav", "cci-tabs");
     tabs.setAttribute("aria-label", "CorCon Institute workspaces");
