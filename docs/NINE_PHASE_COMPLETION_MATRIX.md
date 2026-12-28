@@ -49,9 +49,9 @@ The vocabulary catalogue contains **343 unique terms across its existing categor
 
 **Status: Implemented within the verified-resource scope**
 
-The video catalogue covers **64 of the 76 curriculum lessons**, with **225 unique recordings and 751 linked checkpoint questions**. Checkpoints include multiple-choice and written-response formats. The player and timeline support opening the selected checkpoint and distinguishing publisher chapter markers from estimated topic-aligned placements.
+The video catalogue covers **64 of the 103 current curriculum lessons**, with **225 unique recordings and 751 linked checkpoint questions**. Checkpoints include multiple-choice and written-response formats. The player and timeline support opening the selected checkpoint and distinguishing publisher chapter markers from estimated topic-aligned placements.
 
-The other **12 lessons are intentionally resource-only**, with curated academic links instead of unverified video IDs or invented checkpoint timestamps. They remain part of the 76-lesson curriculum and are not represented as having embedded video.
+The original 76-lesson curriculum included **12 intentionally resource-only lessons**, with curated academic links instead of unverified video IDs or invented checkpoint timestamps. The 27 newly added Research-level lessons are fully written and assessed but are not yet included in embedded video coverage. The video catalogue must not describe them as video-enabled until recordings and aligned checkpoint banks are curated.
 
 **Where it appears:** Open a video-enabled lesson and use its Video Learning panel and checkpoint timeline; resource-only lessons show their curated external academic resources.
 
