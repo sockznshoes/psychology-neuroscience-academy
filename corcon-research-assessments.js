@@ -111,5 +111,6 @@
       " research lesson banks and " + totalQuestions + " questions.");
   }
 
-  document.addEventListener("corcon:academy-ready", initialize, { once: true });
+  if (window.AcademyLessonQuizzes && window.CurriculumModule) initialize();
+  else document.addEventListener("corcon:academy-ready", initialize, { once: true });
 })();
