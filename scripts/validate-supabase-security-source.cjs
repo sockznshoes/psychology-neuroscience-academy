@@ -131,8 +131,8 @@ if (!submissionIntegrityMigration) {
     "every submitted answer must include a valid question id and response",
     "a question can only be answered once per submission",
     "a submitted answer references a question outside this assessment",
-    "group by submitted.item->>'question_id'",
-    "question.id::text = submitted.item->>'question_id'"
+    "group by lower(submitted.item->>'question_id')",
+    "lower(question.id::text) = lower(submitted.item->>'question_id')"
   ];
   for (const check of requiredIntegrityChecks) {
     if (!source.includes(check)) {
