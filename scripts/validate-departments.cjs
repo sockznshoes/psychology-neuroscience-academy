@@ -2,6 +2,7 @@
 const fs=require("node:fs");
 const html=fs.readFileSync("index.html","utf8");
 const authenticatedLoader=fs.readFileSync("supabase-auth.js","utf8");
+const teacherClassrooms=fs.readFileSync("teacher-classrooms.js","utf8");
 const source=fs.readFileSync("academy-departments.js","utf8");
 const ids=["encyclopedia","neuroscience","brain-atlas","research","corcon-institute","statistics","academic-library","researchers","case-studies","concept-maps","knowledge-base","notebook","planner","analytics","portfolio","settings"];
 const errors=[];
@@ -13,13 +14,19 @@ if(!source.includes("localStorage")||!source.includes("Export Academy workspace"
 if(!source.includes("portfolio_entries")||!source.includes("corcon-academic-portfolio.html"))errors.push("Academic Portfolio creation/export is incomplete.");
 if(!source.includes("Pearson correlation")||!source.includes("Cohen's d"))errors.push("Advanced statistics tools are missing.");
 if(!source.includes("Research design builder")||!source.includes("APA 7 reference builder"))errors.push("Research planning or citation builder is missing.");
-if(!source.includes("Journal article")||!source.includes("Chapter in an edited book")||!source.includes("Research dataset")||!source.includes("Conference paper or presentation"))errors.push("APA 7 reference builder is missing scholarly source formats.");
+if(!["Journal article","Book","Chapter in an edited book","Webpage","Report","Research dataset","Conference paper or presentation"].every(label=>source.includes(label)))errors.push("APA 7 reference builder is missing scholarly source formats.");
+if(!source.includes("ClipboardItem")||!source.includes("text/html")||!source.includes("Formatted reference preview"))errors.push("APA 7 reference builder is missing formatted preview or rich-text copying.");
 if(!source.includes("Due in 7 days")||!source.includes("Overdue")||!source.includes("Search tasks")||!source.includes("Planner tasks overdue"))errors.push("Academic Planner deadline, search, or analytics tools are incomplete.");
 if(!source.includes("Vocabulary terms due for review")||!source.includes("dueTerms?.length"))errors.push("Learning analytics is not connected to spaced-repetition due reviews.");
 if(!source.includes("Literature review evidence matrix")||!source.includes("research_evidence"))errors.push("Literature review evidence matrix is missing.");
 if(!["Research Data Lab","Scholarly Resource Shelf","Research Symposium"].every(label=>source.includes(label)))errors.push("Research Studio is missing its data lab, scholarly resource shelf, or symposium workspace.");
 if(!["research_data_analyses","scholarly_resources","research_symposium_submissions"].every(key=>source.includes(key)))errors.push("Research Studio records are not included in workspace persistence and backup.");
 if(!source.includes("pnra_lesson_applications_v1"))errors.push("Lesson application responses are not included in workspace backup and restore.");
+if(!source.includes("pnra_corcon_institute_v1")||!source.includes("data.corcon_institute"))errors.push("CorCon Institute workspace is not included in the academy backup and restore.");
+if(!source.includes("readingMode")||!source.includes("readingWidth")||!source.includes("highContrast"))errors.push("CorCon reading and high-contrast accessibility settings are incomplete.");
+if(!authenticatedLoader.includes("corcon-institute.js?v=corcon-institute-export-backup-20261228")||!authenticatedLoader.includes("vocabulary-explorer.js?v=corcon-index-search-20261228"))errors.push("CorCon Institute or universal glossary search is not loaded by the authenticated bootstrap.");
+if(!teacherClassrooms.includes("critical-reading")||!teacherClassrooms.includes("research-proposal")||!teacherClassrooms.includes("data-analysis")||!teacherClassrooms.includes("case-synthesis")||!teacherClassrooms.includes("literature-review")||!teacherClassrooms.includes("seminar"))errors.push("Teacher classroom assignment templates are incomplete.");
+if(!teacherClassrooms.includes("EVALUATION RUBRIC")||!teacherClassrooms.includes("combinedInstructions"))errors.push("Teacher assignment templates must publish editable rubrics with assignment instructions.");
 if(!source.includes("AcademyLessonApplications"))errors.push("Applied learning progress is not connected to analytics.");
 if(!source.includes("Save analysis")||!source.includes("Saved study outlines"))errors.push("Case analysis or research outline persistence is missing.");
 if(!source.includes("saved_citations")||!source.includes("pnra_examination_center_history_v1"))errors.push("Workspace backup is missing saved citations or exam history.");
@@ -29,7 +36,7 @@ if(countBetween("neuroscience: [","    researchers: [")<25)errors.push("Neurosci
 if(countBetween("researchers: [","    cases: [")<20)errors.push("Researcher Database needs a broader reference collection.");
 if(countBetween("cases: [","    library: [")<10)errors.push("Case Study Library needs more learning scenarios.");
 if(!source.includes("Crossref")||!source.includes("EQUATOR Network"))errors.push("Academic Library research resources are incomplete.");
-if(!source.includes("pnra-dark-academia")||!source.includes("pnra-large-text")||!source.includes("pnra-reduced-motion"))errors.push("Appearance and accessibility settings are incomplete.");
+if(!source.includes("pnra-dark-academia")||!source.includes("pnra-large-text")||!source.includes("pnra-reduced-motion")||!source.includes("pnra-reading-mode")||!source.includes("pnra-high-contrast")||!source.includes("readingWidth"))errors.push("Appearance and accessibility settings are incomplete.");
 if(!source.includes("AcademyVocabularyPractice")||!source.includes("AcademyLessonVideos")||!source.includes("CurriculumModule")||!source.includes("DashboardModule"))errors.push("Progress analytics is not connected to all learning systems.");
 if(!source.includes("academy_progress")||!source.includes("pnra_video_checkpoint_answers_v1"))errors.push("Full learning-progress backup and restore is incomplete.");
 if(errors.length){errors.forEach(x=>console.error("[department-audit]",x));process.exit(1);}
