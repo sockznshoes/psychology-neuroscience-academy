@@ -13,6 +13,7 @@ if(!source.includes("localStorage")||!source.includes("Export Academy workspace"
 if(!source.includes("portfolio_entries")||!source.includes("corcon-academic-portfolio.html"))errors.push("Academic Portfolio creation/export is incomplete.");
 if(!source.includes("Pearson correlation")||!source.includes("Cohen's d"))errors.push("Advanced statistics tools are missing.");
 if(!source.includes("Research design builder")||!source.includes("APA 7 reference builder"))errors.push("Research planning or citation builder is missing.");
+if(!source.includes("Journal article")||!source.includes("Chapter in an edited book")||!source.includes("Research dataset")||!source.includes("Conference paper or presentation"))errors.push("APA 7 reference builder is missing scholarly source formats.");
 if(!source.includes("Due in 7 days")||!source.includes("Overdue")||!source.includes("Search tasks")||!source.includes("Planner tasks overdue"))errors.push("Academic Planner deadline, search, or analytics tools are incomplete.");
 if(!source.includes("Vocabulary terms due for review")||!source.includes("dueTerms?.length"))errors.push("Learning analytics is not connected to spaced-repetition due reviews.");
 if(!source.includes("Literature review evidence matrix")||!source.includes("research_evidence"))errors.push("Literature review evidence matrix is missing.");
