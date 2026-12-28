@@ -27,6 +27,7 @@ const APP_CONFIG = Object.freeze({
     "flashcards",
     "examinations",
     "research",
+    "corcon-institute",
     "statistics",
     "academic-library",
     "researchers",
@@ -278,7 +279,7 @@ const EventBus = {
 
 /* ------------------------------------------------------------
    06. ROUTING AND NAVIGATION SYSTEM
-   Supports all 20 academy departments.
+   Supports all 21 academy destinations.
    ------------------------------------------------------------ */
 
 const Router = {
