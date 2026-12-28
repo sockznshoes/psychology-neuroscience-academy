@@ -30,7 +30,7 @@
     "examination-center.js?v=exam-review-filters-20261226",
     "vocabulary.js",
     "vocabulary-expanded.js?v=corcon-research-glossary-20261228",
-    "vocabulary-explorer.js",
+    "vocabulary-explorer.js?v=corcon-index-search-20261228",
     "vocabulary-practice.js?v=accessible-session-progress-20261227",
     "https://unpkg.com/three@0.137.0/build/three.min.js",
     "https://unpkg.com/three@0.137.0/examples/js/loaders/GLTFLoader.js",
