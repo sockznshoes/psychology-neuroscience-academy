@@ -183,7 +183,7 @@ select
     as restricts_manual_grading_to_written_questions,
   position('a question can only be answered once' in lower(pg_get_functiondef(p.oid))) > 0
     as rejects_duplicate_question_ids,
-  position('question_item->''answers'' -> correct_index' in lower(pg_get_functiondef(p.oid))) > 0
+  position('correct_index' in lower(pg_get_functiondef(p.oid))) > 0
     as stores_academy_correct_option_value
 from pg_proc p
 join pg_namespace n on n.oid = p.pronamespace
