@@ -485,7 +485,20 @@
   window.AcademyVocabularyExplorer = {
     initialize,
     refresh: render,
-    getState: () => ({ ...state })
+    getState: () => ({ ...state }),
+    searchTerm: (term) => {
+      state.search = String(term || "").trim();
+      state.category = "";
+      state.level = "";
+      state.page = 1;
+      const input = document.getElementById("ve-search");
+      const category = document.getElementById("ve-category");
+      const level = document.getElementById("ve-level");
+      if (input) input.value = state.search;
+      if (category) category.value = "";
+      if (level) level.value = "";
+      render();
+    }
   };
 
   document.addEventListener("corcon:academy-ready", initialize, { once: true });
