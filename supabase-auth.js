@@ -38,7 +38,7 @@
     "academy-departments.js?v=research-and-portfolio-exports-20261227",
     "developer-dashboard.js?v=developer-assessment-panel-layout-20261228",
     "teacher-application.js?v=teacher-destination-pages-20261226",
-    "teacher-classrooms.js?v=formula-safe-gradebook-20261228",
+    "teacher-classrooms.js?v=formula-safe-gradebook2-20261228",
     "classroom-assessments.js?v=assessment-security-final-20261228",
     "classroom-learning.js?v=student-data-error-guards-20261227"
   ];
