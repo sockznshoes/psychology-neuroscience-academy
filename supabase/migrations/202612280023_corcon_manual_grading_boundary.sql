@@ -15,6 +15,7 @@ set search_path = pg_catalog, public
 as $function$
 declare
   attempt_id_value uuid;
+  graded_answer_id uuid;
   attempt_row public.corcon_assessment_attempts%rowtype;
   answer_row public.corcon_assessment_answers%rowtype;
   assignment_row public.classroom_assessment_assignments%rowtype;
@@ -99,9 +100,9 @@ begin
       is_correct = (p_points = question_row.points)
   where id = answer_row.id
     and attempt_id = attempt_row.id
-  returning id into attempt_id_value;
+  returning id into graded_answer_id;
 
-  if attempt_id_value is null then
+  if graded_answer_id is null then
     raise exception 'The written response could not be graded.';
   end if;
 
