@@ -80,6 +80,7 @@ check(!/from\(["']corcon_assessments["']\)\s*\.\s*(insert|update|delete)\s*\(/i.
 check(!/from\(["']corcon_assessment_questions["']\)\s*\.\s*(insert|update|delete)\s*\(/i.test(assessmentUi), "Teacher assessment UI must not write answer-key question rows directly.");
 check(!assessmentUi.includes("Sync Academy question bank above"), "Teacher assessment empty state must not refer to the removed catalog sync control.");
 check(assessmentUi.includes('rpc("corcon_assign_assessment"'), "Teacher assessment assignment must use the ownership-checked assignment RPC.");
+check(assessmentUi.includes("optionRows.find(option=>String(option.value)===String(value))"), "Teacher answer review must resolve correct-answer labels by stored option value.");
 check(!/from\(["']corcon_assessment_answers["']\)\s*\.\s*update\s*\(/i.test(assessmentUi), "Teacher assessment UI must not directly rewrite submitted answer records.");
 check(assessmentUi.includes('rpc("corcon_grade_assessment_answer"'), "Teacher grading must use the validated grading RPC.");
 check(assessmentUi.includes("questions[index]?.required!==true") && assessmentUi.includes("Answer every required question before submitting."), "Student assessment form must validate required responses before submitting.");
