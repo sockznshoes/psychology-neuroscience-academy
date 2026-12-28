@@ -285,8 +285,9 @@ Deno.serve(async request => {
   }
 
   if (action === "list_teacher_applications") {
-    const status = ["pending", "approved", "rejected", "all"].includes(body.status)
-      ? body.status : "pending";
+    const requestedStatus = String(body.status ?? "");
+    const status = ["pending", "approved", "rejected", "all"].includes(requestedStatus)
+      ? requestedStatus : "pending";
     let query = serviceClient
       .from("teacher_applications")
       .select("id,user_id,display_name,institution,subject_areas,application_note,status,created_at,reviewed_at,reviewed_by")
