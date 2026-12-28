@@ -17,6 +17,7 @@ const lessonExperienceSource = read("lesson-experience.js");
 const departmentSource = read("academy-departments.js");
 const teacherSource = read("teacher-classrooms.js");
 const loaderSource = read("supabase-auth.js");
+const instituteSource = read("corcon-institute.js");
 
 const silentConsole = { log() {}, info() {}, warn() {}, error() {} };
 const windowStub = {};
@@ -61,9 +62,9 @@ const banks = quizApi?.getQuestionBanks?.() || {};
 
 check(typeof curriculum?.openLesson === "function", "Curriculum public lesson-navigation API is missing.");
 check(typeof curriculum?.openCourse === "function", "Curriculum public course-overview navigation API is missing.");
-check(courses.length >= 11, "Expected at least 11 structured courses; found " + courses.length + ".");
-check(lessons.length >= 76, "Expected at least 76 structured lessons; found " + lessons.length + ".");
-check(terms.length >= 305, "Expected at least 305 academic vocabulary terms; found " + terms.length + ".");
+check(courses.length >= 14, "Expected at least 14 structured courses after the CorCon research expansion; found " + courses.length + ".");
+check(lessons.length >= 101, "Expected at least 101 structured lessons after the CorCon research expansion; found " + lessons.length + ".");
+check(terms.length >= 343, "Expected at least 343 academic vocabulary terms after the CorCon research expansion; found " + terms.length + ".");
 
 const duplicates = values => [...new Set(values.filter((value, index) => values.indexOf(value) !== index))];
 check(duplicates(courses.map(course => course.id)).length === 0, "Duplicate course identifiers detected.");
@@ -80,6 +81,75 @@ for (const term of terms) {
 
 const integrityCourse = courses.find(course => course.id === "research-integrity-open-science");
 check(Boolean(integrityCourse), "Research Integrity and Open Science course is missing.");
+
+const researchInstituteCourses = [
+  ["advanced-research-methods", 8],
+  ["quantitative-analysis-modeling", 8],
+  ["prevention-science-program-evaluation", 9]
+];
+const instituteLessonIds = [
+  "theory-driven-research-questions", "construct-operationalization-validity",
+  "sampling-representativeness-selection", "reliability-measurement-error",
+  "experimental-quasi-experimental-design", "causal-inference-confounding",
+  "qualitative-methods-reflexivity", "mixed-methods-integration",
+  "distribution-shape-robust-summary", "estimation-confidence-effect-size",
+  "t-tests-anova-design-match", "multiple-testing-model-selection",
+  "linear-regression-diagnostics", "logistic-regression-categorical-outcomes",
+  "multilevel-clustered-data", "missing-data-sensitivity",
+  "power-precision-sample-planning", "systematic-review-meta-analysis",
+  "prevention-ecological-framework", "risk-protective-factors-development",
+  "etiology-developmental-mechanisms", "prevention-theory-of-change",
+  "evidence-informed-intervention-adaptation", "implementation-science-outcomes",
+  "process-outcome-evaluation", "prevention-program-evaluation-design",
+  "knowledge-translation-sustainability"
+];
+for (const [courseId, expectedLessons] of researchInstituteCourses) {
+  const course = courses.find(item => item.id === courseId);
+  check(Boolean(course), "Missing CorCon Institute research-level course: " + courseId + ".");
+  if (course) {
+    const courseLessons = course.modules.flatMap(module => module.lessons);
+    check(course.level === "Research-level", "Course must be marked Research-level: " + courseId + ".");
+    check(courseLessons.length === expectedLessons,
+      "Unexpected lesson count for " + courseId + ": expected " + expectedLessons + ", found " + courseLessons.length + ".");
+    for (const lesson of courseLessons) {
+      const label = course.title + " / " + lesson.title;
+      check(Array.isArray(lesson.objectives) && lesson.objectives.length >= 3, "Insufficient objectives: " + label);
+      check(Array.isArray(lesson.vocabulary) && lesson.vocabulary.length >= 4, "Insufficient vocabulary: " + label);
+      check(Boolean(lesson.content?.introduction), "Missing instructional introduction: " + label);
+      check(Array.isArray(lesson.content?.sections) && lesson.content.sections.length >= 3, "Insufficient instructional sections: " + label);
+      check(Boolean(lesson.content?.example), "Missing applied example: " + label);
+      check(Array.isArray(lesson.content?.keyTakeaways) && lesson.content.keyTakeaways.length >= 3, "Insufficient takeaways: " + label);
+      check(Boolean(lesson.content?.question?.prompt && lesson.content.question.explanation), "Missing knowledge check or explanation: " + label);
+      check(Array.isArray(lesson.content?.question?.options) && lesson.content.question.options.length === 4,
+        "Research-level knowledge check must have four options: " + label);
+      check(Number.isInteger(lesson.content?.question?.answer) &&
+        lesson.content.question.answer >= 0 &&
+        lesson.content.question.answer < (lesson.content.question.options || []).length,
+        "Invalid research-level knowledge-check answer: " + label);
+    }
+  }
+}
+for (const id of instituteLessonIds) {
+  check(lessons.some(lesson => lesson.id === id), "Missing CorCon Institute lesson: " + id + ".");
+}
+check(instituteLessonIds.length === 27, "CorCon Institute lesson audit list must contain 27 lessons.");
+check(instituteSource.includes("pnra_corcon_institute_v1") &&
+  instituteSource.includes("THE CORCON SIGNATURE METHOD") &&
+  instituteSource.includes("CorCon Journal Club") &&
+  instituteSource.includes("Synthetic Data Laboratory") &&
+  instituteSource.includes("Methods Compass") &&
+  instituteSource.includes("buildSearchIndex"),
+  "CorCon Institute signature research features or private workspace persistence are incomplete.");
+check(html.includes('id="corcon-institute-app"') &&
+  html.includes('href="#corcon-institute"') &&
+  html.includes("corcon-institute.css"),
+  "CorCon Institute is not connected to the authenticated academy interface.");
+check(loaderSource.includes('"corcon-institute.js?v=corcon-institute-export-backup-20261228"'),
+  "CorCon Institute is missing from the authenticated loader or its cache version is stale.");
+check(departmentSource.includes("pnra_corcon_institute_v1") &&
+  departmentSource.includes("data.corcon_institute"),
+  "Academy workspace backup/restore does not include CorCon Institute project records.");
+
 const newLessonIds = [
   "preregistration-registered-reports",
   "reproducible-workflows-open-materials",
@@ -170,13 +240,14 @@ check(csvHandler.includes("spreadsheet-formula-injection") &&
   "Gradebook CSV export must neutralize spreadsheet formula-like cells.");
 
 for (const [filename, marker] of [
-  ["curriculum.js", "course-overview-navigation-20261228"],
+  ["curriculum.js", "corcon-research-institute-20261228"],
   ["lesson-experience.js", "course-overview-navigation-20261228"],
   ["lesson-quizzes.js", "research-integrity-assessments-20261227"],
-  ["vocabulary-expanded.js", "research-integrity-vocabulary-20261227"],
-  ["academy-departments.js", "research-and-portfolio-exports-20261227"],
+  ["vocabulary-expanded.js", "corcon-research-glossary-20261228"],
+  ["academy-departments.js", "corcon-institute-backup-20261228"],
   ["teacher-classrooms.js", "formula-safe-gradebook2-20261228"],
-  ["classroom-assessments.js", "academy-answer-value-match2-20261228"]
+  ["classroom-assessments.js", "academy-answer-value-match2-20261228"],
+  ["corcon-institute.js", "corcon-institute-export-backup-20261228"]
 ]) {
   check(loaderSource.includes(marker), "Authenticated loader cache version is stale for " + filename + ".");
 }
