@@ -3003,6 +3003,30 @@
                   ".pnra-video-progress-fill"
                 ).style.width = "100%";
               }
+            },
+            onError: event => {
+              if (version !== renderVersion) return;
+
+              const errorMessage = document.createElement("div");
+              errorMessage.className = "pnra-video-empty";
+              errorMessage.setAttribute("role", "alert");
+              errorMessage.textContent = event.data === 101 || event.data === 150
+                ? "This video owner does not allow playback inside CorCon."
+                : event.data === 100
+                  ? "This video is unavailable or has been removed."
+                  : "The video player could not play this recording.";
+
+              if (video.sourceUrl) {
+                const link = document.createElement("a");
+                link.href = video.sourceUrl;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = "Open the original source";
+                errorMessage.append(document.createTextNode(" "), link);
+              }
+
+              const frame = container.querySelector(".pnra-video-frame");
+              if (frame) frame.replaceWith(errorMessage);
             }
           }
         });
