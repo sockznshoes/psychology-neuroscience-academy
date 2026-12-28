@@ -492,6 +492,11 @@
         outline-offset: 5px;
       }
 
+      .lesson-flashcard:focus-visible {
+        outline: 3px solid #a9824c;
+        outline-offset: 5px;
+      }
+
       .lesson-flashcard-inner {
         position: relative;
         width: 100%;
@@ -643,6 +648,7 @@
     const card = createElement("div", "lesson-flashcard");
     card.tabIndex = 0;
     card.setAttribute("role", "button");
+    card.setAttribute("aria-pressed", "false");
 
     const inner = createElement("div", "lesson-flashcard-inner");
     const front = createElement("div", "lesson-flashcard-face lesson-flashcard-front");
@@ -663,6 +669,8 @@
       "lesson-flashcard-hint",
       "Select the card to reveal the answer."
     );
+    hint.setAttribute("role", "status");
+    hint.setAttribute("aria-live", "polite");
 
     const controls = createElement("div", "lesson-flashcard-controls");
 
@@ -694,6 +702,7 @@
       counter.textContent = `Card ${currentIndex + 1} of ${cards.length}`;
 
       card.classList.toggle("flipped", flipped);
+      card.setAttribute("aria-pressed", String(flipped));
 
       hint.textContent = flipped
         ? "Answer revealed. Rate your recall below."
