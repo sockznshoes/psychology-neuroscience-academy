@@ -940,12 +940,57 @@
       }
       return "";
     }
+    let currentHtml="";
     function renderPreview(){
       preview.replaceChildren();
-      const p=document.createElement("p");p.textContent=current;preview.append(p);
-      // Italicize the title/container visually for the selected reference type.
+      const p=document.createElement("p");
+      const text=value=>p.append(document.createTextNode(value));
+      const italic=value=>{const node=document.createElement("em");node.textContent=value;p.append(node);};
+      const author=formatAuthors(value("authors"));
+      const year=value("year")||"n.d.";
+      const title=value("title");
+      const doi=doiUrl(value("doi"));
+      const selected=currentType;
+      text(author+" ("+year+"). ");
+      if(selected==="journal"){
+        text(title+". ");italic(value("journal"));
+        if(value("volume")){text(", ");italic(value("volume"));}
+        if(value("issue"))text("("+value("issue")+")");
+        if(value("pages"))text(", "+value("pages").replace(/(\\d)\\s*-\\s*(\\d)/g,"$1–$2"));
+        text(".");
+      }else if(selected==="book"){
+        italic(title);
+        if(value("edition"))text(" ("+value("edition")+")");
+        text(". "+value("publisher")+".");
+      }else if(selected==="chapter"){
+        text(title+". In ");
+        const editorCount=value("editors").split(";").map(item=>item.trim()).filter(Boolean).length;
+        text(formatAuthors(value("editors"))+" (Ed"+(editorCount===1?"":"s")+".), ");
+        italic(value("bookTitle"));
+        if(value("pages"))text(" (pp. "+value("pages").replace(/(\\d)\\s*-\\s*(\\d)/g,"$1–$2")+")");
+        text(". "+value("publisher")+".");
+      }else if(selected==="webpage"){
+        italic(title);text(".");
+        if(value("site")&&value("site").toLowerCase()!==author.toLowerCase())text(" "+value("site")+".");
+      }else if(selected==="report"){
+        italic(title);
+        if(value("reportNo"))text(" ("+value("reportNo")+")");
+        text(". "+value("publisher")+".");
+      }else if(selected==="dataset"){
+        italic(title);text(" [Data set]. "+value("publisher")+".");
+      }else if(selected==="conference"){
+        italic(title);text(" [Conference presentation]. "+value("site"));
+        if(value("location"))text(", "+value("location"));
+        text(".");
+      }
+      if(doi){
+        text(" ");
+        const link=document.createElement("a");link.href=doi;link.textContent=doi;link.target="_blank";link.rel="noopener noreferrer";p.append(link);
+      }
+      currentHtml=p.innerHTML;
+      preview.append(p);
       const note=document.createElement("p");note.className="corcon-reference-note";
-      note.textContent="Copyable text is provided below. The preview is a formatting aid; check source metadata, sentence case, italics, DOI, and reference-list punctuation against APA 7.";
+      note.textContent="Italics are shown in the preview. The copy field contains plain text; verify source metadata, sentence case, DOI, and reference-list punctuation against APA 7.";
       preview.append(note);
     }
     form.addEventListener("submit",event=>{
@@ -957,8 +1002,18 @@
       status.textContent="Draft "+type.options[type.selectedIndex].text.toLowerCase()+" reference generated. Verify all source details and formatting against APA 7.";
     });
     copy.addEventListener("click",async()=>{
-      try{await navigator.clipboard.writeText(current);status.textContent="Reference copied.";}
-      catch(_){output.focus();output.select();status.textContent="Select the reference above and copy it manually.";}
+      try{
+        if(navigator.clipboard?.write&&typeof ClipboardItem!=="undefined"){
+          const item=new ClipboardItem({
+            "text/html":new Blob([currentHtml],{type:"text/html"}),
+            "text/plain":new Blob([current],{type:"text/plain"})
+          });
+          await navigator.clipboard.write([item]);
+        }else{
+          await navigator.clipboard.writeText(current);
+        }
+        status.textContent="Reference copied. Rich-text editors can preserve the italic formatting from the preview.";
+      }catch(_){output.focus();output.select();status.textContent="Select the reference above and copy it manually.";}
     });
     saveButton.addEventListener("click",()=>{
       const saved=load("saved_citations",[]);
