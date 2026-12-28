@@ -88,6 +88,27 @@ if (!requiredResponseMigration) {
   }
 }
 
+const assessmentDefinitionMigration = sources.find(item => item.file.startsWith("202612270020_"));
+if (!assessmentDefinitionMigration) {
+  fail("Teacher assessment-definition validation migration 020 is missing.");
+} else {
+  const definition = assessmentDefinitionMigration.source.toLowerCase();
+  const requiredValidation = [
+    "if jsonb_typeof(correct_value) not in ('string', 'number')",
+    "if jsonb_typeof(correct_value) is distinct from 'array'",
+    "if jsonb_typeof(correct_value) is distinct from 'boolean'",
+    "answer option values must be unique within a question",
+    "a multiple-choice answer key must match one listed option",
+    "every multiple-select answer key must match a listed option",
+    "question points must be between 0.01 and 1,000"
+  ];
+  for (const fragment of requiredValidation) {
+    if (!definition.includes(fragment)) {
+      fail("Migration 020 is missing assessment-definition validation: " + fragment);
+    }
+  }
+}
+
 const createdTables = new Set();
 const enabledTables = new Set();
 const policyTables = new Set();
