@@ -266,8 +266,6 @@ begin
 end;
 $function$;
 
-revoke all on function public.corcon_start_assessment(uuid) from public, anon;
-
 revoke all on function public.corcon_submit_assessment(uuid, jsonb) from public, anon;
 grant execute on function public.corcon_submit_assessment(uuid, jsonb) to authenticated;
 
