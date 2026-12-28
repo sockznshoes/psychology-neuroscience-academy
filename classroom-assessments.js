@@ -245,9 +245,11 @@ async function reviewAttempt(button,attemptId){
  box.innerHTML=answers.map(a=>{
   const q=a.corcon_assessment_questions||{},response=JSON.stringify(a.response??"");
   const manual=["short_response","essay"].includes(q.question_type);
+  const optionRows=Array.isArray(q.options)?q.options:[];
+  const optionLabel=value=>optionRows.find(option=>String(option.value)===String(value))?.label??String(value);
   let correctLabel="";
-  if(q.question_type==="multiple_choice")correctLabel=q.options?.[Number(q.correct_answer)]?.label||String(q.correct_answer);
-  else if(q.question_type==="multiple_select")correctLabel=(Array.isArray(q.correct_answer)?q.correct_answer:[]).map(i=>q.options?.[Number(i)]?.label||i).join(", ");
+  if(q.question_type==="multiple_choice")correctLabel=optionLabel(q.correct_answer);
+  else if(q.question_type==="multiple_select")correctLabel=(Array.isArray(q.correct_answer)?q.correct_answer:[]).map(optionLabel).join(", ");
   else if(q.question_type==="true_false")correctLabel=q.correct_answer===true?"True":"False";
   return `<article class="corcon-assessment-question"><strong>${esc(q.prompt||"Question")}</strong><p class="corcon-assessment-muted">Student response: ${esc(response)}</p><p class="corcon-assessment-muted">${esc(a.awarded_points)}/${esc(q.points)} points ${a.is_correct===null?"· Manual grading":a.is_correct?"· Correct":"· Incorrect"}</p>${!manual?'<p class="corcon-assessment-muted">Correct answer: '+esc(correctLabel)+'</p>':""}${manual?`<form class="corcon-assessment-form" data-manual-grade data-answer-id="${esc(a.id)}"><label>Points awarded (maximum ${esc(q.points)})<input name="points" type="number" min="0" max="${esc(q.points)}" step="0.5" value="${esc(a.awarded_points)}" required></label><label>Feedback<textarea name="feedback" maxlength="5000">${esc(a.teacher_feedback||"")}</textarea></label><button class="corcon-classroom-primary" type="submit">Save grade</button><p class="corcon-assessment-status"></p></form>`:""}${q.explanation?'<p class="corcon-assessment-muted">Explanation: '+esc(q.explanation)+'</p>':""}</article>`;
  }).join("")||'<p class="corcon-assessment-muted">No answer records were found for this attempt.</p>';
