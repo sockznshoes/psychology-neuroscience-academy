@@ -1465,6 +1465,247 @@
       example: "A study collects short repeated reports of stress and context during ordinary daily activities.",
       related: ["Experience sampling method", "Recall bias", "Within-person variation"]
     },
+    // CORCON RESEARCH INSTITUTE: ADVANCED METHODS, ANALYSIS, AND PREVENTION
+    {
+      term: "Causal diagram", category: "Research Methods", level: "Advanced",
+      definition: "A visual representation of assumed causal relationships among variables, used to clarify pathways, confounding, selection, and possible adjustment strategies.",
+      example: "A directed graph represents prior knowledge as a common cause of study strategy and later assessment performance.",
+      related: ["Directed acyclic graph", "Confounder", "Collider", "Causal inference"]
+    },
+    {
+      term: "Directed acyclic graph", category: "Research Methods", level: "Research-level",
+      definition: "A directed graph with no directed cycles, commonly used to represent assumptions about causal relationships and temporal or logical pathways among variables.",
+      example: "A researcher uses a directed acyclic graph to distinguish a confounder from a mediator before selecting covariates.",
+      related: ["Causal diagram", "Confounder", "Mediator", "Collider"]
+    },
+    {
+      term: "Collider", category: "Research Methods", level: "Research-level",
+      definition: "A variable that is caused by two or more other variables in a causal graph; conditioning on it can induce a noncausal association between its causes.",
+      example: "Restricting analysis to people selected through a process influenced by both exposure and outcome-related factors can create a spurious relationship.",
+      related: ["Directed acyclic graph", "Selection bias", "Confounder"]
+    },
+    {
+      term: "Counterfactual outcome", category: "Research Methods", level: "Research-level",
+      definition: "The outcome that would be observed for a unit under a particular condition or intervention, including conditions that were not actually observed for that unit.",
+      example: "A potential-outcomes framework contrasts the outcome under a support program with the outcome that would have occurred for the same unit without it.",
+      related: ["Causal effect", "Potential outcomes", "Random assignment"]
+    },
+    {
+      term: "Exchangeability", category: "Research Methods", level: "Research-level",
+      definition: "A condition under which comparison groups are sufficiently comparable with respect to potential outcomes, either through design or defensible assumptions.",
+      example: "Random assignment supports exchangeability in expectation between intervention and comparison groups.",
+      related: ["Random assignment", "Confounding", "Causal inference"]
+    },
+    {
+      term: "Positivity assumption", category: "Research Methods", level: "Research-level",
+      definition: "The requirement that each relevant combination of covariates has a nonzero probability of receiving each treatment or exposure level being compared.",
+      example: "A causal analysis checks whether learners with similar baseline characteristics have a realistic chance of appearing in both study conditions.",
+      related: ["Exchangeability", "Overlap", "Causal inference"]
+    },
+    {
+      term: "Instrumental variable", category: "Research Methods", level: "Research-level",
+      definition: "A variable used in some causal analyses to isolate variation in an exposure under assumptions about relevance, independence, and exclusion.",
+      example: "A natural policy assignment may be considered as an instrument only when its relationship with the outcome satisfies demanding substantive assumptions.",
+      related: ["Causal inference", "Exclusion restriction", "Natural experiment"]
+    },
+    {
+      term: "Regression discontinuity", category: "Research Methods", level: "Advanced",
+      definition: "A quasi-experimental design that estimates effects near a threshold when treatment assignment changes according to a prespecified running variable cutoff.",
+      example: "A study compares outcomes for applicants just above and below a documented eligibility threshold.",
+      related: ["Quasi-experiment", "Running variable", "Causal inference"]
+    },
+    {
+      term: "Interrupted time series", category: "Research Methods", level: "Advanced",
+      definition: "A quasi-experimental design that examines changes in outcome level or trend after an intervention using repeated observations before and after its introduction.",
+      example: "A district evaluates a new support policy using monthly attendance patterns over several periods before and after implementation.",
+      related: ["Quasi-experiment", "Time trend", "Program evaluation"]
+    },
+    {
+      term: "Measurement reactivity", category: "Research Methods", level: "Advanced",
+      definition: "A change in behavior, experience, or reporting that occurs because people know they are being measured or monitored.",
+      example: "Participants temporarily change their study routines after being asked to keep a detailed daily log.",
+      related: ["Observer effect", "Demand characteristic", "Measurement"]
+    },
+    {
+      term: "Construct underrepresentation", category: "Research Methods", level: "Research-level",
+      definition: "A validity problem in which an assessment or measure omits important dimensions of the construct it is intended to represent.",
+      example: "A complex reasoning measure includes only vocabulary items and omits the other abilities specified by its construct definition.",
+      related: ["Construct validity", "Construct-irrelevant variance", "Content validity"]
+    },
+    {
+      term: "Construct-irrelevant variance", category: "Research Methods", level: "Research-level",
+      definition: "Variation in scores attributable to factors outside the intended construct, such as avoidable language demands, access barriers, or confusing instructions.",
+      example: "A test intended to measure memory produces score differences because some items use unfamiliar cultural references unrelated to the target construct.",
+      related: ["Construct validity", "Measurement bias", "Construct underrepresentation"]
+    },
+    {
+      term: "Response process evidence", category: "Research Methods", level: "Advanced",
+      definition: "Evidence about the cognitive or behavioral processes people use when responding to assessment items, used to evaluate whether responses reflect the intended construct.",
+      example: "Cognitive interviews examine how participants interpret an item and choose an answer.",
+      related: ["Validity evidence", "Cognitive interview", "Measurement"]
+    },
+    {
+      term: "Sampling coverage", category: "Research Methods", level: "Advanced",
+      definition: "The extent to which a sampling frame includes the relevant units in the target population and avoids systematically omitting eligible groups.",
+      example: "A web-only recruitment process may fail to cover people with limited internet access in the intended population.",
+      related: ["Sampling frame", "Coverage error", "Generalizability"]
+    },
+    {
+      term: "Cluster randomization", category: "Research Methods", level: "Advanced",
+      definition: "A design in which groups such as classrooms, schools, or sites, rather than individual participants, are randomly assigned to conditions.",
+      example: "Whole classrooms are assigned to different learning conditions to reduce contamination between students in the same class.",
+      related: ["Multilevel model", "Intraclass correlation", "Experimental design"]
+    },
+    {
+      term: "Stepped-wedge design", category: "Research Methods", level: "Research-level",
+      definition: "A cluster-randomized design in which groups transition from a comparison condition to an intervention in a randomized sequence over time.",
+      example: "Several sites begin a support program at different randomly assigned time points, with all sites eventually receiving it.",
+      related: ["Cluster randomization", "Time trend", "Program evaluation"]
+    },
+    {
+      term: "Heteroscedasticity", category: "Statistics", level: "Advanced",
+      definition: "A condition in which the variance of a model's errors or residuals differs across levels of a predictor or fitted value.",
+      example: "Residuals spread more widely at higher predicted outcome values, suggesting unequal error variance.",
+      related: ["Homoscedasticity", "Residual diagnostics", "Linear regression"]
+    },
+    {
+      term: "Logit link", category: "Statistics", level: "Research-level",
+      definition: "A link function that maps a probability between zero and one to the logarithm of its odds, commonly used in logistic regression.",
+      example: "A binary-outcome model estimates a linear predictor on the log-odds scale and transforms it into predicted probabilities.",
+      related: ["Logistic regression", "Odds", "Odds ratio"]
+    },
+    {
+      term: "Odds ratio", category: "Statistics", level: "Advanced",
+      definition: "A ratio comparing the odds of an outcome between two conditions or per unit change in a predictor, often reported from logistic regression.",
+      example: "A model reports the odds ratio associated with a one-unit increase in a predictor while holding other included variables constant.",
+      related: ["Odds", "Logistic regression", "Risk ratio"]
+    },
+    {
+      term: "Model specification", category: "Statistics", level: "Research-level",
+      definition: "The selection and mathematical form of predictors, outcomes, functional relationships, interactions, and error structure in a statistical model.",
+      example: "An analyst specifies whether a study-time relationship is linear and whether it may differ by prior knowledge.",
+      related: ["Regression", "Model diagnostics", "Overfitting"]
+    },
+    {
+      term: "Residual diagnostics", category: "Statistics", level: "Advanced",
+      definition: "Checks of model residuals and influential observations used to identify patterns that may indicate misspecification or violated assumptions.",
+      example: "A residual-versus-fitted plot reveals curvature that suggests a straight-line relationship may be inadequate.",
+      related: ["Residual", "Heteroscedasticity", "Model specification"]
+    },
+    {
+      term: "Family-wise error rate", category: "Statistics", level: "Research-level",
+      definition: "The probability of making at least one Type I error across a defined family of statistical tests.",
+      example: "A correction procedure is used when a study makes several confirmatory comparisons within one outcome family.",
+      related: ["Multiplicity", "Type I error", "False discovery rate"]
+    },
+    {
+      term: "Multiplicity", category: "Statistics", level: "Advanced",
+      definition: "The presence of multiple statistical comparisons or analytic opportunities that affect the interpretation of error rates and selected results.",
+      example: "Testing many outcomes and subgroups increases the need to explain which analyses were planned and how results were selected.",
+      related: ["Family-wise error rate", "False discovery rate", "Analytic flexibility"]
+    },
+    {
+      term: "Minimum detectable effect", category: "Statistics", level: "Research-level",
+      definition: "The smallest effect a planned study is designed to detect with a specified power, error rate, and set of assumptions.",
+      example: "A sample-size plan identifies the smallest score difference that would be meaningful and realistically detectable under the proposed design.",
+      related: ["Statistical power", "Sample-size planning", "Effect size"]
+    },
+    {
+      term: "Design effect", category: "Statistics", level: "Research-level",
+      definition: "A factor describing how a sampling or assignment design changes the variance of an estimate relative to a reference design, often simple random sampling.",
+      example: "A clustered school survey accounts for within-school similarity when estimating how much information the sample provides.",
+      related: ["Cluster randomization", "Intraclass correlation", "Complex sampling"]
+    },
+    {
+      term: "Intraclass correlation coefficient", category: "Statistics", level: "Advanced",
+      definition: "A statistic describing the proportion of modeled variation attributable to differences between clusters or the similarity of observations within a grouping, depending on the model.",
+      example: "An educational study estimates how much outcome variation is associated with differences between classrooms.",
+      related: ["Multilevel model", "Cluster", "Design effect"]
+    },
+    {
+      term: "Variance inflation factor", category: "Statistics", level: "Research-level",
+      definition: "A diagnostic quantity describing how much the variance of an estimated regression coefficient is inflated by linear relationships among predictors.",
+      example: "A researcher examines variance inflation factors when two related background measures produce unstable regression coefficients.",
+      related: ["Multicollinearity", "Regression", "Model diagnostics"]
+    },
+    {
+      term: "Type I error", category: "Statistics", level: "Foundational",
+      definition: "A false positive decision in which a statistical procedure rejects a null hypothesis that is true under the specified model.",
+      example: "A test reports evidence against a null model even though that null model is the data-generating condition.",
+      related: ["Type II error", "Family-wise error rate", "Statistical significance"]
+    },
+    {
+      term: "Type II error", category: "Statistics", level: "Intermediate",
+      definition: "A false negative decision in which a statistical procedure fails to reject a null hypothesis under a specified alternative condition.",
+      example: "A study does not detect a real effect because the estimate is too uncertain under its sample size and design.",
+      related: ["Statistical power", "Type I error", "Minimum detectable effect"]
+    },
+    {
+      term: "Universal prevention", category: "Prevention Science", level: "Foundational",
+      definition: "A prevention approach offered to an entire population or setting without selecting recipients according to individual risk status.",
+      example: "All students in a grade receive a structured lesson on help-seeking and access to support.",
+      related: ["Selective prevention", "Indicated prevention", "Ecological framework"]
+    },
+    {
+      term: "Selective prevention", category: "Prevention Science", level: "Intermediate",
+      definition: "A prevention approach directed toward groups with elevated exposure to specified risk factors, without assuming that every group member will experience the outcome.",
+      example: "A community offers additional support to a group facing a documented service-access barrier.",
+      related: ["Universal prevention", "Indicated prevention", "Risk factor"]
+    },
+    {
+      term: "Indicated prevention", category: "Prevention Science", level: "Advanced",
+      definition: "A prevention approach offered to people showing early signs or risk indicators associated with an outcome, without treating those indicators as a definitive diagnosis.",
+      example: "A school offers additional learning support to students showing early difficulties on a transparent, appropriate measure.",
+      related: ["Universal prevention", "Selective prevention", "Early intervention"]
+    },
+    {
+      term: "Theory of change", category: "Prevention Science", level: "Research-level",
+      definition: "An explicit account of how program inputs and activities are expected to activate mechanisms and contribute to short-, intermediate-, and long-term outcomes under stated assumptions.",
+      example: "A support program maps how educator training is expected to improve feedback practices and, in turn, strengthen student engagement.",
+      related: ["Logic model", "Mechanism of action", "Program evaluation"]
+    },
+    {
+      term: "Mechanism of action", category: "Prevention Science", level: "Research-level",
+      definition: "The process through which an intervention or exposure is expected to influence an outcome.",
+      example: "A program proposes that structured feedback improves strategy monitoring, which may contribute to later learning outcomes.",
+      related: ["Theory of change", "Mediator", "Intervention"]
+    },
+    {
+      term: "Implementation outcome", category: "Prevention Science", level: "Advanced",
+      definition: "An outcome describing how an intervention is adopted, delivered, accepted, integrated, or sustained in a real-world setting.",
+      example: "A program evaluation measures educator acceptability and the proportion of eligible schools adopting the intervention.",
+      related: ["Implementation science", "Acceptability", "Adoption"]
+    },
+    {
+      term: "Program reach", category: "Prevention Science", level: "Advanced",
+      definition: "The extent to which an intervention reaches the intended population, including who participates and who is not reached.",
+      example: "A school reports the proportion of eligible learners who received the support activity and examines differences in access.",
+      related: ["Coverage", "Implementation outcome", "Equity"]
+    },
+    {
+      term: "Intervention fidelity", category: "Prevention Science", level: "Advanced",
+      definition: "The degree to which an intervention is delivered in accordance with its specified core components or intended protocol.",
+      example: "Observers document whether the active practice and feedback elements of a learning program were delivered as planned.",
+      related: ["Implementation science", "Adaptation", "Core component"]
+    },
+    {
+      term: "Knowledge translation", category: "Prevention Science", level: "Research-level",
+      definition: "A process of synthesizing, exchanging, adapting, and applying research evidence with relevant stakeholders and decision-makers.",
+      example: "A research team prepares an evidence brief with educators and community partners, preserving the study's uncertainty and context.",
+      related: ["Dissemination", "Knowledge mobilization", "Evidence-informed practice"]
+    },
+    {
+      term: "Sustainability planning", category: "Prevention Science", level: "Research-level",
+      definition: "The process of planning the resources, ownership, workforce, monitoring, and adaptation needed to maintain beneficial practices over time.",
+      example: "A district identifies long-term program ownership, training responsibilities, and funding before a pilot ends.",
+      related: ["Sustainability", "Implementation science", "Organizational readiness"]
+    },
+    {
+      term: "Co-design", category: "Prevention Science", level: "Advanced",
+      definition: "A collaborative process in which researchers, practitioners, and affected communities contribute to the design or adaptation of an intervention or research process.",
+      example: "Students and educators help refine a learning-support tool so that its language, format, and delivery fit the setting.",
+      related: ["Participatory research", "Knowledge translation", "Cultural responsiveness"]
+    },
   ];
 
   if (!window.AcademyVocabulary ||
