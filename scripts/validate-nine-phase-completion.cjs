@@ -14,6 +14,8 @@ const auth = read("supabase-auth.js");
 const curriculum = read("curriculum.js");
 const institute = read("corcon-institute.js");
 const quantitative = read("corcon-quantitative-lab.js");
+const researchAssessments = read("corcon-research-assessments.js");
+const vocabularyExpanded = read("vocabulary-expanded.js");
 const lessonExperience = read("lesson-experience.js");
 const vocabularyPractice = read("vocabulary-practice.js");
 const lessonFlashcards = read("lesson-flashcards.js");
@@ -28,6 +30,8 @@ const departments = read("academy-departments.js");
 const progressSync = read("learner-progress-sync.js");
 const teacherApplication = read("teacher-application.js");
 const teacherClassrooms = read("teacher-classrooms.js");
+const academicStyles = read("corcon-academic-refinements.css");
+const vocabularyExplorer = read("vocabulary-explorer.js");
 const classroomLearning = read("classroom-learning.js");
 const developerDashboard = read("developer-dashboard.js");
 const adminFunction = read("supabase/functions/corcon-admin/index.ts");
@@ -63,6 +67,9 @@ const phaseChecks = [
       curriculum.includes('"prevention-science-program-evaluation"') &&
       curriculum.includes("getAllLessons") &&
       curriculum.includes("openLesson") &&
+      curriculum.includes("14") &&
+      researchAssessments.includes("LESSON_IDS") &&
+      researchAssessments.includes("registerQuestionBanks") &&
       lessonExperience.includes("Previous lesson") &&
       lessonExperience.includes("Next lesson")
   },
@@ -72,6 +79,9 @@ const phaseChecks = [
     ok: vocabularyPractice.includes("pnra-flip-scene") &&
       vocabularyPractice.includes("getDueTerms") &&
       vocabularyPractice.includes("dueAt") &&
+      vocabularyExpanded.includes("Causal diagram") &&
+      vocabularyExpanded.includes("Theory of change") &&
+      vocabularyExplorer.includes("searchTerm") &&
       lessonFlashcards.includes('card.setAttribute("aria-pressed", String(flipped))')
   },
   {
@@ -92,6 +102,8 @@ const phaseChecks = [
       examinationCenter.toLowerCase().includes("practice") &&
       classroomAssessments.includes('rpc("corcon_submit_assessment"') &&
       classroomAssessments.includes('rpc("corcon_grade_assessment_answer"') &&
+      researchAssessments.includes("108") === false &&
+      researchAssessments.includes("questionCount") &&
       exists("supabase/migrations/202612280024_corcon_academy_answer_value_alignment.sql")
   },
   {
@@ -107,6 +119,9 @@ const phaseChecks = [
       quantitative.includes("Welch independent-samples t-test") &&
       quantitative.includes("One-way ANOVA") &&
       quantitative.includes("Chi-square test of independence") &&
+      quantitative.includes("Simple logistic regression") &&
+      quantitative.includes("Two-group sample-size planning") &&
+      institute.includes("Journal Club") &&
       departments.includes("Research Data Lab") &&
       departments.includes("Scholarly Resource Shelf") &&
       departments.includes("Research Symposium")
@@ -120,6 +135,13 @@ const phaseChecks = [
       departments.includes("corcon-academic-portfolio.md") &&
       departments.includes("corcon-academic-portfolio-data.json") &&
       teacherClassrooms.includes("corcon-export-gradebook") &&
+      teacherClassrooms.includes("critical-reading") &&
+      teacherClassrooms.includes("research-proposal") &&
+      teacherClassrooms.includes("EVALUATION RUBRIC") &&
+      departments.includes("readingMode") &&
+      departments.includes("readingWidth") &&
+      departments.includes("highContrast") &&
+      academicStyles.includes(".corcon-reference-preview em") &&
       progressSync.includes("corcon_learner_progress")
   },
   {
@@ -132,7 +154,9 @@ const phaseChecks = [
       classroomLearning.includes('rpc("corcon_submit_assignment"') &&
       developerDashboard.includes('id="corcon-dev-assessment-sync"') &&
       adminFunction.includes("await userClient.auth.getUser()") &&
-      adminFunction.includes('verifiedRole !== "developer"')
+      adminFunction.includes('verifiedRole !== "developer"') &&
+      auth.includes("corcon-research-assessments.js?v=corcon-research-assessments-20261228") &&
+      auth.includes("corcon-quantitative-lab.js?v=corcon-quant-lab-20261228")
   }
 ];
 
