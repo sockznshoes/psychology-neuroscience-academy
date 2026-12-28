@@ -164,6 +164,10 @@ const csvHandler = csvHandlerStart >= 0 && csvHandlerEnd > csvHandlerStart
   : "";
 check(Boolean(csvHandler) && !csvHandler.includes("response_text"),
   "Gradebook CSV export must not include private written-response text.");
+check(csvHandler.includes("spreadsheet-formula-injection") &&
+  csvHandler.includes(String.raw`[=+\-@]`) &&
+  csvHandler.includes(`?"'"+text:text`),
+  "Gradebook CSV export must neutralize spreadsheet formula-like cells.");
 
 for (const [filename, marker] of [
   ["curriculum.js", "course-overview-navigation-20261228"],
