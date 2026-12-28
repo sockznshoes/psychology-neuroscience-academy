@@ -365,7 +365,12 @@
     if(exportGradebook&&exportGradebook.dataset.exportBound!=="true"){
       exportGradebook.dataset.exportBound="true";
       exportGradebook.addEventListener("click",()=>{
-      const csvCell=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+      const csvCell=value=>{
+        const text=String(value??"");
+        // spreadsheet-formula-injection guard: keep formula-like cells as text.
+        const safe=/^[\u0000-\u0020\u007f]*[=+\-@]/.test(text)?"'"+text:text;
+        return '"'+safe.replace(/"/g,'""')+'"';
+      };
       const rows=[["Student","Assignment","Submission status","Submitted at","Grade out of 100","Feedback","Due date"]];
       members.forEach((member,index)=>{
         published.forEach(assignment=>{
