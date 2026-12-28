@@ -3,8 +3,8 @@
 -- This script reads schema metadata only. It does not modify application data.
 -- It checks the complete current application table set, including
 -- classroom_assessment_assignments (which was omitted from the earlier inventory).
--- Current assessment submission-integrity work is migration 022; this audit
--- verifies its four student RPCs remain authenticated-only.
+-- Assessment hardening migrations 022-024 add submission question-ID checks,
+-- written-response grading boundaries, and Academy answer-key value alignment.
 
 -- 1. Expected application tables: existence, RLS, and policy coverage.
 with expected_tables(table_name) as (
