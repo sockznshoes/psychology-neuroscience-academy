@@ -42,17 +42,21 @@ begin
   if jsonb_typeof(p_assessment->'subject') is distinct from 'string' then
     raise exception 'The assessment subject must be text.';
   end if;
-  if p_assessment ? 'description' and jsonb_typeof(p_assessment->'description') is distinct from 'string'
-     or p_assessment ? 'topic' and jsonb_typeof(p_assessment->'topic') is distinct from 'string'
-     or p_assessment ? 'academic_level' and jsonb_typeof(p_assessment->'academic_level') is distinct from 'string'
-     or p_assessment ? 'difficulty' and jsonb_typeof(p_assessment->'difficulty') is distinct from 'string'
-     or p_assessment ? 'assessment_type' and jsonb_typeof(p_assessment->'assessment_type') is distinct from 'string' then
+  if (p_assessment ? 'description' and jsonb_typeof(p_assessment->'description') is distinct from 'string')
+     or (p_assessment ? 'topic' and jsonb_typeof(p_assessment->'topic') is distinct from 'string')
+     or (p_assessment ? 'academic_level' and jsonb_typeof(p_assessment->'academic_level') is distinct from 'string')
+     or (p_assessment ? 'difficulty' and jsonb_typeof(p_assessment->'difficulty') is distinct from 'string')
+     or (p_assessment ? 'assessment_type' and jsonb_typeof(p_assessment->'assessment_type') is distinct from 'string') then
     raise exception 'Assessment details must use text values.';
   end if;
 
   title_value := btrim(coalesce(p_assessment->>'title', ''));
   if char_length(title_value) < 2 or char_length(title_value) > 220 then
     raise exception 'The assessment title must contain 2 to 220 characters.';
+  end if;
+
+  if char_length(btrim(coalesce(p_assessment->>'subject', ''))) < 1 then
+    raise exception 'Enter an assessment subject.';
   end if;
 
   if jsonb_typeof(p_assessment->'questions') is distinct from 'array'
