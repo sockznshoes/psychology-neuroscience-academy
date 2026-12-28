@@ -50,7 +50,8 @@ const DashboardModule = (() => {
       }
     } catch (error) {
       console.error("Dashboard data loading failed:", error);
-    }    hydrateDashboardTasksFromPlanner();
+    }
+    hydrateDashboardTasksFromPlanner();
   }
 
   function normalizeTask(task) {
