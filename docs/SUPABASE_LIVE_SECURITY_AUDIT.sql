@@ -119,6 +119,28 @@ where n.nspname = 'public'
   and p.proname like 'corcon_%'
 order by p.proname, pg_get_function_identity_arguments(p.oid);
 
+-- 5. Inspect effective table privileges for assessment data. After migrations
+-- 018 and 021, authenticated should have SELECT but no direct INSERT/UPDATE/
+-- DELETE on definitions, questions, assignments, or submitted answer rows.
+select
+  table_name,
+  has_table_privilege('authenticated', 'public.' || table_name, 'SELECT') as authenticated_can_select,
+  has_table_privilege('authenticated', 'public.' || table_name, 'INSERT') as authenticated_can_insert,
+  has_table_privilege('authenticated', 'public.' || table_name, 'UPDATE') as authenticated_can_update,
+  has_table_privilege('authenticated', 'public.' || table_name, 'DELETE') as authenticated_can_delete,
+  has_table_privilege('anon', 'public.' || table_name, 'SELECT') as anon_can_select,
+  has_table_privilege('anon', 'public.' || table_name, 'INSERT') as anon_can_insert,
+  has_table_privilege('anon', 'public.' || table_name, 'UPDATE') as anon_can_update,
+  has_table_privilege('anon', 'public.' || table_name, 'DELETE') as anon_can_delete
+from (
+  values
+    ('corcon_assessments'),
+    ('corcon_assessment_questions'),
+    ('classroom_assessment_assignments'),
+    ('corcon_assessment_answers')
+) as assessment_tables(table_name)
+order by table_name;
+
 -- Review output for:
 -- - Any expected table where table_exists is false.
 -- - Any expected table where row_level_security_enabled is false.
