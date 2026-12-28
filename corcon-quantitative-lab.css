@@ -1,0 +1,21 @@
+/* Quantitative Methods Lab */
+#statistics-app .cqm-panel { margin-top:18px; border-top:3px solid var(--color-primary); }
+.cqm-intro { max-width:850px; color:var(--color-text-secondary); font-size:12px; line-height:1.9; }
+.cqm-controls { display:flex; gap:12px; margin:14px 0; }
+.cqm-select-label,.cqm-field { display:grid; gap:6px; color:var(--color-text-secondary); font:700 10px/1.6 Arial,sans-serif; }
+.cqm-select-label select,.cqm-field textarea,.cqm-field input { min-width:0; width:100%; min-height:42px; padding:10px 12px; border:1px solid var(--color-border-dark); border-radius:6px; background:var(--color-form-bg); color:var(--color-text); font:12px/1.6 Arial,sans-serif; }
+.cqm-select-label select { min-width:min(420px,80vw); }
+.cqm-inputs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:12px 0; }
+.cqm-field textarea { resize:vertical; }
+.cqm-field textarea:focus,.cqm-field input:focus,.cqm-select-label select:focus { outline:3px solid color-mix(in srgb,var(--color-warning) 35%,transparent); outline-offset:1px; }
+.cqm-results { margin-top:14px; }
+.cqm-result-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:12px 0; }
+.cqm-result-grid .pnra-suite-card { min-width:0; }
+.cqm-result-grid .pnra-suite-card strong { display:block; margin-top:6px; color:var(--color-heading); font:600 18px Georgia,serif; overflow-wrap:anywhere; }
+.cqm-error { padding:12px 14px; border-left:3px solid var(--color-danger); background:var(--color-surface-secondary); color:var(--color-danger); font-size:11px; }
+.cqm-method-note { margin:12px 0 0; padding:12px 14px; border-left:3px solid var(--color-warning); background:var(--color-surface-secondary); color:var(--color-text-secondary); font-size:11px; line-height:1.85; }
+.cqm-examples { margin-top:18px; padding-top:14px; border-top:1px solid var(--color-border); }
+.cqm-examples > p { color:var(--color-text-secondary); font-size:11px; }
+.cqm-example-buttons { display:flex; flex-wrap:wrap; gap:8px; }
+.cqm-caveat { margin:18px 0 0; color:var(--color-text-secondary); font-size:10px; line-height:1.8; }
+@media(max-width:720px) { .cqm-inputs { grid-template-columns:1fr; } .cqm-result-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .cqm-select-label select { min-width:0; max-width:100%; } }
