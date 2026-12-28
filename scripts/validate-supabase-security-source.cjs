@@ -11,32 +11,95 @@ const errors = [];
 const report = message => console.log("[security-source-audit] " + message);
 const fail = message => errors.push(message);
 
+// Keep this list aligned with the tables used by the current learner, classroom,
+// teacher, and assessment applications. user_roles predates these migrations.
+const expectedTables = [
+  "user_roles",
+  "teacher_applications",
+  "user_learning_profiles",
+  "classrooms",
+  "classroom_memberships",
+  "classroom_assignments",
+  "assignment_submissions",
+  "classroom_lessons",
+  "classroom_announcements",
+  "classroom_discussions",
+  "classroom_discussion_posts",
+  "corcon_assessments",
+  "corcon_assessment_questions",
+  "classroom_assessment_assignments",
+  "corcon_assessment_attempts",
+  "corcon_assessment_answers",
+  "corcon_user_profiles",
+  "corcon_learner_progress",
+  "corcon_learner_notes",
+  "corcon_student_lesson_progress",
+  "corcon_student_lesson_responses"
+];
+
 const allSql = sources.map(item => item.source).join("\n");
 const createdTables = new Set();
+const enabledTables = new Set();
+const policyTables = new Set();
+
 for (const { file, source } of sources) {
-  for (const match of source.matchAll(/create table(?: if not exists)? public\.([a-z0-9_]+)/gi)) {
-    createdTables.add(match[1]);
-    const table = match[1];
-    const enabledInMigration = new RegExp("alter\\s+table\\s+public\\." + table + "\\s+enable\\s+row\\s+level\\s+security", "i").test(source);
-    const enabledSomewhere = new RegExp("alter\\s+table\\s+public\\." + table + "\\s+enable\\s+row\\s+level\\s+security", "i").test(allSql);
-    if (!enabledInMigration && !enabledSomewhere) fail(file + ": created table lacks a source-level RLS enable statement: " + table);
+  for (const match of source.matchAll(/create\s+table(?:\s+if\s+not\s+exists)?\s+public\.([a-z0-9_]+)/gi)) {
+    createdTables.add(match[1].toLowerCase());
+  }
+
+  for (const match of source.matchAll(/alter\s+table\s+public\.([a-z0-9_]+)\s+enable\s+row\s+level\s+security\b/gi)) {
+    enabledTables.add(match[1].toLowerCase());
+  }
+
+  for (const match of source.matchAll(/create\s+policy\s+[a-z0-9_"]+\s+on\s+public\.([a-z0-9_]+)/gi)) {
+    policyTables.add(match[1].toLowerCase());
   }
 
   const functionStarts = [...source.matchAll(/create or replace function public\.([a-z0-9_]+)\s*\(/gi)];
-  for (let index = 0; index < functionStarts.length; index++) {
-    const match = functionStarts[index];
+  for (const match of functionStarts) {
     const start = match.index;
     const end = source.indexOf("$function$;", start);
     const definition = source.slice(start, end < 0 ? source.length : end + "$function$;".length);
-    if (!/security\s+definer/i.test(definition)) continue;
+    if (!/\bsecurity\s+definer\b/i.test(definition)) continue;
+
     const name = match[1];
-    if (!/set\s+search_path\s*=/i.test(definition)) fail(file + ": SECURITY DEFINER function lacks a fixed search_path: " + name);
-    if (!new RegExp("revoke\\s+all\\s+on\\s+function\\s+public\\." + name + "\\s*\\(", "i").test(source)) {
-      fail(file + ": SECURITY DEFINER function lacks an explicit PUBLIC privilege revocation: " + name);
+    if (!/set\s+search_path\s*=\s*pg_catalog\s*,\s*public\b/i.test(definition)) {
+      fail(file + ": SECURITY DEFINER function must pin search_path to pg_catalog, public: " + name);
     }
-    if (!new RegExp("grant\\s+execute\\s+on\\s+function\\s+public\\." + name + "\\s*\\(.*?\\)\\s+to\\s+(?:authenticated|service_role)", "is").test(source)) {
-      fail(file + ": SECURITY DEFINER function lacks an explicit trusted-role EXECUTE grant: " + name);
+
+    const revokeMatch = source.match(new RegExp(
+      "revoke\\s+all\\s+on\\s+function\\s+public\\." + name +
+      "\\s*\\([^;]*?\\)\\s+from\\s+([^;]+);",
+      "i"
+    ));
+    if (!revokeMatch || !revokeMatch[1].split(",").some(role => role.trim().toLowerCase() === "public")) {
+      fail(file + ": SECURITY DEFINER function lacks an explicit EXECUTE privilege revocation from PUBLIC: " + name);
     }
+
+    const grants = [...source.matchAll(new RegExp(
+      "grant\\s+execute\\s+on\\s+function\\s+public\\." + name +
+      "\\s*\\([^;]*?\\)\\s+to\\s+([^;]+);",
+      "gi"
+    ))].map(grant => grant[1].split(",").map(role => role.trim().toLowerCase())).flat();
+
+    if (!grants.some(role => role === "authenticated" || role === "service_role")) {
+      fail(file + ": SECURITY DEFINER function has no explicit trusted-role EXECUTE grant: " + name);
+    }
+    if (grants.some(role => role === "public" || role === "anon")) {
+      fail(file + ": SECURITY DEFINER function grants EXECUTE to PUBLIC or anon: " + name);
+    }
+  }
+}
+
+for (const table of expectedTables) {
+  if (table !== "user_roles" && !createdTables.has(table)) {
+    fail("Expected application table has no CREATE TABLE statement in the migrations: " + table);
+  }
+  if (!enabledTables.has(table)) {
+    fail("Expected application table has no source-level RLS enable statement: " + table);
+  }
+  if (!policyTables.has(table)) {
+    fail("Expected application table has no source-level policy: " + table);
   }
 }
 
@@ -50,9 +113,9 @@ for (const { file, source } of sources) {
 }
 
 report("Migration files reviewed: " + files.length);
-report("Distinct created tables reviewed for RLS: " + createdTables.size);
-const definerCount = (allSql.match(/security\s+definer/gi) || []).length;
-report("SECURITY DEFINER declarations reviewed: " + definerCount);
+report("Created application tables reviewed: " + createdTables.size);
+report("Expected application tables checked for RLS and policy coverage: " + expectedTables.length);
+report("SECURITY DEFINER declarations reviewed: " + (allSql.match(/security\s+definer/gi) || []).length);
 for (const error of errors) console.error("[security-source-audit] ERROR: " + error);
 if (errors.length) process.exit(1);
 report("Static SQL security-source checks passed. Live database policy behavior remains unverified.");
