@@ -18,6 +18,7 @@ const departmentSource = read("academy-departments.js");
 const teacherSource = read("teacher-classrooms.js");
 const loaderSource = read("supabase-auth.js");
 const instituteSource = read("corcon-institute.js");
+const researchAssessmentSource = read("corcon-research-assessments.js");
 const quantitativeSource = read("corcon-quantitative-lab.js");
 
 const silentConsole = { log() {}, info() {}, warn() {}, error() {} };
@@ -44,7 +45,8 @@ for (const [filename, source] of [
   ["curriculum.js", curriculumSource],
   ["vocabulary.js", vocabularySource],
   ["vocabulary-expanded.js", vocabularyExpansionSource],
-  ["lesson-quizzes.js", quizSource]
+  ["lesson-quizzes.js", quizSource],
+  ["corcon-research-assessments.js", researchAssessmentSource]
 ]) {
   try {
     vm.runInContext(source, context, { filename, timeout: 5000 });
@@ -134,6 +136,16 @@ for (const id of instituteLessonIds) {
   check(lessons.some(lesson => lesson.id === id), "Missing CorCon Institute lesson: " + id + ".");
 }
 check(instituteLessonIds.length === 27, "CorCon Institute lesson audit list must contain 27 lessons.");
+const researchAssessmentApi = windowStub.CorConResearchAssessments;
+check(researchAssessmentApi?.lessonCount === 27,
+  "All 27 research-level lessons must register dedicated assessment banks.");
+check(researchAssessmentApi?.questionCount === 108,
+  "Research-level assessment banks must contain four questions per lesson.");
+for (const id of instituteLessonIds) {
+  check(Array.isArray(banks[id]) && banks[id].length === 4,
+    "Research-level lesson must have four dedicated practice questions: " + id + ".");
+}
+
 check(quantitativeSource.includes("Welch independent-samples t-test") &&
   quantitativeSource.includes("One-way ANOVA") &&
   quantitativeSource.includes("Chi-square test of independence") &&
@@ -260,6 +272,7 @@ for (const [filename, marker] of [
   ["teacher-classrooms.js", "formula-safe-gradebook2-20261228"],
   ["classroom-assessments.js", "academy-answer-value-match2-20261228"],
   ["corcon-institute.js", "corcon-institute-export-backup-20261228"],
+  ["corcon-research-assessments.js", "corcon-research-assessments-20261228"],
   ["corcon-quantitative-lab.js", "corcon-quant-lab-20261228"]
 ]) {
   check(loaderSource.includes(marker), "Authenticated loader cache version is stale for " + filename + ".");
