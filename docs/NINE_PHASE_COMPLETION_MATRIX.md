@@ -29,7 +29,7 @@ The learner workspace has a dashboard, persistent academic task management, rout
 
 **Status: Implemented**
 
-The curriculum contains **11 courses, 36 modules, and 76 lessons**. Lesson records include instructional content and learning supports such as objectives, examples, takeaways, vocabulary, and knowledge checks. The lesson workspace includes course-sequence navigation, lesson progress, and previous/next lesson controls.
+The curriculum contains **14 courses, 42 modules, and 103 lessons**. The 27 new Research-level lessons are distributed across Advanced Research Design and Methodology (8), Quantitative Analysis and Statistical Modeling (10), and Prevention Science and Program Evaluation (9). Each includes objectives, instructional sections, examples, takeaways, vocabulary, and an explained knowledge check. Lesson records include instructional content and learning supports such as objectives, examples, takeaways, vocabulary, and knowledge checks. The lesson workspace includes course-sequence navigation, lesson progress, and previous/next lesson controls.
 
 **Where it appears:** Curriculum → course → module → lesson.
 
@@ -39,7 +39,7 @@ The curriculum contains **11 courses, 36 modules, and 76 lessons**. Lesson recor
 
 **Status: Implemented**
 
-The vocabulary catalogue contains **305 unique terms across 17 categories and four academic levels**. Learners can study interactive flip cards, review definitions and examples, mark terms for review, and use spaced-repetition sessions.
+The vocabulary catalogue contains **343 unique terms across its existing categories and four academic levels**. Learners can study interactive flip cards, review definitions and examples, mark terms for review, and use spaced-repetition sessions.
 
 **Where it appears:** Vocabulary Explorer, Flashcard Studio, and lesson Study panels.
 
@@ -124,3 +124,13 @@ Automated source and build checks are not the same as live end-to-end verificati
 - Play representative embedded recordings and confirm that video playback resumes correctly after each checkpoint.
 
 These checks require live browser and account access. They do not justify changing working application features or asking the user to rerun migrations that have already been applied.
+
+## December 28, 2026 product expansion
+
+The current source baseline is 14 courses, 42 modules, 103 lessons, and 343 unique vocabulary entries. The existing 19 departments have been extended with CorCon Institute as a signature research destination; it is not simply another general reference page.
+
+The Institute's seven-stage Inquiry Cycle connects project framing, contextual reasoning, scholarly evidence, study design, analysis, interpretation, and responsible translation. The workspace includes project blueprints, evidence records, fieldnotes, Journal Club appraisals, synthetic-data exercises, methods guidance, a universal CorCon Index, and portable backups.
+
+The Research-level curriculum adds 27 lessons with a matching 108-question practice extension. The APA 7 builder supports seven scholarly source types. Teacher assignment templates add editable instructions and rubrics. Accessibility preferences add comfortable reading mode, content-width choices, and stronger contrast/focus options.
+
+These additions are represented in source and automated regression checks. They do not independently prove browser behavior or live authorization. The exact original user-approved phase titles for phases 1–2 are not preserved in the repository; this nine-workstream mapping is a reconstruction. Cross-account isolation remains live-unverified and is not marked passed.
