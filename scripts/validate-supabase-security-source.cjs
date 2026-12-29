@@ -11,8 +11,8 @@ const errors = [];
 const report = message => console.log("[security-source-audit] " + message);
 const fail = message => errors.push(message);
 
-// Keep this list aligned with the tables used by the current learner, classroom,
-// teacher, and assessment applications. user_roles predates these migrations.
+// Keep this list aligned with the learner, classroom, teacher, assessment,
+// and private research-workspace tables. user_roles predates these migrations.
 const expectedTables = [
   "user_roles",
   "teacher_applications",
@@ -183,7 +183,7 @@ const classroomJoinRateLimitMigration = sources.find(item => item.file.startsWit
 if (!classroomJoinRateLimitMigration) {
   fail("Classroom join-code rate-limit migration 025 is missing.");
 } else {
-  const source = classroomJoinRateLimitMigration.source.toLowerCase().replace(/\\s+/g, " ");
+  const source = classroomJoinRateLimitMigration.source.toLowerCase().replace(/\s+/g, " ");
   const requiredJoinGuards = [
     "create table if not exists public.corcon_classroom_join_attempts",
     "alter table public.corcon_classroom_join_attempts enable row level security",
