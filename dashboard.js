@@ -335,6 +335,11 @@ const DashboardModule = (() => {
     const progressLabel = element("strong", "dashboard-goal-value",
       progress.completedLessons + " of " + progress.totalLessons + " lessons · " + progress.percent + "%");
     const track = element("div", "dashboard-progress-track");
+    track.setAttribute("role", "progressbar");
+    track.setAttribute("aria-label", "Structured lesson completion");
+    track.setAttribute("aria-valuemin", "0");
+    track.setAttribute("aria-valuemax", "100");
+    track.setAttribute("aria-valuenow", String(progress.percent));
     const fill = element("div", "dashboard-progress-fill");
     fill.style.width = progress.percent + "%";
     track.append(fill);
@@ -349,7 +354,7 @@ const DashboardModule = (() => {
         element("p", "dashboard-section-description",
           nextLesson.course.title + " · " + nextLesson.module.title)
       );
-      next.append(makeButton("Open curriculum", () => {
+      next.append(makeButton("Continue learning", () => {
         document.querySelector('a[href="#curriculum"]')?.click();
       }));
       summary.append(next);
@@ -360,12 +365,17 @@ const DashboardModule = (() => {
     const courseGrid = element("div", "dashboard-statistics-grid");
     courses.forEach(course => {
       const courseProgress = curriculum.getCourseProgress(course.id);
-      const card = element("article", "dashboard-stat-card");
+      const card = element("article", "dashboard-stat-card dashboard-course-card");
+      const courseTrack = element("div", "dashboard-course-track");
+      const courseFill = element("span", "dashboard-course-fill");
+      courseFill.style.width = courseProgress.percent + "%";
+      courseTrack.append(courseFill);
       card.append(
         element("p", "eyebrow", course.department || "ACADEMIC COURSE"),
         element("strong", "dashboard-stat-value", courseProgress.percent + "%"),
         element("p", "dashboard-stat-description",
-          course.title + " · " + courseProgress.completed + " / " + courseProgress.total + " lessons")
+          course.title + " · " + courseProgress.completed + " / " + courseProgress.total + " lessons"),
+        courseTrack
       );
       courseGrid.append(card);
     });
