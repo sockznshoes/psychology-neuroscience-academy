@@ -272,7 +272,16 @@
     if(!list)return;
     list.replaceChildren();
     const available=pinned.map(id=>all.find(link=>routeId(link)===id)).filter(Boolean);
+    const signature=available.map(link=>routeId(link)).join("|");
+    if(list.dataset.signature===signature){
+      if(status)status.hidden=available.length>0;
+      const existingCount=$(".corcon-pinned-count",toolbar);
+      if(existingCount)existingCount.textContent=String(available.length);
+      return;
+    }
+    list.dataset.signature=signature;
     if(status)status.hidden=available.length>0;
+    list.replaceChildren();
     available.forEach(link=>{
       const anchor=document.createElement("a");
       anchor.className="corcon-pinned-space-link";
