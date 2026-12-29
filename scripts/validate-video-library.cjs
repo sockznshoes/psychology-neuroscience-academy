@@ -341,6 +341,12 @@ if (!library || !banks) {
   if (!engineSource.includes("onError: event =>") || !engineSource.includes("This video owner does not allow playback inside CorCon.") || !engineSource.includes("Open the original source")) {
     fail("The video player must handle unavailable embeds and offer a safe original-source fallback.");
   }
+  if (!engineSource.includes("playerReadyTimer = setTimeout") ||
+      !engineSource.includes("The video player did not finish initializing.") ||
+      !engineSource.includes("Your saved notes and checkpoint responses are still available.") ||
+      !engineSource.includes("if (playerReadyTimer) clearTimeout(playerReadyTimer)")) {
+    fail("A stalled embedded player must time out, preserve learner notes/responses, and offer an original-source fallback.");
+  }
 
   report("Curriculum lessons: " + curriculumSet.size);
   report("Individual video placements: " + allVideos.length);
