@@ -757,3 +757,402 @@ body.pnra-reduced-motion .corcon-flow-reveal{opacity:1;transform:none;filter:non
 body.pnra-reduced-motion #dashboard .corcon-learning-hero::after,
 body.pnra-reduced-motion .corcon-department-masthead::after,
 body.pnra-reduced-motion .corcon-flow-track>span::after{animation:none}
+
+
+/* Every department receives its own palette, workspace identity, and interactive controls. */
+.page-section[data-corcon-department]{
+  --corcon-space-accent:#8a765b;
+  --corcon-space-tint:#f2eee7;
+  background-image:
+    radial-gradient(ellipse at 94% 2%,color-mix(in srgb,var(--corcon-space-accent) 12%,transparent),transparent 32rem),
+    radial-gradient(ellipse at 4% 28%,color-mix(in srgb,var(--corcon-space-tint) 52%,transparent),transparent 27rem);
+  background-repeat:no-repeat;
+}
+.page-section[data-corcon-department]>.corcon-department-masthead{
+  border-color:color-mix(in srgb,var(--corcon-space-accent) 34%,rgba(168,135,85,.25));
+  background:
+    radial-gradient(circle at 90% 10%,color-mix(in srgb,var(--corcon-space-accent) 16%,transparent),transparent 15rem),
+    linear-gradient(115deg,#fffdf8 0%,color-mix(in srgb,var(--corcon-space-tint) 72%,#fffdf8) 100%);
+}
+.page-section[data-corcon-department]>.corcon-department-masthead::after{
+  background:linear-gradient(180deg,var(--corcon-space-accent),#b99a69);
+}
+.page-section[data-corcon-department]>.corcon-related-spaces{
+  border-color:color-mix(in srgb,var(--corcon-space-accent) 28%,rgba(168,135,85,.2));
+  background:linear-gradient(105deg,rgba(255,253,248,.92),color-mix(in srgb,var(--corcon-space-tint) 75%,#fffdf8));
+}
+
+/* Department control deck: saved spaces, focused reading, section jumps, and local progress. */
+.corcon-department-controlbar{
+  position:relative;
+  display:grid;
+  gap:16px;
+  margin:0 0 23px;
+  padding:20px 22px 17px;
+  overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--corcon-space-accent) 31%,rgba(168,135,85,.2));
+  border-radius:15px;
+  background:
+    radial-gradient(circle at 93% 10%,color-mix(in srgb,var(--corcon-space-accent) 11%,transparent),transparent 14rem),
+    linear-gradient(125deg,rgba(255,253,248,.97),color-mix(in srgb,var(--corcon-space-tint) 70%,#fffdf8));
+  box-shadow:0 12px 31px rgba(48,39,32,.045);
+}
+.corcon-department-controlbar::after{
+  content:"";
+  position:absolute;
+  right:-48px;
+  top:-90px;
+  width:210px;
+  height:210px;
+  border:1px solid color-mix(in srgb,var(--corcon-space-accent) 28%,transparent);
+  border-radius:50%;
+  box-shadow:0 0 0 16px color-mix(in srgb,var(--corcon-space-accent) 4%,transparent),
+    0 0 0 34px color-mix(in srgb,var(--corcon-space-accent) 3%,transparent);
+  pointer-events:none;
+}
+.corcon-department-control-header{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.corcon-department-control-identity{display:flex;min-width:0;align-items:center;gap:15px}
+.corcon-department-control-mark{
+  display:grid;
+  flex:0 0 54px;
+  width:54px;
+  height:54px;
+  place-items:center;
+  border:1px solid color-mix(in srgb,var(--corcon-space-accent) 54%,#d7c6ad);
+  border-radius:17px 17px 17px 5px;
+  background:color-mix(in srgb,var(--corcon-space-tint) 82%,#fffdf8);
+  color:var(--corcon-space-accent);
+  font:700 12px/1 var(--font-interface);
+  letter-spacing:.08em;
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.48),0 6px 14px rgba(48,39,32,.045);
+}
+.corcon-department-control-copy{display:grid;gap:4px;min-width:0}
+.corcon-department-control-kicker{
+  color:var(--corcon-space-accent);
+  font:700 8px/1.5 var(--font-interface);
+  letter-spacing:.19em;
+}
+.corcon-department-control-copy>strong{
+  color:#4b2929;
+  font:600 clamp(17px,2vw,22px)/1.25 var(--font-heading);
+  letter-spacing:-.025em;
+}
+.corcon-department-control-copy>p{
+  max-width:650px;
+  margin:0;
+  color:#786d61;
+  font:11px/1.7 var(--font-interface);
+}
+.corcon-department-control-actions{position:relative;z-index:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.corcon-department-control-actions button,
+.corcon-department-overview-link{
+  display:inline-flex;
+  min-height:37px;
+  align-items:center;
+  justify-content:center;
+  padding:8px 12px;
+  border:1px solid color-mix(in srgb,var(--corcon-space-accent) 31%,rgba(168,135,85,.24));
+  border-radius:999px;
+  background:rgba(255,253,248,.78);
+  color:#5a493b;
+  font:700 9px/1.3 var(--font-interface);
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .25s var(--corcon-ease),background .25s,border-color .25s,box-shadow .25s;
+}
+.corcon-department-control-actions button:hover,
+.corcon-department-overview-link:hover{
+  transform:translateY(-2px);
+  border-color:var(--corcon-space-accent);
+  background:#fffdf8;
+  box-shadow:0 7px 15px rgba(48,39,32,.07);
+}
+.corcon-department-control-actions button.is-pinned,
+.corcon-department-control-actions button[aria-pressed="true"]{
+  border-color:var(--corcon-space-accent);
+  background:color-mix(in srgb,var(--corcon-space-tint) 75%,#fffdf8);
+  color:var(--corcon-space-accent);
+}
+.corcon-department-control-actions button:focus-visible,
+.corcon-department-overview-link:focus-visible,
+.corcon-department-topic-link:focus-visible,
+.corcon-department-field-note button:focus-visible,
+.corcon-pinned-space-link:focus-visible{
+  outline:2px solid var(--corcon-space-accent);
+  outline-offset:3px;
+}
+.corcon-page-progress{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:auto minmax(90px,1fr) auto;
+  align-items:center;
+  gap:11px;
+}
+.corcon-page-progress>span:first-child{
+  color:#9a8058;
+  font:700 7px/1.4 var(--font-interface);
+  letter-spacing:.16em;
+}
+.corcon-page-progress-value{min-width:31px;color:var(--corcon-space-accent);font:700 9px var(--font-interface);text-align:right;font-variant-numeric:tabular-nums}
+.corcon-page-progress-track{height:4px;overflow:hidden;border-radius:99px;background:color-mix(in srgb,var(--corcon-space-tint) 75%,#ddd0bd)}
+.corcon-page-progress-fill{
+  display:block;
+  width:0;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,var(--corcon-space-accent),#b99a69);
+  transition:width .25s linear;
+}
+.corcon-department-topic-rail{position:relative;z-index:1;display:grid;gap:8px}
+.corcon-department-topic-rail[hidden]{display:none}
+.corcon-department-topic-caption{color:#9a8058;font:700 7px/1.4 var(--font-interface);letter-spacing:.16em}
+.corcon-department-topic-links{display:flex;gap:7px;overflow-x:auto;padding:1px 1px 6px;scrollbar-width:thin}
+.corcon-department-topic-link{
+  display:inline-flex;
+  flex:none;
+  min-height:31px;
+  align-items:center;
+  padding:6px 10px;
+  border:1px solid color-mix(in srgb,var(--corcon-space-accent) 20%,rgba(168,135,85,.2));
+  border-radius:999px;
+  background:rgba(255,253,248,.7);
+  color:#6d5c4c;
+  font:600 8px/1.3 var(--font-interface);
+  text-decoration:none;
+  white-space:nowrap;
+  transition:transform .2s var(--corcon-ease),background .2s,border-color .2s,color .2s;
+}
+.corcon-department-topic-link:hover{
+  transform:translateY(-2px);
+  border-color:var(--corcon-space-accent);
+  background:var(--corcon-space-tint);
+  color:var(--corcon-space-accent);
+}
+.corcon-department-control-utilities{position:relative;z-index:1;display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap}
+.corcon-department-field-note,
+.corcon-pinned-spaces{
+  min-width:0;
+  border:1px solid color-mix(in srgb,var(--corcon-space-accent) 25%,rgba(168,135,85,.2));
+  border-radius:9px;
+  background:rgba(255,253,248,.62);
+}
+.corcon-department-field-note>summary,
+.corcon-pinned-spaces>summary{
+  display:flex;
+  min-height:34px;
+  align-items:center;
+  gap:8px;
+  padding:8px 11px;
+  color:var(--corcon-space-accent);
+  font:700 7px/1.5 var(--font-interface);
+  letter-spacing:.12em;
+  cursor:pointer;
+  list-style:none;
+}
+.corcon-department-field-note>summary::-webkit-details-marker,
+.corcon-pinned-spaces>summary::-webkit-details-marker{display:none}
+.corcon-department-field-note>summary::after,
+.corcon-pinned-spaces>summary::after{content:"＋";margin-left:auto;font-size:12px;transition:transform .2s}
+.corcon-department-field-note[open]>summary::after,
+.corcon-pinned-spaces[open]>summary::after{transform:rotate(45deg)}
+.corcon-department-field-note-body{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 11px 11px}
+.corcon-department-field-note-body>p{flex:1 1 300px;margin:0;color:#76695d;font:10px/1.7 var(--font-interface)}
+.corcon-department-field-note-body button{
+  min-height:32px;
+  padding:7px 10px;
+  border:1px solid var(--corcon-space-accent);
+  border-radius:6px;
+  background:var(--corcon-space-tint);
+  color:var(--corcon-space-accent);
+  font:700 8px var(--font-interface);
+  cursor:pointer;
+}
+.corcon-copy-prompt-status{color:#7a765d;font:9px var(--font-interface)}
+.corcon-pinned-count{
+  display:inline-grid;
+  min-width:17px;
+  height:17px;
+  place-items:center;
+  border-radius:50%;
+  background:var(--corcon-space-tint);
+  color:var(--corcon-space-accent);
+  font:700 8px var(--font-interface);
+}
+.corcon-pinned-space-empty{margin:0;padding:0 11px 10px;color:#8a7b6e;font:9px/1.5 var(--font-interface)}
+.corcon-pinned-space-list{display:flex;gap:6px;flex-wrap:wrap;padding:0 11px 10px}
+.corcon-pinned-space-link{
+  padding:6px 9px;
+  border:1px solid rgba(168,135,85,.23);
+  border-radius:999px;
+  background:var(--corcon-space-tint);
+  color:#624b3e;
+  font:600 8px var(--font-interface);
+  text-decoration:none;
+}
+.corcon-pinned-space-link:hover{border-color:var(--corcon-space-accent);color:var(--corcon-space-accent)}
+body.corcon-reading-focus .app-header .header-actions{opacity:0;pointer-events:none}
+body.corcon-reading-focus .corcon-mobile-dock,
+body.corcon-reading-focus .corcon-flow-navigation,
+body.corcon-reading-focus .corcon-related-spaces,
+body.corcon-reading-focus .corcon-quick-destinations{display:none!important}
+body.corcon-reading-focus .main-content{max-width:1260px;padding-top:28px}
+body.corcon-reading-focus .corcon-department-controlbar{box-shadow:0 8px 20px rgba(48,39,32,.035)}
+body.corcon-reading-focus .corcon-department-controlbar::after{opacity:.35}
+body.corcon-reading-focus .page-section:not(#dashboard)>.corcon-department-masthead{margin-bottom:20px}
+
+/* Distinct surfaces for the major learning, research, and reference tools. */
+.page-section[data-corcon-department] :is(.curriculum-summary,.curriculum-detail-card,.lesson-panel,.lesson-sidebar,
+  .pnra-exam-setup,.pnra-exam-question,.pnra-exam-result,.pnra-suite-panel,.cci-panel,.cqm-panel){
+  border-color:color-mix(in srgb,var(--corcon-space-accent) 22%,var(--color-border));
+  border-radius:13px;
+  background:linear-gradient(145deg,var(--color-surface),color-mix(in srgb,var(--corcon-space-tint) 42%,var(--color-surface)));
+  box-shadow:0 10px 26px rgba(48,39,32,.045);
+}
+.page-section[data-corcon-department] :is(.curriculum-course-card,.curriculum-lesson,.pnra-library-card,.ve-term-card,
+  .pnra-exam-stat,.pnra-suite-card,.cci-project-card,.cci-evidence-card,.cci-journal-card,.cci-note-card,
+  .cci-method-card,.cqm-method-note,.dashboard-card,.dashboard-stat-card){
+  border-color:color-mix(in srgb,var(--corcon-space-accent) 21%,var(--color-border));
+  border-radius:12px;
+  box-shadow:0 7px 22px rgba(48,39,32,.04);
+  transition:transform .32s var(--corcon-ease),border-color .32s,box-shadow .32s,background .32s;
+}
+.page-section[data-corcon-department] :is(.curriculum-course-card,.curriculum-lesson,.pnra-library-card,.ve-term-card,
+  .pnra-exam-stat,.pnra-suite-card,.cci-project-card,.cci-evidence-card,.cci-journal-card,.cci-note-card,
+  .cci-method-card,.cqm-method-note,.dashboard-card,.dashboard-stat-card):hover{
+  transform:translateY(-4px);
+  border-color:color-mix(in srgb,var(--corcon-space-accent) 62%,var(--color-border));
+  box-shadow:0 15px 31px rgba(48,39,32,.075);
+}
+.page-section[data-corcon-department] :is(.curriculum-app,.lesson-workspace,.pnra-library-grid,.ve-results,.pnra-exam-history){
+  min-width:0;
+}
+.page-section[data-corcon-department] .curriculum-heading h2,
+.page-section[data-corcon-department] .curriculum-summary h3,
+.page-section[data-corcon-department] .lesson-header h2,
+.page-section[data-corcon-department] .ve-heading{
+  color:var(--color-heading);
+  letter-spacing:-.035em;
+}
+.page-section[data-corcon-department] .curriculum-course-card{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(150deg,var(--color-surface),color-mix(in srgb,var(--corcon-space-tint) 63%,var(--color-surface)));
+}
+.page-section[data-corcon-department] .curriculum-course-card::after{
+  content:"";
+  position:absolute;
+  right:-42px;
+  bottom:-72px;
+  width:145px;
+  height:145px;
+  border:1px solid color-mix(in srgb,var(--corcon-space-accent) 18%,transparent);
+  border-radius:50%;
+  box-shadow:0 0 0 15px color-mix(in srgb,var(--corcon-space-accent) 3%,transparent);
+  pointer-events:none;
+}
+.page-section[data-corcon-department] .curriculum-button,
+.page-section[data-corcon-department] .pnra-exam-primary,
+.page-section[data-corcon-department] .pnra-suite-button:not(.secondary),
+.page-section[data-corcon-department] .cci-button:not(.cci-button-secondary){
+  border-color:var(--corcon-space-accent);
+  background:var(--corcon-space-accent);
+}
+.page-section[data-corcon-department] .curriculum-progress-fill,
+.page-section[data-corcon-department] .pnra-exam-track span,
+.page-section[data-corcon-department] .lesson-journey-progress span{
+  background:linear-gradient(90deg,var(--corcon-space-accent),#b99a69);
+}
+.page-section[data-corcon-department] .lesson-tab-navigation{
+  padding:7px;
+  border:1px solid color-mix(in srgb,var(--corcon-space-accent) 21%,var(--color-border));
+  border-radius:11px;
+  background:color-mix(in srgb,var(--corcon-space-tint) 64%,var(--color-surface));
+}
+.page-section[data-corcon-department] .lesson-tab-button[aria-selected="true"],
+.page-section[data-corcon-department] .lesson-tab-button.is-active{
+  border-color:var(--corcon-space-accent);
+  background:var(--corcon-space-accent);
+  color:#fffdf8;
+}
+.page-section[data-corcon-department] .pnra-library-toolbar,
+.page-section[data-corcon-department] .ve-controls,
+.page-section[data-corcon-department] .pnra-exam-intro{
+  border-color:color-mix(in srgb,var(--corcon-space-accent) 22%,var(--color-border));
+  border-radius:13px;
+  background:linear-gradient(120deg,var(--color-surface),color-mix(in srgb,var(--corcon-space-tint) 64%,var(--color-surface)));
+}
+.page-section[data-corcon-department] .pnra-library-card{overflow:hidden}
+.page-section[data-corcon-department] .pnra-library-thumbnail{overflow:hidden}
+.page-section[data-corcon-department] .pnra-library-thumbnail img{transition:transform .55s var(--corcon-ease),filter .55s}
+.page-section[data-corcon-department] .pnra-library-card:hover .pnra-library-thumbnail img{transform:scale(1.045);filter:saturate(1.08)}
+.page-section[data-corcon-department] .ve-term-card{
+  padding:19px;
+  background:linear-gradient(145deg,var(--color-surface),color-mix(in srgb,var(--corcon-space-tint) 55%,var(--color-surface)));
+}
+.page-section[data-corcon-department] .ve-term-card h3{color:var(--corcon-space-accent)}
+.page-section[data-corcon-department] .ve-tag{
+  border-color:color-mix(in srgb,var(--corcon-space-accent) 25%,var(--color-border));
+  background:var(--corcon-space-tint);
+  color:var(--corcon-space-accent);
+}
+.page-section[data-corcon-department] .lesson-panel{position:relative;overflow:hidden}
+.page-section[data-corcon-department] .lesson-panel h3{color:var(--corcon-space-accent)}
+.page-section[data-corcon-department] .lesson-sidebar{align-self:start}
+.page-section[data-corcon-department] .pnra-exam-stat strong,
+.page-section[data-corcon-department] .pnra-stat-result{color:var(--corcon-space-accent)}
+.page-section[data-corcon-department] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  accent-color:var(--corcon-space-accent);
+}
+.page-section[data-corcon-department] :is(input,select,textarea,button,a,[tabindex]):focus-visible{
+  outline-color:var(--corcon-space-accent);
+}
+.page-section[data-corcon-department] :is(.curriculum-module,.lesson-section,.lesson-journey,.pnra-suite-toolbar,.pnra-library-toolbar){
+  border-color:color-mix(in srgb,var(--corcon-space-accent) 21%,var(--color-border));
+}
+.page-section[data-corcon-department] :is(.curriculum-module summary,.lesson-journey,.lesson-tab-notice){
+  background:color-mix(in srgb,var(--corcon-space-tint) 70%,var(--color-surface));
+}
+
+/* Keep the visual system fluid across narrow screens and accessible motion settings. */
+@media(max-width:820px){
+  .corcon-department-control-header{align-items:flex-start;flex-direction:column}
+  .corcon-department-control-actions{width:100%}
+  .corcon-department-control-actions button,.corcon-department-overview-link{flex:1 1 auto}
+  .corcon-department-controlbar{padding:17px}
+  .corcon-department-control-copy>p{font-size:10px}
+}
+@media(max-width:560px){
+  .corcon-department-control-identity{align-items:flex-start;gap:11px}
+  .corcon-department-control-mark{flex-basis:44px;width:44px;height:44px;border-radius:13px 13px 13px 4px}
+  .corcon-department-control-copy>strong{font-size:17px}
+  .corcon-department-control-actions button,.corcon-department-overview-link{min-height:39px;padding:8px 9px;font-size:8px}
+  .corcon-page-progress{grid-template-columns:auto minmax(50px,1fr) auto;gap:7px}
+  .corcon-department-control-utilities{display:grid;grid-template-columns:1fr;width:100%}
+  .corcon-department-field-note,.corcon-pinned-spaces{width:100%}
+  .page-section[data-corcon-department] .pnra-library-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .corcon-department-controlbar *,
+  .corcon-department-controlbar *::before,
+  .corcon-department-controlbar *::after,
+  .page-section[data-corcon-department] *{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+body.pnra-reduced-motion .corcon-department-controlbar *,
+body.pnra-reduced-motion .page-section[data-corcon-department] *{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+}
