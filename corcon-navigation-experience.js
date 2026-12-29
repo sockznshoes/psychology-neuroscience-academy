@@ -8,7 +8,7 @@
   const app=$("#app");
   if(!app || $("#corcon-command-overlay")?.dataset.initialized==="true") return;
   const nav=$("#academy-navigation");
-  const links=nav?$("a[href^='#']",nav):[];
+  const links=nav ? Array.from(nav.querySelectorAll("a.nav-link")) : [];
 
   const navigationGroups = [];
   let navigationSearch = null;
@@ -108,6 +108,8 @@
   const activeLabel=$("#corcon-active-department");
   const progress=$("#corcon-route-progress-fill");
   let selectedIndex=0,filtered=[];
+  let previousRouteIndex=null;
+  let flowNavigation=null;
   overlay.dataset.initialized="true";
   const visibleLinks=()=>links.filter(a=>(!a.hidden && a.getAttribute("href")!=="#developer-dashboard")||(a.getAttribute("href")==="#developer-dashboard"&&!a.hidden));
   const routeName=a=>a?.textContent.trim().replace(/^\d+\s*/,"")||"CorCon Academy";
@@ -165,9 +167,88 @@
     const section=$("#"+CSS.escape(route));
     navigationGroups.forEach(record=>{if(current && record.links.includes(current))record.details.open=true;});
     refreshNavigationGroups();
-    if(section){section.classList.remove("corcon-page-refresh");void section.offsetWidth;section.classList.add("corcon-page-refresh");}
+    updateFlowNavigator(all,current,index);
+    if(section){
+      const direction=previousRouteIndex===null || index>=previousRouteIndex ? "forward" : "backward";
+      section.classList.remove("corcon-page-refresh","corcon-flow-enter-forward","corcon-flow-enter-backward");
+      void section.offsetWidth;
+      section.classList.add("corcon-flow-enter-"+direction);
+      section.setAttribute("data-flow-direction",direction);
+    }
+    if(previousRouteIndex!==null && previousRouteIndex!==index)window.scrollTo({top:0,behavior:"smooth"});
+    previousRouteIndex=index;
     menu(false);
   }
+
+  function createFlowNavigator(){
+    if(flowNavigation)return;
+    const main=$("#main-content");
+    if(!main)return;
+    const wrapper=document.createElement("nav");
+    wrapper.className="corcon-flow-navigation";
+    wrapper.setAttribute("aria-label","Continue through the Academy");
+    const heading=document.createElement("div");
+    heading.className="corcon-flow-heading";
+    const kicker=document.createElement("span");
+    kicker.textContent="THE ACADEMIC ROUTE";
+    const step=document.createElement("span");
+    step.className="corcon-flow-step";
+    heading.append(kicker,step);
+    const journey=document.createElement("div");
+    journey.className="corcon-flow-journey";
+    const previous=document.createElement("a");
+    previous.className="corcon-flow-destination corcon-flow-previous";
+    const previousLabel=document.createElement("span");
+    previousLabel.textContent="PREVIOUS SPACE";
+    const previousName=document.createElement("strong");
+    previous.append(previousLabel,previousName);
+    const center=document.createElement("div");
+    center.className="corcon-flow-current";
+    const track=document.createElement("span");
+    track.className="corcon-flow-track";
+    const fill=document.createElement("span");
+    track.append(fill);
+    const group=document.createElement("small");
+    const currentName=document.createElement("strong");
+    const currentHint=document.createElement("span");
+    currentHint.textContent="Continue exploring the connected Academy";
+    center.append(track,group,currentName,currentHint);
+    const next=document.createElement("a");
+    next.className="corcon-flow-destination corcon-flow-next";
+    const nextLabel=document.createElement("span");
+    nextLabel.textContent="NEXT SPACE";
+    const nextName=document.createElement("strong");
+    next.append(nextLabel,nextName);
+    journey.append(previous,center,next);
+    wrapper.append(heading,journey);
+    main.append(wrapper);
+    flowNavigation={wrapper,step,previous,previousName,next,nextName,group,currentName,fill};
+  }
+  function updateFlowNavigator(all,current,index){
+    if(!flowNavigation)createFlowNavigator();
+    if(!flowNavigation)return;
+    const total=all.length;
+    const previous=all[index-1];
+    const next=all[index+1];
+    flowNavigation.wrapper.hidden=!current;
+    flowNavigation.step.textContent=String(index+1).padStart(2,"0")+" / "+String(total).padStart(2,"0");
+    flowNavigation.group.textContent=current?.closest(".corcon-nav-group")?.querySelector("summary")?.firstChild?.textContent?.trim()||"ACADEMY";
+    flowNavigation.currentName.textContent=routeName(current);
+    flowNavigation.fill.style.width=((index+1)/Math.max(total,1)*100)+"%";
+    flowNavigation.previous.hidden=!previous;
+    flowNavigation.next.hidden=!next;
+    if(previous){
+      flowNavigation.previous.href=previous.getAttribute("href");
+      flowNavigation.previousName.textContent=routeName(previous);
+      flowNavigation.previous.setAttribute("aria-label","Previous department: "+routeName(previous));
+    }
+    if(next){
+      flowNavigation.next.href=next.getAttribute("href");
+      flowNavigation.nextName.textContent=routeName(next);
+      flowNavigation.next.setAttribute("aria-label","Next department: "+routeName(next));
+    }
+  }
+
   function moveRoute(direction){
     const all=visibleLinks(),route=location.hash.slice(1)||"dashboard",index=all.findIndex(a=>routeId(a)===route),next=Math.min(all.length-1,Math.max(0,index+direction));
     if(all[next])go(routeId(all[next]));
@@ -200,6 +281,7 @@
     if(action==="next")moveRoute(1);
   }));
   organizeNavigation();
+  createFlowNavigator();
   prepareDepartments();
   window.addEventListener("resize",()=>menu(false),{passive:true});
   window.addEventListener("hashchange",updateRoute);
