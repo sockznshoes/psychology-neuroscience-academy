@@ -2,9 +2,9 @@
 
 /*
  * CorCon Research Curriculum Assessment Banks
- * Four lesson-aligned multiple-choice questions per research-level lesson:
- * one authored knowledge check and three section-to-summary retrieval items.
- * The question bank uses actual lesson section headings and instructional text.
+ * Six lesson-aligned multiple-choice questions per research-level lesson:
+ * one authored knowledge check, three section-summary retrieval items, and
+ * two applied scenario questions written for the lesson topic.
  */
 (() => {
   const LESSON_IDS = [
