@@ -437,3 +437,196 @@ body.corcon-tour-open{overflow:hidden}
  .corcon-related-spaces{animation:none}
  .corcon-related-link,.corcon-related-arrow{transition:none}
 }
+
+
+/* CorCon shared tool design system: consistent, spacious department interiors. */
+.corcon-tool-workspace{
+  --corcon-tool-radius:13px;
+  display:grid;
+  align-content:start;
+  gap:22px;
+  width:100%;
+  margin:24px auto 0;
+  color:var(--color-text);
+}
+.corcon-tool-workspace > *{min-width:0}
+.corcon-tool-workspace :is(h2,h3,h4){
+  color:var(--color-heading);
+  font-family:var(--font-heading);
+  letter-spacing:-.025em;
+}
+.corcon-tool-workspace :is(.pnra-suite-panel,.cci-panel,.cqm-panel,.pnra-exam-setup,.pnra-exam-question,.pnra-exam-result){
+  position:relative;
+  overflow:hidden;
+  padding:clamp(19px,2.4vw,29px);
+  border:1px solid var(--color-border);
+  border-radius:var(--corcon-tool-radius);
+  background:linear-gradient(145deg,var(--color-surface),var(--color-surface-secondary));
+  box-shadow:0 10px 28px rgba(48,39,32,.045);
+  transition:border-color .28s var(--corcon-ease),box-shadow .28s var(--corcon-ease),transform .28s var(--corcon-ease);
+}
+.corcon-tool-workspace :is(.pnra-suite-panel,.cci-panel,.cqm-panel):hover{
+  border-color:color-mix(in srgb,var(--color-warning) 48%,var(--color-border));
+  box-shadow:0 15px 34px rgba(48,39,32,.075);
+}
+.corcon-tool-workspace :is(.pnra-suite-card,.cci-project-card,.cci-evidence-card,.cci-journal-card,.cci-note-card,.cci-method-card,.pnra-library-card,.pnra-exam-stat,.pnra-exam-question,.pnra-exam-result,.cqm-method-note){
+  min-width:0;
+  border:1px solid var(--color-border);
+  border-radius:11px;
+  background:var(--color-surface);
+  box-shadow:0 7px 22px rgba(48,39,32,.035);
+  transition:transform .28s var(--corcon-ease),border-color .28s,box-shadow .28s;
+}
+.corcon-tool-workspace :is(.pnra-suite-card,.cci-project-card,.cci-evidence-card,.cci-journal-card,.cci-note-card,.cci-method-card,.pnra-library-card,.pnra-exam-stat):hover{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb,var(--color-warning) 52%,var(--color-border));
+  box-shadow:0 13px 28px rgba(48,39,32,.075);
+}
+.corcon-tool-workspace :is(.pnra-suite-card,.cci-project-card,.cci-evidence-card,.cci-journal-card,.cci-note-card,.cci-method-card){padding:20px}
+.corcon-tool-workspace :is(.pnra-suite-toolbar,.pnra-library-toolbar,.cci-toolbar,.cqm-controls,.pnra-exam-setup){
+  gap:13px;
+  padding:18px;
+  border:1px solid var(--color-border);
+  border-radius:12px;
+  background:var(--color-surface-secondary);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+}
+.corcon-tool-workspace :is(.pnra-suite-grid,.pnra-library-grid,.cci-project-grid,.cci-evidence-list,.cci-journal-list,.cci-note-list,.cci-method-grid){
+  gap:16px;
+}
+.corcon-tool-workspace :is(.pnra-suite-count,.pnra-library-result-count,.cci-kicker,.cqm-panel>.pnra-suite-count){
+  color:var(--color-warning);
+  font:700 9px/1.6 var(--font-interface);
+  letter-spacing:.16em;
+}
+.corcon-tool-workspace :is(.pnra-suite-card h3,.pnra-library-card-body h3,.cci-panel h3,.cci-project-card h4,.cci-evidence-card h4,.cci-journal-card h4,.cci-method-card h4){
+  color:var(--color-heading);
+  font-family:var(--font-heading);
+  line-height:1.3;
+}
+.corcon-tool-workspace :is(.pnra-suite-card p,.pnra-suite-panel p,.cci-panel p,.cci-project-card p,.cci-evidence-card p,.cci-journal-card p,.cci-note-card p,.cqm-intro,.pnra-library-description,.pnra-library-meta,.pnra-exam-muted){
+  line-height:1.8;
+}
+.corcon-tool-workspace :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  min-height:43px;
+  max-width:100%;
+  padding:10px 12px;
+  border:1px solid var(--color-border-dark);
+  border-radius:7px;
+  background:var(--color-form-bg);
+  color:var(--color-text);
+  font:12px/1.6 var(--font-interface);
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.corcon-tool-workspace textarea{min-height:112px;resize:vertical}
+.corcon-tool-workspace :is(input,select,textarea):focus-visible{
+  outline:0;
+  border-color:var(--color-warning);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--color-warning) 21%,transparent);
+}
+.corcon-tool-workspace :is(.pnra-suite-button,.cci-button,.pnra-exam-primary,.pnra-exam-secondary,.pnra-library-page-button,.pnra-library-close){
+  display:inline-flex;
+  min-height:41px;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 16px;
+  border:1px solid var(--color-primary);
+  border-radius:7px;
+  background:var(--color-primary);
+  color:#fffaf2;
+  font:700 10px/1.4 var(--font-interface);
+  letter-spacing:.035em;
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .22s var(--corcon-ease),box-shadow .22s,background .22s,filter .22s;
+}
+.corcon-tool-workspace :is(.pnra-suite-button,.cci-button,.pnra-exam-primary,.pnra-exam-secondary,.pnra-library-page-button,.pnra-library-close):hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px color-mix(in srgb,var(--color-primary) 18%,transparent);
+  filter:brightness(1.06);
+}
+.corcon-tool-workspace :is(.pnra-suite-button.secondary,.cci-button-secondary,.pnra-exam-secondary){
+  background:transparent;
+  color:var(--color-primary);
+}
+.corcon-tool-workspace :is(button,a,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--color-warning);
+  outline-offset:3px;
+}
+.corcon-tool-workspace :is(table){
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  overflow:hidden;
+  border:1px solid var(--color-border);
+  border-radius:10px;
+  background:var(--color-surface);
+}
+.corcon-tool-workspace th{
+  padding:12px 14px;
+  background:var(--color-surface-secondary);
+  color:var(--color-heading);
+  font:700 10px/1.5 var(--font-interface);
+  text-align:left;
+}
+.corcon-tool-workspace td{
+  padding:12px 14px;
+  border-top:1px solid var(--color-border);
+  color:var(--color-text);
+  font:11px/1.7 var(--font-interface);
+}
+.corcon-tool-workspace :is(.pnra-suite-empty,.cci-empty,.pnra-library-empty){
+  padding:25px;
+  border:1px dashed var(--color-border-dark);
+  border-radius:11px;
+  background:var(--color-surface-secondary);
+  color:var(--color-text-secondary);
+}
+.corcon-tool-workspace :is(.cci-tabs,.cci-subtabs){
+  gap:7px;
+  padding:8px;
+  border:1px solid var(--color-border);
+  border-radius:11px;
+  background:var(--color-surface-secondary);
+}
+.corcon-tool-workspace :is(.cci-tabs,.cci-subtabs) button{
+  min-height:39px;
+  padding:9px 14px;
+  border:1px solid transparent;
+  border-radius:7px;
+  background:transparent;
+  color:var(--color-text-secondary);
+  font:700 10px var(--font-interface);
+  transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+.corcon-tool-workspace :is(.cci-tabs,.cci-subtabs) button:hover{background:var(--color-surface);color:var(--color-heading)}
+.corcon-tool-workspace :is(.cci-tabs,.cci-subtabs) button[aria-pressed="true"]{
+  border-color:var(--color-primary);
+  background:var(--color-primary);
+  color:white;
+  box-shadow:0 5px 13px rgba(48,39,32,.1);
+}
+.corcon-tool-workspace :is(.pnra-suite-row,.pnra-exam-history-row){
+  padding:14px 0;
+  border-bottom:1px solid var(--color-border);
+}
+.corcon-tool-workspace :is(.pnra-suite-row,.pnra-exam-history-row):last-child{border-bottom:0}
+.corcon-tool-workspace .pnra-library-card{overflow:hidden}
+.corcon-tool-workspace .pnra-library-card-body{padding:18px}
+.corcon-tool-workspace .pnra-library-thumbnail{border-radius:0}
+.corcon-tool-workspace .cci-cycle-step{border-radius:8px;transition:transform .25s var(--corcon-ease),background .25s}
+.corcon-tool-workspace .cci-cycle-step:hover{transform:translateY(-3px);background:var(--color-surface)}
+@media(max-width:760px){
+ .corcon-tool-workspace{gap:17px;margin-top:18px}
+ .corcon-tool-workspace :is(.pnra-suite-toolbar,.pnra-library-toolbar,.cci-toolbar,.cqm-controls,.pnra-exam-setup){padding:14px}
+ .corcon-tool-workspace :is(.pnra-suite-card,.cci-project-card,.cci-evidence-card,.cci-journal-card,.cci-note-card,.cci-method-card){padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .corcon-tool-workspace *,
+ .corcon-tool-workspace *::before,
+ .corcon-tool-workspace *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body.pnra-reduced-motion .corcon-tool-workspace *,
+body.pnra-reduced-motion .corcon-tool-workspace *::before,
+body.pnra-reduced-motion .corcon-tool-workspace *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
