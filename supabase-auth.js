@@ -13,7 +13,7 @@
 
   const APP_SCRIPTS = [
     "script.js?v=teacher-destination-routes-20261226",
-    "dashboard.js?v=role-specific-dashboard-20261228",
+    "dashboard.js?v=learning-overview-course-cards-20261229",
     "curriculum.js?v=corcon-research-video-resource-shelf-20261229",
     "learner-progress-sync.js?v=clear-progress-fix-20261226",
     "lesson-experience.js?v=course-overview-navigation-20261228",
@@ -46,8 +46,8 @@
     "classroom-assessments.js?v=academy-answer-value-match2-20261228",
     "classroom-learning.js?v=fresh-discussion-status-check-20261228",
     "role-experience.js?v=distinct-account-portals-20261228",
-    "role-portal-enhancements.js?v=dark-role-surfaces-20261228",
-    "corcon-navigation-experience.js?v=unified-tool-interiors-20261229"
+    "role-portal-enhancements.js?v=learning-overview-entry-20261229",
+    "corcon-navigation-experience.js?v=learning-overview-motion-20261229"
   ];
 
   const nativeSet = Storage.prototype.setItem;
@@ -795,6 +795,13 @@
         return data || {};
       }
     });
+
+    if (activeRole === "student" && activePortal === "individual") {
+      const learningOverviewUrl = window.location.pathname + window.location.search + "#dashboard";
+      if (window.location.hash !== "#dashboard") {
+        window.history.replaceState(window.history.state, "", learningOverviewUrl);
+      }
+    }
 
     try {
       await restorePrivateData();
