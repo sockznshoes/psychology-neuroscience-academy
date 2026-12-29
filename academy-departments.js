@@ -1955,7 +1955,7 @@
     const journal=find("Research journal");
     const milestones=find("Research milestones");
     const dataLab=find("Research data lab");
-    const resources=find("Scholarly reading shelf");
+    const resources=find("Scholarly Resource Shelf");
     const symposium=find("Research Symposium");
     const tabs=[
       ["Overview",[title,intro,exportPanel,guide,ethics]],
