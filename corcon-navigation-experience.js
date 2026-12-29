@@ -189,22 +189,106 @@
     if(step)explorer.selectRouteStage(step,false);
   }
 
+
+  const departmentConnections = {
+    curriculum:["library","flashcards","examinations"],
+    library:["curriculum","academic-library","encyclopedia"],
+    encyclopedia:["neuroscience","knowledge-base","case-studies"],
+    neuroscience:["brain-atlas","encyclopedia","case-studies"],
+    "brain-atlas":["neuroscience","encyclopedia","case-studies"],
+    flashcards:["curriculum","knowledge-base","examinations"],
+    examinations:["curriculum","analytics","flashcards"],
+    research:["corcon-institute","academic-library","statistics"],
+    "corcon-institute":["research","statistics","academic-library"],
+    statistics:["corcon-institute","research","analytics"],
+    "academic-library":["research","researchers","case-studies"],
+    researchers:["academic-library","encyclopedia","case-studies"],
+    "case-studies":["research","encyclopedia","corcon-institute"],
+    "concept-maps":["knowledge-base","neuroscience","curriculum"],
+    "knowledge-base":["encyclopedia","concept-maps","notebook"],
+    notebook:["planner","portfolio","research"],
+    planner:["notebook","analytics","curriculum"],
+    analytics:["examinations","planner","statistics"],
+    portfolio:["notebook","research","corcon-institute"],
+    settings:["dashboard","portfolio","notebook"],
+    "developer-dashboard":["analytics","settings","dashboard"]
+  };
+  function createDepartmentConnections(section,route,all){
+    if(!section || section.querySelector(":scope > .corcon-related-spaces"))return;
+    const ids=departmentConnections[route]||["curriculum","library","research"];
+    const destinations=ids.map(id=>all.find(link=>routeId(link)===id)).filter(Boolean);
+    if(!destinations.length)return;
+    const nav=document.createElement("nav");
+    nav.className="corcon-related-spaces";
+    nav.setAttribute("aria-label","Related academic departments");
+    const header=document.createElement("div");
+    header.className="corcon-related-heading";
+    const intro=document.createElement("div");
+    const eyebrow=document.createElement("p");
+    eyebrow.className="eyebrow";
+    eyebrow.textContent="CONNECTED SPACES";
+    const title=document.createElement("strong");
+    title.textContent="Continue the inquiry";
+    intro.append(eyebrow,title);
+    const hint=document.createElement("span");
+    hint.textContent="EXPLORE LATERALLY";
+    header.append(intro,hint);
+    const list=document.createElement("div");
+    list.className="corcon-related-list";
+    destinations.forEach((destination,index)=>{
+      const anchor=document.createElement("a");
+      anchor.className="corcon-related-link";
+      anchor.href=destination.getAttribute("href");
+      anchor.setAttribute("aria-label","Explore related department: "+routeName(destination));
+      const number=document.createElement("span");
+      number.className="corcon-related-number";
+      number.textContent=String(index+1).padStart(2,"0");
+      const name=document.createElement("strong");
+      name.textContent=routeName(destination);
+      const arrow=document.createElement("span");
+      arrow.className="corcon-related-arrow";
+      arrow.setAttribute("aria-hidden","true");
+      arrow.textContent="↗";
+      anchor.append(number,name,arrow);
+      list.append(anchor);
+    });
+    nav.append(header,list);
+    const masthead=section.querySelector(":scope > .corcon-department-masthead");
+    if(masthead)masthead.insertAdjacentElement("afterend",nav);
+    else section.insertBefore(nav,section.firstChild);
+  }
+
   function prepareDepartments(){
     const all=visibleLinks();
     all.forEach((link,index)=>{
       const section=$("#"+CSS.escape(routeId(link)));
-      if(!section||section.id==="dashboard"||section.querySelector(":scope > .corcon-department-masthead"))return;
-      const eyebrow=$(":scope > .eyebrow",section),heading=$(":scope > h1",section),description=heading?.nextElementSibling;
-      if(!eyebrow||!heading||!description||description.tagName!=="P")return;
-      const masthead=document.createElement("header");masthead.className="corcon-department-masthead";masthead.dataset.index=String(index+1).padStart(2,"0");
-      const indexLabel=document.createElement("div");indexLabel.className="corcon-department-index";
-      const number=document.createElement("strong");number.textContent=String(index+1).padStart(2,"0")+" / "+String(all.length).padStart(2,"0");
-      const caption=document.createElement("span");caption.textContent="ACADEMIC DEPARTMENT";
-      indexLabel.append(number,caption);masthead.append(eyebrow,heading,description,indexLabel);
-      section.insertBefore(masthead,section.firstChild);
-      heading.id=heading.id||"corcon-heading-"+section.id;section.setAttribute("aria-labelledby",heading.id);
+      if(!section || section.id==="dashboard")return;
+      let masthead=$(":scope > .corcon-department-masthead",section);
+      if(!masthead){
+        const eyebrow=$(":scope > .eyebrow",section);
+        const heading=$(":scope > h1",section);
+        const description=heading?.nextElementSibling;
+        if(eyebrow && heading && description && description.tagName==="P"){
+          masthead=document.createElement("header");
+          masthead.className="corcon-department-masthead";
+          masthead.dataset.index=String(index+1).padStart(2,"0");
+          const indexLabel=document.createElement("div");
+          indexLabel.className="corcon-department-index";
+          const number=document.createElement("strong");
+          number.textContent=String(index+1).padStart(2,"0")+" / "+String(all.length).padStart(2,"0");
+          const caption=document.createElement("span");
+          caption.textContent="ACADEMIC DEPARTMENT";
+          indexLabel.append(number,caption);
+          masthead.append(eyebrow,heading,description,indexLabel);
+          section.insertBefore(masthead,section.firstChild);
+          heading.id=heading.id||"corcon-heading-"+section.id;
+          section.setAttribute("aria-labelledby",heading.id);
+        }
+      }
+      createDepartmentConnections(section,routeId(link),all);
     });
   }
+
   function updateRoute(){
     const route=location.hash.slice(1)||"dashboard",all=visibleLinks(),current=all.find(a=>routeId(a)===route),index=Math.max(0,all.indexOf(current));
     if(dockLabel)dockLabel.textContent=routeName(current);
