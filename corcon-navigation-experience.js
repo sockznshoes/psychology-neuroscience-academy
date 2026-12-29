@@ -225,6 +225,280 @@
     settings:["dashboard","portfolio","notebook"],
     "developer-dashboard":["analytics","settings","dashboard"]
   };
+  const departmentProfiles = {
+    curriculum:{code:"01",kind:"COURSEWORK",title:"Build a connected foundation",mission:"Move through structured courses, modules, and lessons with a clear sense of what comes next.",accent:"#76516c",tint:"#f3eaf1",prompt:"Choose one lesson. Before opening the next one, write down the central claim, one piece of supporting evidence, and one question you still have."},
+    library:{code:"02",kind:"RECORDED LEARNING",title:"Follow the evidence in motion",mission:"Use recorded lectures to connect explanations, methods, and real academic conversations.",accent:"#a56c48",tint:"#f7eee6",prompt:"After a recording, summarize the main claim, the method or evidence behind it, and one limitation worth investigating."},
+    encyclopedia:{code:"03",kind:"CONCEPT EXPLORATION",title:"Make concepts connect",mission:"Trace psychological terms into theories, mechanisms, examples, and neighboring ideas.",accent:"#66806d",tint:"#edf2ec",prompt:"Choose a term and connect it to one theory, one mechanism, and one real-world example. Note where the example does not fully explain the concept."},
+    neuroscience:{code:"04",kind:"BIOLOGICAL FOUNDATIONS",title:"Trace systems across levels",mission:"Move from neural structures and processes to cognition, behavior, and context.",accent:"#4f817c",tint:"#e9f2f0",prompt:"Follow one neural process from structure to function, then identify the behavior or cognitive process it may help support."},
+    "brain-atlas":{code:"05",kind:"INTERACTIVE ANATOMY",title:"Explore structure in context",mission:"Use spatial exploration to understand where structures sit and how they relate to wider systems.",accent:"#71608b",tint:"#efedf5",prompt:"Select one structure, locate its neighbors, and record one functional relationship and one reason not to treat that structure as acting alone."},
+    flashcards:{code:"06",kind:"ACTIVE RECALL",title:"Retrieve, reflect, reinforce",mission:"Practice recalling terminology and relationships before revealing the answer.",accent:"#b66b63",tint:"#f8ece9",prompt:"Try to define a term before flipping the card. After revealing it, explain the concept in your own words and connect it to a related term."},
+    examinations:{code:"07",kind:"PRACTICE & ASSESSMENT",title:"Turn feedback into progress",mission:"Use practice questions and explanations to locate what needs another round of study.",accent:"#98545b",tint:"#f5eaeb",prompt:"For each missed question, identify whether the gap involved recall, interpretation, method selection, or application. Return to the relevant lesson before retrying."},
+    research:{code:"08",kind:"RESEARCH DESIGN",title:"Turn curiosity into a study",mission:"Shape researchable questions and align evidence, design, measurement, and interpretation.",accent:"#7d7950",tint:"#f2f0e5",prompt:"Write the research question first. Then identify the population, key variables, study design, and one alternative explanation the design must address."},
+    "corcon-institute":{code:"09",kind:"CORCON INQUIRY CYCLE",title:"Follow the full evidence trail",mission:"Use both Cortex and Context lenses across the seven stages of scholarly inquiry.",accent:"#8a5a43",tint:"#f5ece5",prompt:"Take one research idea through Frame, Context, Evidence, Design, Analysis, Interpret, and Translate. Note which stage needs the strongest justification."},
+    statistics:{code:"10",kind:"QUANTITATIVE METHODS",title:"Make the numbers answerable",mission:"Connect statistical choices to research questions, measurement, assumptions, and interpretation.",accent:"#4f817d",tint:"#eaf2f0",prompt:"Before choosing a statistical test, name the research question, outcome variable, predictor or grouping variable, measurement level, and relevant assumptions."},
+    "academic-library":{code:"11",kind:"SCHOLARLY SOURCES",title:"Build a reliable evidence shelf",mission:"Find, appraise, cite, and organize academic sources with attention to provenance.",accent:"#aa8854",tint:"#f5f0e5",prompt:"For one source, record its research question, design, sample or materials, central finding, and a limitation before adding it to your references."},
+    researchers:{code:"12",kind:"PEOPLE IN SCIENCE",title:"Follow the ideas behind the field",mission:"Explore researchers through their questions, methods, collaborations, and scholarly contributions.",accent:"#a56c52",tint:"#f6ece7",prompt:"Compare two researchers by the questions they ask, the methods they use, and how their contributions connect or differ."},
+    "case-studies":{code:"13",kind:"APPLIED SCIENCE",title:"Reason carefully from cases",mission:"Use structured cases to distinguish observations, explanations, missing information, and ethical boundaries.",accent:"#8a7661",tint:"#f1ece6",prompt:"Separate what the case directly tells you from what you infer. List missing information and at least one alternative explanation."},
+    "concept-maps":{code:"14",kind:"VISUAL KNOWLEDGE",title:"See the relationships, not just the terms",mission:"Build concept networks that make connections, mechanisms, and distinctions visible.",accent:"#88709a",tint:"#f1edf5",prompt:"Add a relationship label to every important connection in a concept map. Use precise links such as predicts, moderates, mediates, depends on, or differs from."},
+    "knowledge-base":{code:"15",kind:"KNOWLEDGE MANAGEMENT",title:"Create a connected reference system",mission:"Organize explanations and definitions so ideas can be found and understood in context.",accent:"#6c8668",tint:"#edf2e9",prompt:"For one entry, add a concise definition, a boundary or exception, an example, and links to two related concepts."},
+    notebook:{code:"16",kind:"PERSONAL SCHOLARSHIP",title:"Give your thinking somewhere to grow",mission:"Capture notes, annotations, questions, and reflections as your ideas develop.",accent:"#a87855",tint:"#f5eee7",prompt:"Write one note in three parts: what you observed, what you think it means, and what evidence or question should come next."},
+    planner:{code:"17",kind:"ACADEMIC ORGANIZATION",title:"Turn intentions into a workable plan",mission:"Connect study goals to small, scheduled actions and visible milestones.",accent:"#63816c",tint:"#eaf1eb",prompt:"Take one academic goal and convert it into a task that can be started in fifteen minutes. Give it a clear finish condition."},
+    analytics:{code:"18",kind:"LEARNING ANALYTICS",title:"Read patterns, not isolated scores",mission:"Use progress, study activity, and assessment history to guide the next learning decision.",accent:"#5c8290",tint:"#eaf0f3",prompt:"Look for a pattern across multiple learning activities. Separate what the data show from what they cannot establish."},
+    portfolio:{code:"19",kind:"ACADEMIC RECORD",title:"Make your work legible",mission:"Present projects and learning evidence through questions, methods, contributions, and reflection.",accent:"#995c70",tint:"#f4eaf0",prompt:"For one portfolio item, explain the question, your contribution, the process or method, what changed in your thinking, and what you would do next."},
+    settings:{code:"20",kind:"PERSONAL CONFIGURATION",title:"Shape a workspace that supports study",mission:"Adjust reading, accessibility, motion, and account preferences with intention.",accent:"#82786d",tint:"#f0ede9",prompt:"Review one preference and ask whether it improves clarity, accessibility, or concentration. Keep reduced-motion and readability needs in mind."},
+    "developer-dashboard":{code:"21",kind:"PLATFORM STEWARDSHIP",title:"Maintain the academic infrastructure",mission:"Review platform state, account access, and operational changes through a controlled workflow.",accent:"#965b51",tint:"#f3ebe8",prompt:"Before changing platform access, confirm the target account, the requested action, the authorization boundary, and the expected audit trail."}
+  };
+
+  const pinnedDepartmentKey = "pnra_pinned_departments";
+  let currentDepartmentSection = null;
+  let pageProgressFrame = 0;
+
+  function readPinnedDepartments(){
+    try{
+      const value=JSON.parse(localStorage.getItem(pinnedDepartmentKey)||"[]");
+      return Array.isArray(value)?[...new Set(value.filter(item=>typeof item==="string"))]:[];
+    }catch(_){return [];}
+  }
+
+  function writePinnedDepartments(items){
+    try{localStorage.setItem(pinnedDepartmentKey,JSON.stringify([...new Set(items)]));return true;}
+    catch(error){console.warn("CorCon saved spaces could not be stored:",error);return false;}
+  }
+
+  function renderPinnedSpaces(toolbar,all){
+    const list=$(".corcon-pinned-space-list",toolbar);
+    const status=$(".corcon-pinned-space-empty",toolbar);
+    const pinned=readPinnedDepartments();
+    if(!list)return;
+    list.replaceChildren();
+    const available=pinned.map(id=>all.find(link=>routeId(link)===id)).filter(Boolean);
+    if(status)status.hidden=available.length>0;
+    available.forEach(link=>{
+      const anchor=document.createElement("a");
+      anchor.className="corcon-pinned-space-link";
+      anchor.href=link.getAttribute("href");
+      anchor.textContent=routeName(link);
+      list.append(anchor);
+    });
+    const count=$(".corcon-pinned-count",toolbar);
+    if(count)count.textContent=String(available.length);
+  }
+
+  function refreshDepartmentPin(toolbar,route){
+    const button=$('[data-corcon-action="pin"]',toolbar);
+    if(!button)return;
+    const pinned=readPinnedDepartments().includes(route);
+    button.setAttribute("aria-pressed",String(pinned));
+    button.textContent=pinned?"★ Saved space":"☆ Pin space";
+    button.classList.toggle("is-pinned",pinned);
+  }
+
+  function refreshDepartmentTopics(section,toolbar){
+    const rail=$(".corcon-department-topic-links",toolbar);
+    const navRail=$(".corcon-department-topic-rail",toolbar);
+    if(!rail || !navRail)return;
+    const headings=$("h2,h3",section).filter(heading=>!heading.closest(".corcon-department-controlbar,.corcon-department-masthead,.corcon-related-spaces,.corcon-flow-navigation"));
+    const signature=headings.map(heading=>heading.textContent.trim()).join("|");
+    if(rail.dataset.signature===signature)return;
+    rail.dataset.signature=signature;
+    rail.replaceChildren();
+    headings.slice(0,9).forEach((heading,index)=>{
+      if(!heading.id)heading.id="corcon-topic-"+section.id+"-"+(index+1);
+      const anchor=document.createElement("a");
+      anchor.href="#"+heading.id;
+      anchor.className="corcon-department-topic-link";
+      anchor.textContent=heading.textContent.trim().replace(/\s+/g," ").slice(0,54);
+      anchor.setAttribute("aria-label","Jump to "+heading.textContent.trim());
+      rail.append(anchor);
+    });
+    navRail.hidden=headings.length===0;
+  }
+
+  function setReadingFocus(enabled){
+    document.body.classList.toggle("corcon-reading-focus",enabled);
+    $(".corcon-department-controlbar [data-corcon-action='focus']").forEach(button=>{
+      button.setAttribute("aria-pressed",String(enabled));
+      button.textContent=enabled?"Exit focus":"Focus mode";
+    });
+  }
+
+  function updateDepartmentProgress(){
+    const section=currentDepartmentSection;
+    if(!section)return;
+    const track=$(".corcon-page-progress-track",section);
+    const value=$(".corcon-page-progress-value",section);
+    const fill=$(".corcon-page-progress-fill",section);
+    if(!track || !value || !fill)return;
+    const rect=section.getBoundingClientRect();
+    const scrollable=Math.max(section.scrollHeight-window.innerHeight,1);
+    const percent=Math.max(0,Math.min(100,Math.round(Math.max(0,-rect.top)/scrollable*100)));
+    fill.style.width=percent+"%";
+    track.setAttribute("aria-valuenow",String(percent));
+    value.textContent=percent+"%";
+  }
+
+  function scheduleDepartmentProgress(){
+    if(pageProgressFrame)return;
+    pageProgressFrame=window.requestAnimationFrame(()=>{
+      pageProgressFrame=0;
+      updateDepartmentProgress();
+    });
+  }
+
+  function createDepartmentExperience(section,route,all){
+    if(!section || route==="dashboard")return;
+    const profile=departmentProfiles[route]||{
+      code:"↗",kind:"ACADEMIC WORKSPACE",
+      title:"Explore this workspace",
+      mission:"Use the connected tools and references in this space to move your work forward.",
+      accent:"#8a765b",tint:"#f2eee7",
+      prompt:"State the question you are working on, identify the evidence you need, and choose one useful next action."
+    };
+    section.dataset.corconDepartment=route;
+    section.style.setProperty("--corcon-space-accent",profile.accent);
+    section.style.setProperty("--corcon-space-tint",profile.tint);
+
+    let toolbar=$(":scope > .corcon-department-controlbar",section);
+    if(!toolbar){
+      toolbar=document.createElement("section");
+      toolbar.className="corcon-department-controlbar";
+      toolbar.setAttribute("aria-label",profile.kind+" workspace controls");
+
+      const header=document.createElement("div");
+      header.className="corcon-department-control-header";
+      const identity=document.createElement("div");
+      identity.className="corcon-department-control-identity";
+      const mark=document.createElement("span");
+      mark.className="corcon-department-control-mark";
+      mark.setAttribute("aria-hidden","true");
+      mark.textContent=profile.code;
+      const copy=document.createElement("div");
+      copy.className="corcon-department-control-copy";
+      const kicker=document.createElement("span");
+      kicker.className="corcon-department-control-kicker";
+      kicker.textContent=profile.kind;
+      const title=document.createElement("strong");
+      title.textContent=profile.title;
+      const mission=document.createElement("p");
+      mission.textContent=profile.mission;
+      copy.append(kicker,title,mission);
+      identity.append(mark,copy);
+
+      const actions=document.createElement("div");
+      actions.className="corcon-department-control-actions";
+      const pin=document.createElement("button");
+      pin.type="button";pin.dataset.corconAction="pin";
+      pin.addEventListener("click",()=>{
+        const items=readPinnedDepartments();
+        const next=items.includes(route)?items.filter(item=>item!==route):[...items,route];
+        if(!writePinnedDepartments(next))return;
+        refreshDepartmentPin(toolbar,route);
+        $(".corcon-department-controlbar").forEach(item=>renderPinnedSpaces(item,visibleLinks()));
+      });
+      const focus=document.createElement("button");
+      focus.type="button";focus.dataset.corconAction="focus";
+      focus.textContent=document.body.classList.contains("corcon-reading-focus")?"Exit focus":"Focus mode";
+      focus.setAttribute("aria-pressed",String(document.body.classList.contains("corcon-reading-focus")));
+      focus.addEventListener("click",()=>setReadingFocus(!document.body.classList.contains("corcon-reading-focus")));
+      const overview=document.createElement("a");
+      overview.href="#dashboard";
+      overview.className="corcon-department-overview-link";
+      overview.textContent="Learning Overview ↗";
+      actions.append(pin,focus,overview);
+      header.append(identity,actions);
+
+      const progressRow=document.createElement("div");
+      progressRow.className="corcon-page-progress";
+      const progressLabel=document.createElement("span");
+      progressLabel.textContent="PAGE PROGRESS";
+      const progressValue=document.createElement("strong");
+      progressValue.className="corcon-page-progress-value";
+      progressValue.textContent="0%";
+      const progressTrack=document.createElement("div");
+      progressTrack.className="corcon-page-progress-track";
+      progressTrack.setAttribute("role","progressbar");
+      progressTrack.setAttribute("aria-label","Current page reading progress");
+      progressTrack.setAttribute("aria-valuemin","0");
+      progressTrack.setAttribute("aria-valuemax","100");
+      progressTrack.setAttribute("aria-valuenow","0");
+      const progressFill=document.createElement("span");
+      progressFill.className="corcon-page-progress-fill";
+      progressTrack.append(progressFill);
+      progressRow.append(progressLabel,progressTrack,progressValue);
+
+      const topics=document.createElement("nav");
+      topics.className="corcon-department-topic-rail";
+      topics.setAttribute("aria-label","Jump to a section in this workspace");
+      const topicCaption=document.createElement("span");
+      topicCaption.className="corcon-department-topic-caption";
+      topicCaption.textContent="ON THIS PAGE";
+      const topicLinks=document.createElement("div");
+      topicLinks.className="corcon-department-topic-links";
+      topics.append(topicCaption,topicLinks);
+
+      const utilities=document.createElement("div");
+      utilities.className="corcon-department-control-utilities";
+      const fieldNote=document.createElement("details");
+      fieldNote.className="corcon-department-field-note";
+      const noteSummary=document.createElement("summary");
+      noteSummary.textContent="FIELD NOTE · TRY A FOCUSED TASK";
+      const noteBody=document.createElement("div");
+      noteBody.className="corcon-department-field-note-body";
+      const noteText=document.createElement("p");
+      noteText.textContent=profile.prompt;
+      const copyPrompt=document.createElement("button");
+      copyPrompt.type="button";
+      copyPrompt.textContent="Copy this prompt";
+      const copyStatus=document.createElement("span");
+      copyStatus.className="corcon-copy-prompt-status";
+      copyStatus.setAttribute("aria-live","polite");
+      copyPrompt.addEventListener("click",async()=>{
+        try{
+          if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(profile.prompt);
+          else{
+            const temporary=document.createElement("textarea");
+            temporary.value=profile.prompt;
+            temporary.style.position="fixed";temporary.style.opacity="0";
+            document.body.append(temporary);temporary.select();
+            const copied=document.execCommand("copy");temporary.remove();
+            if(!copied)throw new Error("Copy unavailable");
+          }
+          copyStatus.textContent="Prompt copied.";
+        }catch(_){copyStatus.textContent="Select the prompt above to copy it.";}
+      });
+      noteBody.append(noteText,copyPrompt,copyStatus);
+      fieldNote.append(noteSummary,noteBody);
+
+      const pinnedDetails=document.createElement("details");
+      pinnedDetails.className="corcon-pinned-spaces";
+      const pinnedSummary=document.createElement("summary");
+      pinnedSummary.append(document.createTextNode("YOUR SAVED SPACES "));
+      const pinnedCount=document.createElement("span");
+      pinnedCount.className="corcon-pinned-count";
+      pinnedCount.textContent="0";
+      pinnedSummary.append(pinnedCount);
+      const pinnedEmpty=document.createElement("p");
+      pinnedEmpty.className="corcon-pinned-space-empty";
+      pinnedEmpty.textContent="Pin a department to keep it close at hand.";
+      const pinnedList=document.createElement("div");
+      pinnedList.className="corcon-pinned-space-list";
+      pinnedDetails.append(pinnedSummary,pinnedEmpty,pinnedList);
+      utilities.append(fieldNote,pinnedDetails);
+
+      toolbar.append(header,progressRow,topics,utilities);
+      const masthead=$(":scope > .corcon-department-masthead",section);
+      if(masthead)masthead.insertAdjacentElement("afterend",toolbar);
+      else section.insertBefore(toolbar,section.firstChild);
+    }
+
+    refreshDepartmentPin(toolbar,route);
+    renderPinnedSpaces(toolbar,all);
+    refreshDepartmentTopics(section,toolbar);
+    return toolbar;
+  }
+
+  function copyPagePrompt(prompt){return navigator.clipboard?.writeText?.(prompt);}
+
   function createDepartmentConnections(section,route,all){
     if(!section || section.querySelector(":scope > .corcon-related-spaces"))return;
     const ids=departmentConnections[route]||["curriculum","library","research"];
@@ -319,7 +593,14 @@
     if(!main || !("MutationObserver" in window))return;
     const observer=new MutationObserver(()=>{
       const active=$(".page-section:not([hidden])",main);
-      if(active)prepareFlowMotion(active);
+      if(active){
+        prepareFlowMotion(active);
+        const toolbar=$(":scope > .corcon-department-controlbar",active);
+        if(toolbar){
+          refreshDepartmentTopics(active,toolbar);
+          renderPinnedSpaces(toolbar,visibleLinks());
+        }
+      }
     });
     observer.observe(main,{childList:true,subtree:true});
   }
@@ -351,7 +632,9 @@
           section.setAttribute("aria-labelledby",heading.id);
         }
       }
-      createDepartmentConnections(section,routeId(link),all);
+      const route=routeId(link);
+      createDepartmentConnections(section,route,all);
+      createDepartmentExperience(section,route,all);
     });
   }
 
@@ -363,6 +646,13 @@
     getLinks().forEach(a=>{const active=routeId(a)===route;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
     const section=$("#"+CSS.escape(route));
     syncRouteExplorer(route);
+    if(section){
+      currentDepartmentSection=section;
+      createDepartmentExperience(section,route,all);
+    }else{
+      currentDepartmentSection=null;
+    }
+    setReadingFocus(document.body.classList.contains("corcon-reading-focus"));
     navigationGroups.forEach(record=>{if(current && record.links.includes(current))record.details.open=true;});
     refreshNavigationGroups();
     updateFlowNavigator(all,current,index);
@@ -452,6 +742,8 @@
     const all=visibleLinks(),route=location.hash.slice(1)||"dashboard",index=all.findIndex(a=>routeId(a)===route),next=Math.min(all.length-1,Math.max(0,index+direction));
     if(all[next])go(routeId(all[next]));
   }
+  window.addEventListener("scroll",scheduleDepartmentProgress,{passive:true});
+  window.addEventListener("resize",scheduleDepartmentProgress,{passive:true});
   $("#corcon-menu-toggle")?.addEventListener("click",()=>menu(!document.body.classList.contains("corcon-menu-open")));
   $("#corcon-search-toggle")?.addEventListener("click",()=>command(true));
   $("#corcon-nav-backdrop")?.addEventListener("click",()=>menu(false));
@@ -502,4 +794,5 @@
     updateRoute();
   });
   updateRoute();
+  scheduleDepartmentProgress();
 })();
