@@ -70,24 +70,43 @@
 
   function learnerDashboard() {
     const dashboard = $("#dashboard");
-    if (!dashboard || $(".corcon-role-hero--individual", dashboard)) return;
-    const hero = create("header", "corcon-role-hero corcon-role-hero--individual");
-    const copy = create("div", "corcon-role-hero-copy");
-    copy.append(
-      create("p", "corcon-role-kicker", "INDEPENDENT SCHOLARSHIP · SELF-DIRECTED LEARNING"),
-      create("h1", "", "Your research journey, on your terms."),
-      create("p", "", "Build a personal path through psychology and neuroscience. Explore the curriculum, develop research skills, and connect evidence across disciplines at your own pace.")
-    );
-    const seal = create("div", "corcon-role-seal corcon-role-seal--individual");
-    seal.setAttribute("aria-hidden", "true");
-    seal.append(create("span", "", "CC"), create("small", "", "SCHOLAR"));
-    hero.append(copy, seal);
-    dashboard.prepend(hero);
+    if (!dashboard) return;
 
-    const intro = $(".section-introduction", dashboard);
-    if (intro) {
-      const p = $("p:last-child", intro);
-      if (p) p.textContent = "Your independent academic workspace brings together structured learning, research tools, scholarly references, and personal academic planning. Choose a direction and build your own evidence trail.";
+    const welcome = $(".corcon-welcome-band", dashboard);
+    if (welcome && welcome.dataset.corconLearningHero !== "true") {
+      welcome.classList.add("corcon-learning-hero");
+      const copy = $(".corcon-welcome-copy", welcome);
+      const eyebrow = copy && $(".eyebrow", copy);
+      const heading = copy && $("h1", copy);
+      const description = copy && $("p:last-child", copy);
+      if (eyebrow) eyebrow.textContent = "LEARNING OVERVIEW · INDEPENDENT SCHOLARSHIP";
+      if (heading) heading.textContent = "Learning Overview";
+      if (description) description.textContent = "Your courses, progress, and next steps in one place. Continue a lesson, explore a new subject, or strengthen what you have already learned.";
+      const asideTitle = $(".corcon-welcome-aside strong", welcome);
+      const asideCopy = $(".corcon-welcome-aside span", welcome);
+      if (asideTitle) asideTitle.textContent = "A CLEAR VIEW OF YOUR ACADEMIC PATH";
+      if (asideCopy) asideCopy.textContent = "Your learning space connects structured courses, active practice, research, and the ideas you collect along the way.";
+      welcome.dataset.corconLearningHero = "true";
+    }
+
+    const overview = $(".dashboard-learning-overview", dashboard);
+    if (overview && overview.dataset.corconLearningOverviewReady !== "true") {
+      const section = create("section", "corcon-learning-overview-shell");
+      section.setAttribute("aria-labelledby", "corcon-learning-overview-title");
+      const heading = create("header", "corcon-learning-overview-heading");
+      heading.append(
+        create("p", "eyebrow", "YOUR ACADEMIC PATH"),
+        create("h2", "", "Course progress & next steps"),
+        create("p", "", "Pick up where you left off, see how each course is progressing, and use review suggestions to guide what comes next.")
+      );
+      $("h2", heading).id = "corcon-learning-overview-title";
+      section.append(heading, overview);
+      overview.dataset.corconLearningOverviewReady = "true";
+
+      const signature = $("#corcon-signature-entry", dashboard);
+      if (signature) dashboard.insertBefore(section, signature);
+      else if (welcome) welcome.insertAdjacentElement("afterend", section);
+      else dashboard.prepend(section);
     }
   }
 
@@ -106,7 +125,7 @@
   }
 
   function enhanceCards() {
-    document.querySelectorAll(".dashboard-card, .dashboard-stat-card, .dashboard-feature-panel, .corcon-role-action").forEach((card, index) => {
+    document.querySelectorAll(".dashboard-card, .dashboard-stat-card, .dashboard-feature-panel, .dashboard-course-card, .corcon-learning-overview-shell, .corcon-role-action").forEach((card, index) => {
       if (card.dataset.corconMotionReady) return;
       card.dataset.corconMotionReady = "true";
       card.style.setProperty("--corcon-stagger", Math.min(index % 8, 7) * 45 + "ms");
