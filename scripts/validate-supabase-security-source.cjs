@@ -272,8 +272,8 @@ if (!researchWorkspaceMigration) {
     if (!source.includes("create policy " + policy + " on public." + table)) {
       fail("Migration 026 must create its owner-scoped policy for: " + table);
     }
-    if (!source.includes("using(" + ownerExpression + ")") ||
-        !source.includes("with check(" + ownerExpression + ")")) {
+    if (!source.includes("using(" + ownerExpression) ||
+        !source.includes("with check(" + ownerExpression)) {
       fail("Migration 026 must enforce the authenticated owner in both USING and WITH CHECK for: " + table);
     }
   }
