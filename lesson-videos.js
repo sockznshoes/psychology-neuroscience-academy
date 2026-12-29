@@ -62,6 +62,9 @@
     "trauma-and-psychosis-research": "Trauma-Related and Psychotic Experiences: Research and Context",
     "clinical-interview-ethics": "Clinical Interviews, Measurement, and Professional Ethics",
     "evidence-based-treatment-prevention": "Evidence-Based Treatment and Prevention Science",
+    "qualitative-methods-reflexivity": "Qualitative Research, Reflexivity, and Credibility",
+    "theory-driven-research-questions": "Theory-Driven Questions and Conceptual Models",
+    "prevention-theory-pathways": "Risk Factors, Protective Factors, and Developmental Pathways",
   };
 
   /*
