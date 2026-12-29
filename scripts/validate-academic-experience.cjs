@@ -12,6 +12,7 @@ const check = (condition, message) => {
 const curriculumSource = read("curriculum.js");
 const vocabularySource = read("vocabulary.js");
 const vocabularyExpansionSource = read("vocabulary-expanded.js");
+const researchVocabularySource = read("vocabulary-research-expansion.js");
 const quizSource = read("lesson-quizzes.js");
 const lessonExperienceSource = read("lesson-experience.js");
 const departmentSource = read("academy-departments.js");
@@ -52,6 +53,7 @@ for (const [filename, source] of [
   ["curriculum.js", curriculumSource],
   ["vocabulary.js", vocabularySource],
   ["vocabulary-expanded.js", vocabularyExpansionSource],
+  ["vocabulary-research-expansion.js", researchVocabularySource],
   ["lesson-quizzes.js", quizSource],
   ["corcon-research-assessments.js", researchAssessmentSource]
 ]) {
@@ -74,7 +76,7 @@ check(typeof curriculum?.openLesson === "function", "Curriculum public lesson-na
 check(typeof curriculum?.openCourse === "function", "Curriculum public course-overview navigation API is missing.");
 check(courses.length >= 14, "Expected at least 14 structured courses after the CorCon research expansion; found " + courses.length + ".");
 check(lessons.length >= 103, "Expected at least 103 structured lessons after the CorCon research expansion; found " + lessons.length + ".");
-check(terms.length >= 343, "Expected at least 343 academic vocabulary terms after the CorCon research expansion; found " + terms.length + ".");
+check(terms.length >= 390, "Expected at least 390 academic vocabulary terms after the CorCon research expansion; found " + terms.length + ".");
 
 const duplicates = values => [...new Set(values.filter((value, index) => values.indexOf(value) !== index))];
 check(duplicates(courses.map(course => course.id)).length === 0, "Duplicate course identifiers detected.");
