@@ -28,6 +28,7 @@ const dashboardSource = read("dashboard.js");
 const roleExperienceSource = read("role-experience.js");
 const rolePortalEnhancementsSource = read("role-portal-enhancements.js");
 const rolePortalStyles = read("role-portal-enhancements.css");
+const navigationStyles = read("corcon-navigation-experience.css");
 
 const silentConsole = { log() {}, info() {}, warn() {}, error() {} };
 const windowStub = {};
@@ -220,6 +221,15 @@ check(["academia-dark","botanical-dark","oxblood-dark","slate-dark","violet-dark
   rolePortalStyles.includes('body[data-theme="' + theme + '"] .sidebar')) &&
   rolePortalStyles.includes('body[data-theme$="-dark"] .corcon-role-hero'),
   "All dark themes must preserve readable role navigation, dashboard surfaces, and text.");
+check(navigationStyles.includes('body[data-theme$="-dark"]{') &&
+  navigationStyles.includes('background:var(--color-background)!important;') &&
+  navigationStyles.includes('.curriculum-course-card{') &&
+  navigationStyles.includes('background:var(--color-surface)!important;') &&
+  navigationStyles.includes('.curriculum-course-card h3') &&
+  navigationStyles.includes('color:var(--color-heading)!important;') &&
+  navigationStyles.includes('.curriculum-meta') &&
+  navigationStyles.includes('color:var(--color-text-secondary)!important;'),
+  "Course catalogue must use solid theme-aware surfaces and readable text in dark mode.");
 check(pageHtml.includes('id="corcon-institute-app"') &&
   pageHtml.includes('href="#corcon-institute"') &&
   pageHtml.includes("corcon-institute.css") &&
