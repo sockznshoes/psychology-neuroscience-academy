@@ -59,7 +59,7 @@ for (const file of migrationFiles) {
 }
 check(/<main\b/i.test(html) && html.includes('id="main-content"'), "Main content landmark is missing.");
 check(/<nav\b[^>]*aria-label=/i.test(html), "Primary navigation needs an accessible label.");
-check(html.includes('supabase-auth.js?v=vertical-wordmark-20261229'), "Authentication bootstrap cache version must be refreshed for the current release.");
+check(html.includes('supabase-auth.js?v=feng-shui-flow-20261229'), "Authentication bootstrap cache version must be refreshed for the current release.");
 check(loader.includes("supabasePublishableKey"), "Supabase publishable-key configuration is missing.");
 check(!/service_role|service-role|secret_key/i.test(loader), "A service-role or secret-key marker appears in browser-loaded authentication code.");
 check(adminFunction.includes("await userClient.auth.getUser()"), "Admin Edge Function must verify the caller's signed-in session.");
