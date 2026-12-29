@@ -8,7 +8,99 @@
   const app=$("#app");
   if(!app || $("#corcon-command-overlay")?.dataset.initialized==="true") return;
   const nav=$("#academy-navigation");
-  const links=nav?$$("a[href^='#']",nav):[];
+  const links=nav?$("a[href^='#']",nav):[];
+
+  const navigationGroups = [];
+  let navigationSearch = null;
+  function organizeNavigation() {
+    if (!nav || nav.dataset.organized === "true") return;
+    const children = Array.from(nav.children);
+    let title = "ACADEMY";
+    let headingId = "";
+    let groupLinks = [];
+    const finish = () => {
+      if (!groupLinks.length) return;
+      const details = document.createElement("details");
+      details.className = "corcon-nav-group";
+      details.open = navigationGroups.length === 0;
+      const summary = document.createElement("summary");
+      summary.className = "corcon-nav-group-title";
+      summary.textContent = title;
+      if (headingId) summary.id = headingId;
+      const count = document.createElement("span");
+      count.className = "corcon-nav-group-count";
+      count.textContent = String(groupLinks.length).padStart(2, "0");
+      summary.append(count);
+      const list = document.createElement("div");
+      list.className = "corcon-nav-group-links";
+      groupLinks.forEach(link => list.append(link));
+      details.append(summary, list);
+      nav.append(details);
+      navigationGroups.push({details, links: groupLinks.slice(), summary});
+      groupLinks = [];
+    };
+    children.forEach(node => {
+      if (node.classList && node.classList.contains("sidebar-heading")) {
+        finish();
+        title = node.textContent.trim();
+        headingId = node.id || "";
+        node.remove();
+      } else if (node.matches && node.matches("a.nav-link")) {
+        node.classList.add("corcon-nav-group-link");
+        groupLinks.push(node);
+      } else {
+        finish();
+        nav.append(node);
+      }
+    });
+    finish();
+    const wrap = document.createElement("div");
+    wrap.className = "corcon-nav-search";
+    const label = document.createElement("label");
+    label.htmlFor = "corcon-department-filter";
+    label.textContent = "FIND A DEPARTMENT";
+    const field = document.createElement("input");
+    field.id = "corcon-department-filter";
+    field.type = "search";
+    field.placeholder = "Search the academy...";
+    field.autocomplete = "off";
+    field.setAttribute("aria-label", "Filter academy departments");
+    const status = document.createElement("p");
+    status.className = "corcon-nav-search-status";
+    status.setAttribute("aria-live", "polite");
+    status.textContent = "Browse by academic area";
+    wrap.append(label, field, status);
+    nav.parentNode.insertBefore(wrap, nav);
+    navigationSearch = {field, status};
+    field.addEventListener("input", () => filterNavigation(field.value));
+    nav.dataset.organized = "true";
+    refreshNavigationGroups();
+  }
+  function filterNavigation(query) {
+    const q = String(query || "").trim().toLowerCase();
+    let matches = 0;
+    navigationGroups.forEach(record => {
+      let count = 0;
+      record.links.forEach(link => {
+        const match = !q || link.textContent.toLowerCase().includes(q) || link.getAttribute("href").toLowerCase().includes(q);
+        link.classList.toggle("corcon-nav-filtered-out", !match);
+        if (match && !link.hidden) count++;
+      });
+      record.details.hidden = count === 0;
+      if (q && count) record.details.open = true;
+      matches += count;
+    });
+    if (navigationSearch) navigationSearch.status.textContent = q ? matches + " departments found" : "Browse by academic area";
+  }
+  function refreshNavigationGroups() {
+    navigationGroups.forEach(record => {
+      const count = record.links.filter(link => !link.hidden).length;
+      record.details.hidden = count === 0;
+      record.summary.querySelector(".corcon-nav-group-count").textContent = String(count).padStart(2, "0");
+    });
+    if (navigationSearch) filterNavigation(navigationSearch.field.value);
+  }
+
   const overlay=$("#corcon-command-overlay");
   const input=$("#corcon-command-input");
   const results=$("#corcon-command-results");
@@ -71,6 +163,8 @@
     if(progress)progress.style.width=((index+1)/Math.max(all.length,1)*100)+"%";
     links.forEach(a=>{const active=routeId(a)===route;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
     const section=$("#"+CSS.escape(route));
+    navigationGroups.forEach(record=>{if(current && record.links.includes(current))record.details.open=true;});
+    refreshNavigationGroups();
     if(section){section.classList.remove("corcon-page-refresh");void section.offsetWidth;section.classList.add("corcon-page-refresh");}
     menu(false);
   }
@@ -105,9 +199,10 @@
     if(action==="previous")moveRoute(-1);
     if(action==="next")moveRoute(1);
   }));
+  organizeNavigation();
   prepareDepartments();
   window.addEventListener("resize",()=>menu(false),{passive:true});
   window.addEventListener("hashchange",updateRoute);
-  document.addEventListener("corcon:portal-ready",()=>{prepareDepartments();updateRoute();});
+  document.addEventListener("corcon:portal-ready",()=>{refreshNavigationGroups();prepareDepartments();updateRoute();});
   updateRoute();
 })();
