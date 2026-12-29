@@ -48,7 +48,7 @@
     "corcon-academic-expansion.js?v=research-pathway-workspaces-20261229",
     "role-experience.js?v=research-development-portals-20261229",
     "role-portal-enhancements.js?v=learning-overview-entry-20261229",
-    "corcon-navigation-experience.js?v=researcher-route-cache-refresh-20261229"
+    "corcon-navigation-experience.js?v=instant-route-transition-20261229"
   ];
 
   const nativeSet = Storage.prototype.setItem;
