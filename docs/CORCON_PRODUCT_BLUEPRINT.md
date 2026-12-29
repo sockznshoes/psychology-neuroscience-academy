@@ -45,6 +45,7 @@ The Inquiry Cycle connects course lessons, knowledge checks, research assignment
 - Quantitative Methods Lab with Welch t-tests, one-way ANOVA, chi-square independence testing, simple linear regression, simple logistic regression, and approximate two-group sample-size planning.
 - APA 7 builder for journal articles, books, edited-book chapters, webpages, reports, datasets, and conference presentations.
 - Project and workspace exports for portability and independent backups.
+- Dedicated Research Development destinations for pathway progress, project drafting, fieldnotes, publication records, researcher competencies, and interactive neuroscience exploration.
 
 ### Teacher and classroom environment
 
@@ -64,13 +65,13 @@ The Inquiry Cycle connects course lessons, knowledge checks, research assignment
 
 The current curriculum source baseline is 14 courses, 42 modules, and 103 lessons, with 390 unique vocabulary terms, including a new 47-term advanced research expansion.
 
-Three newly added Research-level courses deepen the academy:
+Three Research-level courses deepen the academy:
 
 - **Advanced Research Design and Methodology:** theory-driven questions, constructs, measurement validity, sampling, reliability, experimental and quasi-experimental design, causal inference, qualitative research, and mixed-methods integration.
 - **Quantitative Analysis and Statistical Modeling:** distributions, estimation, effect sizes, t-tests, ANOVA, multiple testing, regression, logistic regression, clustered data, missing data, power, and systematic review/meta-analysis.
 - **Prevention Science and Program Evaluation:** ecological frameworks, risk and protective processes, etiology, theory of change, intervention adaptation, implementation science, process/outcome/impact evaluation, evaluation design, and knowledge translation.
 
-Each new lesson includes objectives, instructional sections, an applied example, key takeaways, vocabulary, and an explained knowledge check. Each has six lesson-aligned questions, including two applied scenario questions, for 162 questions across the 27 lessons.
+Each Research-level lesson includes objectives, instructional sections, an applied example, key takeaways, vocabulary, and an explained knowledge check. Each has six lesson-aligned questions, including two applied scenario questions, for 162 questions across the 27 lessons. A separate Advanced course, Research Integrity and Open Science, covers preregistration, registered reports, reproducible workflows, measurement invariance, responsible missing-data analysis, Bayesian evidence, qualitative rigor, and publication bias. It is distinct from the 27 Research-level lessons.
 
 ## Product design principles
 
