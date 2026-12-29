@@ -146,7 +146,7 @@
   function initializeRouteExplorer(){
     const explorer=$("#corcon-route-explorer");
     if(!explorer || explorer.dataset.initialized==="true")return;
-    const steps=$(".corcon-route-step",explorer);
+    const steps=$$(".corcon-route-step",explorer);
     const number=$("[data-route-detail-number]",explorer);
     const label=$("[data-route-detail-label]",explorer);
     const title=$("[data-route-detail-title]",explorer);
@@ -185,7 +185,7 @@
   function syncRouteExplorer(route){
     const explorer=$("#corcon-route-explorer");
     if(!explorer || typeof explorer.selectRouteStage!=="function")return;
-    const step=$(".corcon-route-step",explorer).find(item=>item.dataset.routeHref==="#"+route);
+    const step=$$(".corcon-route-step",explorer).find(item=>item.dataset.routeHref==="#"+route);
     if(step)explorer.selectRouteStage(step,false);
   }
 
