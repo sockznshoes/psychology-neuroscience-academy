@@ -569,11 +569,14 @@
   const flowSurfaceSelector=[
     ".corcon-learning-overview-shell",".corcon-signature-entry",".corcon-route-explorer",
     ".corcon-quick-destinations",".corcon-related-spaces",".corcon-department-masthead",
+    ".page-section > :not(.corcon-department-masthead):not(.corcon-department-controlbar):not(.corcon-related-spaces)",
     ".corcon-tool-workspace > *",".dashboard-feature-panel",".dashboard-stat-card",
     ".dashboard-course-card",".dashboard-card",".lesson-card",".module-card",
-    ".resource-card",".pnra-suite-card",".cci-project-card",".cci-evidence-card",
-    ".cci-journal-card",".cci-note-card",".cci-method-card",".pnra-library-card",
-    ".pnra-exam-stat",".corcon-role-action",".corcon-role-section"
+    ".curriculum-course-card",".curriculum-module",".curriculum-lesson",".lesson-panel",
+    ".lesson-tab-navigation",".ve-term-card",".pnra-exam-stat",".pnra-exam-question",
+    ".pnra-exam-result",".resource-card",".pnra-suite-card",".cci-project-card",
+    ".cci-evidence-card",".cci-journal-card",".cci-note-card",".cci-method-card",
+    ".pnra-library-card",".corcon-role-action",".corcon-role-section"
   ].join(",");
   let flowObserver=null;
 
