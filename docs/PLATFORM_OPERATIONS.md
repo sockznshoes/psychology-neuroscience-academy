@@ -248,3 +248,17 @@ These exports do not create public links or change database permissions. Teacher
 The JavaScript workflow runs `scripts/validate-academic-experience.cjs`. It initializes the curriculum, vocabulary, and question-bank modules in an isolated audit environment and checks course/module/lesson totals, unique identifiers, vocabulary completeness and uniqueness, the six new lesson structures, explicit question-bank presence, answer-option integrity, and the lesson-navigation, research-export, portfolio-export, teacher-CSV privacy, and loader cache-version markers.
 
 The latest video baseline is 64 video-integrated lessons, 225 globally unique recordings, and 751 linked video checkpoints/questions. The new Research Integrity course has one curated video per lesson, with three multiple-choice checkpoints and one written-response checkpoint per video. Checkpoint anchors identified as estimated follow the linked recording's topic sequence; they are not publisher-verified chapter times. The video audit verifies data linkage and structure, not that every external platform will remain available or that each playback timestamp is exact.
+
+
+## Database migrations 026-027: research workspaces and default privileges
+
+Apply these migrations after migration 025, in numeric order:
+
+| Migration | File | Purpose |
+| --- | --- | --- |
+| 026 | `supabase/migrations/202612290026_corcon_research_pathway_and_scholar_workspaces.sql` | Creates private research-pathway progress, project, evidence, fieldnote, profile, portfolio, and publication workspaces. Each table has owner-scoped RLS and explicit authenticated CRUD grants; anonymous and PUBLIC table access is revoked. |
+| 027 | `supabase/migrations/202612290027_corcon_revoke_unsafe_default_table_privileges.sql` | Revokes `TRUNCATE` and `TRIGGER` from `anon` and `authenticated` on existing public tables, then removes those privileges from future public tables created by the `postgres` migration owner. |
+
+**Important for migration 027:** PostgreSQL default privileges belong to the role that created them. This migration explicitly targets the `postgres` owner because the live inventory identified unsafe `TRUNCATE` and `TRIGGER` defaults for that role. Apply it through the Supabase migration workflow or a database connection authorized to alter the `postgres` role's default privileges. If the SQL Editor returns `42501: permission denied to change default privileges`, that editor session does not have the required role authority. Do not broaden browser-role permissions or keep retrying the same statement from that session. The direct revocations on existing tables and the default-privilege change must both be applied by the authorized migration owner.
+
+After 026 and 027 are applied, run `docs/SUPABASE_LIVE_SECURITY_AUDIT.sql`. Queries 11 and 12 should both return zero rows: query 11 checks effective `TRUNCATE`/`TRIGGER` privileges on existing public tables, and query 12 checks the unsafe default ACL entries for future public tables. This is a live-database verification, not something a GitHub commit can perform automatically.
