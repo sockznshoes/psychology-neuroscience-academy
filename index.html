@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="corcon-experience.css?v=corcon-experience-20261228">
   <link rel="stylesheet" href="role-experience.css?v=distinct-account-portals-20261228">
   <link rel="stylesheet" href="role-portal-enhancements.css?v=dark-role-surfaces-20261228">
-  <link rel="stylesheet" href="corcon-navigation-experience.css?v=connected-academic-flow-20261229">
+  <link rel="stylesheet" href="corcon-navigation-experience.css?v=interactive-dashboard-routes-20261229">
 
   <!-- SUPABASE AUTHENTICATION BOOTSTRAP -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
@@ -114,19 +114,6 @@
             </div>
             <aside class="corcon-welcome-aside"><strong>AN ACADEMY BUILT AROUND INQUIRY</strong><span>Move between learning, evidence, methods, and original research without losing the thread of your work.</span></aside>
           </div>
-          <p class="eyebrow">INDEPENDENT ACADEMIC STUDY</p>
-
-          <h1 class="corecon-display">
-            <span class="corecon-wordmark"><span>CORTEX</span><span>CONTEXT</span></span>
-            <em>CorCon Academy · Psychology &amp; Neuroscience Research</em>
-          </h1>
-
-          <p class="welcome-description">
-            An independent academic research academy for the study of
-            psychological science, neuroscience, research methodology,
-            statistics, and prevention science.
-          </p>
-
           <section id="corcon-signature-entry" class="corcon-signature-entry" aria-labelledby="corcon-signature-title">
             <div>
               <p class="eyebrow">THE CORCON SIGNATURE METHOD</p>
@@ -136,43 +123,53 @@
             <a class="corcon-institute-cta" href="#corcon-institute">Enter CorCon Institute</a>
           </section>
 
-          <div class="dashboard-grid">
-            <article class="dashboard-card">
-              <p class="eyebrow">ACADEMIC PROGRAM</p>
-              <h2>20 Departments</h2>
-              <p>Integrated learning, research, assessment, and organization.</p>
-            </article>
+          <section class="corcon-route-explorer" id="corcon-route-explorer" aria-labelledby="corcon-route-title">
+            <header class="corcon-route-explorer-header">
+              <div>
+                <p class="eyebrow">FIND YOUR WAY THROUGH CORCON</p>
+                <h2 id="corcon-route-title">One academy. Several ways in.</h2>
+                <p>Choose a starting point. Each route opens a different part of the academic workspace, and you can move freely between them.</p>
+              </div>
+              <div class="corcon-route-explorer-mark" aria-hidden="true"><span>04</span><small>ENTRY<br>ROUTES</small></div>
+            </header>
 
-            <article class="dashboard-card">
-              <p class="eyebrow">LEARNING SYSTEM</p>
-              <h2>Structured Curriculum</h2>
-              <p>Progressive study from foundational concepts to advanced research.</p>
-            </article>
+            <div class="corcon-route-map" role="group" aria-label="Choose an academic pathway" style="--corcon-route-progress:0%">
+              <button class="corcon-route-step is-active" type="button" data-route-stage="0" data-route-label="01 / LEARN" data-route-title="Build your foundations" data-route-copy="Start with structured courses in psychology and neuroscience. Develop the concepts, vocabulary, and core knowledge that support deeper academic work." data-route-action="Explore the curriculum" data-route-href="#curriculum" aria-pressed="true">
+                <span class="corcon-route-node"><span>01</span></span>
+                <span class="corcon-route-step-copy"><small>LEARN</small><strong>Build foundations</strong><span>Courses &amp; guided study</span></span>
+              </button>
+              <button class="corcon-route-step" type="button" data-route-stage="1" data-route-label="02 / EXPLORE" data-route-title="Follow the evidence" data-route-copy="Explore recorded lectures, scholarly concepts, and scientific explanations. Move between disciplines and follow the questions that interest you." data-route-action="Enter the Learning Library" data-route-href="#library" aria-pressed="false">
+                <span class="corcon-route-node"><span>02</span></span>
+                <span class="corcon-route-step-copy"><small>EXPLORE</small><strong>Follow the evidence</strong><span>Lectures &amp; references</span></span>
+              </button>
+              <button class="corcon-route-step" type="button" data-route-stage="2" data-route-label="03 / INVESTIGATE" data-route-title="Think like a researcher" data-route-copy="Turn curiosity into a researchable question. Work with study design, scholarly evidence, quantitative methods, and the CorCon Inquiry Cycle." data-route-action="Enter CorCon Institute" data-route-href="#corcon-institute" aria-pressed="false">
+                <span class="corcon-route-node"><span>03</span></span>
+                <span class="corcon-route-step-copy"><small>INVESTIGATE</small><strong>Think like a researcher</strong><span>Methods &amp; inquiry</span></span>
+              </button>
+              <button class="corcon-route-step" type="button" data-route-stage="3" data-route-label="04 / DEVELOP" data-route-title="Build your scholarly workspace" data-route-copy="Keep ideas, observations, study plans, and developing research together. Create a space where your thinking can grow over time." data-route-action="Open your Academic Notebook" data-route-href="#notebook" aria-pressed="false">
+                <span class="corcon-route-node"><span>04</span></span>
+                <span class="corcon-route-step-copy"><small>DEVELOP</small><strong>Keep your thinking</strong><span>Notes &amp; organization</span></span>
+              </button>
+            </div>
 
-            <article class="dashboard-card">
-              <p class="eyebrow">RESEARCH SYSTEM</p>
-              <h2>Scientific Workspace</h2>
-              <p>Literature reviews, research projects, statistics, and academic notes.</p>
-            </article>
-          </div>
+            <div class="corcon-route-detail" aria-live="polite" aria-atomic="true">
+              <div class="corcon-route-detail-number" data-route-detail-number>01</div>
+              <div class="corcon-route-detail-copy">
+                <p class="eyebrow" data-route-detail-label>01 / LEARN</p>
+                <h3 data-route-detail-title>Build your foundations</h3>
+                <p data-route-detail-description>Start with structured courses in psychology and neuroscience. Develop the concepts, vocabulary, and core knowledge that support deeper academic work.</p>
+              </div>
+              <a class="corcon-route-detail-action" data-route-detail-link href="#curriculum">Explore the curriculum <span aria-hidden="true">↗</span></a>
+            </div>
+          </section>
 
-          <div class="corcon-pathways" aria-label="Explore academic pathways">
-            <a class="corcon-pathway" href="#curriculum"><small>01 / LEARN</small><strong>Build foundations</strong><span>Courses & structured study ↗</span></a>
-            <a class="corcon-pathway" href="#library"><small>02 / EXPLORE</small><strong>Follow the evidence</strong><span>Lectures & learning library ↗</span></a>
-            <a class="corcon-pathway" href="#corcon-institute"><small>03 / INVESTIGATE</small><strong>Think like a researcher</strong><span>CorCon research environment ↗</span></a>
-            <a class="corcon-pathway" href="#notebook"><small>04 / DEVELOP</small><strong>Keep your thinking</strong><span>Notes & academic workspace ↗</span></a>
-          </div>
-
-          <div class="section-introduction">
-            <p class="eyebrow">YOUR ACADEMIC ENVIRONMENT</p>
-            <h2>Welcome to the Academy</h2>
-            <p>
-              The departments connect lessons, video learning, vocabulary,
-              assessments, research tools, academic notes, and study planning.
-              Your activity is saved privately to your account and synchronized
-              across your signed-in devices as you use each workspace.
-            </p>
-          </div>
+          <nav class="corcon-quick-destinations" aria-label="Other frequently used departments">
+            <span>OR GO STRAIGHT TO</span>
+            <a href="#statistics">Statistics Laboratory</a>
+            <a href="#encyclopedia">Psychology Encyclopedia</a>
+            <a href="#academic-library">Academic Library</a>
+            <a href="#planner">Study Planner</a>
+          </nav>
         </section>
 
         <section id="curriculum" class="page-section" hidden>
