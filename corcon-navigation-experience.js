@@ -695,18 +695,6 @@
     });
   }
 
-  const flowSurfaceSelector=[
-    ".corcon-learning-overview-shell",".corcon-signature-entry",".corcon-route-explorer",
-    ".corcon-quick-destinations",".corcon-related-spaces",".corcon-department-masthead",
-    ":scope > :not(.corcon-department-masthead):not(.corcon-department-controlbar):not(.corcon-related-spaces)",
-    ".corcon-tool-workspace > *",".dashboard-feature-panel",".dashboard-stat-card",
-    ".dashboard-course-card",".dashboard-card",".lesson-card",".module-card",
-    ".curriculum-course-card",".curriculum-module",".curriculum-lesson",".lesson-panel",
-    ".lesson-tab-navigation",".ve-term-card",".pnra-exam-stat",".pnra-exam-question",
-    ".pnra-exam-result",".resource-card",".pnra-suite-card",".cci-project-card",
-    ".cci-evidence-card",".cci-journal-card",".cci-note-card",".cci-method-card",
-    ".pnra-library-card",".corcon-role-action",".corcon-role-section"
-  ].join(",");
   function prepareFlowMotion(section){
     if(!section || section.hidden || section.dataset.corconFlowPrepared==="true")return;
     section.dataset.corconFlowPrepared="true";
@@ -714,7 +702,7 @@
       window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ||
       document.body.classList.contains("pnra-reduced-motion")
     );
-    $(flowSurfaceSelector,section).forEach((node,index)=>{
+    Array.from(section.children).forEach((node,index)=>{
       if(node.dataset.corconFlowMotion==="true")return;
       node.dataset.corconFlowMotion="true";
       node.classList.add("corcon-flow-reveal","is-in-view");
