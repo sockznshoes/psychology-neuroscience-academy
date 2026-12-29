@@ -243,6 +243,25 @@ const newLessonIds = [
   "publication-bias-evidence-synthesis"
 ];
 
+const researchVideoResourceUrls = [
+  "https://www.mixedmethods.org/videos.html",
+  "https://guides.ucf.edu/c.php?g=78295&p=512254",
+  "https://edge.sagepub.com/remler3e/student-resources-0/chapter-15/author-videos",
+  "https://online.umich.edu/courses/fitting-statistical-models-to-data-with-python/",
+  "https://dag.compbio.dundee.ac.uk/training_statistics_lectures.html",
+  "https://www.stata.com/links/video-tutorials/",
+  "https://plp.psu.edu/resource/what-is-prevention-science/",
+  "https://epibiostat.ucsf.edu/implementation-science-mini-introductory-course",
+  "https://plp.psu.edu/resource/the-process-of-prevention/",
+  "https://preventioncentre.org.au/resources/developing-a-prevention-systems-change-framework/"
+];
+for (const url of researchVideoResourceUrls) {
+  check(curriculumSource.includes(url),
+    "Research-level lesson resource shelf is missing a curated university or prevention-science video collection: " + url);
+}
+check(loaderSource.includes("curriculum.js?v=corcon-research-video-resource-shelf-20261229"),
+  "Research-level video resource shelf cache version is stale.");
+
 if (integrityCourse) {
   const integrityLessons = integrityCourse.modules.flatMap(module => module.lessons);
   check(integrityLessons.length === 6, "Research Integrity course should contain six lessons.");
@@ -349,7 +368,7 @@ check(departmentSource.includes("ClipboardItem") &&
   "APA 7 citation preview and rich-text/plain-text copying are incomplete.");
 
 for (const [filename, marker] of [
-  ["curriculum.js", "corcon-research-institute-20261228"],
+  ["curriculum.js", "corcon-research-video-resource-shelf-20261229"],
   ["lesson-experience.js", "course-overview-navigation-20261228"],
   ["lesson-quizzes.js", "research-integrity-assessments-20261227"],
   ["vocabulary-expanded.js", "corcon-research-glossary-20261228"],
