@@ -49,10 +49,11 @@
       </a>
 
       <div class="header-actions">
-        <div class="header-status"><span class="status-indicator"></span> ACADEMIC WORKSPACE</div>
+        <div class="header-status"><span class="status-indicator"></span> <span id="corcon-active-department">ACADEMIC WORKSPACE</span></div>
         <button class="header-action" id="corcon-menu-toggle" type="button" aria-controls="academy-sidebar" aria-expanded="false"><span class="action-glyph">☷</span> Explore</button>
         <button class="header-action header-action--search" id="corcon-search-toggle" type="button" aria-label="Search departments"><span class="action-glyph">⌕</span><span class="search-label">Find a space</span><kbd>Ctrl K</kbd></button>
       </div>
+      <div class="corcon-route-progress" aria-hidden="true"><span id="corcon-route-progress-fill"></span></div>
     </header>
 
     <div class="corcon-nav-backdrop" id="corcon-nav-backdrop" aria-hidden="true"></div>
@@ -329,10 +330,12 @@
       </section>
     </div>
     <nav class="corcon-mobile-dock" aria-label="Quick navigation">
+      <button class="corcon-dock-button" type="button" data-action="previous" aria-label="Previous department">‹</button>
       <button class="corcon-dock-button" type="button" data-action="home" aria-label="Dashboard">⌂</button>
       <span class="corcon-dock-label" id="corcon-dock-label">Dashboard</span>
       <button class="corcon-dock-button" type="button" data-action="menu" aria-label="Explore departments">☷</button>
       <button class="corcon-dock-button" type="button" data-action="search" aria-label="Search departments">⌕</button>
+      <button class="corcon-dock-button" type="button" data-action="next" aria-label="Next department">›</button>
       <button class="corcon-dock-button" type="button" data-action="top" aria-label="Back to top">↑</button>
     </nav>
 
