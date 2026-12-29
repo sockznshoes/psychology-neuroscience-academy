@@ -162,7 +162,7 @@ const phaseChecks = [
       developerDashboard.includes('id="corcon-dev-assessment-sync"') &&
       adminFunction.includes("await userClient.auth.getUser()") &&
       adminFunction.includes('verifiedRole !== "developer"') &&
-      auth.includes("corcon-research-assessments.js?v=corcon-research-assessments-20261228") &&
+      auth.includes("corcon-research-assessments.js?v=research-applied-question-banks-20261229") &&
       auth.includes("corcon-quantitative-lab.js?v=corcon-quant-lab-20261228")
   }
 ];
