@@ -72,39 +72,43 @@
 
         <nav class="sidebar-navigation" id="academy-navigation" aria-label="Academy navigation">
 
-          <a href="#dashboard" class="nav-link active"><span>01</span> Dashboard</a>
-          <a href="#curriculum" class="nav-link"><span>02</span> Curriculum</a>
-          <a href="#library" class="nav-link"><span>03</span> Learning Library</a>
-          <a href="#encyclopedia" class="nav-link"><span>04</span> Psychology Encyclopedia</a>
-          <a href="#neuroscience" class="nav-link"><span>05</span> Neuroscience Center</a>
-          <a href="#brain-atlas" class="nav-link"><span>06</span> Interactive Brain Atlas</a>
+          <div class="sidebar-heading">START HERE</div>
+          <a href="#dashboard" class="nav-link active"><span>01</span> Learning Overview</a>
+          <a href="#analytics" class="nav-link"><span>02</span> Progress Center</a>
 
-          <div class="sidebar-heading">LEARNING & ASSESSMENT</div>
+          <div class="sidebar-heading">LEARN</div>
+          <a href="#curriculum" class="nav-link"><span>03</span> Curriculum</a>
+          <a href="#library" class="nav-link"><span>04</span> Learning Library</a>
+          <a href="#flashcards" class="nav-link"><span>05</span> Flashcard Studio</a>
+          <a href="#examinations" class="nav-link"><span>06</span> Examination Center</a>
 
-          <a href="#flashcards" class="nav-link"><span>07</span> Flashcard Studio</a>
-          <a href="#examinations" class="nav-link"><span>08</span> Examination Center</a>
+          <div class="sidebar-heading">EXPLORE THE MIND</div>
+          <a href="#encyclopedia" class="nav-link"><span>07</span> Knowledge Studio</a>
+          <a href="#neuroscience" class="nav-link"><span>08</span> Neuroscience Center</a>
+          <a href="#brain-atlas" class="nav-link"><span>09</span> Interactive Brain Atlas</a>
 
-          <div class="sidebar-heading">SCIENTIFIC RESEARCH</div>
+          <div class="sidebar-heading">RESEARCH & EVIDENCE</div>
+          <a href="#research" class="nav-link"><span>10</span> Research Laboratory</a>
+          <a href="#corcon-institute" class="nav-link"><span>11</span> CorCon Institute</a>
+          <a href="#academic-library" class="nav-link"><span>12</span> Evidence Library</a>
 
-          <a href="#research" class="nav-link"><span>09</span> Research Laboratory</a>
-          <a href="#corcon-institute" class="nav-link"><span>10</span> CorCon Institute</a>
-          <a href="#statistics" class="nav-link"><span>11</span> Statistics Laboratory</a>
-          <a href="#academic-library" class="nav-link"><span>12</span> Academic Library</a>
-          <a href="#researchers" class="nav-link"><span>13</span> Researcher Database</a>
-          <a href="#case-studies" class="nav-link"><span>14</span> Case Study Library</a>
+          <div class="sidebar-heading">YOUR SCHOLARSHIP</div>
+          <a href="#notebook" class="nav-link"><span>13</span> Academic Notebook</a>
+          <a href="#portfolio" class="nav-link"><span>14</span> Academic Portfolio</a>
 
-          <div class="sidebar-heading">KNOWLEDGE & ORGANIZATION</div>
+          <div class="sidebar-heading">PREFERENCES</div>
+          <a href="#settings" class="nav-link"><span>15</span> Settings</a>
 
-          <a href="#concept-maps" class="nav-link"><span>15</span> Concept Maps</a>
-          <a href="#knowledge-base" class="nav-link"><span>16</span> Knowledge Base</a>
-          <a href="#notebook" class="nav-link"><span>17</span> Academic Notebook</a>
-          <a href="#planner" class="nav-link"><span>18</span> Study Planner</a>
-          <a href="#analytics" class="nav-link"><span>19</span> Progress Analytics</a>
-          <a href="#portfolio" class="nav-link"><span>20</span> Academic Portfolio</a>
-          <a href="#settings" class="nav-link"><span>21</span> Settings</a>
+          <div class="sidebar-heading">CONNECTED TOOLS</div>
+          <a href="#knowledge-base" class="nav-link" hidden><span>↳</span> Knowledge Base</a>
+          <a href="#concept-maps" class="nav-link" hidden><span>↳</span> Concept Maps</a>
+          <a href="#researchers" class="nav-link" hidden><span>↳</span> Researcher Database</a>
+          <a href="#case-studies" class="nav-link" hidden><span>↳</span> Case Study Library</a>
+          <a href="#planner" class="nav-link" hidden><span>↳</span> Study Planner</a>
+          <a href="#statistics" class="nav-link" hidden><span>↳</span> Statistics Laboratory</a>
 
           <div class="sidebar-heading" id="developer-admin-heading" hidden>DEVELOPER ADMINISTRATION</div>
-          <a href="#developer-dashboard" id="developer-dashboard-nav" class="nav-link" hidden><span>22</span> Developer Dashboard</a>
+          <a href="#developer-dashboard" id="developer-dashboard-nav" class="nav-link" hidden><span>16</span> Developer Dashboard</a>
 
         </nav>
       </aside>
@@ -193,9 +197,9 @@
         </section>
 
         <section id="encyclopedia" class="page-section" hidden>
-          <p class="eyebrow">04 / PSYCHOLOGICAL SCIENCE</p>
-          <h1>Psychology Encyclopedia</h1>
-          <p>Explore psychological theories, concepts, conditions, mechanisms, and academic terminology in one searchable reference department.</p>
+          <p class="eyebrow">KNOWLEDGE STUDIO / CONCEPTS & CONNECTIONS</p>
+          <h1>Knowledge Studio</h1>
+          <p>Explore psychological concepts, theories, definitions, and visual relationships. The encyclopedia, knowledge base, and concept maps now work as one connected knowledge space.</p>
           <div id="encyclopedia-app" aria-live="polite"></div>
         </section>
 
@@ -227,9 +231,9 @@
         </section>
 
         <section id="research" class="page-section" hidden>
-          <p class="eyebrow">09 / SCIENTIFIC INQUIRY</p>
+          <p class="eyebrow">RESEARCH & METHODS / DESIGN TO ANALYSIS</p>
           <h1>Research Laboratory</h1>
-          <p>Research design, literature reviews, hypotheses, methodology, and project management.</p>
+          <p>Develop research questions, shape study designs, plan analysis, and connect quantitative methods with the evidence they are meant to interpret.</p>
           <div id="research-app" aria-live="polite"></div>
         </section>
 
@@ -248,9 +252,9 @@
         </section>
 
         <section id="academic-library" class="page-section" hidden>
-          <p class="eyebrow">11 / SCHOLARLY RESOURCES</p>
-          <h1>Academic Library</h1>
-          <p>Research papers, academic publications, textbooks, and citation management.</p>
+          <p class="eyebrow">EVIDENCE LIBRARY / SOURCES & APPLICATION</p>
+          <h1>Evidence Library</h1>
+          <p>Appraise scholarly sources, explore the researchers behind the work, and examine how evidence is applied in carefully structured case studies.</p>
           <div id="academic-library-app" aria-live="polite"></div>
         </section>
 
@@ -297,9 +301,9 @@
         </section>
 
         <section id="analytics" class="page-section" hidden>
-          <p class="eyebrow">18 / LEARNING ANALYTICS</p>
-          <h1>Progress Analytics</h1>
-          <p>Learning progress, assessment performance, study activity, and knowledge retention.</p>
+          <p class="eyebrow">PROGRESS CENTER / REFLECT & PLAN</p>
+          <h1>Progress Center</h1>
+          <p>A dedicated place to understand your learning, review assessment patterns, keep study plans realistic, and decide what deserves your attention next.</p>
           <div id="analytics-app" aria-live="polite"></div>
         </section>
 
