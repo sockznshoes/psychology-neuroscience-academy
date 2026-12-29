@@ -30,3 +30,16 @@ The GitHub build and structural video checks do not verify live third-party play
 ## Research-level video coverage status (December 29, 2026)
 
 The three Research-level courses contain 27 lessons, but the current embedded video catalogue does not yet include recordings for those 27 lesson IDs. The existing 64-lesson, 225-recording catalogue and its 751 checkpoint questions remain intact. Research-level video expansion must use verified recording metadata and lesson-specific source material. Do not duplicate existing video IDs, reuse unrelated recordings, or assign arbitrary checkpoint timestamps. Where only estimated anchors are available, the timing basis must be explicitly identified and the questions must follow the recording's actual topic sequence.
+
+
+## Research-level external video collections (December 29, 2026)
+
+The three Research-level courses now surface curated external video and lecture collections from university and professional research organizations in each lesson's Further Reading panel. These are course-level source collections, not 27 individually embedded recordings:
+
+| Course | Curated collection | Coverage |
+|---|---|---|
+| Advanced Research Design and Methodology | [University of Michigan Mixed Methods Program](https://www.mixedmethods.org/videos.html); [University of Central Florida Research Methods Videos](https://guides.ucf.edu/c.php?g=78295&p=512254); [SAGE Research Methods author videos](https://edge.sagepub.com/remler3e/student-resources-0/chapter-15/author-videos) | Mixed-methods design and integration, experimental design, sampling, and causal/quasi-experimental methods |
+| Quantitative Analysis and Statistical Modeling | [Michigan Online: Fitting Statistical Models to Data](https://online.umich.edu/courses/fitting-statistical-models-to-data-with-python/); [University of Dundee statistics lectures](https://dag.compbio.dundee.ac.uk/training_statistics_lectures.html); [Stata video tutorials](https://www.stata.com/links/video-tutorials/) | Regression, logistic models, multilevel models, confidence intervals, statistical power, multiple testing, and Bayesian analysis |
+| Prevention Science and Program Evaluation | [Prevention Learning Portal: What Is Prevention Science?](https://plp.psu.edu/resource/what-is-prevention-science/); [UCSF Implementation Science Mini-Course](https://epibiostat.ucsf.edu/implementation-science-mini-introductory-course); [Prevention Learning Portal: The Process of Prevention](https://plp.psu.edu/resource/the-process-of-prevention/); [Prevention Centre systems-change presentation](https://preventioncentre.org.au/resources/developing-a-prevention-systems-change-framework/) | Prevention foundations, implementation frameworks, evaluation, and systems-level translation |
+
+The resource collections are deliberately attached as external academic links rather than assigned invented YouTube IDs. They are useful starting points, but a course-level collection is not a substitute for an individual recording selected for each lesson. The embedded video catalogue remains at 64 lessons, 225 recordings, and 751 linked checkpoint questions. The 27 Research-level lessons remain outside that embedded-video count until a specific recording, source metadata, and topic-aligned checkpoint sequence have been individually reviewed.
