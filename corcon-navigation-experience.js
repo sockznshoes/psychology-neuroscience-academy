@@ -8,7 +8,7 @@
   const app=$("#app");
   if(!app || $("#corcon-command-overlay")?.dataset.initialized==="true") return;
   const nav=$("#academy-navigation");
-  const links=nav ? Array.from(nav.querySelectorAll("a.nav-link")) : [];
+  const getLinks=()=>nav ? Array.from(nav.querySelectorAll("a.nav-link")) : [];
 
   const navigationGroups = [];
   let navigationSearch = null;
@@ -54,27 +54,39 @@
       }
     });
     finish();
-    const wrap = document.createElement("div");
-    wrap.className = "corcon-nav-search";
-    const label = document.createElement("label");
-    label.htmlFor = "corcon-department-filter";
-    label.textContent = "FIND A DEPARTMENT";
-    const field = document.createElement("input");
-    field.id = "corcon-department-filter";
-    field.type = "search";
-    field.placeholder = "Search the academy...";
-    field.autocomplete = "off";
-    field.setAttribute("aria-label", "Filter academy departments");
-    const status = document.createElement("p");
-    status.className = "corcon-nav-search-status";
-    status.setAttribute("aria-live", "polite");
-    status.textContent = "Browse by academic area";
-    wrap.append(label, field, status);
-    nav.parentNode.insertBefore(wrap, nav);
-    navigationSearch = {field, status};
-    field.addEventListener("input", () => filterNavigation(field.value));
+    if (!navigationSearch) {
+      const wrap = document.createElement("div");
+      wrap.className = "corcon-nav-search";
+      const label = document.createElement("label");
+      label.htmlFor = "corcon-department-filter";
+      label.textContent = "FIND A DEPARTMENT";
+      const field = document.createElement("input");
+      field.id = "corcon-department-filter";
+      field.type = "search";
+      field.placeholder = "Search the academy...";
+      field.autocomplete = "off";
+      field.setAttribute("aria-label", "Filter academy departments");
+      const status = document.createElement("p");
+      status.className = "corcon-nav-search-status";
+      status.setAttribute("aria-live", "polite");
+      status.textContent = "Browse by academic area";
+      wrap.append(label, field, status);
+      nav.parentNode.insertBefore(wrap, nav);
+      navigationSearch = {field, status};
+      field.addEventListener("input", () => filterNavigation(field.value));
+    }
     nav.dataset.organized = "true";
     refreshNavigationGroups();
+  }
+  function refreshNavigationStructure() {
+    if (!nav) return;
+    if (!nav.querySelector(".corcon-nav-group")) {
+      nav.dataset.organized = "";
+      navigationGroups.length = 0;
+      organizeNavigation();
+    } else {
+      refreshNavigationGroups();
+    }
   }
   function filterNavigation(query) {
     const q = String(query || "").trim().toLowerCase();
@@ -111,7 +123,7 @@
   let previousRouteIndex=null;
   let flowNavigation=null;
   overlay.dataset.initialized="true";
-  const visibleLinks=()=>links.filter(a=>(!a.hidden && a.getAttribute("href")!=="#developer-dashboard")||(a.getAttribute("href")==="#developer-dashboard"&&!a.hidden));
+  const visibleLinks=()=>getLinks().filter(a=>(!a.hidden && a.getAttribute("href")!=="#developer-dashboard")||(a.getAttribute("href")==="#developer-dashboard"&&!a.hidden));
   const routeName=a=>a?.textContent.trim().replace(/^\d+\s*/,"")||"CorCon Academy";
   const routeId=a=>a?.getAttribute("href")?.slice(1)||"dashboard";
   function menu(open){
@@ -266,6 +278,52 @@
     });
   }
 
+  const flowSurfaceSelector=[
+    ".corcon-learning-overview-shell",".corcon-signature-entry",".corcon-route-explorer",
+    ".corcon-quick-destinations",".corcon-related-spaces",".corcon-department-masthead",
+    ".corcon-tool-workspace > *",".dashboard-feature-panel",".dashboard-stat-card",
+    ".dashboard-course-card",".dashboard-card",".lesson-card",".module-card",
+    ".resource-card",".pnra-suite-card",".cci-project-card",".cci-evidence-card",
+    ".cci-journal-card",".cci-note-card",".cci-method-card",".pnra-library-card",
+    ".pnra-exam-stat",".corcon-role-action",".corcon-role-section"
+  ].join(",");
+  let flowObserver=null;
+
+  function prepareFlowMotion(section){
+    if(!section || section.hidden)return;
+    const reduced=Boolean(
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ||
+      document.body.classList.contains("pnra-reduced-motion")
+    );
+    if(!reduced && !flowObserver && "IntersectionObserver" in window){
+      flowObserver=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(!entry.isIntersecting)return;
+          entry.target.classList.add("is-in-view");
+          flowObserver.unobserve(entry.target);
+        });
+      },{threshold:.08,rootMargin:"0px 0px -38px 0px"});
+    }
+    $(flowSurfaceSelector,section).forEach((node,index)=>{
+      if(node.dataset.corconFlowMotion==="true")return;
+      node.dataset.corconFlowMotion="true";
+      node.classList.add("corcon-flow-reveal");
+      node.style.setProperty("--corcon-flow-delay",Math.min(index%7,6)*48+"ms");
+      if(reduced || !flowObserver)node.classList.add("is-in-view");
+      else flowObserver.observe(node);
+    });
+  }
+
+  function observeFlowContent(){
+    const main=$("#main-content");
+    if(!main || !("MutationObserver" in window))return;
+    const observer=new MutationObserver(()=>{
+      const active=$(".page-section:not([hidden])",main);
+      if(active)prepareFlowMotion(active);
+    });
+    observer.observe(main,{childList:true,subtree:true});
+  }
+
   function prepareDepartments(){
     const all=visibleLinks();
     all.forEach((link,index)=>{
@@ -302,7 +360,7 @@
     if(dockLabel)dockLabel.textContent=routeName(current);
     if(activeLabel)activeLabel.textContent=routeName(current).toUpperCase();
     if(progress)progress.style.width=((index+1)/Math.max(all.length,1)*100)+"%";
-    links.forEach(a=>{const active=routeId(a)===route;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+    getLinks().forEach(a=>{const active=routeId(a)===route;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
     const section=$("#"+CSS.escape(route));
     syncRouteExplorer(route);
     navigationGroups.forEach(record=>{if(current && record.links.includes(current))record.details.open=true;});
@@ -318,6 +376,7 @@
     if(previousRouteIndex!==null && previousRouteIndex!==index)window.scrollTo({top:0,behavior:"smooth"});
     previousRouteIndex=index;
     menu(false);
+    window.requestAnimationFrame(()=>prepareFlowMotion(section));
   }
 
   function createFlowNavigator(){
@@ -410,7 +469,9 @@
     if(event.altKey&&event.key==="ArrowRight"){event.preventDefault();moveRoute(1);}
     if(event.altKey&&event.key==="ArrowLeft"){event.preventDefault();moveRoute(-1);}
   });
-  links.forEach(a=>a.addEventListener("click",()=>menu(false)));
+  nav?.addEventListener("click",event=>{
+    if(event.target.closest("a.nav-link"))menu(false);
+  });
   $$(".corcon-dock-button").forEach(button=>button.addEventListener("click",()=>{
     const action=button.dataset.action;
     if(action==="menu")menu(!document.body.classList.contains("corcon-menu-open"));
@@ -425,8 +486,20 @@
   createFlowNavigator();
   prepareDepartments();
   prepareToolWorkspaces();
+  observeFlowContent();
   window.addEventListener("resize",()=>menu(false),{passive:true});
   window.addEventListener("hashchange",updateRoute);
-  document.addEventListener("corcon:portal-ready",()=>{refreshNavigationGroups();prepareDepartments();prepareToolWorkspaces();updateRoute();});
+  document.addEventListener("corcon:academy-ready",()=>{
+    refreshNavigationStructure();
+    prepareDepartments();
+    prepareToolWorkspaces();
+    updateRoute();
+  });
+  document.addEventListener("corcon:portal-ready",()=>{
+    refreshNavigationStructure();
+    prepareDepartments();
+    prepareToolWorkspaces();
+    updateRoute();
+  });
   updateRoute();
 })();
