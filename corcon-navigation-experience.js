@@ -10,6 +10,51 @@
   const nav=$("#academy-navigation");
   const getLinks=()=>nav ? Array.from(nav.querySelectorAll("a.nav-link")) : [];
 
+  const departmentParents=Object.freeze({
+    "knowledge-base":"encyclopedia","concept-maps":"encyclopedia",
+    "researchers":"academic-library","case-studies":"academic-library",
+    "planner":"analytics","statistics":"research"
+  });
+  const departmentParentNames=Object.freeze({
+    encyclopedia:"Knowledge Studio","academic-library":"Evidence Library",
+    analytics:"Progress Center",research:"Research Laboratory"
+  });
+  const hubCollections={
+    encyclopedia:{
+      eyebrow:"KNOWLEDGE STUDIO",title:"One subject, several ways to understand it",
+      description:"Move between definitions, deeper explanations, and visual relationships without scattering your reference work.",
+      links:[
+        {route:"knowledge-base",step:"REFERENCE",title:"Knowledge Base",copy:"Build a searchable home for definitions, explanations, and related concepts."},
+        {route:"concept-maps",step:"CONNECTIONS",title:"Concept Maps",copy:"Make theories, mechanisms, and relationships visible."}
+      ]
+    },
+    research:{
+      eyebrow:"RESEARCH & METHODS",title:"Move from a question to an analysis",
+      description:"Keep design decisions and quantitative reasoning close to the research question they serve.",
+      links:[
+        {route:"statistics",step:"QUANTITATIVE METHODS",title:"Statistics Laboratory",copy:"Explore data, statistical choices, assumptions, and interpretation."},
+        {route:"corcon-institute",step:"SIGNATURE INQUIRY",title:"CorCon Institute",copy:"Work through the full Cortex and Context evidence cycle."},
+        {route:"academic-library",step:"SOURCE APPRAISAL",title:"Evidence Library",copy:"Bring scholarly sources into the research process."}
+      ]
+    },
+    "academic-library":{
+      eyebrow:"EVIDENCE LIBRARY",title:"Sources, people, and applied examples",
+      description:"Explore what researchers have contributed, then examine how evidence informs real questions and cases.",
+      links:[
+        {route:"researchers",step:"PEOPLE IN SCIENCE",title:"Researcher Database",copy:"Follow the questions, methods, and contributions behind the literature."},
+        {route:"case-studies",step:"APPLIED SCIENCE",title:"Case Study Library",copy:"Work through evidence, context, uncertainty, and alternative explanations."}
+      ]
+    },
+    analytics:{
+      eyebrow:"PROGRESS CENTER",title:"See your progress. Choose your next step.",
+      description:"Learning data is useful when it helps you make a clear, manageable decision about what to do next.",
+      links:[
+        {route:"planner",step:"PLAN & ORGANIZE",title:"Study Planner",copy:"Bring goals, tasks, deadlines, and study sessions into one practical plan."},
+        {route:"curriculum",step:"LEARNING PATH",title:"Curriculum",copy:"Return to your course sequence and choose the next lesson."},
+        {route:"examinations",step:"CHECK UNDERSTANDING",title:"Examination Center",copy:"Use practice and explanations to identify what needs review."}
+      ]
+    }
+  };
   const navigationGroups = [];
   let navigationSearch = null;
   function organizeNavigation() {
@@ -400,6 +445,14 @@
 
       const actions=document.createElement("div");
       actions.className="corcon-department-control-actions";
+      const parentRoute=departmentParents[route];
+      if(parentRoute){
+        const parentLink=document.createElement("a");
+        parentLink.href="#"+parentRoute;
+        parentLink.className="corcon-department-parent-link";
+        parentLink.textContent="← "+(departmentParentNames[parentRoute]||"Connected space");
+        actions.append(parentLink);
+      }
       const pin=document.createElement("button");
       pin.type="button";pin.dataset.corconAction="pin";
       pin.addEventListener("click",()=>{
@@ -407,7 +460,7 @@
         const next=items.includes(route)?items.filter(item=>item!==route):[...items,route];
         if(!writePinnedDepartments(next))return;
         refreshDepartmentPin(toolbar,route);
-        $$(".corcon-department-controlbar").forEach(item=>renderPinnedSpaces(item,visibleLinks()));
+        $$(".corcon-department-controlbar").forEach(item=>renderPinnedSpaces(item,getLinks()));
       });
       const focus=document.createElement("button");
       focus.type="button";focus.dataset.corconAction="focus";
@@ -506,15 +559,52 @@
     }
 
     refreshDepartmentPin(toolbar,route);
-    renderPinnedSpaces(toolbar,all);
+    renderPinnedSpaces(toolbar,getLinks());
     refreshDepartmentTopics(section,toolbar);
     return toolbar;
   }
 
   function copyPagePrompt(prompt){return navigator.clipboard?.writeText?.(prompt);}
 
+  function createDepartmentHub(section,route){
+    const config=hubCollections[route];
+    if(!section || !config || $(":scope > .corcon-hub-collection",section))return;
+    const panel=document.createElement("section");
+    panel.className="corcon-hub-collection";
+    panel.setAttribute("aria-labelledby","corcon-hub-title-"+route);
+    const heading=document.createElement("header");
+    heading.className="corcon-hub-heading";
+    const copy=document.createElement("div");
+    const eyebrow=document.createElement("p");
+    eyebrow.className="eyebrow";eyebrow.textContent=config.eyebrow;
+    const title=document.createElement("h2");
+    title.id="corcon-hub-title-"+route;title.textContent=config.title;
+    const description=document.createElement("p");description.textContent=config.description;
+    copy.append(eyebrow,title,description);heading.append(copy);
+    const grid=document.createElement("div");grid.className="corcon-hub-grid";
+    config.links.forEach((item,index)=>{
+      const anchor=document.createElement("a");
+      anchor.className="corcon-hub-card";anchor.href="#"+item.route;
+      anchor.setAttribute("aria-label","Open "+item.title);
+      const number=document.createElement("span");
+      number.className="corcon-hub-card-number";number.textContent=String(index+1).padStart(2,"0");
+      const step=document.createElement("span");step.className="corcon-hub-card-step";step.textContent=item.step;
+      const name=document.createElement("strong");name.textContent=item.title;
+      const copyText=document.createElement("p");copyText.textContent=item.copy;
+      const arrow=document.createElement("span");arrow.className="corcon-hub-card-arrow";
+      arrow.setAttribute("aria-hidden","true");arrow.textContent="↗";
+      anchor.append(number,step,name,copyText,arrow);grid.append(anchor);
+    });
+    panel.append(heading,grid);
+    const toolbar=$(":scope > .corcon-department-controlbar",section);
+    const masthead=$(":scope > .corcon-department-masthead",section);
+    if(toolbar)toolbar.insertAdjacentElement("afterend",panel);
+    else if(masthead)masthead.insertAdjacentElement("afterend",panel);
+    else section.insertBefore(panel,section.firstChild);
+  }
+
   function createDepartmentConnections(section,route,all){
-    if(!section || section.querySelector(":scope > .corcon-related-spaces"))return;
+    if(!section || hubCollections[route] || section.querySelector(":scope > .corcon-related-spaces"))return;
     const ids=departmentConnections[route]||["curriculum","library","research"];
     const destinations=ids.map(id=>all.find(link=>routeId(link)===id)).filter(Boolean);
     if(!destinations.length)return;
@@ -615,7 +705,7 @@
         const toolbar=$(":scope > .corcon-department-controlbar",active);
         if(toolbar){
           refreshDepartmentTopics(active,toolbar);
-          renderPinnedSpaces(toolbar,visibleLinks());
+          renderPinnedSpaces(toolbar,getLinks());
         }
       }
     });
@@ -623,10 +713,14 @@
   }
 
   function prepareDepartments(){
-    const all=visibleLinks();
+    const all=getLinks();
+    const visible=visibleLinks();
     all.forEach((link,index)=>{
-      const section=$("#"+CSS.escape(routeId(link)));
+      const route=routeId(link);
+      const section=$("#"+CSS.escape(route));
       if(!section || section.id==="dashboard")return;
+      const navIndex=visible.findIndex(item=>routeId(item)===(departmentParents[route]||route));
+      const displayIndex=navIndex>=0?navIndex+1:visible.length+index+1;
       let masthead=$(":scope > .corcon-department-masthead",section);
       if(!masthead){
         const eyebrow=$(":scope > .eyebrow",section);
@@ -635,13 +729,13 @@
         if(eyebrow && heading && description && description.tagName==="P"){
           masthead=document.createElement("header");
           masthead.className="corcon-department-masthead";
-          masthead.dataset.index=String(index+1).padStart(2,"0");
+          masthead.dataset.index=String(displayIndex).padStart(2,"0");
           const indexLabel=document.createElement("div");
           indexLabel.className="corcon-department-index";
           const number=document.createElement("strong");
-          number.textContent=String(index+1).padStart(2,"0")+" / "+String(all.length).padStart(2,"0");
+          number.textContent=String(displayIndex).padStart(2,"0")+" / "+String(visible.length).padStart(2,"0");
           const caption=document.createElement("span");
-          caption.textContent="ACADEMIC DEPARTMENT";
+          caption.textContent=departmentParents[route]?"CONNECTED TOOL":"ACADEMIC SPACE";
           indexLabel.append(number,caption);
           masthead.append(eyebrow,heading,description,indexLabel);
           section.insertBefore(masthead,section.firstChild);
@@ -649,23 +743,34 @@
           section.setAttribute("aria-labelledby",heading.id);
         }
       }
-      const route=routeId(link);
-      createDepartmentConnections(section,route,all);
       createDepartmentExperience(section,route,all);
+      createDepartmentHub(section,route);
+      createDepartmentConnections(section,route,all);
     });
   }
 
   function updateRoute(){
-    const route=location.hash.slice(1)||"dashboard",all=visibleLinks(),current=all.find(a=>routeId(a)===route),index=Math.max(0,all.indexOf(current));
-    if(dockLabel)dockLabel.textContent=routeName(current);
-    if(activeLabel)activeLabel.textContent=routeName(current).toUpperCase();
-    if(progress)progress.style.width=((index+1)/Math.max(all.length,1)*100)+"%";
-    getLinks().forEach(a=>{const active=routeId(a)===route;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+    const route=location.hash.slice(1)||"dashboard";
+    const all=visibleLinks();
+    const parentRoute=departmentParents[route]||route;
+    const current=all.find(a=>routeId(a)===parentRoute)||getLinks().find(a=>routeId(a)===route);
+    const index=Math.max(0,all.indexOf(current));
     const section=$("#"+CSS.escape(route));
+    const pageTitle=section?.querySelector("h1")?.textContent?.trim()||routeName(current);
+    if(dockLabel)dockLabel.textContent=pageTitle;
+    if(activeLabel)activeLabel.textContent=pageTitle.toUpperCase();
+    if(progress)progress.style.width=((index+1)/Math.max(all.length,1)*100)+"%";
+    getLinks().forEach(a=>{
+      const active=routeId(a)===parentRoute;
+      a.classList.toggle("active",active);
+      if(active)a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    });
     syncRouteExplorer(route);
     if(section){
       currentDepartmentSection=section;
-      createDepartmentExperience(section,route,all);
+      createDepartmentExperience(section,route,getLinks());
+      createDepartmentHub(section,route);
     }else{
       currentDepartmentSection=null;
     }
@@ -756,7 +861,7 @@
   }
 
   function moveRoute(direction){
-    const all=visibleLinks(),route=location.hash.slice(1)||"dashboard",index=all.findIndex(a=>routeId(a)===route),next=Math.min(all.length-1,Math.max(0,index+direction));
+    const all=visibleLinks(),route=location.hash.slice(1)||"dashboard",parentRoute=departmentParents[route]||route,index=all.findIndex(a=>routeId(a)===parentRoute),next=Math.min(all.length-1,Math.max(0,index+direction));
     if(all[next])go(routeId(all[next]));
   }
   window.addEventListener("scroll",scheduleDepartmentProgress,{passive:true});
