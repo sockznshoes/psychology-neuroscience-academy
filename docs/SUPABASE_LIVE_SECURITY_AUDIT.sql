@@ -274,3 +274,54 @@ where n.nspname = 'public'
 -- The enrollment RPC should be SECURITY DEFINER, callable by authenticated,
 -- not callable by anon/PUBLIC, and contain the per-account serialized
 -- five-failure / 15-minute cooldown logic.
+
+
+-- 11. Verify that browser roles cannot TRUNCATE or create triggers on any
+-- existing public table. TRUNCATE is not filtered by row-level security.
+select
+  n.nspname as schema_name,
+  c.relname as table_name,
+  has_table_privilege('anon', c.oid, 'TRUNCATE') as anon_can_truncate,
+  has_table_privilege('authenticated', c.oid, 'TRUNCATE') as authenticated_can_truncate,
+  has_table_privilege('anon', c.oid, 'TRIGGER') as anon_can_create_triggers,
+  has_table_privilege('authenticated', c.oid, 'TRIGGER') as authenticated_can_create_triggers
+from pg_class c
+join pg_namespace n on n.oid = c.relnamespace
+where n.nspname = 'public'
+  and c.relkind in ('r', 'p')
+  and (
+    has_table_privilege('anon', c.oid, 'TRUNCATE')
+    or has_table_privilege('authenticated', c.oid, 'TRUNCATE')
+    or has_table_privilege('anon', c.oid, 'TRIGGER')
+    or has_table_privilege('authenticated', c.oid, 'TRIGGER')
+  )
+order by c.relname;
+
+-- 12. Inspect unsafe default privileges for future public tables created by
+-- the postgres migration owner. After migration 027, this query should return
+-- zero rows for anon/authenticated TRUNCATE and TRIGGER grants.
+select
+  pg_get_userbyid(d.defaclrole) as creator_role,
+  n.nspname as schema_name,
+  d.defaclobjtype as object_type,
+  case acl.grantee
+    when 0 then 'PUBLIC'
+    else pg_get_userbyid(acl.grantee)
+  end as grantee,
+  acl.privilege_type
+from pg_default_acl d
+join pg_namespace n on n.oid = d.defaclnamespace
+cross join lateral aclexplode(d.defaclacl) as acl
+where n.nspname = 'public'
+  and d.defaclobjtype = 'r'
+  and acl.grantee in ('anon'::regrole, 'authenticated'::regrole)
+  and acl.privilege_type in ('TRUNCATE', 'TRIGGER')
+order by creator_role, grantee, privilege_type;
+
+-- After migration 027, queries 11 and 12 should both return zero rows.
+-- Query 12 specifically inspects postgres-owned defaults. ALTER DEFAULT
+-- PRIVILEGES is scoped to the role that created the defaults; apply migration
+-- 027 through a database migration connection with permission to alter the
+-- postgres role's defaults. A SQL Editor permission-denied error (42501)
+-- means that editor session cannot change those defaults; do not attempt to
+-- work around it by granting broader privileges to anon/authenticated.
