@@ -213,18 +213,6 @@
       related: ["Functional connectivity", "Structural connectivity", "Dynamic causal modeling"]
     },
     {
-      term: "Missing not at random", category: "Statistics", level: "Research-level",
-      definition: "A missing-data mechanism in which the probability that a value is missing depends on the unobserved value itself, even after conditioning on observed information.",
-      example: "A longitudinal study considers whether participants with the most difficult-to-report outcomes are less likely to complete the final assessment.",
-      related: ["Missing data", "Missing at random", "Sensitivity analysis"]
-    },
-    {
-      term: "Multiple imputation", category: "Statistics", level: "Advanced",
-      definition: "A missing-data approach that creates multiple plausible completed datasets, analyzes each dataset, and combines estimates to reflect within- and between-imputation uncertainty.",
-      example: "An analyst imputes missing questionnaire scores under a stated model and combines results across imputed datasets.",
-      related: ["Missing data", "Missing at random", "Sensitivity analysis"]
-    },
-    {
       term: "Full information maximum likelihood", category: "Statistics", level: "Research-level",
       definition: "A likelihood-based method that estimates model parameters using the available observed data under a specified missing-data model and its assumptions.",
       example: "A longitudinal factor model uses participants' available waves rather than discarding every record with one missing observation.",
@@ -297,10 +285,10 @@
       related: ["Partial pooling", "Multilevel model", "Bayesian inference"]
     },
     {
-      term: "Researcher degrees of freedom", category: "Research Integrity", level: "Research-level",
-      definition: "The set of analytic and reporting choices available during a study that can influence results, especially when choices are made after examining the data without transparent disclosure.",
-      example: "A team preregisters primary outcomes and analyses, then labels additional exploratory models clearly to make analytic decisions visible.",
-      related: ["Preregistration", "Analytic flexibility", "Selective reporting"]
+      term: "Partial pooling", category: "Statistics", level: "Research-level",
+      definition: "A multilevel modeling strategy that estimates group-specific parameters while allowing information to be shared across groups through a common population distribution.",
+      example: "A multi-school evaluation estimates each school's outcome pattern while stabilizing estimates through information shared across schools.",
+      related: ["Bayesian hierarchical model", "Multilevel model", "Shrinkage"]
     },
   ];
 
