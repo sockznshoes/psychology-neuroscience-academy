@@ -154,7 +154,7 @@
   let flowNavigation=null;
   overlay.dataset.initialized="true";
   const visibleLinks=()=>getLinks().filter(a=>(!a.hidden && a.getAttribute("href")!=="#developer-dashboard")||(a.getAttribute("href")==="#developer-dashboard"&&!a.hidden));
-  const routeName=a=>a?.textContent.trim().replace(/^\d+\s*/,"")||"CorCon Academy";
+  const routeName=a=>a?.textContent.trim().replace(/^\d+\s*/,"").replace(/^(?:↳|→)\s*/,"")||"CorCon Academy";
   const routeId=a=>a?.getAttribute("href")?.slice(1)||"dashboard";
   function menu(open){
     const desktop=window.matchMedia("(min-width: 1000px)").matches;
@@ -596,6 +596,19 @@
         tab.setAttribute("aria-controls",panel.id);
         tab.dataset.workspaceRoute=item.route;
         tab.addEventListener("click",()=>go(item.route));
+        tab.addEventListener("keydown",event=>{
+          const currentIndex=items.findIndex(entry=>entry.route===item.route);
+          let nextIndex=currentIndex;
+          if(event.key==="ArrowRight")nextIndex=(currentIndex+1)%items.length;
+          else if(event.key==="ArrowLeft")nextIndex=(currentIndex-1+items.length)%items.length;
+          else if(event.key==="Home")nextIndex=0;
+          else if(event.key==="End")nextIndex=items.length-1;
+          else return;
+          event.preventDefault();
+          const destination=items[nextIndex];
+          $("#corcon-workspace-tab-"+destination.route,tablist)?.focus();
+          go(destination.route);
+        });
         tablist.append(tab);
       }
       tab.textContent=item.label;
@@ -676,7 +689,7 @@
 
 
   function prepareToolWorkspaces(){
-    $$("#main-content .page-section > div[id$='-app']").forEach(root=>{
+    $("#main-content div[id$='-app']").forEach(root=>{
       root.classList.add("corcon-tool-workspace");
       root.dataset.corconWorkspace=root.id.replace(/-app$/,"");
     });
