@@ -12,7 +12,7 @@
   });
 
   const APP_SCRIPTS = [
-    "script.js?v=vertical-wordmark-20261229",
+    "script.js?v=progress-center-route-aliases-20261229",
     "dashboard.js?v=learning-overview-course-cards-20261229",
     "curriculum.js?v=corcon-research-video-resource-shelf-20261229",
     "learner-progress-sync.js?v=clear-progress-fix-20261226",
@@ -47,7 +47,7 @@
     "classroom-learning.js?v=fresh-discussion-status-check-20261228",
     "role-experience.js?v=vertical-wordmark-20261229",
     "role-portal-enhancements.js?v=learning-overview-entry-20261229",
-    "corcon-navigation-experience.js?v=all-departments-fluid2-20261229"
+    "corcon-navigation-experience.js?v=feng-shui-navigation-20261229"
   ];
 
   const nativeSet = Storage.prototype.setItem;
