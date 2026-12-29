@@ -1,6 +1,6 @@
 # CorCon Academy: Nine-Phase Completion Matrix
 
-**Review date:** December 28, 2026  
+**Review date:** December 29, 2026  
 **Scope:** Source-controlled product features and automated release checks.
 
 The repository explicitly records the academic-experience expansion as phases 3–9, but the original numbered phase titles are not stored as a standalone roadmap. This matrix makes the nine delivered product workstreams explicit using the current application structure. It is an evidence-based completion map, not a claim that every phase has been independently tested with live user accounts.
@@ -29,7 +29,7 @@ The learner workspace has a dashboard, persistent academic task management, rout
 
 **Status: Implemented**
 
-The curriculum contains **14 courses, 42 modules, and 103 lessons**. The 27 new Research-level lessons are distributed across Advanced Research Design and Methodology (8), Quantitative Analysis and Statistical Modeling (10), and Prevention Science and Program Evaluation (9). Each includes objectives, instructional sections, examples, takeaways, vocabulary, and an explained knowledge check. Lesson records include instructional content and learning supports such as objectives, examples, takeaways, vocabulary, and knowledge checks. The lesson workspace includes course-sequence navigation, lesson progress, and previous/next lesson controls.
+The curriculum contains **14 courses, 42 modules, and 103 lessons**. The 27 Research-level lessons are distributed across Advanced Research Design and Methodology (8), Quantitative Analysis and Statistical Modeling (10), and Prevention Science and Program Evaluation (9). The curriculum also includes the separate Advanced course Research Integrity and Open Science, which extends instruction in preregistration, reproducibility, measurement fairness, missing-data reasoning, Bayesian evidence, qualitative rigor, and publication bias. Each includes objectives, instructional sections, examples, takeaways, vocabulary, and an explained knowledge check. Lesson records include instructional content and learning supports such as objectives, examples, takeaways, vocabulary, and knowledge checks. The lesson workspace includes course-sequence navigation, lesson progress, and previous/next lesson controls.
 
 **Where it appears:** Curriculum → course → module → lesson.
 
@@ -49,7 +49,7 @@ The vocabulary catalogue contains **390 unique terms across 17 subject categorie
 
 **Status: Implemented within the verified-resource scope**
 
-The video catalogue covers **64 of the 103 current curriculum lessons**, with **225 unique recordings and 751 linked checkpoint questions**. Checkpoints include multiple-choice and written-response formats. The player and timeline support opening the selected checkpoint and distinguishing publisher chapter markers from estimated topic-aligned placements.
+The video catalogue covers **67 of the 103 current curriculum lessons**, with **225 unique recordings and 751 linked checkpoint questions**. Checkpoints include multiple-choice and written-response formats. The player and timeline support opening the selected checkpoint and distinguishing publisher chapter markers from estimated topic-aligned placements.
 
 The original 76-lesson curriculum included **12 intentionally resource-only lessons**, with curated academic links instead of unverified video IDs or invented checkpoint timestamps. The 27 Research-level lessons now include course-specific public video-lecture collections and academic resource links in their lesson reading panels: advanced research methods, quantitative modeling, and prevention science each have a curated set of university or professional learning resources. These links improve access to relevant instruction, but they are **not** embedded individual-video records and do not count toward interactive video coverage. The 27 lessons still need individually verified recordings and lesson-aligned checkpoint banks before they can be described as video-enabled.
 
@@ -127,10 +127,10 @@ These checks require live browser and account access. They do not justify changi
 
 ## December 28, 2026 product expansion
 
-The current source baseline is 14 courses, 42 modules, 103 lessons, and 343 unique vocabulary entries. These counts supersede the older 11-course, 76-lesson baseline described in earlier project notes. The existing 19 departments have been extended with CorCon Institute as a signature research destination; it is not simply another general reference page.
+The current source baseline is 14 courses, 42 modules, 103 lessons, and at least 390 unique vocabulary entries. These counts supersede the older 11-course, 76-lesson, and 343-term baselines described in earlier project notes. The existing 19 departments have been extended with CorCon Institute as a signature research destination; it is not simply another general reference page.
 
-The Institute's seven-stage Inquiry Cycle connects project framing, contextual reasoning, scholarly evidence, study design, analysis, interpretation, and responsible translation. The workspace includes project blueprints, evidence records, fieldnotes, Journal Club appraisals, synthetic-data exercises, methods guidance, a universal CorCon Index, and portable backups.
+The Institute's seven-stage Inquiry Cycle connects project framing, contextual reasoning, scholarly evidence, study design, analysis, interpretation, and responsible translation. The workspace includes project blueprints, evidence records, fieldnotes, Journal Club appraisals, synthetic-data exercises, methods guidance, a universal CorCon Index, and portable backups. The six Research Development destinations add a dedicated pathway tracker, private project studio, fieldnote log, publication register, researcher profile, and interactive neuroscience reference. Their records are stored in seven owner-scoped Supabase tables created by migration 026.
 
-The Research-level curriculum adds 27 lessons with a matching 162-question practice extension, including two applied scenario questions per lesson. The APA 7 builder supports seven scholarly source types. Teacher assignment templates add editable instructions and rubrics. Accessibility preferences add comfortable reading mode, content-width choices, and stronger contrast/focus options.
+The Research-level curriculum adds 27 lessons with a matching 162-question practice extension, including two applied scenario questions per lesson. Research Integrity and Open Science is an additional Advanced course, not part of the 27-lesson Research-level count. The APA 7 builder supports seven scholarly source types. Teacher assignment templates add editable instructions and rubrics. Accessibility preferences add comfortable reading mode, content-width choices, and stronger contrast/focus options.
 
 These additions are represented in source and automated regression checks. They do not independently prove browser behavior or live authorization. The exact original user-approved phase titles for phases 1–2 are not preserved in the repository; this nine-workstream mapping is a reconstruction. Cross-account isolation remains live-unverified and is not marked passed.
