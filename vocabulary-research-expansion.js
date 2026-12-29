@@ -212,6 +212,97 @@
       example: "A neuroimaging analysis compares models describing how task-related signals may influence activity across connected regions.",
       related: ["Functional connectivity", "Structural connectivity", "Dynamic causal modeling"]
     }
+
+    {
+      term: "Missing not at random", category: "Statistics", level: "Research-level",
+      definition: "A missing-data mechanism in which the probability that a value is missing depends on the unobserved value itself, even after conditioning on observed information.",
+      example: "A longitudinal study considers whether participants with the most difficult-to-report outcomes are less likely to complete the final assessment.",
+      related: ["Missing data", "Missing at random", "Sensitivity analysis"]
+    },
+    {
+      term: "Multiple imputation", category: "Statistics", level: "Advanced",
+      definition: "A missing-data approach that creates multiple plausible completed datasets, analyzes each dataset, and combines estimates to reflect within- and between-imputation uncertainty.",
+      example: "An analyst imputes missing questionnaire scores under a stated model and combines results across imputed datasets.",
+      related: ["Missing data", "Missing at random", "Sensitivity analysis"]
+    },
+    {
+      term: "Full information maximum likelihood", category: "Statistics", level: "Research-level",
+      definition: "A likelihood-based method that estimates model parameters using the available observed data under a specified missing-data model and its assumptions.",
+      example: "A longitudinal factor model uses participants' available waves rather than discarding every record with one missing observation.",
+      related: ["Maximum likelihood estimation", "Missing data", "Latent variable model"]
+    },
+    {
+      term: "Latent growth curve model", category: "Statistics", level: "Research-level",
+      definition: "A structural equation modeling approach that represents repeated measurements through latent factors describing an individual's initial status and pattern of change over time.",
+      example: "A developmental study estimates average starting levels and rates of change in self-regulation across several measurement occasions.",
+      related: ["Longitudinal data", "Structural equation modeling", "Growth trajectory"]
+    },
+    {
+      term: "Growth mixture model", category: "Statistics", level: "Research-level",
+      definition: "A latent-variable model that represents population heterogeneity through unobserved subgroups with different longitudinal trajectory patterns.",
+      example: "A research team evaluates whether repeated symptom scores are better represented by a single average trajectory or a small number of theoretically defensible patterns.",
+      related: ["Latent class analysis", "Latent growth curve model", "Model selection"]
+    },
+    {
+      term: "Meta-regression", category: "Statistics", level: "Research-level",
+      definition: "A meta-analytic method that examines whether study-level characteristics are associated with variation in effect estimates across studies.",
+      example: "A systematic review explores whether intervention duration is associated with differences in reported program effects while accounting for between-study heterogeneity.",
+      related: ["Meta-analysis", "Heterogeneity", "Moderator analysis"]
+    },
+    {
+      term: "Network meta-analysis", category: "Statistics", level: "Research-level",
+      definition: "A synthesis method that compares multiple interventions by combining direct comparisons with indirect evidence through a connected network of studies.",
+      example: "A review compares several prevention approaches when the evidence base includes different pairs of interventions rather than every approach being tested head-to-head.",
+      related: ["Meta-analysis", "Indirect comparison", "Consistency assumption"]
+    },
+    {
+      term: "Competing risks", category: "Statistics", level: "Research-level",
+      definition: "Events that prevent the event of primary interest from occurring or being observed, requiring methods that account for the distinct event processes.",
+      example: "A time-to-event study distinguishes the outcome of interest from another event that makes the original outcome no longer observable.",
+      related: ["Survival analysis", "Cumulative incidence", "Cause-specific hazard"]
+    },
+    {
+      term: "Hazard ratio", category: "Statistics", level: "Advanced",
+      definition: "A relative measure comparing instantaneous event rates between groups at a given time among individuals who have not yet experienced the event, under the model's interpretation.",
+      example: "A longitudinal evaluation reports a hazard ratio and explains the follow-up context and proportional-hazards assumption.",
+      related: ["Survival analysis", "Cox proportional hazards model", "Risk ratio"]
+    },
+    {
+      term: "Risk difference", category: "Statistics", level: "Advanced",
+      definition: "The difference between two probabilities of an outcome over a defined period or under specified conditions.",
+      example: "A program evaluation reports the absolute difference in the proportion of participants meeting a prespecified outcome between comparison groups.",
+      related: ["Risk ratio", "Absolute effect", "Number needed to treat"]
+    },
+    {
+      term: "Risk ratio", category: "Statistics", level: "Advanced",
+      definition: "The ratio of the probability of an outcome in one group to the probability in a comparison group over a defined period.",
+      example: "A report compares outcome probabilities between intervention and comparison groups and presents the risk ratio with its confidence interval.",
+      related: ["Risk difference", "Relative effect", "Confidence interval"]
+    },
+    {
+      term: "Number needed to treat", category: "Statistics", level: "Advanced",
+      definition: "The number of people who would need to receive an intervention, rather than a specified comparison condition, for one additional beneficial outcome over a defined period, when the underlying effect estimate is appropriate.",
+      example: "An evaluation translates an absolute risk difference into a number needed to treat and states the population and follow-up period to which it applies.",
+      related: ["Risk difference", "Absolute effect", "Clinical significance"]
+    },
+    {
+      term: "Population attributable fraction", category: "Statistics", level: "Research-level",
+      definition: "The proportion of outcome occurrence in a population that is statistically attributable to an exposure under a specified causal interpretation and assumptions.",
+      example: "A public-health analysis estimates a population attributable fraction while clearly stating that causal interpretation depends on valid exposure and outcome measurement and adequate confounding control.",
+      related: ["Causal inference", "Population impact", "Risk factor"]
+    },
+    {
+      term: "Bayesian hierarchical model", category: "Statistics", level: "Research-level",
+      definition: "A Bayesian model with parameters organized across levels, allowing group-specific estimates to be informed by both group-level data and shared population distributions.",
+      example: "A multi-site study estimates site-specific program effects while partially pooling information across sites.",
+      related: ["Partial pooling", "Multilevel model", "Bayesian inference"]
+    },
+    {
+      term: "Researcher degrees of freedom", category: "Research Integrity", level: "Research-level",
+      definition: "The set of analytic and reporting choices available during a study that can influence results, especially when choices are made after examining the data without transparent disclosure.",
+      example: "A team preregisters primary outcomes and analyses, then labels additional exploratory models clearly to make analytic decisions visible.",
+      related: ["Preregistration", "Analytic flexibility", "Selective reporting"]
+    },
   ];
 
   const result = window.AcademyVocabulary.addTerms(entries);
