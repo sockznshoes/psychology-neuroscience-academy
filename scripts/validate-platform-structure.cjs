@@ -61,8 +61,8 @@ for (const file of migrationFiles) {
 check(/<main\b/i.test(html) && html.includes('id="main-content"'), "Main content landmark is missing.");
 check(/<nav\b[^>]*aria-label=/i.test(html), "Primary navigation needs an accessible label.");
 check(html.includes('supabase-auth.js?v=integrated-corcon-workspaces-20261229'), "Authentication bootstrap cache version must be refreshed for the current release.");
-check(navigationScript.includes("$(\"#main-content div[id$='-app']\")"), "Integrated workspace mounts must be collected as a list before iteration.");
-check(!navigationScript.includes("$(\"#main-content div[id$='-app']\").forEach"), "A single-element query must not be iterated as an app-mount collection.");
+check(/\$\$\("#main-content div\[id\$='-app'\]"\)\.forEach/.test(navigationScript), "Integrated workspace mounts must use querySelectorAll before iteration.");
+check(!/\$\("#main-content div\[id\$='-app'\]"\)\.forEach/.test(navigationScript), "A single-element query must not be iterated as an app-mount collection.");
 for (const mount of ["planner-app","knowledge-base-app","concept-maps-app","researchers-app","case-studies-app","statistics-app"]) {
   check(html.includes('id="' + mount + '"') && navigationScript.includes('root:"' + mount + '"'), "Integrated workspace mount is missing from its parent tab configuration: #" + mount);
 }
