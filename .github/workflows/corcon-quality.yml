@@ -25,7 +25,8 @@ jobs:
         run: node scripts/validate-platform-structure.cjs
       - name: Validate Supabase security migration source
         run: node scripts/validate-supabase-security-source.cjs
-
+      - name: Validate default table privilege hardening
+        run: node scripts/validate-default-table-privileges.cjs
       - name: Validate academic experience, curriculum expansion, and exports
         run: node scripts/validate-academic-experience.cjs
       - name: Validate CorCon quantitative methods and reference distributions
