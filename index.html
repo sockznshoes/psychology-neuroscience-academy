@@ -50,6 +50,7 @@
 
       <div class="header-actions">
         <div class="header-status"><span class="status-indicator"></span> <span id="corcon-active-department">ACADEMIC WORKSPACE</span></div>
+        <button class="header-action" id="corcon-tour-launch" type="button"><span class="action-glyph">✧</span> Guided tour</button>
         <button class="header-action" id="corcon-menu-toggle" type="button" aria-controls="academy-sidebar" aria-expanded="false"><span class="action-glyph">☷</span> Explore</button>
         <button class="header-action header-action--search" id="corcon-search-toggle" type="button" aria-label="Search departments"><span class="action-glyph">⌕</span><span class="search-label">Find a space</span><kbd>Ctrl K</kbd></button>
       </div>
@@ -339,6 +340,18 @@
       <button class="corcon-dock-button" type="button" data-action="top" aria-label="Back to top">↑</button>
     </nav>
 
+    <div class="corcon-tour-overlay" id="corcon-tour-overlay" aria-hidden="true" inert>
+      <div class="corcon-tour-spotlight" id="corcon-tour-spotlight" aria-hidden="true"></div>
+      <section class="corcon-tour-card" role="dialog" aria-modal="true" aria-labelledby="corcon-tour-title" aria-describedby="corcon-tour-description">
+        <div class="corcon-tour-card-top"><span class="corcon-tour-kicker">CORCON ORIENTATION</span><button type="button" class="corcon-tour-close" id="corcon-tour-close" aria-label="Close guided tour">×</button></div>
+        <div class="corcon-tour-progress"><span id="corcon-tour-progress"></span></div>
+        <p class="corcon-tour-step" id="corcon-tour-step">01 / 06</p>
+        <h2 id="corcon-tour-title">Welcome to CorCon</h2>
+        <p id="corcon-tour-description">A short guided introduction to the Academy.</p>
+        <div class="corcon-tour-tip" id="corcon-tour-tip"></div>
+        <div class="corcon-tour-footer"><button type="button" class="corcon-tour-skip" id="corcon-tour-skip">Skip tour</button><div><button type="button" class="corcon-tour-back" id="corcon-tour-back" disabled>Back</button><button type="button" class="corcon-tour-next" id="corcon-tour-next">Begin <span>→</span></button></div></div>
+      </section>
+    </div>
     <footer class="app-footer">
       <span>CORTEX / CONTEXT · CORCON ACADEMY</span>
       <span>INDEPENDENT ACADEMIC STUDY · 2026</span>
