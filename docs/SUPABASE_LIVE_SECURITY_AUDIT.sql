@@ -325,10 +325,10 @@ where n.nspname = 'public'
   and acl.privilege_type in ('TRUNCATE', 'TRIGGER')
 order by creator_role, grantee, privilege_type;
 
--- After migration 027, queries 11 and 12 should both return zero rows.
+-- After migrations 027 and 028, queries 11 and 12 should both return zero rows.
 -- Query 12 specifically inspects postgres-owned defaults. ALTER DEFAULT
 -- PRIVILEGES is scoped to the role that created the defaults; apply migration
--- 027 through a database migration connection with permission to alter the
+-- 028 through a database migration connection with permission to alter the
 -- postgres role's defaults. A SQL Editor permission-denied error (42501)
 -- means that editor session cannot change those defaults; do not attempt to
 -- work around it by granting broader privileges to anon/authenticated.
