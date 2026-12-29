@@ -16,6 +16,7 @@ const institute = read("corcon-institute.js");
 const quantitative = read("corcon-quantitative-lab.js");
 const researchAssessments = read("corcon-research-assessments.js");
 const vocabularyExpanded = read("vocabulary-expanded.js");
+const researchVocabulary = read("vocabulary-research-expansion.js");
 const lessonExperience = read("lesson-experience.js");
 const vocabularyPractice = read("vocabulary-practice.js");
 const lessonFlashcards = read("lesson-flashcards.js");
@@ -81,6 +82,8 @@ const phaseChecks = [
       vocabularyPractice.includes("dueAt") &&
       vocabularyExpanded.includes("Causal diagram") &&
       vocabularyExpanded.includes("Theory of change") &&
+      researchVocabulary.includes("Target trial emulation") &&
+      researchVocabulary.includes("Representational similarity analysis") &&
       vocabularyExplorer.includes("searchTerm") &&
       lessonFlashcards.includes('card.setAttribute("aria-pressed", String(flipped))')
   },
