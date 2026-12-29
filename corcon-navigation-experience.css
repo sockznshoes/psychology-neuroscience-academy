@@ -197,3 +197,39 @@ body.corcon-tour-open{overflow:hidden}
 @media(min-width:761px) and (max-width:999px){
   .corcon-mobile-dock{right:18px;bottom:18px}
 }
+
+
+/* Department navigation: grouped, searchable, and intentionally quieter. */
+.sidebar{padding-top:26px}
+.sidebar-navigation{display:flex;flex-direction:column;gap:9px}
+.corcon-nav-search{margin:0 0 16px;padding:0 4px}
+.corcon-nav-search label{display:block;margin:0 0 8px;color:#94784f;font:700 9px/1.4 var(--font-interface);letter-spacing:.16em}
+.corcon-nav-search input{width:100%;min-height:46px;padding:0 14px;border:1px solid rgba(168,135,85,.34);border-radius:8px;outline:0;background:rgba(255,253,248,.82);color:#302720;font:13px var(--font-interface);transition:border-color .2s,box-shadow .2s,background .2s}
+.corcon-nav-search input::placeholder{color:#a29585}
+.corcon-nav-search input:focus{border-color:#a88755;background:#fffdf8;box-shadow:0 0 0 3px rgba(168,135,85,.12)}
+.corcon-nav-search-status{min-height:14px;margin:7px 2px 0;color:#958779;font:10px/1.4 var(--font-interface)}
+.corcon-nav-group{overflow:hidden;border:1px solid rgba(168,135,85,.2);border-radius:9px;background:rgba(255,253,248,.36)}
+.corcon-nav-group[hidden]{display:none}
+.corcon-nav-group-title{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;cursor:pointer;list-style:none;color:#5c4b3d;font:700 10px/1.4 var(--font-interface);letter-spacing:.11em;text-transform:uppercase;transition:background .2s,color .2s}
+.corcon-nav-group-title::-webkit-details-marker{display:none}
+.corcon-nav-group-title::before{content:"＋";display:inline-grid;width:19px;height:19px;place-items:center;border:1px solid rgba(168,135,85,.35);border-radius:50%;color:#8d7048;font-size:12px}
+.corcon-nav-group[open]>.corcon-nav-group-title{background:rgba(168,135,85,.09);color:#581b24}
+.corcon-nav-group[open]>.corcon-nav-group-title::before{content:"−"}
+.corcon-nav-group-count{margin-left:auto;color:#a08c72;font:600 9px var(--font-interface);letter-spacing:.08em}
+.corcon-nav-group-links{display:grid;gap:3px;padding:5px 7px 9px}
+.corcon-nav-group-link{min-height:43px;padding:10px 11px;border-radius:6px;font-size:12px}
+.corcon-nav-group-link.corcon-nav-filtered-out{display:none!important}
+.corcon-nav-group-link.active{background:#581b24;color:#fffaf2}
+.corcon-nav-group-link.active span{color:#e4c99e}
+@media(min-width:1000px){
+ .sidebar{padding-inline:17px}
+ .sidebar::before{margin-bottom:18px}
+ .corcon-nav-search{margin-bottom:13px}
+ .corcon-nav-group-title{min-height:46px}
+ .corcon-nav-group-links{padding-inline:7px}
+}
+@media(max-width:999px){
+ .sidebar{padding:24px 17px 35px}
+ .sidebar-navigation{gap:8px}
+ .corcon-nav-group-title{min-height:49px}
+}
