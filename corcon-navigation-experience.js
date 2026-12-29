@@ -569,7 +569,7 @@
   const flowSurfaceSelector=[
     ".corcon-learning-overview-shell",".corcon-signature-entry",".corcon-route-explorer",
     ".corcon-quick-destinations",".corcon-related-spaces",".corcon-department-masthead",
-    ".page-section > :not(.corcon-department-masthead):not(.corcon-department-controlbar):not(.corcon-related-spaces)",
+    ":scope > :not(.corcon-department-masthead):not(.corcon-department-controlbar):not(.corcon-related-spaces)",
     ".corcon-tool-workspace > *",".dashboard-feature-panel",".dashboard-stat-card",
     ".dashboard-course-card",".dashboard-card",".lesson-card",".module-card",
     ".curriculum-course-card",".curriculum-module",".curriculum-lesson",".lesson-panel",
