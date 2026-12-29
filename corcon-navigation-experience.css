@@ -143,3 +143,57 @@ body.corcon-menu-open{overflow:hidden}
 body.corcon-tour-open{overflow:hidden}
 @media(max-width:600px){.header-actions{gap:5px}#corcon-tour-launch{width:39px;min-width:39px;padding:0;font-size:0}#corcon-tour-launch .action-glyph{font-size:17px}.corcon-tour-overlay{padding:14px 12px 18px;align-items:flex-end}.corcon-tour-card{padding:19px 18px 16px}.corcon-tour-card h2{font-size:24px}.corcon-tour-spotlight{border-radius:8px}}
 @media(prefers-reduced-motion:reduce){.corcon-tour-card,.corcon-tour-progress span,.corcon-tour-spotlight{transition:none}}
+
+
+/* CorCon workspace redesign: persistent desktop navigation and generous reading space. */
+@media(min-width:1000px){
+  .application-layout{
+    display:grid;
+    grid-template-columns:clamp(270px,20vw,330px) minmax(0,1fr);
+    align-items:start;
+  }
+  .sidebar{
+    position:sticky;
+    z-index:20;
+    top:var(--header-height);
+    left:auto;
+    width:auto;
+    height:calc(100vh - var(--header-height));
+    padding:30px 18px 42px;
+    overflow-y:auto;
+    transform:none;
+    visibility:visible;
+    box-shadow:none;
+    border-right:1px solid rgba(168,135,85,.3);
+    background:linear-gradient(180deg,#f7f1e7 0%,#f1e8da 100%);
+  }
+  .sidebar::before{margin:0 12px 12px;font-size:12px}
+  .sidebar::after{margin:28px 12px 0}
+  #corcon-menu-close,#corcon-menu-toggle,.corcon-nav-backdrop{display:none!important}
+  .sidebar-heading{margin:25px 12px 10px;font-size:9px}
+  .sidebar-navigation{gap:5px}
+  .nav-link{min-height:46px;gap:13px;padding:10px 13px;font-size:12px;line-height:1.45}
+  .nav-link span{min-width:22px;font-size:10px}
+  .main-content{
+    width:100%;
+    max-width:none;
+    padding:clamp(42px,5vw,76px) clamp(34px,4.5vw,76px) 110px;
+  }
+  .page-section{width:100%;max-width:1500px;margin-inline:auto}
+  .page-section:not(#dashboard)>.corcon-department-masthead{margin-bottom:44px;padding:32px 38px 34px 40px}
+  .corcon-department-masthead h1{font-size:clamp(38px,3.6vw,56px)}
+  .corcon-department-masthead>p:not(.eyebrow){font-size:14px;line-height:1.9}
+  .corcon-mobile-dock{display:none}
+}
+@media(min-width:1000px) and (max-width:1250px){
+  .application-layout{grid-template-columns:270px minmax(0,1fr)}
+  .main-content{padding-inline:32px}
+}
+@media(max-width:999px){
+  .application-layout{display:block}
+  .sidebar{width:min(390px,90vw)}
+  .main-content{max-width:100%;padding-inline:clamp(20px,5vw,42px)}
+}
+@media(min-width:761px) and (max-width:999px){
+  .corcon-mobile-dock{right:18px;bottom:18px}
+}
