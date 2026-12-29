@@ -51,11 +51,11 @@ The vocabulary catalogue contains **390 unique terms across 17 subject categorie
 
 The video catalogue covers **64 of the 103 current curriculum lessons**, with **225 unique recordings and 751 linked checkpoint questions**. Checkpoints include multiple-choice and written-response formats. The player and timeline support opening the selected checkpoint and distinguishing publisher chapter markers from estimated topic-aligned placements.
 
-The original 76-lesson curriculum included **12 intentionally resource-only lessons**, with curated academic links instead of unverified video IDs or invented checkpoint timestamps. The 27 newly added Research-level lessons are fully written and assessed but are not yet included in embedded video coverage. The video catalogue must not describe them as video-enabled until recordings and aligned checkpoint banks are curated.
+The original 76-lesson curriculum included **12 intentionally resource-only lessons**, with curated academic links instead of unverified video IDs or invented checkpoint timestamps. The 27 Research-level lessons now include course-specific public video-lecture collections and academic resource links in their lesson reading panels: advanced research methods, quantitative modeling, and prevention science each have a curated set of university or professional learning resources. These links improve access to relevant instruction, but they are **not** embedded individual-video records and do not count toward interactive video coverage. The 27 lessons still need individually verified recordings and lesson-aligned checkpoint banks before they can be described as video-enabled.
 
 **Where it appears:** Open a video-enabled lesson and use its Video Learning panel and checkpoint timeline; resource-only lessons show their curated external academic resources.
 
-**Evidence:** `lesson-video-catalog.js`, `lesson-video-checkpoints.js`, `lesson-video-checkpoints-expanded.js`, `lesson-videos.js`, `lesson-video-timeline.js`, and `scripts/validate-video-library.cjs`.
+**Evidence:** `lesson-video-catalog.js`, `lesson-video-checkpoints.js`, `lesson-video-checkpoints-expanded.js`, `lesson-videos.js`, `lesson-video-timeline.js`, `curriculum.js` (Research-level resource collections), and `scripts/validate-video-library.cjs`.
 
 ## Phase 6: Lesson quizzes, examinations, and classroom assessments
 
