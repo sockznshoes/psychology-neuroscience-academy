@@ -290,3 +290,98 @@ body.corcon-tour-open{overflow:hidden}
  .page-section.corcon-flow-enter-forward,.page-section.corcon-flow-enter-backward{animation:none}
  .corcon-flow-destination,.corcon-flow-track>span{transition:none}
 }
+
+
+/* The dashboard becomes a guided, interactive route into the Academy. */
+#dashboard{max-width:none}
+#dashboard .corcon-welcome-band{position:relative;align-items:center;gap:clamp(25px,5vw,70px);margin:0 0 35px;padding:10px 0 38px}
+#dashboard .corcon-welcome-copy{max-width:790px}
+#dashboard .corcon-welcome-copy h2{font-size:clamp(38px,5.2vw,68px);letter-spacing:-.052em;line-height:1.02}
+#dashboard .corcon-welcome-copy p:last-child{font-size:14px;line-height:1.95}
+#dashboard .corcon-welcome-aside{position:relative;overflow:hidden;min-height:170px;display:flex;flex-direction:column;justify-content:center;padding:27px 28px;background:linear-gradient(145deg,rgba(255,253,248,.96),rgba(239,229,212,.78))}
+#dashboard .corcon-welcome-aside::after{content:"";position:absolute;right:-38px;bottom:-94px;width:210px;height:210px;border:1px solid rgba(168,135,85,.38);border-radius:50%;box-shadow:0 0 0 18px rgba(168,135,85,.045),0 0 0 38px rgba(168,135,85,.035);animation:corcon-orbit-breathe 8s ease-in-out infinite}
+#dashboard .corcon-welcome-aside::before{content:"";position:absolute;right:39px;bottom:29px;width:9px;height:9px;border-radius:50%;background:#a88755;box-shadow:0 0 0 7px rgba(168,135,85,.12);animation:corcon-orbit-pulse 3.5s ease-in-out infinite}
+@keyframes corcon-orbit-breathe{0%,100%{transform:scale(.96) rotate(0deg);opacity:.7}50%{transform:scale(1.04) rotate(12deg);opacity:1}}
+@keyframes corcon-orbit-pulse{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.25);opacity:1}}
+#dashboard .corcon-signature-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;margin:0 0 46px;padding:clamp(25px,3.5vw,43px)}
+#dashboard .corcon-signature-entry h2{font-size:clamp(24px,3vw,36px)}
+#dashboard .corcon-signature-entry p:not(.eyebrow){max-width:780px;font-size:13px;line-height:1.9}
+.corcon-route-explorer{position:relative;margin:0 0 25px;padding:clamp(25px,4vw,46px);overflow:hidden;border:1px solid rgba(168,135,85,.3);border-radius:17px;background:linear-gradient(145deg,#fffdf8 0%,#f5eee3 100%);box-shadow:0 18px 48px rgba(48,39,32,.055)}
+.corcon-route-explorer::before{content:"";position:absolute;top:-190px;right:-130px;width:420px;height:420px;border:1px solid rgba(168,135,85,.15);border-radius:50%;box-shadow:0 0 0 25px rgba(168,135,85,.025),0 0 0 52px rgba(168,135,85,.02);pointer-events:none}
+.corcon-route-explorer-header{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:37px}
+.corcon-route-explorer-header>div:first-child{max-width:720px}
+.corcon-route-explorer-header .eyebrow{margin:0 0 10px;color:#9a8058;font-size:9px;letter-spacing:.2em}
+.corcon-route-explorer-header h2{margin:0 0 11px;color:#4c2328;font:600 clamp(27px,3.5vw,42px)/1.15 var(--font-heading);letter-spacing:-.035em}
+.corcon-route-explorer-header p:not(.eyebrow){max-width:640px;margin:0;color:#786d61;font:13px/1.85 var(--font-interface)}
+.corcon-route-explorer-mark{display:flex;align-items:center;gap:10px;flex:none;padding:8px 0 8px 17px;border-left:1px solid rgba(168,135,85,.35);color:#977c55}
+.corcon-route-explorer-mark span{font:600 42px/.9 var(--font-heading);letter-spacing:-.06em}
+.corcon-route-explorer-mark small{font:700 8px/1.5 var(--font-interface);letter-spacing:.15em}
+.corcon-route-map{--corcon-route-progress:0%;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 28px}
+.corcon-route-map::before,.corcon-route-map::after{content:"";position:absolute;z-index:0;top:23px;left:11.8%;width:76.4%;height:2px;border-radius:4px;pointer-events:none}
+.corcon-route-map::before{background:rgba(168,135,85,.22)}
+.corcon-route-map::after{width:calc(76.4% * var(--corcon-route-progress) / 100);background:linear-gradient(90deg,#8d6c44,#b99a69);transition:width .55s var(--corcon-ease)}
+.corcon-route-step{position:relative;z-index:1;display:flex;min-width:0;flex-direction:column;align-items:center;gap:13px;padding:0 8px 10px;border:0;border-radius:11px;background:transparent;color:inherit;text-align:center;cursor:pointer;transition:transform .3s var(--corcon-ease),background .3s}
+.corcon-route-step:hover{transform:translateY(-4px)}
+.corcon-route-node{display:grid;width:47px;height:47px;place-items:center;border:1px solid rgba(168,135,85,.48);border-radius:50%;background:#f8f1e7;box-shadow:0 0 0 7px #f7f1e8;color:#886d4b;transition:background .3s,border-color .3s,box-shadow .3s,color .3s,transform .3s}
+.corcon-route-node>span{font:600 13px var(--font-interface);font-variant-numeric:tabular-nums}
+.corcon-route-step.is-active .corcon-route-node{transform:scale(1.12);border-color:#581b24;background:#581b24;box-shadow:0 0 0 7px #f7f1e8,0 0 0 10px rgba(168,135,85,.28);color:#fff7ea}
+.corcon-route-step-copy{display:flex;min-height:65px;flex-direction:column;align-items:center;gap:6px}
+.corcon-route-step-copy small{color:#a08458;font:700 8px var(--font-interface);letter-spacing:.17em}
+.corcon-route-step-copy strong{color:#513038;font:600 15px/1.35 var(--font-heading);transition:color .2s}
+.corcon-route-step.is-active .corcon-route-step-copy strong{color:#581b24}
+.corcon-route-step-copy>span{color:#8c8175;font:10px/1.5 var(--font-interface)}
+.corcon-route-step:focus-visible{outline:2px solid #a88755;outline-offset:5px}
+.corcon-route-detail{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:20px;align-items:center;min-height:150px;padding:23px 25px;overflow:hidden;border:1px solid rgba(168,135,85,.28);border-radius:12px;background:rgba(255,255,255,.72)}
+.corcon-route-detail.is-changing{animation:corcon-route-detail-enter .38s var(--corcon-ease) both}
+@keyframes corcon-route-detail-enter{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.corcon-route-detail-number{color:rgba(88,27,36,.13);font:600 70px/.9 var(--font-heading);letter-spacing:-.09em}
+.corcon-route-detail-copy{min-width:0}
+.corcon-route-detail-copy .eyebrow{margin:0 0 7px;color:#9a8058;font-size:8px;letter-spacing:.18em}
+.corcon-route-detail-copy h3{margin:0 0 7px;color:#4c2328;font:600 clamp(19px,2.3vw,26px)/1.25 var(--font-heading)}
+.corcon-route-detail-copy>p:last-child{max-width:730px;margin:0;color:#786d61;font:12px/1.8 var(--font-interface)}
+.corcon-route-detail-action{display:inline-flex;min-height:43px;align-items:center;justify-content:center;gap:12px;padding:0 16px;border:1px solid rgba(88,27,36,.35);border-radius:999px;background:#581b24;color:#fff8ed;text-decoration:none;font:600 10px var(--font-interface);letter-spacing:.04em;white-space:nowrap;transition:transform .25s,box-shadow .25s,background .25s}
+.corcon-route-detail-action span{font-size:15px;color:#dfc79e}
+.corcon-route-detail-action:hover{transform:translateY(-2px);background:#6c2b34;box-shadow:0 9px 20px rgba(88,27,36,.16)}
+.corcon-quick-destinations{display:flex;flex-wrap:wrap;align-items:center;gap:9px 17px;margin:0 0 50px;padding:17px 2px;border-bottom:1px solid rgba(168,135,85,.24)}
+.corcon-quick-destinations>span{color:#9a8058;font:700 8px var(--font-interface);letter-spacing:.15em}
+.corcon-quick-destinations a{color:#685849;text-decoration:none;font:11px var(--font-interface);transition:color .2s}
+.corcon-quick-destinations a::after{content:"↗";margin-left:5px;color:#a88755}
+.corcon-quick-destinations a:hover{color:#581b24;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ #dashboard .corcon-welcome-band{grid-template-columns:1fr;gap:20px}
+ #dashboard .corcon-welcome-aside{max-width:520px}
+ .corcon-route-detail{grid-template-columns:56px minmax(0,1fr);gap:15px}
+ .corcon-route-detail-action{grid-column:2;justify-self:start}
+}
+@media(max-width:650px){
+ #dashboard .corcon-welcome-copy h2{font-size:clamp(35px,9vw,52px)}
+ #dashboard .corcon-signature-entry{grid-template-columns:1fr;gap:17px}
+ .corcon-route-explorer{padding:23px 17px;border-radius:13px}
+ .corcon-route-explorer-header{align-items:flex-start;margin-bottom:26px}
+ .corcon-route-explorer-mark{gap:7px;padding-left:10px}
+ .corcon-route-explorer-mark span{font-size:31px}
+ .corcon-route-map{gap:5px;margin-bottom:22px}
+ .corcon-route-map::before,.corcon-route-map::after{top:19px;left:12.5%;width:75%}
+ .corcon-route-node{width:39px;height:39px;box-shadow:0 0 0 5px #f7f1e8}
+ .corcon-route-step.is-active .corcon-route-node{box-shadow:0 0 0 5px #f7f1e8,0 0 0 8px rgba(168,135,85,.25)}
+ .corcon-route-step-copy{min-height:77px;gap:5px}
+ .corcon-route-step-copy strong{font-size:12px}
+ .corcon-route-step-copy>span{font-size:9px}
+ .corcon-route-detail{grid-template-columns:43px minmax(0,1fr);padding:17px 14px;gap:11px}
+ .corcon-route-detail-number{font-size:50px}
+ .corcon-route-detail-copy h3{font-size:19px}
+ .corcon-route-detail-copy>p:last-child{font-size:11px}
+ .corcon-route-detail-action{grid-column:1/-1;justify-self:stretch}
+ .corcon-quick-destinations{gap:12px;align-items:flex-start}
+ .corcon-quick-destinations>span{width:100%}
+}
+@media(max-width:390px){
+ .corcon-route-step-copy strong{font-size:11px}
+ .corcon-route-step-copy>span{display:none}
+ .corcon-route-step{padding-inline:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ #dashboard .corcon-welcome-aside::before,#dashboard .corcon-welcome-aside::after{animation:none}
+ .corcon-route-detail.is-changing{animation:none}
+ .corcon-route-node,.corcon-route-map::after{transition:none}
+}
