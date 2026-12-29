@@ -1092,7 +1092,7 @@
     exportButton.addEventListener("click",()=>{
       const backup={
         schemaVersion:1,
-        academy:"Cortex / Context (CorCon)",
+        academy:"Cortex over Context (CorCon)",
         exportedAt:new Date().toISOString(),
         researchProjects:load("research_projects",[]),
         researchDesigns:load("research_designs",[]),
@@ -1570,7 +1570,7 @@
       const entryMarkup=entries.map(entry=>"<article><p class='kicker'>"+esc(entry.type||"Academic work")+"</p><h2>"+esc(entry.title)+"</h2><p>"+esc(entry.summary)+"</p><p class='meta'>"+esc([entry.role,entry.date,entry.source].filter(Boolean).join(" · "))+"</p></article>").join("");
       const courseMarkup=courseRows.map(course=>"<li>"+esc(course.title)+": "+course.count+" of "+course.total+" lessons completed ("+course.percent+"%)</li>").join("");
       const projectMarkup=projects.map(project=>"<li>"+esc(project.title||"Research project")+": "+esc(project.question||project.description||"")+"</li>").join("");
-      const output="<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>CorCon Academic Portfolio</title><style>body{max-width:900px;margin:50px auto;padding:0 24px;background:#f5f0e6;color:#29231f;font:16px/1.7 Georgia,serif}header,article,section{padding:22px 0;border-bottom:1px solid #ded3c5}.kicker{color:#987344;font:700 11px system-ui;letter-spacing:.15em;text-transform:uppercase}h1,h2{color:#581b24}h1{font-size:38px}.meta{color:#766c63;font:13px system-ui}li{margin:7px 0}footer{margin-top:35px;color:#766c63;font:12px system-ui}</style></head><body><header><p class='kicker'>CORTEX / CONTEXT · CORCON ACADEMY</p><h1>"+esc(profile.displayName||"Academic Portfolio")+"</h1><h2>"+esc(profile.academicFocus||"Academic learning and research")+"</h2><p>"+esc(profile.interests||"")+"</p><p>"+esc(profile.statement||"")+"</p></header><section><h2>Selected academic work</h2>"+(entryMarkup||"<p>No portfolio entries have been added yet.</p>")+"</section><section><h2>Research workspace</h2><ul>"+(projectMarkup||"<li>No research projects have been added yet.</li>")+"</ul></section><section><h2>Curriculum progress</h2><ul>"+courseMarkup+"</ul><p>Completion reflects lessons marked complete and is not an official grade or credential.</p></section><footer>Prepared with Cortex / Context (CorCon) Academic Research Academy.</footer></body></html>";
+      const output="<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>CorCon Academic Portfolio</title><style>body{max-width:900px;margin:50px auto;padding:0 24px;background:#f5f0e6;color:#29231f;font:16px/1.7 Georgia,serif}header,article,section{padding:22px 0;border-bottom:1px solid #ded3c5}.kicker{display:flex;align-items:center;gap:14px;color:#987344;font:700 11px system-ui;letter-spacing:.15em;text-transform:uppercase}.corcon-export-wordmark{display:inline-flex;flex-direction:column;gap:1px;color:#581b24;font:700 9px/.95 system-ui;letter-spacing:.16em}.corcon-export-wordmark strong{font-weight:700}.corcon-export-academy{font-size:9px}h1,h2{color:#581b24}h1{font-size:38px}.meta{color:#766c63;font:13px system-ui}li{margin:7px 0}footer{margin-top:35px;color:#766c63;font:12px system-ui}</style></head><body><header><p class='kicker'><span class='corcon-export-wordmark'><strong>CORTEX</strong><strong>CONTEXT</strong></span><span class='corcon-export-academy'>CORCON ACADEMY</span></p><h1>"+esc(profile.displayName||"Academic Portfolio")+"</h1><h2>"+esc(profile.academicFocus||"Academic learning and research")+"</h2><p>"+esc(profile.interests||"")+"</p><p>"+esc(profile.statement||"")+"</p></header><section><h2>Selected academic work</h2>"+(entryMarkup||"<p>No portfolio entries have been added yet.</p>")+"</section><section><h2>Research workspace</h2><ul>"+(projectMarkup||"<li>No research projects have been added yet.</li>")+"</ul></section><section><h2>Curriculum progress</h2><ul>"+courseMarkup+"</ul><p>Completion reflects lessons marked complete and is not an official grade or credential.</p></section><footer>Prepared with Cortex over Context (CorCon) Academic Research Academy.</footer></body></html>";
       const blob=new Blob([output],{type:"text/html;charset=utf-8"});
       const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="corcon-academic-portfolio.html";link.click();URL.revokeObjectURL(url);
     });
@@ -1610,7 +1610,7 @@
     jsonButton.addEventListener("click",()=>{
       const bundle={
         schemaVersion:1,
-        academy:"Cortex / Context (CorCon)",
+        academy:"Cortex over Context (CorCon)",
         exportedAt:new Date().toISOString(),
         profile,
         entries,
