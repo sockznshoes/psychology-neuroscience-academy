@@ -153,11 +153,11 @@ check(instituteLessonIds.length === 27, "CorCon Institute lesson audit list must
 const researchAssessmentApi = windowStub.CorConResearchAssessments;
 check(researchAssessmentApi?.lessonCount === 27,
   "All 27 research-level lessons must register dedicated assessment banks.");
-check(researchAssessmentApi?.questionCount === 108,
-  "Research-level assessment banks must contain four questions per lesson.");
+check(researchAssessmentApi?.questionCount === 162,
+  "Research-level assessment banks must contain six questions per lesson.");
 for (const id of instituteLessonIds) {
-  check(Array.isArray(banks[id]) && banks[id].length === 4,
-    "Research-level lesson must have four dedicated practice questions: " + id + ".");
+  check(Array.isArray(banks[id]) && banks[id].length === 6,
+    "Research-level lesson must have six dedicated practice questions: " + id + ".");
 }
 
 check(quantitativeSource.includes("Welch independent-samples t-test") &&
