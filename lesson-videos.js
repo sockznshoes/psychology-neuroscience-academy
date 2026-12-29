@@ -1820,6 +1820,7 @@
   let activePanel = null;
   let progressTimer = null;
   let checkpointTimer = null;
+  let playerReadyTimer = null;
   let apiPromise = null;
   let renderVersion = 0;
   let pendingCheckpoint = null;
@@ -2519,9 +2520,11 @@
   function stopTimers() {
     if (progressTimer) clearInterval(progressTimer);
     if (checkpointTimer) clearInterval(checkpointTimer);
+    if (playerReadyTimer) clearTimeout(playerReadyTimer);
 
     progressTimer = null;
     checkpointTimer = null;
+    playerReadyTimer = null;
   }
 
   function destroyPlayer() {
@@ -2968,6 +2971,8 @@
           events: {
             onReady: event => {
               if (version !== renderVersion) return;
+              if (playerReadyTimer) clearTimeout(playerReadyTimer);
+              playerReadyTimer = null;
 
               if (saved.currentTime > 0 && !saved.completed) {
                 event.target.seekTo(saved.currentTime, true);
@@ -3006,6 +3011,8 @@
             },
             onError: event => {
               if (version !== renderVersion) return;
+              if (playerReadyTimer) clearTimeout(playerReadyTimer);
+              playerReadyTimer = null;
 
               const errorMessage = document.createElement("div");
               errorMessage.className = "pnra-video-empty";
@@ -3030,14 +3037,48 @@
             }
           }
         });
+
+        playerReadyTimer = setTimeout(() => {
+          if (version !== renderVersion) return;
+          const frame = container.querySelector(".pnra-video-frame");
+          if (!frame) return;
+          try { player?.destroy?.(); } catch (_) {}
+          player = null;
+          playerReadyTimer = null;
+          const errorMessage = document.createElement("div");
+          errorMessage.className = "pnra-video-empty";
+          errorMessage.setAttribute("role", "alert");
+          errorMessage.textContent = "The video player did not finish initializing. Your saved notes and checkpoint responses are still available.";
+          if (video.sourceUrl) {
+            const link = document.createElement("a");
+            link.href = video.sourceUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Open the original source";
+            errorMessage.append(document.createTextNode(" "), link);
+          }
+          frame.replaceWith(errorMessage);
+        }, 25000);
       })
       .catch(error => {
         console.error(`[${MODULE_ID}] YouTube player error`, error);
+        if (playerReadyTimer) clearTimeout(playerReadyTimer);
+        playerReadyTimer = null;
 
         const errorMessage = document.createElement("div");
         errorMessage.className = "pnra-video-empty";
+        errorMessage.setAttribute("role", "alert");
         errorMessage.textContent =
-          "The embedded video could not load. Check your connection or open the original source.";
+          "The embedded video could not load. Check your connection. Your notes and saved checkpoint responses remain available.";
+
+        if (video.sourceUrl) {
+          const link = document.createElement("a");
+          link.href = video.sourceUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Open the original source";
+          errorMessage.append(document.createTextNode(" "), link);
+        }
 
         const frame = container.querySelector(".pnra-video-frame");
         if (frame) frame.replaceWith(errorMessage);
