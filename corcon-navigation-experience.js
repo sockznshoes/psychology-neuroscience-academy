@@ -19,41 +19,25 @@
     encyclopedia:"Knowledge Studio","academic-library":"Evidence Library",
     analytics:"Progress Center",research:"Research Laboratory"
   });
-  const hubCollections={
-    encyclopedia:{
-      eyebrow:"KNOWLEDGE STUDIO",title:"One subject, several ways to understand it",
-      description:"Move between definitions, deeper explanations, and visual relationships without scattering your reference work.",
-      links:[
-        {route:"knowledge-base",step:"REFERENCE",title:"Knowledge Base",copy:"Build a searchable home for definitions, explanations, and related concepts."},
-        {route:"concept-maps",step:"CONNECTIONS",title:"Concept Maps",copy:"Make theories, mechanisms, and relationships visible."}
-      ]
-    },
-    research:{
-      eyebrow:"RESEARCH & METHODS",title:"Move from a question to an analysis",
-      description:"Keep design decisions and quantitative reasoning close to the research question they serve.",
-      links:[
-        {route:"statistics",step:"QUANTITATIVE METHODS",title:"Statistics Laboratory",copy:"Explore data, statistical choices, assumptions, and interpretation."},
-        {route:"corcon-institute",step:"SIGNATURE INQUIRY",title:"CorCon Institute",copy:"Work through the full Cortex and Context evidence cycle."},
-        {route:"academic-library",step:"SOURCE APPRAISAL",title:"Evidence Library",copy:"Bring scholarly sources into the research process."}
-      ]
-    },
-    "academic-library":{
-      eyebrow:"EVIDENCE LIBRARY",title:"Sources, people, and applied examples",
-      description:"Explore what researchers have contributed, then examine how evidence informs real questions and cases.",
-      links:[
-        {route:"researchers",step:"PEOPLE IN SCIENCE",title:"Researcher Database",copy:"Follow the questions, methods, and contributions behind the literature."},
-        {route:"case-studies",step:"APPLIED SCIENCE",title:"Case Study Library",copy:"Work through evidence, context, uncertainty, and alternative explanations."}
-      ]
-    },
-    analytics:{
-      eyebrow:"PROGRESS CENTER",title:"See your progress. Choose your next step.",
-      description:"Learning data is useful when it helps you make a clear, manageable decision about what to do next.",
-      links:[
-        {route:"planner",step:"PLAN & ORGANIZE",title:"Study Planner",copy:"Bring goals, tasks, deadlines, and study sessions into one practical plan."},
-        {route:"curriculum",step:"LEARNING PATH",title:"Curriculum",copy:"Return to your course sequence and choose the next lesson."},
-        {route:"examinations",step:"CHECK UNDERSTANDING",title:"Examination Center",copy:"Use practice and explanations to identify what needs review."}
-      ]
-    }
+  const workspaceCollections={
+    encyclopedia:[
+      {route:"encyclopedia",label:"Encyclopedia",root:"encyclopedia-app",description:"Psychological theories, concepts, conditions, and academic terminology."},
+      {route:"knowledge-base",label:"Knowledge Base",root:"knowledge-base-app",description:"Definitions, explanations, references, and connected concepts."},
+      {route:"concept-maps",label:"Concept Maps",root:"concept-maps-app",description:"Visual relationships between theories, mechanisms, and ideas."}
+    ],
+    "academic-library":[
+      {route:"academic-library",label:"Academic Sources",root:"academic-library-app",description:"Research papers, academic publications, textbooks, and citations."},
+      {route:"researchers",label:"Researchers",root:"researchers-app",description:"Psychologists, neuroscientists, institutions, and scholarly contributions."},
+      {route:"case-studies",label:"Case Studies",root:"case-studies-app",description:"Educational applications of psychological and neurological evidence."}
+    ],
+    analytics:[
+      {route:"analytics",label:"Progress Overview",root:"analytics-app",description:"Learning, assessment, study activity, and knowledge retention."},
+      {route:"planner",label:"Study Planner",root:"planner-app",description:"Goals, tasks, deadlines, and study sessions in one connected plan."}
+    ],
+    research:[
+      {route:"research",label:"Research Workspace",root:"research-app",description:"Research questions, study design, literature reviews, and methodology."},
+      {route:"statistics",label:"Statistics Lab",root:"statistics-app",description:"Data analysis, statistical reasoning, assumptions, and interpretation."}
+    ]
   };
   const navigationGroups = [];
   let navigationSearch = null;
@@ -189,7 +173,7 @@
   }
   function renderResults(query){
     const q=query.trim().toLowerCase();
-    filtered=visibleLinks().filter(a=>!q||a.textContent.toLowerCase().includes(q)||a.getAttribute("href").toLowerCase().includes(q));
+    filtered=getLinks().filter(a=>a.getAttribute("href")!=="#developer-dashboard" && (!q||a.textContent.toLowerCase().includes(q)||a.getAttribute("href").toLowerCase().includes(q)));
     selectedIndex=0;results.replaceChildren();
     if(!filtered.length){const empty=document.createElement("div");empty.className="corcon-command-empty";empty.textContent="No departments match that search.";results.append(empty);return;}
     filtered.forEach((a,index)=>{
@@ -567,44 +551,86 @@
   function copyPagePrompt(prompt){return navigator.clipboard?.writeText?.(prompt);}
 
   function createDepartmentHub(section,route){
-    const config=hubCollections[route];
-    if(!section || !config || $(":scope > .corcon-hub-collection",section))return;
-    const panel=document.createElement("section");
-    panel.className="corcon-hub-collection";
-    panel.setAttribute("aria-labelledby","corcon-hub-title-"+route);
-    const heading=document.createElement("header");
-    heading.className="corcon-hub-heading";
-    const copy=document.createElement("div");
-    const eyebrow=document.createElement("p");
-    eyebrow.className="eyebrow";eyebrow.textContent=config.eyebrow;
-    const title=document.createElement("h2");
-    title.id="corcon-hub-title-"+route;title.textContent=config.title;
-    const description=document.createElement("p");description.textContent=config.description;
-    copy.append(eyebrow,title,description);heading.append(copy);
-    const grid=document.createElement("div");grid.className="corcon-hub-grid";
-    config.links.forEach((item,index)=>{
-      const anchor=document.createElement("a");
-      anchor.className="corcon-hub-card";anchor.href="#"+item.route;
-      anchor.setAttribute("aria-label","Open "+item.title);
-      const number=document.createElement("span");
-      number.className="corcon-hub-card-number";number.textContent=String(index+1).padStart(2,"0");
-      const step=document.createElement("span");step.className="corcon-hub-card-step";step.textContent=item.step;
-      const name=document.createElement("strong");name.textContent=item.title;
-      const copyText=document.createElement("p");copyText.textContent=item.copy;
-      const arrow=document.createElement("span");arrow.className="corcon-hub-card-arrow";
-      arrow.setAttribute("aria-hidden","true");arrow.textContent="↗";
-      anchor.append(number,step,name,copyText,arrow);grid.append(anchor);
+    const items=workspaceCollections[route];
+    if(!section || !items)return;
+    let shell=$(":scope > .corcon-workspace-tabs",section);
+    if(!shell){
+      shell=document.createElement("section");
+      shell.className="corcon-workspace-tabs";
+      shell.setAttribute("aria-label",route+" workspace tools");
+      const tablist=document.createElement("div");
+      tablist.className="corcon-workspace-tablist";
+      tablist.setAttribute("role","tablist");
+      tablist.setAttribute("aria-label","Choose a workspace tool");
+      const panels=document.createElement("div");
+      panels.className="corcon-workspace-panels";
+      shell.append(tablist,panels);
+      const toolbar=$(":scope > .corcon-department-controlbar",section);
+      const masthead=$(":scope > .corcon-department-masthead",section);
+      if(toolbar)toolbar.insertAdjacentElement("afterend",shell);
+      else if(masthead)masthead.insertAdjacentElement("afterend",shell);
+      else section.insertBefore(shell,section.firstChild);
+    }
+    const tablist=$(".corcon-workspace-tablist",shell);
+    const panels=$(".corcon-workspace-panels",shell);
+    items.forEach(item=>{
+      let panel=$("#corcon-workspace-panel-"+item.route);
+      if(!panel){
+        panel=document.createElement("section");
+        panel.className="corcon-workspace-panel";
+        panel.id="corcon-workspace-panel-"+item.route;
+        panel.setAttribute("role","tabpanel");
+        panel.setAttribute("aria-labelledby","corcon-workspace-tab-"+item.route);
+        panel.dataset.workspaceRoute=item.route;
+        panels.append(panel);
+      }
+      const root=$("#"+CSS.escape(item.root));
+      if(root && root.parentElement!==panel)panel.append(root);
+      let tab=$("#corcon-workspace-tab-"+item.route,tablist);
+      if(!tab){
+        tab=document.createElement("button");
+        tab.type="button";
+        tab.className="corcon-workspace-tab";
+        tab.id="corcon-workspace-tab-"+item.route;
+        tab.setAttribute("role","tab");
+        tab.setAttribute("aria-controls",panel.id);
+        tab.dataset.workspaceRoute=item.route;
+        tab.addEventListener("click",()=>go(item.route));
+        tablist.append(tab);
+      }
+      tab.textContent=item.label;
+      let note=$(":scope > .corcon-workspace-panel-description",panel);
+      if(!note){
+        note=document.createElement("p");
+        note.className="corcon-workspace-panel-description";
+        note.textContent=item.description;
+        panel.insertBefore(note,panel.firstChild);
+      }
     });
-    panel.append(heading,grid);
-    const toolbar=$(":scope > .corcon-department-controlbar",section);
-    const masthead=$(":scope > .corcon-department-masthead",section);
-    if(toolbar)toolbar.insertAdjacentElement("afterend",panel);
-    else if(masthead)masthead.insertAdjacentElement("afterend",panel);
-    else section.insertBefore(panel,section.firstChild);
+    const requested=location.hash.slice(1)||route;
+    const activeRoute=items.some(item=>item.route===requested)?requested:route;
+    items.forEach(item=>{
+      const active=item.route===activeRoute;
+      const tab=$("#corcon-workspace-tab-"+item.route,tablist);
+      const panel=$("#corcon-workspace-panel-"+item.route,panels);
+      if(tab){
+        tab.classList.toggle("is-active",active);
+        tab.setAttribute("aria-selected",String(active));
+        tab.tabIndex=active?0:-1;
+      }
+      if(panel)panel.hidden=!active;
+    });
+  }
+
+  function prepareWorkspaceConsolidation(){
+    Object.keys(workspaceCollections).forEach(route=>{
+      const section=$("#"+CSS.escape(route));
+      if(section)createDepartmentHub(section,route);
+    });
   }
 
   function createDepartmentConnections(section,route,all){
-    if(!section || hubCollections[route] || section.querySelector(":scope > .corcon-related-spaces"))return;
+    if(!section || workspaceCollections[route] || departmentParents[route] || section.querySelector(":scope > .corcon-related-spaces"))return;
     const ids=departmentConnections[route]||["curriculum","library","research"];
     const destinations=ids.map(id=>all.find(link=>routeId(link)===id)).filter(Boolean);
     if(!destinations.length)return;
@@ -718,7 +744,7 @@
     all.forEach((link,index)=>{
       const route=routeId(link);
       const section=$("#"+CSS.escape(route));
-      if(!section || section.id==="dashboard")return;
+      if(!section || section.id==="dashboard" || departmentParents[route])return;
       const navIndex=visible.findIndex(item=>routeId(item)===(departmentParents[route]||route));
       const displayIndex=navIndex>=0?navIndex+1:visible.length+index+1;
       let masthead=$(":scope > .corcon-department-masthead",section);
@@ -755,7 +781,7 @@
     const parentRoute=departmentParents[route]||route;
     const current=all.find(a=>routeId(a)===parentRoute)||getLinks().find(a=>routeId(a)===route);
     const index=Math.max(0,all.indexOf(current));
-    const section=$("#"+CSS.escape(route));
+    const section=$("#"+CSS.escape(parentRoute));
     const pageTitle=section?.querySelector("h1")?.textContent?.trim()||routeName(current);
     if(dockLabel)dockLabel.textContent=pageTitle;
     if(activeLabel)activeLabel.textContent=pageTitle.toUpperCase();
@@ -766,15 +792,13 @@
       if(active)a.setAttribute("aria-current","page");
       else a.removeAttribute("aria-current");
     });
-    syncRouteExplorer(route);
+    syncRouteExplorer(parentRoute);
     if(section){
       currentDepartmentSection=section;
-      createDepartmentExperience(section,route,getLinks());
-      createDepartmentHub(section,route);
-    }else{
-      currentDepartmentSection=null;
-    }
-    setReadingFocus(route==="dashboard"?false:document.body.classList.contains("corcon-reading-focus"));
+      createDepartmentExperience(section,parentRoute,getLinks());
+      createDepartmentHub(section,parentRoute);
+    }else currentDepartmentSection=null;
+    setReadingFocus(parentRoute==="dashboard"?false:document.body.classList.contains("corcon-reading-focus"));
     navigationGroups.forEach(record=>{if(current && record.links.includes(current))record.details.open=true;});
     refreshNavigationGroups();
     updateFlowNavigator(all,current,index);
@@ -899,6 +923,7 @@
   initializeRouteExplorer();
   createFlowNavigator();
   prepareDepartments();
+  prepareWorkspaceConsolidation();
   prepareToolWorkspaces();
   observeFlowContent();
   window.addEventListener("resize",()=>menu(false),{passive:true});
@@ -906,12 +931,14 @@
   document.addEventListener("corcon:academy-ready",()=>{
     refreshNavigationStructure();
     prepareDepartments();
+    prepareWorkspaceConsolidation();
     prepareToolWorkspaces();
     updateRoute();
   });
   document.addEventListener("corcon:portal-ready",()=>{
     refreshNavigationStructure();
     prepareDepartments();
+    prepareWorkspaceConsolidation();
     prepareToolWorkspaces();
     updateRoute();
   });
