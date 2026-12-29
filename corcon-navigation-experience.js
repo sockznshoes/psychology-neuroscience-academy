@@ -782,7 +782,7 @@
       section.classList.add("corcon-flow-enter-"+direction);
       section.setAttribute("data-flow-direction",direction);
     }
-    if(previousRouteIndex!==null && previousRouteIndex!==index)window.scrollTo({top:0,behavior:"smooth"});
+    if(previousRouteIndex!==null && previousRouteIndex!==index)window.scrollTo(0,0);
     previousRouteIndex=index;
     menu(false);
     window.requestAnimationFrame(()=>prepareFlowMotion(section));
