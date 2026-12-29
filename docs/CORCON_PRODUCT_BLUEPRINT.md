@@ -70,7 +70,7 @@ Three newly added Research-level courses deepen the academy:
 - **Quantitative Analysis and Statistical Modeling:** distributions, estimation, effect sizes, t-tests, ANOVA, multiple testing, regression, logistic regression, clustered data, missing data, power, and systematic review/meta-analysis.
 - **Prevention Science and Program Evaluation:** ecological frameworks, risk and protective processes, etiology, theory of change, intervention adaptation, implementation science, process/outcome/impact evaluation, evaluation design, and knowledge translation.
 
-Each new lesson includes objectives, instructional sections, an applied example, key takeaways, vocabulary, and an explained knowledge check. Each has four additional lesson-aligned practice questions, for 108 questions across the 27 lessons.
+Each new lesson includes objectives, instructional sections, an applied example, key takeaways, vocabulary, and an explained knowledge check. Each has six lesson-aligned questions, including two applied scenario questions, for 162 questions across the 27 lessons.
 
 ## Product design principles
 
