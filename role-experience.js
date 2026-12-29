@@ -264,11 +264,11 @@
     rebuildTeacherNavigation();
     teacherDashboard();
     const requested = window.location.hash.slice(1);
-    const validTeacherRoutes = new Set(teacherDestinations.map(item => ({
+    const validTeacherRoutes = new Set([...teacherDestinations.map(item => ({
       classrooms: "teacher-classrooms", roster: "teacher-rosters", assignments: "teacher-assignments",
       grading: "teacher-grading", overview: "teacher-classroom-analytics", students: "teacher-student-analytics",
       lessons: "teacher-lessons", announcements: "teacher-announcements", discussions: "teacher-discussions"
-    }[item[0]])));
+    }[item[0]])), ...teacherResources.map(item => item[0])]);
     if (!requested || requested === "dashboard" || requested === "teacher-dashboard" || !validTeacherRoutes.has(requested)) {
       if (typeof Router !== "undefined") Router.navigate("teacher-dashboard");
     }
