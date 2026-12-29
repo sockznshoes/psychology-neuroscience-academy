@@ -168,7 +168,7 @@
       description.textContent=step.dataset.routeCopy||"Choose a department and begin exploring.";
       action.href=step.dataset.routeHref||"#dashboard";
       action.firstChild.textContent=step.dataset.routeAction||"Open department";
-      map.style.setProperty("--corcon-route-progress",(index/(steps.length-1||1)*100)+"%");
+      map.style.setProperty("--corcon-route-progress-width",(index/(steps.length-1||1)*76.4)+"%");
       explorer.dataset.activeStage=String(index);
       const detail=$(".corcon-route-detail",explorer);
       if(detail && animate){
