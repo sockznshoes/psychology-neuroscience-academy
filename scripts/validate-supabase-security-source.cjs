@@ -256,21 +256,25 @@ if (!researchWorkspaceMigration) {
   fail("Research workspace migration 026 is missing.");
 } else {
   const source = researchWorkspaceMigration.source.toLowerCase().replace(/\\s+/g, " ");
-  const researchTables = [
-    "corcon_pathway_progress",
-    "corcon_research_projects",
-    "corcon_research_evidence",
-    "corcon_research_fieldnotes",
-    "corcon_researcher_profiles",
-    "corcon_portfolio_items",
-    "corcon_publication_records"
+  const researchPolicies = [
+    ["corcon_pathway_progress", "corcon_pathway_progress_owner_all", "user_id=auth.uid()"],
+    ["corcon_research_projects", "corcon_research_projects_owner_all", "owner_id=auth.uid()"],
+    ["corcon_research_evidence", "corcon_research_evidence_owner_all", "owner_id=auth.uid()"],
+    ["corcon_research_fieldnotes", "corcon_research_fieldnotes_owner_all", "owner_id=auth.uid()"],
+    ["corcon_researcher_profiles", "corcon_researcher_profiles_owner_all", "user_id=auth.uid()"],
+    ["corcon_portfolio_items", "corcon_portfolio_items_owner_all", "owner_id=auth.uid()"],
+    ["corcon_publication_records", "corcon_publication_records_owner_all", "owner_id=auth.uid()"]
   ];
-  for (const table of researchTables) {
+  for (const [table, policy, ownerExpression] of researchPolicies) {
     if (!source.includes("alter table public." + table + " enable row level security")) {
       fail("Migration 026 must enable RLS on the private research workspace table: " + table);
     }
-    if (!new RegExp("create policy\\\\s+\\\\w+\\\\s+on public\\\\." + table + "\\\\b").test(source)) {
-      fail("Migration 026 must create an owner-scoped policy for: " + table);
+    if (!source.includes("create policy " + policy + " on public." + table)) {
+      fail("Migration 026 must create its owner-scoped policy for: " + table);
+    }
+    if (!source.includes("using(" + ownerExpression + ")") ||
+        !source.includes("with check(" + ownerExpression + ")")) {
+      fail("Migration 026 must enforce the authenticated owner in both USING and WITH CHECK for: " + table);
     }
   }
   if (!source.includes("revoke all on public.corcon_pathway_progress") ||
