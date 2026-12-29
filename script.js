@@ -12,7 +12,7 @@
    ------------------------------------------------------------ */
 
 const APP_CONFIG = Object.freeze({
-  name: "Cortex / Context | CorCon Academy",
+  name: "Cortex over Context | CorCon Academy",
   version: "2.0.0",
   storagePrefix: "pnra_",
   defaultRoute: "dashboard",
