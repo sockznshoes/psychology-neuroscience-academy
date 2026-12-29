@@ -37,6 +37,7 @@ const APP_CONFIG = Object.freeze({
     "notebook",
     "planner",
     "analytics",
+    "portfolio",
     "settings",
     "developer-dashboard",
     "teacher-dashboard",
