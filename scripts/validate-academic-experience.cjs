@@ -360,7 +360,7 @@ for (const [filename, marker] of [
   ["teacher-classrooms.js", "corcon-rubric-assignment-templates-20261228"],
   ["classroom-assessments.js", "academy-answer-value-match2-20261228"],
   ["corcon-institute.js", "corcon-institute-export-backup-20261228"],
-  ["corcon-research-assessments.js", "corcon-research-assessments-20261228"],
+  ["corcon-research-assessments.js", "research-applied-question-banks-20261229"],
   ["corcon-quantitative-lab.js", "corcon-quant-lab-20261228"]
 ]) {
   check(loaderSource.includes(marker), "Authenticated loader cache version is stale for " + filename + ".");
