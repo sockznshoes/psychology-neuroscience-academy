@@ -131,6 +131,6 @@ The current source baseline is 14 courses, 42 modules, 103 lessons, and 343 uniq
 
 The Institute's seven-stage Inquiry Cycle connects project framing, contextual reasoning, scholarly evidence, study design, analysis, interpretation, and responsible translation. The workspace includes project blueprints, evidence records, fieldnotes, Journal Club appraisals, synthetic-data exercises, methods guidance, a universal CorCon Index, and portable backups.
 
-The Research-level curriculum adds 27 lessons with a matching 108-question practice extension. The APA 7 builder supports seven scholarly source types. Teacher assignment templates add editable instructions and rubrics. Accessibility preferences add comfortable reading mode, content-width choices, and stronger contrast/focus options.
+The Research-level curriculum adds 27 lessons with a matching 162-question practice extension, including two applied scenario questions per lesson. The APA 7 builder supports seven scholarly source types. Teacher assignment templates add editable instructions and rubrics. Accessibility preferences add comfortable reading mode, content-width choices, and stronger contrast/focus options.
 
 These additions are represented in source and automated regression checks. They do not independently prove browser behavior or live authorization. The exact original user-approved phase titles for phases 1–2 are not preserved in the repository; this nine-workstream mapping is a reconstruction. Cross-account isolation remains live-unverified and is not marked passed.
