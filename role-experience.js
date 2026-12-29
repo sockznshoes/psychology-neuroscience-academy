@@ -37,7 +37,13 @@
     ["case-studies", "Case Study Library"],
     ["concept-maps", "Concept Maps"],
     ["knowledge-base", "Knowledge Base"],
-    ["notebook", "Academic Notebook"]
+    ["notebook", "Academic Notebook"],
+    ["research-pathway", "Research Pathway"],
+    ["project-studio", "Research Project Studio"],
+    ["fieldnotes", "Research Fieldnotes"],
+    ["journal-center", "Journal & Publications"],
+    ["researcher-profile", "Researcher Profile"],
+    ["neuroscience-explorer", "Interactive Neuroscience Explorer"]
   ];
 
   function setHeader(label) {
@@ -180,7 +186,13 @@
       ["brain-atlas", "Interactive Brain Atlas"],
       ["researchers", "Researcher Database"],
       ["case-studies", "Case Study Library"],
-      ["knowledge-base", "Knowledge Base"]
+      ["knowledge-base", "Knowledge Base"],
+      ["research-pathway", "Research Pathway"],
+      ["project-studio", "Research Project Studio"],
+      ["fieldnotes", "Research Fieldnotes"],
+      ["journal-center", "Journal & Publications"],
+      ["researcher-profile", "Researcher Profile"],
+      ["neuroscience-explorer", "Interactive Neuroscience Explorer"]
     ].forEach((item, index) => fragment.append(makeLink("#" + item[0], item[1], String(index + 3).padStart(2, "0"))));
     nav.replaceChildren(fragment);
   }
@@ -269,7 +281,7 @@
     rebuildDeveloperNavigation();
     developerLanding();
     const requested = window.location.hash.slice(1);
-    const allowed = new Set(["developer-dashboard", "settings", "curriculum", "library", "academic-library", "corcon-institute", "research", "statistics", "encyclopedia", "neuroscience", "brain-atlas", "researchers", "case-studies", "knowledge-base"]);
+    const allowed = new Set(["developer-dashboard", "settings", "curriculum", "library", "academic-library", "corcon-institute", "research", "statistics", "encyclopedia", "neuroscience", "brain-atlas", "researchers", "case-studies", "knowledge-base", "research-pathway", "project-studio", "fieldnotes", "journal-center", "researcher-profile", "neuroscience-explorer"]);
     if (!allowed.has(requested) && typeof Router !== "undefined") Router.navigate("developer-dashboard");
   }
 
