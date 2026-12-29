@@ -45,7 +45,7 @@
     "teacher-classrooms.js?v=corcon-rubric-assignment-templates-20261228",
     "classroom-assessments.js?v=academy-answer-value-match2-20261228",
     "classroom-learning.js?v=fresh-discussion-status-check-20261228",
-    "corcon-academic-expansion.js?v=research-pathway-workspaces-v2-20261229",
+    "corcon-academic-expansion.js?v=research-pathway-workspaces-v3-20261229",
     "role-experience.js?v=research-development-portals-20261229",
     "role-portal-enhancements.js?v=learning-overview-entry-20261229",
     "corcon-navigation-experience.js?v=instant-route-transition-20261229"
