@@ -11,6 +11,7 @@ const loader = read("supabase-auth.js");
 const adminFunction = read("supabase/functions/corcon-admin/index.ts");
 const assessmentUi = read("classroom-assessments.js");
 const developerDashboard = read("developer-dashboard.js");
+const navigationScript = read("corcon-navigation-experience.js");
 
 const styles = ["style.css", "auth.css", "developer-dashboard.css"];
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1]);
@@ -60,6 +61,12 @@ for (const file of migrationFiles) {
 check(/<main\b/i.test(html) && html.includes('id="main-content"'), "Main content landmark is missing.");
 check(/<nav\b[^>]*aria-label=/i.test(html), "Primary navigation needs an accessible label.");
 check(html.includes('supabase-auth.js?v=integrated-corcon-workspaces-20261229'), "Authentication bootstrap cache version must be refreshed for the current release.");
+check(navigationScript.includes("$(\"#main-content div[id$='-app']\")"), "Integrated workspace mounts must be collected as a list before iteration.");
+check(!navigationScript.includes("$(\"#main-content div[id$='-app']\").forEach"), "A single-element query must not be iterated as an app-mount collection.");
+for (const mount of ["planner-app","knowledge-base-app","concept-maps-app","researchers-app","case-studies-app","statistics-app"]) {
+  check(html.includes('id="' + mount + '"') && navigationScript.includes('root:"' + mount + '"'), "Integrated workspace mount is missing from its parent tab configuration: #" + mount);
+}
+
 check(loader.includes("supabasePublishableKey"), "Supabase publishable-key configuration is missing.");
 check(!/service_role|service-role|secret_key/i.test(loader), "A service-role or secret-key marker appears in browser-loaded authentication code.");
 check(adminFunction.includes("await userClient.auth.getUser()"), "Admin Edge Function must verify the caller's signed-in session.");
