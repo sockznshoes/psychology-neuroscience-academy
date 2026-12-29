@@ -43,9 +43,9 @@
     "teacher-application.js?v=teacher-destination-pages-20261226",
     "teacher-classrooms.js?v=corcon-rubric-assignment-templates-20261228",
     "classroom-assessments.js?v=academy-answer-value-match2-20261228",
-    "classroom-learning.js?v=discussion-status-verification-20261228",
+    "classroom-learning.js?v=fresh-discussion-status-check-20261228",
     "role-experience.js?v=distinct-account-portals-20261228",
-    "role-portal-enhancements.js?v=role-portals-20261228"
+    "role-portal-enhancements.js?v=dark-role-surfaces-20261228"
   ];
 
   const nativeSet = Storage.prototype.setItem;
