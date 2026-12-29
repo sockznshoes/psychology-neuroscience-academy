@@ -115,7 +115,7 @@ node scripts/validate-nine-phase-completion.cjs
 
 ## Current curriculum baseline
 
-The structured curriculum currently contains 14 courses, 42 modules, and 103 lessons. The vocabulary catalogue contains 390 unique terms across 17 subject categories and four academic levels, including 47 additional advanced research terms loaded through `vocabulary-research-expansion.js`. The Examination Center stores question-level results and can build a practice set from lessons that a learner previously missed. The accessible lesson catalogue includes Research Integrity and Open Science plus three Research-level courses: Advanced Research Design and Methodology, Quantitative Analysis and Statistical Modeling, and Prevention Science and Program Evaluation. The automated lesson audit checks objectives, instructional sections, examples, key takeaways, vocabulary, and knowledge checks. Each of the 27 new Research-level lessons also has a four-question lesson-aligned practice bank. New course lessons should use the established curriculum factories and preserve globally unique IDs.
+The structured curriculum currently contains 14 courses, 42 modules, and 103 lessons. The vocabulary catalogue contains 390 unique terms across 17 subject categories and four academic levels, including 47 additional advanced research terms loaded through `vocabulary-research-expansion.js`. The Examination Center stores question-level results and can build a practice set from lessons that a learner previously missed. The accessible lesson catalogue includes Research Integrity and Open Science plus three Research-level courses: Advanced Research Design and Methodology, Quantitative Analysis and Statistical Modeling, and Prevention Science and Program Evaluation. The automated lesson audit checks objectives, instructional sections, examples, key takeaways, vocabulary, and knowledge checks. Each of the 27 Research-level lessons also has a six-question lesson-aligned practice bank, including applied scenario questions, for 162 dedicated practice questions. New course lessons should use the established curriculum factories and preserve globally unique IDs.
 
 ## Product coverage audit
 
@@ -165,7 +165,7 @@ The Statistics Laboratory includes validated numeric input, descriptive summarie
 
 ## CorCon signature systems and expanded academic experience (December 28, 2026)
 
-The current source baseline is 14 courses, 42 modules, 103 structured lessons, and 343 unique vocabulary terms. The research expansion adds 27 lessons in three Research-level courses:
+This December 27 snapshot predates the vocabulary expansion. The current source baseline is 14 courses, 42 modules, 103 structured lessons, and 390 unique vocabulary terms. The research expansion adds 27 lessons in three Research-level courses:
 
 - Advanced Research Design and Methodology: 8 lessons.
 - Quantitative Analysis and Statistical Modeling: 10 lessons.
@@ -231,7 +231,7 @@ For the live project, run `docs/SUPABASE_LIVE_SECURITY_AUDIT.sql` in the Supabas
 
 The curriculum now contains 14 courses, 42 modules, and 103 lessons. Alongside Research Integrity and Open Science, three additional Research-level courses contain 27 lessons covering preregistration and registered reports, reproducible workflows and responsible open materials, measurement invariance, missing-data mechanisms, Bayesian evidence updating, and publication bias in evidence synthesis. Each lesson has learning objectives, instructional sections, an applied example, takeaways, a knowledge check, and a dedicated four-question assessment bank.
 
-The vocabulary catalogue now contains 343 unique terms across its academic categories and levels. Recent additions include causal inference, measurement, statistical modeling, and prevention science. Vocabulary validation checks duplicates, definitions, examples, related concepts, categories, and academic levels.
+The vocabulary catalogue has since expanded to 390 unique terms across 17 subject categories and four academic levels, including 47 additional advanced research terms. Vocabulary validation checks duplicates, definitions, examples, related concepts, categories, and academic levels. Vocabulary validation checks duplicates, definitions, examples, related concepts, categories, and academic levels.
 
 The lesson workspace now displays a course-sequence panel with the learner's position, a progress bar, completed-lesson count, and previous/next lesson controls. These controls use the curriculum module's public lesson-opening method; they do not change a lesson's completion status.
 
@@ -267,6 +267,6 @@ After 026, 027, and 028 are applied, run `docs/SUPABASE_LIVE_SECURITY_AUDIT.sql`
 
 ## Current release verification boundary (December 29, 2026)
 
-The latest source commit `2de30fde166e71c82179077c386a357b8ebf8e2b` passed the JavaScript validation workflow, the CorCon quality workflow, and the GitHub Pages build/deployment workflow. These results establish source-level checks and a successful Pages deployment; they do not establish live Supabase migration history, signed-in persistence, browser interaction, video playback, or cross-account isolation.
+The source commit `2de30fde166e71c82179077c386a357b8ebf8e2b` passed the JavaScript validation workflow, the CorCon quality workflow, and the GitHub Pages build/deployment workflow at the time of that release. The latest documentation-only release and its Pages deployment were also confirmed successful on December 29, 2026. These results establish source-level checks and a successful Pages deployment; they do not establish live Supabase migration history, signed-in persistence, browser interaction, video playback, or cross-account isolation.
 
 Migration 026 was reported by the project owner as successfully executed (`Success. No rows returned`), which is the expected SQL Editor response for DDL. That report is not a live catalog verification. Migration 027 (existing-table `TRUNCATE`/`TRIGGER` revocation) and migration 028 (future-table default-privilege revocation for `postgres`) must be tracked independently. The SQL Editor's `42501` response to migration 028 indicates insufficient authority for that role-level default-privilege change; do not repeatedly execute it from the same underprivileged session. Use an authorized Supabase migration connection, then run the live security audit queries 11 and 12. Do not mark either migration applied until the migration history and resulting ACLs confirm it.
