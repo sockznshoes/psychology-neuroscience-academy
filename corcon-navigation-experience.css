@@ -319,7 +319,7 @@ body.corcon-tour-open{overflow:hidden}
 .corcon-route-map{--corcon-route-progress:0%;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 28px}
 .corcon-route-map::before,.corcon-route-map::after{content:"";position:absolute;z-index:0;top:23px;left:11.8%;width:76.4%;height:2px;border-radius:4px;pointer-events:none}
 .corcon-route-map::before{background:rgba(168,135,85,.22)}
-.corcon-route-map::after{width:calc(76.4% * var(--corcon-route-progress) / 100);background:linear-gradient(90deg,#8d6c44,#b99a69);transition:width .55s var(--corcon-ease)}
+.corcon-route-map::after{width:var(--corcon-route-progress-width,0%);background:linear-gradient(90deg,#8d6c44,#b99a69);transition:width .55s var(--corcon-ease)}
 .corcon-route-step{position:relative;z-index:1;display:flex;min-width:0;flex-direction:column;align-items:center;gap:13px;padding:0 8px 10px;border:0;border-radius:11px;background:transparent;color:inherit;text-align:center;cursor:pointer;transition:transform .3s var(--corcon-ease),background .3s}
 .corcon-route-step:hover{transform:translateY(-4px)}
 .corcon-route-node{display:grid;width:47px;height:47px;place-items:center;border:1px solid rgba(168,135,85,.48);border-radius:50%;background:#f8f1e7;box-shadow:0 0 0 7px #f7f1e8;color:#886d4b;transition:background .3s,border-color .3s,box-shadow .3s,color .3s,transform .3s}
