@@ -229,9 +229,9 @@ For the live project, run `docs/SUPABASE_LIVE_SECURITY_AUDIT.sql` in the Supabas
 
 ## Academic experience expansion (December 28, 2026)
 
-The curriculum now contains 14 courses, 42 modules, and 103 lessons. Alongside Research Integrity and Open Science, three additional Research-level courses contain 27 lessons covering preregistration and registered reports, reproducible workflows and responsible open materials, measurement invariance, missing-data mechanisms, Bayesian evidence updating, and publication bias in evidence synthesis. Each lesson has learning objectives, instructional sections, an applied example, takeaways, a knowledge check, and a dedicated four-question assessment bank.
+The curriculum now contains 14 courses, 42 modules, and 103 lessons. Alongside Research Integrity and Open Science, three additional Research-level courses contain 27 lessons covering preregistration and registered reports, reproducible workflows and responsible open materials, measurement invariance, missing-data mechanisms, Bayesian evidence updating, and publication bias in evidence synthesis. Each lesson has learning objectives, instructional sections, an applied example, takeaways, a knowledge check, and a dedicated six-question assessment bank, including applied scenario questions.
 
-The vocabulary catalogue has since expanded to 390 unique terms across 17 subject categories and four academic levels, including 47 additional advanced research terms. Vocabulary validation checks duplicates, definitions, examples, related concepts, categories, and academic levels. Vocabulary validation checks duplicates, definitions, examples, related concepts, categories, and academic levels.
+The vocabulary catalogue has since expanded to 390 unique terms across 17 subject categories and four academic levels, including 47 additional advanced research terms. Vocabulary validation checks duplicates, definitions, examples, related concepts, categories, and academic levels.
 
 The lesson workspace now displays a course-sequence panel with the learner's position, a progress bar, completed-lesson count, and previous/next lesson controls. These controls use the curriculum module's public lesson-opening method; they do not change a lesson's completion status.
 
