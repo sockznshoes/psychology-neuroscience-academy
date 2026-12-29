@@ -25,3 +25,8 @@ This review checks that each catalogue entry points to the stated recording and 
 ## Remaining playback verification
 
 The GitHub build and structural video checks do not verify live third-party playback. A final browser review should confirm that each embedded video loads, that playback resumes normally after a checkpoint, and that the timeline opens the intended question at the selected timestamp.
+
+
+## Research-level video coverage status (December 29, 2026)
+
+The three Research-level courses contain 27 lessons, but the current embedded video catalogue does not yet include recordings for those 27 lesson IDs. The existing 64-lesson, 225-recording catalogue and its 751 checkpoint questions remain intact. Research-level video expansion must use verified recording metadata and lesson-specific source material. Do not duplicate existing video IDs, reuse unrelated recordings, or assign arbitrary checkpoint timestamps. Where only estimated anchors are available, the timing basis must be explicitly identified and the questions must follow the recording's actual topic sequence.
