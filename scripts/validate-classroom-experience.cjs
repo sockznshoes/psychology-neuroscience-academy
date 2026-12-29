@@ -11,6 +11,7 @@ const teacherWorkspace = read("teacher-application.js");
 const teacherClassrooms = read("teacher-classrooms.js");
 const classroomLearning = read("classroom-learning.js");
 const classroomMigration = read("supabase/migrations/202612260004_corcon_classroom_instruction_and_communication.sql");
+const rolePortalStyles = read("role-portal-enhancements.css");
 
 check(loader.includes("classroom-learning.js?"), "Classroom learning module must be loaded by the authenticated application.");
 check(loader.includes("teacher-classrooms.js?"), "Teacher classroom module must be loaded by the authenticated application.");
@@ -35,7 +36,7 @@ check(classroomLearning.includes('data-classroom-tab="lessons"') && classroomLea
 check(classroomLearning.includes('from("classroom_lessons").insert') && classroomLearning.includes('from("classroom_lessons").update') && classroomLearning.includes('from("classroom_lessons").delete'), "Lesson Studio must support creating, editing, and deleting lessons.");
 check(classroomLearning.includes('from("classroom_announcements").insert') && classroomLearning.includes('from("classroom_announcements").delete'), "Announcements must support publishing and deleting teacher updates.");
 check(classroomLearning.includes('from("classroom_discussions").insert') && classroomLearning.includes('from("classroom_discussions").update'), "Discussions must support opening and closing discussion prompts.");
-check(classroomLearning.includes('.select("id,title,status,created_at").single()') && classroomLearning.includes('actualStatus!=="open"') && classroomLearning.includes("Discussion opened and confirmed as OPEN."), "Discussion creation must verify the database-returned status before reporting that a discussion is open.");
+check(classroomLearning.includes('.select("id,title,status,created_at").single()') && classroomLearning.includes('.select("id,status").eq("id",r.data.id).maybeSingle()') && classroomLearning.includes('actualStatus!=="open"') && classroomLearning.includes("fresh database read"), "Discussion creation must independently re-read and verify its persisted status before reporting that a discussion is open.");
 check(classroomLearning.includes("Discussion could not be confirmed:"), "Discussion creation must surface verification failures instead of reporting success.");
 check(classroomLearning.includes('from("classroom_discussion_posts").insert') && classroomLearning.includes('async function posts('), "Teacher and student discussion replies must be persisted and retrieved.");
 check(classroomLearning.includes('async function studentRender()') && classroomLearning.includes('account()?.isClassroomStudent?.()'), "Student classroom learning must be restricted to the classroom-student portal.");
@@ -47,6 +48,8 @@ check(classroomMigration.includes("create table if not exists public.classroom_l
 check(classroomMigration.includes("d.status='open'") && classroomMigration.includes("author_id=auth.uid()"), "Discussion replies must be limited to the authenticated author and open discussions.");
 check(classroomMigration.includes("public.corcon_is_teacher()") && classroomMigration.includes("teacher_id=auth.uid()"), "Teacher classroom content writes must be ownership-checked.");
 check(html.includes('id="main-content"'), "The application must retain its main content landmark.");
+check(["academia-dark","botanical-dark","oxblood-dark","slate-dark","violet-dark"].every(theme => rolePortalStyles.includes('body[data-theme="' + theme + '"] .sidebar')), "Every dark theme must explicitly preserve readable sidebar surfaces across account roles.");
+check(rolePortalStyles.includes('body[data-theme$="-dark"] .corcon-role-hero') && rolePortalStyles.includes('body[data-theme$="-dark"] .corcon-role-action'), "Role portal hero and action cards must use dark theme surfaces and readable text.");
 
 console.log("[classroom-audit] Teacher routes, classroom tools, and student learning surfaces checked.");
 console.log("[classroom-audit] Lessons, announcements, discussions, assignment submissions, and progress persistence checked.");
