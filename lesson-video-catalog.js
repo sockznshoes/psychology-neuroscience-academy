@@ -2478,6 +2478,60 @@
   "measurement-invariance-fair-assessment": [{"id":"rtcTy_SqH3A","videoId":"rtcTy_SqH3A","title":"Measurement Invariance / Differential Item Functioning (PSQF 6249, University of Iowa, Lecture 06)","creator":"Jonathan Templin","source":"University of Iowa","level":"University","type":"Individual educational video","description":"An abbreviated university-course overview of measurement invariance and differential item functioning in psychometric research.","sourceUrl":"https://www.youtube.com/watch?v=rtcTy_SqH3A","series":"psychometrics"}],
   "missing-data-mechanisms-responsible-analysis": [{"id":"_g5G01xOmMo","videoId":"_g5G01xOmMo","title":"Missing Data & Multiple Imputation","creator":"Tim Curby","source":"Research methods lecture","level":"Advanced","type":"Individual educational video","description":"Explains types of missing data, deletion and imputation approaches, multiple imputation, and the MCAR, MAR, and MNAR mechanisms.","sourceUrl":"https://www.youtube.com/watch?v=_g5G01xOmMo","series":"missing-data"}],
   "bayesian-evidence-updating": [{"id":"yvWlpwnT1nw","videoId":"yvWlpwnT1nw","title":"Explaining the Intuition Behind Bayesian Inference","creator":"Ben Lambert","source":"Bayesian statistics lecture","level":"Advanced","type":"Individual educational video","description":"Explains how prior information and data, acting through the likelihood, update the posterior distribution.","sourceUrl":"https://www.youtube.com/watch?v=yvWlpwnT1nw","series":"bayesian-statistics"}],
+  "qualitative-methods-reflexivity": [
+    {
+      "id": "wbdN_sLWl88",
+      "videoId": "wbdN_sLWl88",
+      "title": "Fundamentals of Qualitative Research Methods: What Is Qualitative Research (Module 1)",
+      "creator": "Dr. Leslie Curry",
+      "source": "Yale University School of Medicine",
+      "level": "University",
+      "type": "University lecture",
+      "description": "Yale lecture introducing qualitative inquiry, systematic interpretation of experiences, and the role of qualitative methods in health and behavioral research.",
+      "sourceUrl": "https://medicine.yale.edu/media-player/module-1-fundamentals-of-qualitative-research-methods-what-is-qualitative-research/",
+      "series": "yale-qualitative-methods"
+    },
+    {
+      "id": "7m0LVHK8a94",
+      "videoId": "7m0LVHK8a94",
+      "title": "Fundamentals of Qualitative Research Methods: Scientific Rigor (Module 6)",
+      "creator": "Dr. Leslie Curry",
+      "source": "Yale University School of Medicine",
+      "level": "University",
+      "type": "University lecture",
+      "description": "Yale lecture on rigor in qualitative research, including transparent reasoning and the standards used to evaluate qualitative evidence.",
+      "sourceUrl": "https://medicine.yale.edu/media-player/module-6-fundamentals-of-qualitative-research-methods-scientific-rigor/",
+      "series": "yale-qualitative-methods"
+    }
+  ],
+  "theory-driven-research-questions": [
+    {
+      "id": "_0HxMpJsm0I",
+      "videoId": "_0HxMpJsm0I",
+      "title": "Fundamentals of Qualitative Research Methods: Developing a Qualitative Research Question (Module 2)",
+      "creator": "Dr. Leslie Curry",
+      "source": "Yale University School of Medicine",
+      "level": "University",
+      "type": "University lecture",
+      "description": "Yale lecture on turning a research interest into a focused qualitative research question that can guide an appropriate study design.",
+      "sourceUrl": "https://medicine.yale.edu/media-player/module-2-fundamentals-of-qualitative-research-methods-developing-a-qualitative-research-question/",
+      "series": "yale-qualitative-methods"
+    }
+  ],
+  "prevention-theory-pathways": [
+    {
+      "id": "P1NqouyANss",
+      "videoId": "P1NqouyANss",
+      "title": "What Is Prevention Science?",
+      "creator": "Dr. Nathaniel Riggs",
+      "source": "Colorado State University Prevention Research Center",
+      "level": "University",
+      "type": "Research center educational video",
+      "description": "An overview of prevention science, risk and protective factors, evidence-based programs, and the use of research to promote health and well-being.",
+      "sourceUrl": "https://www.chhs.colostate.edu/prc/",
+      "series": "csu-prevention-science"
+    }
+  ],
   "publication-bias-evidence-synthesis": [{"id":"38AAVQoXaBE","videoId":"38AAVQoXaBE","title":"Publication Bias in Meta-Analysis","creator":"Learn Meta-Analysis","source":"Learn Meta-Analysis","level":"Advanced","type":"Individual educational video","description":"Introduces publication bias in meta-analysis, including funnel plots, Egger's regression, trim-and-fill, and related concerns.","sourceUrl":"https://www.youtube.com/watch?v=38AAVQoXaBE","series":"meta-analysis"}],
 };
   const expandedResearchLessons = new Set(["sampling-distributions-p-values","effect-sizes-confidence-intervals","validity-in-research","confounding-causal-designs","qualitative-research-thematic-analysis","mixed-methods-systematic-reviews"]);
