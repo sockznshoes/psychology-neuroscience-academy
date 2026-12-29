@@ -298,7 +298,7 @@
         <section class="corcon-dev-hero">
 
           <div>
-            <p class="corcon-dev-eyebrow">CORTEX / CONTEXT · INTERNAL ADMINISTRATION</p>
+            <p class="corcon-dev-eyebrow corcon-role-brandline"><span class="corcon-stacked-wordmark" aria-label="Cortex stacked above Context"><strong>CORTEX</strong><strong>CONTEXT</strong></span><span>INTERNAL ADMINISTRATION</span></p>
             <h2>Developer Workspace</h2>
             <p class="corcon-dev-hero-copy">A central control room for maintaining CorCon Academy, its learning systems, and future classroom infrastructure.</p>
           </div>
