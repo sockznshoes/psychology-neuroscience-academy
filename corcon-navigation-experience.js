@@ -21,10 +21,15 @@
   const routeName=a=>a?.textContent.trim().replace(/^\d+\s*/,"")||"CorCon Academy";
   const routeId=a=>a?.getAttribute("href")?.slice(1)||"dashboard";
   function menu(open){
-    document.body.classList.toggle("corcon-menu-open",open);
+    const desktop=window.matchMedia("(min-width: 1000px)").matches;
+    const drawerOpen=desktop?false:open;
+    document.body.classList.toggle("corcon-menu-open",drawerOpen);
     const button=$("#corcon-menu-toggle"),side=$("#academy-sidebar");
-    if(button)button.setAttribute("aria-expanded",String(open));
-    if(side){side.setAttribute("aria-hidden",String(!open));side.inert=!open;}
+    if(button)button.setAttribute("aria-expanded",String(drawerOpen));
+    if(side){
+      side.setAttribute("aria-hidden",String(desktop?false:!drawerOpen));
+      side.inert=desktop?false:!drawerOpen;
+    }
   }
   function command(open){
     overlay.classList.toggle("is-open",open);overlay.setAttribute("aria-hidden",String(!open));
@@ -100,7 +105,9 @@
     if(action==="previous")moveRoute(-1);
     if(action==="next")moveRoute(1);
   }));
-  prepareDepartments();window.addEventListener("hashchange",updateRoute);
+  prepareDepartments();
+  window.addEventListener("resize",()=>menu(false),{passive:true});
+  window.addEventListener("hashchange",updateRoute);
   document.addEventListener("corcon:portal-ready",()=>{prepareDepartments();updateRoute();});
   updateRoute();
 })();
