@@ -53,6 +53,8 @@ for (const feature of [
   "function renderBrain(", "function renderJournal(", "function renderProfile(",
   "function renderNotes(", "function initialize()"
 ]) check(app.includes(feature), "Research workspace implementation is missing " + feature + ".");
+check(app.includes("Research Integrity & Open Science") && app.includes("publication bias"), "The Research Pathway must link to the separate Advanced Research Integrity and Open Science course.");
+check(app.includes("data-cx-retry") && app.includes("initializing=false") && app.includes("initialized=false"), "Database setup failures must leave the research workspaces retryable without a full page reload.");
 for (const action of [".upsert(", ".insert(", ".update(", ".delete(", "corcon-inquiry-cycle", "corcon:academy-ready"]) {
   check(app.includes(action), "Research workspace persistence/lifecycle action is missing " + action + ".");
 }
