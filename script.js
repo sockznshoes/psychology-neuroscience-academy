@@ -330,9 +330,10 @@ const Router = {
       }
     }
 
-    // Display only the selected department.
+    // Specialist tools open inside their parent workspace.
+    const displayRoute = DEPARTMENT_NAV_PARENTS[route] || route;
     document.querySelectorAll(".page-section").forEach(section => {
-      section.hidden = section.id !== route;
+      section.hidden = section.id !== displayRoute;
     });
 
     // Update active sidebar navigation. Grouped tools highlight their parent destination.
@@ -350,7 +351,7 @@ const Router = {
       }
     });
 
-    AppState.currentRoute = route;
+    AppState.currentRoute = displayRoute;
 
     // Notify independent application modules.
     EventBus.emit("navigation:changed", {
