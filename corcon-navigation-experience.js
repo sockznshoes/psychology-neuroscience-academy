@@ -51,7 +51,7 @@
       if (!groupLinks.length) return;
       const details = document.createElement("details");
       details.className = "corcon-nav-group";
-      details.open = navigationGroups.length === 0;
+      details.open = true;
       const summary = document.createElement("summary");
       summary.className = "corcon-nav-group-title";
       summary.textContent = title;
@@ -136,6 +136,8 @@
   }
   function refreshNavigationGroups() {
     navigationGroups.forEach(record => {
+      const activeRoute = record.links.some(link => link.getAttribute("href") === location.hash);
+      if (activeRoute) record.details.open = true;
       const count = record.links.filter(link => !link.hidden).length;
       record.details.hidden = count === 0;
       record.summary.querySelector(".corcon-nav-group-count").textContent = String(count).padStart(2, "0");
