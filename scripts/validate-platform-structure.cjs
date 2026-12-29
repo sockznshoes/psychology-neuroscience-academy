@@ -63,6 +63,10 @@ check(/<nav\b[^>]*aria-label=/i.test(html), "Primary navigation needs an accessi
 check(html.includes('supabase-auth.js?v=integrated-corcon-workspaces-20261229'), "Authentication bootstrap cache version must be refreshed for the current release.");
 check(/\$\$\("#main-content div\[id\$='-app'\]"\)\.forEach/.test(navigationScript), "Integrated workspace mounts must use querySelectorAll before iteration.");
 check(!/(?<!\$)\$\("#main-content div\[id\$='-app'\]"\)\.forEach/.test(navigationScript), "A single-element query must not be iterated as an app-mount collection.");
+check(loader.includes('"corcon-navigation-experience.js?v=freeze-safe-navigation-20261229"'), "Freeze-safe navigation script cache reference must be current.");
+check(!navigationScript.includes("new MutationObserver"), "Navigation must not observe the entire main-content subtree and rescan the active page on every mutation.");
+check(navigationScript.includes('section.dataset.corconFlowPrepared==="true"'), "Page flow decoration must be guarded so each department is prepared only once.");
+check(!navigationScript.includes("void section.offsetWidth"), "Route changes must not force synchronous full-page layout recalculation.");
 for (const mount of ["planner-app","knowledge-base-app","concept-maps-app","researchers-app","case-studies-app","statistics-app"]) {
   check(html.includes('id="' + mount + '"') && navigationScript.includes('root:"' + mount + '"'), "Integrated workspace mount is missing from its parent tab configuration: #" + mount);
 }
