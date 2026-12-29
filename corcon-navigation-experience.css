@@ -1422,3 +1422,116 @@ body[data-theme$="-dark"] .sidebar .corcon-nav-search input{
 body[data-theme$="-dark"] .sidebar .corcon-nav-search input::placeholder{
   color:var(--color-text-secondary)!important;
 }
+
+
+/* COURSE CATALOGUE RESTORE
+   Use the active theme tokens for solid, readable surfaces. Avoid the tinted
+   translucent card treatment that made dark mode look washed out. */
+body[data-theme$="-dark"]{
+  background:var(--color-background)!important;
+  color:var(--color-text)!important;
+}
+body[data-theme$="-dark"] .app-header{
+  background:var(--color-surface)!important;
+  color:var(--color-text)!important;
+  border-bottom-color:var(--color-border)!important;
+}
+body[data-theme$="-dark"] .main-content,
+body[data-theme$="-dark"] .page-section{
+  color:var(--color-text)!important;
+}
+.page-section[data-corcon-department] :is(
+  .curriculum-summary,
+  .curriculum-course-card,
+  .curriculum-detail-card,
+  .lesson-panel,
+  .curriculum-module
+){
+  background:var(--color-surface)!important;
+  color:var(--color-text)!important;
+  border:1px solid var(--color-border)!important;
+  box-shadow:var(--shadow-subtle)!important;
+}
+.page-section[data-corcon-department] .curriculum-course-card{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-width:0;
+}
+.page-section[data-corcon-department] .curriculum-course-card::before,
+.page-section[data-corcon-department] .curriculum-course-card::after{
+  content:none!important;
+  display:none!important;
+}
+.page-section[data-corcon-department] :is(
+  .curriculum-heading h2,
+  .curriculum-summary h3,
+  .curriculum-course-card h3,
+  .curriculum-detail-card h2,
+  .curriculum-detail-card h3,
+  .curriculum-module summary
+){
+  color:var(--color-heading)!important;
+}
+.page-section[data-corcon-department] :is(
+  .curriculum-app,
+  .curriculum-course-card,
+  .curriculum-detail-card,
+  .curriculum-summary,
+  .curriculum-module,
+  .curriculum-lesson label
+){
+  color:var(--color-text)!important;
+}
+.page-section[data-corcon-department] :is(
+  .curriculum-meta,
+  .curriculum-course-card p,
+  .curriculum-lesson-description,
+  .curriculum-tags,
+  .curriculum-empty,
+  .curriculum-stat
+){
+  color:var(--color-text-secondary)!important;
+}
+.page-section[data-corcon-department] .curriculum-stat strong{
+  color:var(--color-heading)!important;
+}
+.page-section[data-corcon-department] :is(
+  .curriculum-toolbar input,
+  .curriculum-toolbar select,
+  .lesson-notes textarea
+){
+  background:var(--color-form-bg)!important;
+  color:var(--color-text)!important;
+  border-color:var(--color-border)!important;
+}
+.page-section[data-corcon-department] :is(
+  .curriculum-progress-track,
+  .dashboard-progress-track
+){
+  background:var(--color-surface-secondary)!important;
+}
+.page-section[data-corcon-department] .curriculum-progress-fill{
+  background:var(--color-primary)!important;
+}
+.page-section[data-corcon-department] .curriculum-button{
+  background:var(--color-primary)!important;
+  color:#fff!important;
+  border:1px solid var(--color-primary)!important;
+}
+body[data-theme$="-dark"] .page-section[data-corcon-department] .curriculum-button{
+  color:var(--color-background)!important;
+}
+.page-section[data-corcon-department] .curriculum-button.secondary{
+  background:var(--color-surface-secondary)!important;
+  color:var(--color-heading)!important;
+  border-color:var(--color-border)!important;
+}
+.page-section[data-corcon-department] .curriculum-module summary,
+.page-section[data-corcon-department] .curriculum-objectives{
+  background:var(--color-surface-secondary)!important;
+  color:var(--color-text)!important;
+}
+.page-section[data-corcon-department] .curriculum-lesson{
+  border-bottom-color:var(--color-border)!important;
+}
