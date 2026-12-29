@@ -24,6 +24,9 @@ const vocabularyExplorerSource = read("vocabulary-explorer.js");
 const academicRefinementStyles = read("corcon-academic-refinements.css");
 const pageHtml = read("index.html");
 const dashboardSource = read("dashboard.js");
+const roleExperienceSource = read("role-experience.js");
+const rolePortalEnhancementsSource = read("role-portal-enhancements.js");
+const rolePortalStyles = read("role-portal-enhancements.css");
 
 const silentConsole = { log() {}, info() {}, warn() {}, error() {} };
 const windowStub = {};
@@ -195,6 +198,26 @@ check(instituteSource.includes("pnra_corcon_institute_v1") &&
   instituteSource.includes("Methods Compass") &&
   instituteSource.includes("buildSearchIndex"),
   "CorCon Institute signature research features or private workspace persistence are incomplete.");
+check(rolePortalEnhancementsSource.includes("buildLearnerNavigation") &&
+  rolePortalEnhancementsSource.includes("learnerDashboard") &&
+  rolePortalEnhancementsSource.includes("isIndividualLearner"),
+  "Independent learners must receive their own self-directed navigation and dashboard.");
+check(roleExperienceSource.includes("teacherDashboard") &&
+  roleExperienceSource.includes("Your teaching workspace.") &&
+  roleExperienceSource.includes("rebuildTeacherNavigation"),
+  "Teachers must receive a teaching-first dashboard and classroom operations navigation.");
+check(roleExperienceSource.includes("setupStudent") &&
+  roleExperienceSource.includes("corcon-student-experience") &&
+  roleExperienceSource.includes('link.getAttribute("href") !== "#dashboard"'),
+  "Classroom students must remain in the restricted classroom portal.");
+check(roleExperienceSource.includes("developerLanding") &&
+  roleExperienceSource.includes("Administration, not coursework") &&
+  roleExperienceSource.includes("rebuildDeveloperNavigation"),
+  "Developers must receive a platform-operations workspace rather than a learner dashboard.");
+check(["academia-dark","botanical-dark","oxblood-dark","slate-dark","violet-dark"].every(theme =>
+  rolePortalStyles.includes('body[data-theme="' + theme + '"] .sidebar')) &&
+  rolePortalStyles.includes('body[data-theme$="-dark"] .corcon-role-hero'),
+  "All dark themes must preserve readable role navigation, dashboard surfaces, and text.");
 check(pageHtml.includes('id="corcon-institute-app"') &&
   pageHtml.includes('href="#corcon-institute"') &&
   pageHtml.includes("corcon-institute.css") &&
