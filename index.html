@@ -7,9 +7,9 @@
 
   <meta name="description" content="CorCon Academy: an interactive academic environment for psychology, neuroscience, research methods, statistics, and evidence-based inquiry.">
   <meta name="theme-color" content="#581b24">
-  <meta name="application-name" content="Cortex / Context | CorCon Academy">
+  <meta name="application-name" content="Cortex over Context | CorCon Academy">
 
-  <title>Cortex / Context | CorCon Academy</title>
+  <title>Cortex over Context | CorCon Academy</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,11 +25,11 @@
   <link rel="stylesheet" href="corcon-experience.css?v=corcon-experience-20261228">
   <link rel="stylesheet" href="role-experience.css?v=distinct-account-portals-20261228">
   <link rel="stylesheet" href="role-portal-enhancements.css?v=dark-role-surfaces-20261228">
-  <link rel="stylesheet" href="corcon-navigation-experience.css?v=all-workspaces-20261229">
+  <link rel="stylesheet" href="corcon-navigation-experience.css?v=vertical-wordmark-20261229">
 
   <!-- SUPABASE AUTHENTICATION BOOTSTRAP -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="supabase-auth.js?v=all-departments-fluid2-20261229" defer></script>
+  <script src="supabase-auth.js?v=vertical-wordmark-20261229" defer></script>
 </head>
 
 <body>
@@ -40,10 +40,12 @@
 
     <header class="app-header">
       <a class="brand" href="#dashboard">
-        <img class="brand-logo" src="https://sockznshoes.github.io/psychology-neuroscience-academy/corcon-cognitive-prism.webp?v=2" alt="Cortex / Context, CorCon">
+        <img class="brand-logo" src="https://sockznshoes.github.io/psychology-neuroscience-academy/corcon-cognitive-prism.webp?v=2" alt="CorCon Cognitive Prism emblem. The wordmark reads CORTEX stacked above CONTEXT.">
         <span class="brand-text">
-          <strong class="brand-line">CORTEX</strong>
-          <strong class="brand-line brand-line-secondary">CONTEXT</strong>
+          <span class="corcon-stacked-wordmark" aria-label="Cortex stacked above Context">
+            <strong>CORTEX</strong>
+            <strong>CONTEXT</strong>
+          </span>
           <small>ACADEMIC RESEARCH ACADEMY</small>
         </span>
       </a>
@@ -62,6 +64,10 @@
 
       <aside class="sidebar" id="academy-sidebar" aria-hidden="true">
         <button class="header-action" id="corcon-menu-close" type="button" style="margin:0 0 16px auto;display:flex">Close explorer ×</button>
+        <div class="corcon-sidebar-wordmark" aria-label="Cortex stacked above Context">
+          <span class="corcon-stacked-wordmark"><strong>CORTEX</strong><strong>CONTEXT</strong></span>
+          <small>CORCON ACADEMY</small>
+        </div>
         <div class="sidebar-heading">ACADEMY</div>
 
         <nav class="sidebar-navigation" id="academy-navigation" aria-label="Academy navigation">
@@ -350,7 +356,10 @@
       </section>
     </div>
     <footer class="app-footer">
-      <span>CORTEX / CONTEXT · CORCON ACADEMY</span>
+      <span class="corcon-footer-brand" aria-label="Cortex stacked above Context, CorCon Academy">
+        <span class="corcon-stacked-wordmark"><strong>CORTEX</strong><strong>CONTEXT</strong></span>
+        <span class="corcon-footer-brand-caption">CORCON ACADEMY</span>
+      </span>
       <span>INDEPENDENT ACADEMIC STUDY · 2026</span>
     </footer>
 
