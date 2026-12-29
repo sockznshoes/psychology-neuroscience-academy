@@ -62,7 +62,7 @@ The Inquiry Cycle connects course lessons, knowledge checks, research assignment
 
 ## Academic progression
 
-The current curriculum source baseline is 14 courses, 42 modules, and 103 lessons, with 343 unique vocabulary terms.
+The current curriculum source baseline is 14 courses, 42 modules, and 103 lessons, with 390 unique vocabulary terms, including a new 47-term advanced research expansion.
 
 Three newly added Research-level courses deepen the academy:
 
