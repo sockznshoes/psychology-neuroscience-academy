@@ -47,7 +47,7 @@
     "classroom-learning.js?v=fresh-discussion-status-check-20261228",
     "role-experience.js?v=distinct-account-portals-20261228",
     "role-portal-enhancements.js?v=dark-role-surfaces-20261228",
-    "corcon-navigation-experience.js?v=department-design-system-20261229"
+    "corcon-navigation-experience.js?v=guided-tour-flow-20261229"
   ];
 
   const nativeSet = Storage.prototype.setItem;
