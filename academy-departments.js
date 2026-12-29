@@ -729,7 +729,7 @@
   }
 
   function renderStatistics(){
-    const root=$("#statistics-app");if(!root)return;root.replaceChildren();
+    const root=$("#statistics-app");if(!root)return;delete root.dataset.pnraEnhanced;root.replaceChildren();
     const panel=document.createElement("section");panel.className="pnra-suite-panel";
     const heading=document.createElement("h2");heading.textContent="Descriptive statistics workbench";
     const intro=document.createElement("p");intro.textContent="Enter numeric observations separated by commas, semicolons, spaces, or line breaks. Choose whether the data represent a sample or a complete population. Quartiles use the median-of-halves method.";
@@ -1093,7 +1093,7 @@
       {name:"hypothesis",label:"Hypothesis",placeholder:"Your testable prediction"},
       {name:"method",label:"Design and methods",type:"textarea",placeholder:"Participants, variables, measures, procedure, and analysis"}
     ]);
-    const root=$("#research-app");if(!root)return;
+    const root=$("#research-app");if(!root)return;delete root.dataset.pnraEnhanced;
     const toolkit=document.createElement("section");toolkit.className="pnra-suite-panel";toolkit.style.marginTop="16px";
     const h=document.createElement("h2");h.textContent="Research design builder";
     const intro=document.createElement("p");intro.textContent="Turn an early idea into a structured study outline. This is a planning aid, not ethics approval or a substitute for supervision.";
@@ -1299,7 +1299,7 @@
   }
 
   function renderMaps(){
-    const root=$("#concept-maps-app");if(!root)return;root.replaceChildren();
+    const root=$("#concept-maps-app");if(!root)return;delete root.dataset.pnraEnhanced;root.replaceChildren();
     root.append(makeForm([{name:"title",label:"Map title",required:true},{name:"concepts",label:"Concepts (separate with commas)",required:true},{name:"relationship",label:"How are they connected?",type:"textarea",required:true}], "Create concept map",data=>{
       const maps=load("concept_maps",[]);maps.push({id:Date.now(),...data});save("concept_maps",maps);renderMaps();
     }));
@@ -1371,7 +1371,7 @@
   }
 
   function renderPlanner(){
-    const root=$("#planner-app");if(!root)return;root.replaceChildren();
+    const root=$("#planner-app");if(!root)return;delete root.dataset.pnraEnhanced;root.replaceChildren();
     root.append(makeForm([{name:"title",label:"Task or goal",required:true},{name:"date",label:"Target date",type:"date"},{name:"category",label:"Subject or project"},{name:"priority",label:"Priority",type:"select",options:[{value:"Normal",label:"Normal"},{value:"High",label:"High"},{value:"Low",label:"Low"}]},{name:"description",label:"Details",type:"textarea"}],"Add to planner",data=>{
       const tasks=mergePlannerTaskStores();tasks.push(normalizeAcademicTask({id:Date.now()+"-"+Math.random().toString(36).slice(2),...data,done:false,completed:false,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}));persistPlannerTaskStores(tasks);renderPlanner();
     }));
