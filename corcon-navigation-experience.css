@@ -15,7 +15,7 @@
 .application-layout{display:block;min-height:calc(100vh - var(--header-height))}
 .sidebar{position:fixed;z-index:500;top:0;bottom:0;left:0;width:min(370px,88vw);height:100dvh;padding:28px 22px 36px;background:linear-gradient(155deg,#f7f0e4 0%,#eee3d2 100%);border-right:1px solid rgba(168,135,85,.4);box-shadow:24px 0 70px rgba(35,25,20,.18);transform:translateX(-110%);visibility:hidden;transition:transform .48s var(--corcon-ease),visibility .48s;overscroll-behavior:contain}
 body.corcon-menu-open .sidebar{transform:translateX(0);visibility:visible}
-.sidebar::before{content:"CORTEX / CONTEXT";display:block;margin:0 8px 8px;color:var(--corcon-wine);font:600 11px var(--font-interface);letter-spacing:.2em}
+.sidebar::before{content:none;display:none}
 .sidebar::after{content:"TWO LENSES. ONE EVIDENCE TRAIL.";display:block;margin:24px 8px 0;padding-top:18px;border-top:1px solid rgba(168,135,85,.35);color:#887866;font:9px var(--font-interface);letter-spacing:.16em}
 .sidebar-heading{margin-top:22px;font-size:8px;letter-spacing:.2em}
 .sidebar-navigation{gap:5px}
@@ -1155,4 +1155,83 @@ body.pnra-reduced-motion .page-section[data-corcon-department] *{
   animation-duration:.01ms!important;
   animation-iteration-count:1!important;
   transition-duration:.01ms!important;
+}
+
+
+/* CorCon wordmark rule: CORTEX is always physically stacked above CONTEXT. */
+.corcon-stacked-wordmark{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:1px;
+  margin:0;
+  color:var(--corcon-wine,#581b24);
+  font-family:var(--font-heading,Georgia,serif);
+  line-height:.94;
+  text-align:left;
+  text-decoration:none;
+  white-space:nowrap;
+  vertical-align:middle;
+}
+.corcon-stacked-wordmark>strong{
+  display:block;
+  margin:0;
+  color:inherit;
+  font:700 10px/.96 var(--font-heading,Georgia,serif);
+  letter-spacing:.16em;
+  white-space:nowrap;
+}
+.brand-text{align-items:flex-start;gap:4px}
+.brand-text .corcon-stacked-wordmark>strong{font-size:11px;letter-spacing:.145em}
+.brand-text>small{margin-top:1px}
+
+.corcon-sidebar-wordmark{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin:0 8px 17px;
+  padding:8px 5px 15px;
+  border-bottom:1px solid rgba(168,135,85,.34);
+}
+.corcon-sidebar-wordmark .corcon-stacked-wordmark>strong{font-size:12px;letter-spacing:.17em}
+.corcon-sidebar-wordmark>small{
+  color:#887866;
+  font:700 8px/1.5 var(--font-interface);
+  letter-spacing:.15em;
+}
+.corcon-footer-brand{display:inline-flex;align-items:center;gap:12px}
+.corcon-footer-brand .corcon-stacked-wordmark>strong{font-size:8px;letter-spacing:.16em}
+.corcon-footer-brand-caption{color:#887866;font:700 8px/1.4 var(--font-interface);letter-spacing:.13em}
+.corcon-entry-wordmark{align-items:center;margin:0 auto 10px}
+.corcon-entry-wordmark>strong{font-size:clamp(14px,2vw,17px);letter-spacing:.2em}
+.corcon-entry-footer{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  flex-wrap:wrap;
+}
+.corcon-entry-footer .corcon-stacked-wordmark{align-items:center}
+.corcon-entry-footer .corcon-stacked-wordmark>strong{font-size:8px;letter-spacing:.15em}
+.corcon-entry-footer-caption{color:#8a7770;font:700 9px/1.4 system-ui,sans-serif;letter-spacing:.13em}
+.corcon-auth-wordmark{align-items:center;margin:0 auto 12px}
+.corcon-auth-wordmark>strong{font-size:12px;letter-spacing:.2em}
+.corcon-role-brandline{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  flex-wrap:wrap;
+}
+.corcon-role-brandline .corcon-stacked-wordmark>strong{font-size:8px;letter-spacing:.16em}
+.corcon-role-brandline>span:last-child{display:inline-block}
+.pnra3d-novel-brand.corcon-role-brandline{display:flex;align-items:center;gap:10px}
+.pnra3d-novel-brand .corcon-stacked-wordmark{color:#d9b878}
+.pnra3d-novel-brand .corcon-stacked-wordmark>strong{color:inherit;font:700 8px/.96 system-ui;letter-spacing:.13em}
+@media(max-width:999px){
+  .corcon-sidebar-wordmark{margin:0 6px 16px;padding-bottom:13px}
+  .corcon-footer-brand{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .corcon-stacked-wordmark{transition:none}
 }
