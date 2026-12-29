@@ -12,7 +12,7 @@
   });
 
   const APP_SCRIPTS = [
-    "script.js?v=integrated-workspace-routing-20261229",
+    "script.js?v=portfolio-route-registration-20261229",
     "dashboard.js?v=learning-overview-course-cards-20261229",
     "curriculum.js?v=corcon-research-video-resource-shelf-20261229",
     "learner-progress-sync.js?v=clear-progress-fix-20261226",
