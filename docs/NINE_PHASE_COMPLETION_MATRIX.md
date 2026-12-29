@@ -39,11 +39,11 @@ The curriculum contains **14 courses, 42 modules, and 103 lessons**. The 27 new 
 
 **Status: Implemented**
 
-The vocabulary catalogue contains **343 unique terms across its existing categories and four academic levels**. Learners can study interactive flip cards, review definitions and examples, mark terms for review, and use spaced-repetition sessions.
+The vocabulary catalogue contains **390 unique terms across 17 subject categories and four academic levels**. A new 47-term CorCon Research expansion adds advanced terminology in causal inference, longitudinal analysis, Bayesian modeling, psychometrics, prevention implementation, research integrity, and systems neuroscience. Learners can study interactive flip cards, review definitions and examples, mark terms for review, and use spaced-repetition sessions.
 
 **Where it appears:** Vocabulary Explorer, Flashcard Studio, and lesson Study panels.
 
-**Evidence:** `vocabulary.js`, `vocabulary-expanded.js`, `vocabulary-practice.js`, and `lesson-flashcards.js`.
+**Evidence:** `vocabulary.js`, `vocabulary-expanded.js`, `vocabulary-research-expansion.js`, `vocabulary-practice.js`, and `lesson-flashcards.js`.
 
 ## Phase 5: Embedded video learning and interactive checkpoints
 
