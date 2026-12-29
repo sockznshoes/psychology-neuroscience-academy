@@ -385,3 +385,55 @@ body.corcon-tour-open{overflow:hidden}
  .corcon-route-detail.is-changing{animation:none}
  .corcon-route-node,.corcon-route-map::after{transition:none}
 }
+
+
+/* Department interiors: related spaces create a visible lateral learning path. */
+.corcon-related-spaces{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(170px,.72fr) minmax(0,2fr);
+  gap:20px;
+  align-items:center;
+  margin:0 0 38px;
+  padding:17px 20px;
+  border:1px solid rgba(168,135,85,.23);
+  border-radius:11px;
+  background:linear-gradient(105deg,rgba(255,253,248,.85),rgba(242,233,219,.65));
+  animation:corcon-related-enter .48s var(--corcon-ease) both;
+}
+@keyframes corcon-related-enter{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.corcon-related-heading{display:flex;flex-direction:column;gap:5px}
+.corcon-related-heading .eyebrow{margin:0;color:#9a8058;font-size:8px;letter-spacing:.17em}
+.corcon-related-heading strong{color:#4d292c;font:600 17px/1.3 var(--font-heading)}
+.corcon-related-heading>span{margin-top:3px;color:#a18d72;font:700 8px var(--font-interface);letter-spacing:.13em}
+.corcon-related-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.corcon-related-link{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;
+  min-height:56px;align-items:center;padding:10px 11px;
+  border:1px solid rgba(168,135,85,.22);border-radius:8px;
+  background:rgba(255,253,248,.68);text-decoration:none;
+  transition:transform .25s var(--corcon-ease),border-color .25s,background .25s,box-shadow .25s;
+}
+.corcon-related-link:hover{transform:translateY(-3px);border-color:rgba(168,135,85,.66);background:#fffdf8;box-shadow:0 9px 20px rgba(48,39,32,.07)}
+.corcon-related-number{color:#a38b66;font:600 9px var(--font-interface);font-variant-numeric:tabular-nums}
+.corcon-related-link strong{min-width:0;overflow:hidden;color:#5a2a31;font:600 11px/1.4 var(--font-interface);text-overflow:ellipsis}
+.corcon-related-arrow{color:#a88755;font-size:15px;transition:transform .25s var(--corcon-ease)}
+.corcon-related-link:hover .corcon-related-arrow{transform:translate(2px,-2px)}
+.corcon-related-link:focus-visible{outline:2px solid #a88755;outline-offset:3px}
+@media(max-width:1050px){
+ .corcon-related-spaces{grid-template-columns:1fr;gap:13px}
+ .corcon-related-heading{flex-direction:row;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+ .corcon-related-heading>span{margin-top:0}
+}
+@media(max-width:620px){
+ .corcon-related-spaces{margin-bottom:28px;padding:15px}
+ .corcon-related-list{grid-template-columns:1fr;gap:6px}
+ .corcon-related-link{min-height:49px;padding:9px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .corcon-related-spaces{animation:none}
+ .corcon-related-link,.corcon-related-arrow{transition:none}
+}
