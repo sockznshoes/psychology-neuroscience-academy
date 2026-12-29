@@ -19,7 +19,7 @@ const chemicals=[
 ["Glutamate","A principal excitatory neurotransmitter in much of the adult brain.","Central to synaptic plasticity and communication, with effects shaped by receptor subtype and location."],
 ["Norepinephrine","Arousal, vigilance, attention, and adaptive responses to changing demands.","Effects vary with concentration, receptor distribution, and task context."]
 ];
-let db,user,projects=[],evidence=[],notes=[],portfolio=[],publications=[],progress,profile,selectedProject=null;
+let db,user,projects=[],evidence=[],notes=[],portfolio=[],publications=[],progress,profile,selectedProject=null,initializing=false,initialized=false;
 const say=(root,msg,kind="info")=>{const n=$(".cx-status",root);if(n){n.textContent=msg;n.dataset.kind=kind;}};
 const summary=()=>'<div class="cx-metrics"><div><strong>'+projects.length+'</strong><span>Projects</span></div><div><strong>'+evidence.length+'</strong><span>Evidence records</span></div><div><strong>'+notes.length+'</strong><span>Fieldnotes</span></div><div><strong>'+portfolio.length+'</strong><span>Portfolio items</span></div></div>';
 async function loadData(){
@@ -39,7 +39,7 @@ async function loadData(){
 }
 function renderPathway(root){
  const done=new Set(progress.completed_steps||[]),pct=Math.round(done.size/7*100);
- root.innerHTML='<div class="cx-hero"><div><p class="cx-eyebrow">CORCON RESEARCH PATHWAY</p><h2>From curiosity to defensible research.</h2><p>Move through the seven stages of the CorCon Inquiry Cycle. Your progress is private and saved to your account.</p></div><div class="cx-progress-ring" style="--cx-progress:'+pct+'%"><strong>'+pct+'%</strong><span>complete</span></div></div><section class="cx-panel cx-curriculum-bridge"><p class="cx-eyebrow">ADVANCED RESEARCH CURRICULUM</p><h3>Build the methods behind the project</h3><div class="cx-course-links"><a href="#curriculum"><strong>Advanced Research Design & Methodology</strong><span>Constructs, validity, sampling, causal inference, qualitative and mixed methods.</span></a><a href="#curriculum"><strong>Quantitative Analysis & Statistical Modeling</strong><span>Estimation, effect sizes, regression, missing data, power, and meta-analysis.</span></a><a href="#curriculum"><strong>Prevention Science & Program Evaluation</strong><span>Etiology, intervention theory, implementation, and outcome evaluation.</span></a></div></section>'+summary()+'<div class="cx-stage-grid">'+stages.map((s,i)=>'<button class="cx-stage '+(done.has(s[0])?'is-complete':'')+'" data-stage="'+s[0]+'" type="button"><span>0'+(i+1)+'</span><div><h3>'+s[1]+'</h3><p>'+s[2]+'</p><small>'+(done.has(s[0])?'COMPLETED':'OPEN STAGE')+'</small></div></button>').join("")+'</div><section class="cx-stage-detail"><p class="cx-eyebrow">SELECTED INQUIRY STAGE</p><h3 data-title>Frame</h3><p data-copy>'+stages[0][2]+'</p><div class="cx-stage-actions"><button class="cx-primary" data-toggle type="button">Mark stage complete</button><a class="cx-secondary" href="#project-studio">Open Project Studio ↗</a></div></section><p class="cx-status" role="status"></p>';
+ root.innerHTML='<div class="cx-hero"><div><p class="cx-eyebrow">CORCON RESEARCH PATHWAY</p><h2>From curiosity to defensible research.</h2><p>Move through the seven stages of the CorCon Inquiry Cycle. Your progress is private and saved to your account.</p></div><div class="cx-progress-ring" style="--cx-progress:'+pct+'%"><strong>'+pct+'%</strong><span>complete</span></div></div><section class="cx-panel cx-curriculum-bridge"><p class="cx-eyebrow">ADVANCED RESEARCH CURRICULUM</p><h3>Build the methods behind the project</h3><div class="cx-course-links"><a href="#curriculum"><strong>Advanced Research Design & Methodology</strong><span>Constructs, validity, sampling, causal inference, qualitative and mixed methods.</span></a><a href="#curriculum"><strong>Quantitative Analysis & Statistical Modeling</strong><span>Estimation, effect sizes, regression, missing data, power, and meta-analysis.</span></a><a href="#curriculum"><strong>Prevention Science & Program Evaluation</strong><span>Etiology, intervention theory, implementation, and outcome evaluation.</span></a><a href="#curriculum"><strong>Research Integrity & Open Science</strong><span>Preregistration, reproducibility, measurement fairness, missing-data reasoning, and publication bias.</span></a></div></section>'+summary()+'<div class="cx-stage-grid">'+stages.map((s,i)=>'<button class="cx-stage '+(done.has(s[0])?'is-complete':'')+'" data-stage="'+s[0]+'" type="button"><span>0'+(i+1)+'</span><div><h3>'+s[1]+'</h3><p>'+s[2]+'</p><small>'+(done.has(s[0])?'COMPLETED':'OPEN STAGE')+'</small></div></button>').join("")+'</div><section class="cx-stage-detail"><p class="cx-eyebrow">SELECTED INQUIRY STAGE</p><h3 data-title>Frame</h3><p data-copy>'+stages[0][2]+'</p><div class="cx-stage-actions"><button class="cx-primary" data-toggle type="button">Mark stage complete</button><a class="cx-secondary" href="#project-studio">Open Project Studio ↗</a></div></section><p class="cx-status" role="status"></p>';
  let chosen=stages.find(s=>s[0]===progress.current_step)||stages[0];
  const refresh=()=>{root.querySelector("[data-title]").textContent=chosen[1];root.querySelector("[data-copy]").textContent=chosen[2];root.querySelector("[data-toggle]").textContent=done.has(chosen[0])?"Mark stage incomplete":"Mark stage complete";};
  root.querySelectorAll("[data-stage]").forEach(b=>b.addEventListener("click",()=>{chosen=stages.find(s=>s[0]===b.dataset.stage);root.querySelectorAll("[data-stage]").forEach(x=>x.classList.toggle("is-selected",x===b));refresh();}));
@@ -87,11 +87,24 @@ function mount(){
  if(!nav.dataset.cxExpansion){nav.dataset.cxExpansion="true";const alreadyPresent=pages.every(p=>nav.querySelector('a[href="#'+p[0]+'"]'));if(!alreadyPresent){const h=document.createElement("div");h.className="sidebar-heading";h.textContent="RESEARCH DEVELOPMENT";nav.append(h);pages.forEach((p,i)=>{const a=document.createElement("a");a.className="nav-link";a.href="#"+p[0];const n=document.createElement("span");n.textContent=String(i+21).padStart(2,"0");a.append(n,document.createTextNode(p[2]));nav.append(a);});}}
 }
 async function initialize(){
- if(document.documentElement.dataset.cxExpansion==="ready")return;document.documentElement.dataset.cxExpansion="ready";mount();
+ if(initialized||initializing)return;
+ initializing=true;
+ mount();
  const roots={pathway:$("#research-pathway-app"),projects:$("#project-studio-app"),brain:$("#neuroscience-explorer-app"),journal:$("#journal-center-app"),profile:$("#researcher-profile-app"),notes:$("#fieldnotes-app")};
- try{await loadData();renderPathway(roots.pathway);renderProjects(roots.projects);renderBrain(roots.brain);renderJournal(roots.journal);renderProfile(roots.profile);renderNotes(roots.notes);}
- catch(error){Object.values(roots).forEach(r=>{if(r)r.innerHTML='<div class="cx-migration-notice"><p class="cx-eyebrow">DATABASE SETUP REQUIRED</p><h2>Connect your private research workspaces.</h2><p>Migration 026 must be applied before projects, notes, progress, and publications can be saved. Your existing academy data has not been changed.</p><p class="cx-status" role="status">'+esc(error.message)+'</p></div>';});console.warn("[CorCon academic expansion]",error);}
  window.CorConAcademicExpansion={refresh:initialize,getCounts:()=>({projects:projects.length,evidence:evidence.length,fieldnotes:notes.length,portfolio:portfolio.length,publications:publications.length})};
+ try{
+  await loadData();
+  renderPathway(roots.pathway);renderProjects(roots.projects);renderBrain(roots.brain);renderJournal(roots.journal);renderProfile(roots.profile);renderNotes(roots.notes);
+  initialized=true;
+  document.documentElement.dataset.cxExpansion="ready";
+ }catch(error){
+  Object.values(roots).forEach(r=>{
+   if(!r)return;
+   r.innerHTML='<div class="cx-migration-notice"><p class="cx-eyebrow">DATABASE SETUP REQUIRED</p><h2>Connect your private research workspaces.</h2><p>Migration 026 must be applied before projects, notes, progress, and publications can be saved. Your existing academy data has not been changed.</p><p class="cx-status" role="status">'+esc(error.message)+'</p><button class="cx-primary" type="button" data-cx-retry>Retry workspace connection</button></div>';
+   r.querySelector("[data-cx-retry]")?.addEventListener("click",initialize);
+  });
+  console.warn("[CorCon academic expansion]",error);
+ }finally{initializing=false;}
 }
 document.addEventListener("corcon:academy-ready",initialize,{once:true});
 })();
