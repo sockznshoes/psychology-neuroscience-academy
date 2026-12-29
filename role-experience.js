@@ -119,7 +119,7 @@
     section.innerHTML = `
       <header class="corcon-role-hero corcon-role-hero--teacher">
         <div class="corcon-role-hero-copy">
-          <p class="eyebrow">CORTEX / CONTEXT · EDUCATOR PORTAL</p>
+          <p class="eyebrow corcon-role-brandline"><span class="corcon-stacked-wordmark" aria-label="Cortex stacked above Context"><strong>CORTEX</strong><strong>CONTEXT</strong></span><span>EDUCATOR PORTAL</span></p>
           <p class="corcon-role-kicker">TEACHING & CLASSROOM LEADERSHIP</p>
           <h1>Your teaching workspace.</h1>
           <p>Plan instruction, guide discussion, review student work, and understand how your classrooms are progressing. Your workspace is organized around teaching, not personal study tracking.</p>
@@ -191,7 +191,7 @@
     section.innerHTML = `
       <header class="corcon-role-hero corcon-role-hero--developer">
         <div class="corcon-role-hero-copy">
-          <p class="eyebrow">CORTEX / CONTEXT · RESTRICTED ADMINISTRATION</p>
+          <p class="eyebrow corcon-role-brandline"><span class="corcon-stacked-wordmark" aria-label="Cortex stacked above Context"><strong>CORTEX</strong><strong>CONTEXT</strong></span><span>RESTRICTED ADMINISTRATION</span></p>
           <p class="corcon-role-kicker">PLATFORM OPERATIONS</p>
           <h1>CorCon Control Center.</h1>
           <p>Maintain the academy, oversee account access, review teacher applications, and monitor the platform's academic infrastructure.</p>
