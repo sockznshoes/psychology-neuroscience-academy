@@ -43,3 +43,19 @@ The three Research-level courses now surface curated external video and lecture 
 | Prevention Science and Program Evaluation | [Prevention Learning Portal: What Is Prevention Science?](https://plp.psu.edu/resource/what-is-prevention-science/); [UCSF Implementation Science Mini-Course](https://epibiostat.ucsf.edu/implementation-science-mini-introductory-course); [Prevention Learning Portal: The Process of Prevention](https://plp.psu.edu/resource/the-process-of-prevention/); [Prevention Centre systems-change presentation](https://preventioncentre.org.au/resources/developing-a-prevention-systems-change-framework/) | Prevention foundations, implementation frameworks, evaluation, and systems-level translation |
 
 The resource collections are deliberately attached as external academic links rather than assigned invented YouTube IDs. They are useful starting points, but a course-level collection is not a substitute for an individual recording selected for each lesson. The embedded video catalogue remains at 64 lessons, 225 recordings, and 751 linked checkpoint questions. The 27 Research-level lessons remain outside that embedded-video count until a specific recording, source metadata, and topic-aligned checkpoint sequence have been individually reviewed.
+
+
+## Research-level individual video batch 1 (December 29, 2026)
+
+Four individually identified recordings have been added to three Research-level lesson records:
+
+| Lesson | Recording | Verification | Checkpoints |
+|---|---|---|---|
+| Qualitative Research, Reflexivity, and Credibility | [Yale: What Is Qualitative Research (Module 1)](https://www.youtube.com/watch?v=wbdN_sLWl88) | [Yale School of Medicine course page](https://medicine.yale.edu/media-player/module-1-fundamentals-of-qualitative-research-methods-what-is-qualitative-research/) and [Yale series description](https://globalhealthsocialscience.tghn.org/articles/fundamentals-qualitative-research-methods-series-videos-yale-university/) | Four estimated, topic-aligned checkpoints |
+| Theory-Driven Questions and Conceptual Models | [Yale: Developing a Qualitative Research Question (Module 2)](https://www.youtube.com/watch?v=_0HxMpJsm0I) | [Yale School of Medicine course page](https://medicine.yale.edu/media-player/module-2-fundamentals-of-qualitative-research-methods-developing-a-qualitative-research-question/) | Four estimated, topic-aligned checkpoints |
+| Qualitative Research, Reflexivity, and Credibility | [Yale: Scientific Rigor (Module 6)](https://www.youtube.com/watch?v=7m0LVHK8a94) | [Yale School of Medicine course page](https://medicine.yale.edu/media-player/module-6-fundamentals-of-qualitative-research-methods-scientific-rigor/) | Four estimated, topic-aligned checkpoints |
+| Risk Factors, Protective Factors, and Developmental Pathways | [Colorado State University: What Is Prevention Science?](https://www.youtube.com/watch?v=P1NqouyANss) | [Colorado State University Prevention Research Center](https://www.chhs.colostate.edu/prc/) and [Prevention Learning Portal resource entry](https://plp.psu.edu/resource/what-is-prevention-science/) | Four estimated, topic-aligned checkpoints |
+
+Each new recording has three multiple-choice questions and one written-response prompt. Checkpoints are marked estimated because the cited public pages establish the recording and its subject matter but do not provide publisher chapter timestamps. The anchors are approximate instructional placements and require live playback review before they can be described as verified chapter markers.
+
+This batch adds four unique recordings and 16 checkpoint questions. The video-integrated curriculum scope increases from 64 to 67 lessons. The other 24 Research-level lessons still need individual recording selection and aligned checkpoints.
