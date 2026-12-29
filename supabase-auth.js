@@ -14,7 +14,7 @@
   const APP_SCRIPTS = [
     "script.js?v=teacher-destination-routes-20261226",
     "dashboard.js?v=role-specific-dashboard-20261228",
-    "curriculum.js?v=corcon-research-institute-20261228",
+    "curriculum.js?v=corcon-research-video-resource-shelf-20261229",
     "learner-progress-sync.js?v=clear-progress-fix-20261226",
     "lesson-experience.js?v=course-overview-navigation-20261228",
     "lesson-application.js",
