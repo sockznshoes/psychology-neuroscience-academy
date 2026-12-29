@@ -707,48 +707,19 @@
     ".cci-evidence-card",".cci-journal-card",".cci-note-card",".cci-method-card",
     ".pnra-library-card",".corcon-role-action",".corcon-role-section"
   ].join(",");
-  let flowObserver=null;
-
   function prepareFlowMotion(section){
-    if(!section || section.hidden)return;
+    if(!section || section.hidden || section.dataset.corconFlowPrepared==="true")return;
+    section.dataset.corconFlowPrepared="true";
     const reduced=Boolean(
       window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ||
       document.body.classList.contains("pnra-reduced-motion")
     );
-    if(!reduced && !flowObserver && "IntersectionObserver" in window){
-      flowObserver=new IntersectionObserver(entries=>{
-        entries.forEach(entry=>{
-          if(!entry.isIntersecting)return;
-          entry.target.classList.add("is-in-view");
-          flowObserver.unobserve(entry.target);
-        });
-      },{threshold:.08,rootMargin:"0px 0px -38px 0px"});
-    }
-    $$(flowSurfaceSelector,section).forEach((node,index)=>{
+    $(flowSurfaceSelector,section).forEach((node,index)=>{
       if(node.dataset.corconFlowMotion==="true")return;
       node.dataset.corconFlowMotion="true";
-      node.classList.add("corcon-flow-reveal");
-      node.style.setProperty("--corcon-flow-delay",Math.min(index%7,6)*48+"ms");
-      if(reduced || !flowObserver)node.classList.add("is-in-view");
-      else flowObserver.observe(node);
+      node.classList.add("corcon-flow-reveal","is-in-view");
+      node.style.setProperty("--corcon-flow-delay",reduced?"0ms":Math.min(index%4,3)*24+"ms");
     });
-  }
-
-  function observeFlowContent(){
-    const main=$("#main-content");
-    if(!main || !("MutationObserver" in window))return;
-    const observer=new MutationObserver(()=>{
-      const active=$(".page-section:not([hidden])",main);
-      if(active){
-        prepareFlowMotion(active);
-        const toolbar=$(":scope > .corcon-department-controlbar",active);
-        if(toolbar){
-          refreshDepartmentTopics(active,toolbar);
-          renderPinnedSpaces(toolbar,getLinks());
-        }
-      }
-    });
-    observer.observe(main,{childList:true,subtree:true});
   }
 
   function prepareDepartments(){
@@ -818,7 +789,6 @@
     if(section){
       const direction=previousRouteIndex===null || index>=previousRouteIndex ? "forward" : "backward";
       section.classList.remove("corcon-page-refresh","corcon-flow-enter-forward","corcon-flow-enter-backward");
-      void section.offsetWidth;
       section.classList.add("corcon-flow-enter-"+direction);
       section.setAttribute("data-flow-direction",direction);
     }
@@ -938,7 +908,6 @@
   prepareDepartments();
   prepareWorkspaceConsolidation();
   prepareToolWorkspaces();
-  observeFlowContent();
   window.addEventListener("resize",()=>menu(false),{passive:true});
   window.addEventListener("hashchange",updateRoute);
   document.addEventListener("corcon:academy-ready",()=>{
