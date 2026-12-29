@@ -260,12 +260,6 @@
     planner:["notebook","analytics","curriculum"],
     analytics:["examinations","planner","statistics"],
     portfolio:["notebook","research","corcon-institute"],
-    "research-pathway":["project-studio","curriculum","corcon-institute"],
-    "project-studio":["research-pathway","research","journal-center"],
-    fieldnotes:["project-studio","researcher-profile","notebook"],
-    "journal-center":["academic-library","project-studio","researchers"],
-    "researcher-profile":["portfolio","research-pathway","journal-center"],
-    "neuroscience-explorer":["neuroscience","brain-atlas","research"],
     settings:["dashboard","portfolio","notebook"],
     "developer-dashboard":["analytics","settings","dashboard"]
   };
