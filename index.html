@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="corcon-experience.css?v=corcon-experience-20261228">
   <link rel="stylesheet" href="role-experience.css?v=distinct-account-portals-20261228">
   <link rel="stylesheet" href="role-portal-enhancements.css?v=dark-role-surfaces-20261228">
+  <link rel="stylesheet" href="corcon-navigation-experience.css?v=scholarly-navigation-motion-20261229">
 
   <!-- SUPABASE AUTHENTICATION BOOTSTRAP -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
@@ -47,18 +48,21 @@
         </span>
       </a>
 
-      <div class="header-status">
-        <span class="status-indicator"></span>
-        ACADEMIC WORKSPACE
+      <div class="header-actions">
+        <div class="header-status"><span class="status-indicator"></span> ACADEMIC WORKSPACE</div>
+        <button class="header-action" id="corcon-menu-toggle" type="button" aria-controls="academy-sidebar" aria-expanded="false"><span class="action-glyph">☷</span> Explore</button>
+        <button class="header-action header-action--search" id="corcon-search-toggle" type="button" aria-label="Search departments"><span class="action-glyph">⌕</span><span class="search-label">Find a space</span><kbd>Ctrl K</kbd></button>
       </div>
     </header>
 
+    <div class="corcon-nav-backdrop" id="corcon-nav-backdrop" aria-hidden="true"></div>
     <div class="application-layout">
 
-      <aside class="sidebar">
+      <aside class="sidebar" id="academy-sidebar" aria-hidden="true">
+        <button class="header-action" id="corcon-menu-close" type="button" style="margin:0 0 16px auto;display:flex">Close explorer ×</button>
         <div class="sidebar-heading">ACADEMY</div>
 
-        <nav class="sidebar-navigation" aria-label="Academy navigation">
+        <nav class="sidebar-navigation" id="academy-navigation" aria-label="Academy navigation">
 
           <a href="#dashboard" class="nav-link active"><span>01</span> Dashboard</a>
           <a href="#curriculum" class="nav-link"><span>02</span> Curriculum</a>
@@ -100,6 +104,14 @@
       <main id="main-content" class="main-content">
 
         <section id="dashboard" class="page-section">
+          <div class="corcon-welcome-band">
+            <div class="corcon-welcome-copy">
+              <p class="eyebrow">INDEPENDENT SCHOLARSHIP · SELF-DIRECTED LEARNING</p>
+              <h2>Your research journey, on your terms.</h2>
+              <p>Build a personal path through psychology and neuroscience. Explore the curriculum, develop research skills, and connect evidence across disciplines at your own pace.</p>
+            </div>
+            <aside class="corcon-welcome-aside"><strong>AN ACADEMY BUILT AROUND INQUIRY</strong><span>Move between learning, evidence, methods, and original research without losing the thread of your work.</span></aside>
+          </div>
           <p class="eyebrow">INDEPENDENT ACADEMIC STUDY</p>
 
           <h1 class="corecon-display">
@@ -140,6 +152,13 @@
               <h2>Scientific Workspace</h2>
               <p>Literature reviews, research projects, statistics, and academic notes.</p>
             </article>
+          </div>
+
+          <div class="corcon-pathways" aria-label="Explore academic pathways">
+            <a class="corcon-pathway" href="#curriculum"><small>01 / LEARN</small><strong>Build foundations</strong><span>Courses & structured study ↗</span></a>
+            <a class="corcon-pathway" href="#library"><small>02 / EXPLORE</small><strong>Follow the evidence</strong><span>Lectures & learning library ↗</span></a>
+            <a class="corcon-pathway" href="#corcon-institute"><small>03 / INVESTIGATE</small><strong>Think like a researcher</strong><span>CorCon research environment ↗</span></a>
+            <a class="corcon-pathway" href="#notebook"><small>04 / DEVELOP</small><strong>Keep your thinking</strong><span>Notes & academic workspace ↗</span></a>
           </div>
 
           <div class="section-introduction">
@@ -302,6 +321,20 @@
 
       </main>
     </div>
+
+    <div class="corcon-command-overlay" id="corcon-command-overlay" aria-hidden="true">
+      <section class="corcon-command-panel" role="dialog" aria-modal="true" aria-label="Find an academic department">
+        <div class="corcon-command-top"><span aria-hidden="true">⌕</span><input id="corcon-command-input" type="search" placeholder="Search departments, tools, and learning spaces..." autocomplete="off"><button class="header-action" id="corcon-command-close" type="button">Esc</button></div>
+        <p class="corcon-command-hint">JUMP TO A DEPARTMENT</p><div class="corcon-command-results" id="corcon-command-results" role="listbox"></div>
+      </section>
+    </div>
+    <nav class="corcon-mobile-dock" aria-label="Quick navigation">
+      <button class="corcon-dock-button" type="button" data-action="home" aria-label="Dashboard">⌂</button>
+      <span class="corcon-dock-label" id="corcon-dock-label">Dashboard</span>
+      <button class="corcon-dock-button" type="button" data-action="menu" aria-label="Explore departments">☷</button>
+      <button class="corcon-dock-button" type="button" data-action="search" aria-label="Search departments">⌕</button>
+      <button class="corcon-dock-button" type="button" data-action="top" aria-label="Back to top">↑</button>
+    </nav>
 
     <footer class="app-footer">
       <span>CORTEX / CONTEXT · CORCON ACADEMY</span>
