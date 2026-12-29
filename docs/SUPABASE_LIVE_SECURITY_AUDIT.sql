@@ -305,7 +305,7 @@ where n.nspname = 'public'
 order by c.relname;
 
 -- 12. Inspect unsafe default privileges for future public tables created by
--- the postgres migration owner. After migration 027, this query should return
+-- the postgres migration owner. After migration 028, this query should return
 -- zero rows for anon/authenticated TRUNCATE and TRIGGER grants.
 select
   pg_get_userbyid(d.defaclrole) as creator_role,
