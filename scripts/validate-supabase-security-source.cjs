@@ -34,7 +34,14 @@ const expectedTables = [
   "corcon_learner_progress",
   "corcon_learner_notes",
   "corcon_student_lesson_progress",
-  "corcon_student_lesson_responses"
+  "corcon_student_lesson_responses",
+  "corcon_pathway_progress",
+  "corcon_research_projects",
+  "corcon_research_evidence",
+  "corcon_research_fieldnotes",
+  "corcon_researcher_profiles",
+  "corcon_portfolio_items",
+  "corcon_publication_records"
 ];
 
 const allSql = sources.map(item => item.source).join("\n");
@@ -241,6 +248,36 @@ if (!assessmentDefinitionWriteMigration) {
   ];
   for (const guard of requiredGuards) {
     if (!source.includes(guard)) fail("Migration 021 is missing an assessment-definition write guard: " + guard);
+  }
+}
+
+const researchWorkspaceMigration = sources.find(item => item.file.startsWith("202612290026_"));
+if (!researchWorkspaceMigration) {
+  fail("Research workspace migration 026 is missing.");
+} else {
+  const source = researchWorkspaceMigration.source.toLowerCase().replace(/\\s+/g, " ");
+  const researchTables = [
+    "corcon_pathway_progress",
+    "corcon_research_projects",
+    "corcon_research_evidence",
+    "corcon_research_fieldnotes",
+    "corcon_researcher_profiles",
+    "corcon_portfolio_items",
+    "corcon_publication_records"
+  ];
+  for (const table of researchTables) {
+    if (!source.includes("alter table public." + table + " enable row level security")) {
+      fail("Migration 026 must enable RLS on the private research workspace table: " + table);
+    }
+    if (!new RegExp("create policy\\\\s+\\\\w+\\\\s+on public\\\\." + table + "\\\\b").test(source)) {
+      fail("Migration 026 must create an owner-scoped policy for: " + table);
+    }
+  }
+  if (!source.includes("revoke all on public.corcon_pathway_progress") ||
+      !source.includes("from anon,public") ||
+      !source.includes("grant select,insert,update,delete on public.corcon_pathway_progress") ||
+      !source.includes("to authenticated")) {
+    fail("Migration 026 must revoke anonymous/PUBLIC table access and grant explicit authenticated CRUD on research workspaces.");
   }
 }
 
