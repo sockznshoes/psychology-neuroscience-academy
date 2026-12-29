@@ -171,7 +171,7 @@ The current source baseline is 14 courses, 42 modules, 103 structured lessons, a
 - Quantitative Analysis and Statistical Modeling: 10 lessons.
 - Prevention Science and Program Evaluation: 9 lessons.
 
-Every new lesson includes learning objectives, an instructional introduction, at least three teaching sections, an applied example, key takeaways, vocabulary, and an explained four-option knowledge check. The lesson quiz engine registers four additional practice questions per new lesson, for 108 lesson-aligned items.
+Every new lesson includes learning objectives, an instructional introduction, at least three teaching sections, an applied example, key takeaways, vocabulary, and an explained four-option knowledge check. The lesson quiz engine registers six lesson-aligned questions per Research-level lesson, including two applied scenario questions, for 162 items across the 27 lessons.
 
 ### The CorCon Inquiry Cycle
 
