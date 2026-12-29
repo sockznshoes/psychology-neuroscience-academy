@@ -12,7 +12,7 @@
   });
 
   const APP_SCRIPTS = [
-    "script.js?v=teacher-destination-routes-20261226",
+    "script.js?v=vertical-wordmark-20261229",
     "dashboard.js?v=learning-overview-course-cards-20261229",
     "curriculum.js?v=corcon-research-video-resource-shelf-20261229",
     "learner-progress-sync.js?v=clear-progress-fix-20261226",
@@ -36,16 +36,16 @@
     "https://unpkg.com/three@0.137.0/build/three.min.js",
     "https://unpkg.com/three@0.137.0/examples/js/loaders/GLTFLoader.js",
     "https://unpkg.com/three@0.137.0/examples/js/loaders/DRACOLoader.js",
-    "brain-atlas-companion.js?v=hip-expression-map-20261226b",
-    "academy-departments.js?v=corcon-shared-academic-tasks-20261228",
+    "brain-atlas-companion.js?v=vertical-wordmark-20261229",
+    "academy-departments.js?v=vertical-wordmark-20261229",
     "corcon-institute.js?v=corcon-institute-export-backup-20261228",
     "corcon-quantitative-lab.js?v=corcon-quant-lab-20261228",
-    "developer-dashboard.js?v=developer-assessment-panel-layout-20261228",
-    "teacher-application.js?v=teacher-destination-pages-20261226",
+    "developer-dashboard.js?v=vertical-wordmark-20261229",
+    "teacher-application.js?v=vertical-wordmark-20261229",
     "teacher-classrooms.js?v=corcon-rubric-assignment-templates-20261228",
     "classroom-assessments.js?v=academy-answer-value-match2-20261228",
     "classroom-learning.js?v=fresh-discussion-status-check-20261228",
-    "role-experience.js?v=distinct-account-portals-20261228",
+    "role-experience.js?v=vertical-wordmark-20261229",
     "role-portal-enhancements.js?v=learning-overview-entry-20261229",
     "corcon-navigation-experience.js?v=all-departments-fluid2-20261229"
   ];
@@ -134,9 +134,10 @@
       <main class="corcon-entry-page">
         <div class="corcon-entry-wrap">
           <header class="corcon-entry-brand">
-            <img class="corcon-entry-logo" src="corcon-cognitive-prism.webp?v=3" alt="Official Cortex / Context CorCon Cognitive Prism logo">
+            <img class="corcon-entry-logo" src="corcon-cognitive-prism.webp?v=3" alt="Official CorCon Cognitive Prism emblem">
+            <span class="corcon-stacked-wordmark corcon-entry-wordmark" aria-label="Cortex stacked above Context"><strong>CORTEX</strong><strong>CONTEXT</strong></span>
             <p class="corcon-entry-eyebrow">ACADEMIC RESEARCH ACADEMY</p>
-            <h1>Welcome to Cortex / Context (CorCon) Academy</h1>
+            <h1>Welcome to CorCon Academy</h1>
             <p>Psychology, neuroscience, and the science of learning.</p>
           </header>
           <section class="corcon-entry-options" aria-label="Choose your CorCon experience">
@@ -153,7 +154,7 @@
               <span class="corcon-entry-action">Enter the classroom portal →</span>
             </button>
           </section>
-          <p class="corcon-entry-footer">CORTEX / CONTEXT · CORCON ACADEMY</p>
+          <p class="corcon-entry-footer"><span class="corcon-stacked-wordmark" aria-label="Cortex stacked above Context"><strong>CORTEX</strong><strong>CONTEXT</strong></span><span class="corcon-entry-footer-caption">CORCON ACADEMY</span></p>
         </div>
       </main>`;
     shell.querySelectorAll("[data-portal]").forEach(button => {
@@ -182,8 +183,8 @@
         <section class="corcon-auth-card" aria-labelledby="corcon-auth-title">
           <button type="button" class="corcon-portal-back" id="corcon-portal-back">← Choose a different CorCon experience</button>
           <div class="corcon-auth-brand">
-            <span class="corcon-auth-monogram">C / C</span>
-            <p class="corcon-auth-eyebrow">CORTEX / CONTEXT</p>
+            <span class="corcon-stacked-wordmark corcon-auth-wordmark" aria-label="Cortex stacked above Context"><strong>CORTEX</strong><strong>CONTEXT</strong></span>
+            <p class="corcon-auth-eyebrow">ACADEMIC RESEARCH ACADEMY</p>
             <h1 id="corcon-auth-title">CorCon Academy</h1>
             <p class="corcon-auth-subtitle">Psychology &amp; Neuroscience Research</p>
             <p class="corcon-auth-portal-label">${portalLabel}</p>
