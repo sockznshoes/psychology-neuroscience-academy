@@ -53,6 +53,15 @@ const APP_CONFIG = Object.freeze({
 });
 
 
+const DEPARTMENT_NAV_PARENTS = Object.freeze({
+  "knowledge-base":"encyclopedia",
+  "concept-maps":"encyclopedia",
+  "researchers":"academic-library",
+  "case-studies":"academic-library",
+  "planner":"analytics",
+  "statistics":"research"
+});
+
 /* ------------------------------------------------------------
    02. CENTRAL APPLICATION STATE
    ------------------------------------------------------------ */
@@ -279,7 +288,7 @@ const EventBus = {
 
 /* ------------------------------------------------------------
    06. ROUTING AND NAVIGATION SYSTEM
-   Supports all 21 academy destinations.
+   Supports all academy destinations, including grouped specialist tools.
    ------------------------------------------------------------ */
 
 const Router = {
@@ -326,10 +335,11 @@ const Router = {
       section.hidden = section.id !== route;
     });
 
-    // Update active sidebar navigation.
+    // Update active sidebar navigation. Grouped tools highlight their parent destination.
+    const primaryNavigationRoute = DEPARTMENT_NAV_PARENTS[route] || route;
     document.querySelectorAll(".sidebar-navigation a").forEach(link => {
       const active =
-        link.getAttribute("href") === `#${route}`;
+        link.getAttribute("href") === `#${primaryNavigationRoute}`;
 
       link.classList.toggle("active", active);
 
