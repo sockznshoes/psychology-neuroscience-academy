@@ -22,7 +22,7 @@
     const button=$("#corcon-menu-toggle");
     if(button) button.setAttribute("aria-expanded",String(open));
     const side=$("#academy-sidebar");
-    if(side) side.setAttribute("aria-hidden",String(!open));
+    if(side){side.setAttribute("aria-hidden",String(!open));side.inert=!open;}
   }
   function command(open){
     overlay.classList.toggle("is-open",open);
