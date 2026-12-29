@@ -1333,3 +1333,21 @@ body{background:#f7f2e9;color:var(--corcon-text)}
   .corcon-workspace-tab{min-height:43px;padding:10px 12px;font-size:9px}.corcon-workspace-panels{padding:14px}
 }
 @media(prefers-reduced-motion:reduce){.corcon-workspace-tab{transition:none}}
+
+
+/* Freeze-resistant department transitions: avoid large-area blur/filter repaints. */
+#main-content .page-section.corcon-flow-enter-forward,
+#main-content .page-section.corcon-flow-enter-backward,
+#main-content .page-section.corcon-page-refresh{
+  animation:none!important;
+}
+#main-content .page-section .corcon-flow-reveal{
+  opacity:1!important;
+  transform:none!important;
+  filter:none!important;
+  transition:none!important;
+  will-change:auto!important;
+}
+#main-content .page-section{
+  scroll-behavior:auto;
+}
