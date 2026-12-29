@@ -108,7 +108,7 @@ Administrative actions use a signed-in session and the protected `corcon-admin` 
 The completed phases do not require nine separate website themes or a new brand. They make the existing CorCon application a fuller academic system:
 
 1. The current burgundy, antique-gold, and ivory identity remains intact.
-2. The Dashboard and Curriculum lead into a structured 11-course, 76-lesson learning pathway.
+2. The Dashboard and Curriculum lead into a structured 14-course, 42-module, 103-lesson learning pathway.
 3. Lessons have study supports, flip-card practice, quizzes, and video checkpoints where a verified recording is available.
 4. Vocabulary, research, statistics, citations, notes, planning, analytics, and portfolio work are connected as academic tools rather than disconnected placeholders.
 5. Educator and student accounts see role-appropriate classroom workspaces, while developer actions remain restricted.
@@ -127,7 +127,7 @@ These checks require live browser and account access. They do not justify changi
 
 ## December 28, 2026 product expansion
 
-The current source baseline is 14 courses, 42 modules, 103 lessons, and 343 unique vocabulary entries. The existing 19 departments have been extended with CorCon Institute as a signature research destination; it is not simply another general reference page.
+The current source baseline is 14 courses, 42 modules, 103 lessons, and 343 unique vocabulary entries. These counts supersede the older 11-course, 76-lesson baseline described in earlier project notes. The existing 19 departments have been extended with CorCon Institute as a signature research destination; it is not simply another general reference page.
 
 The Institute's seven-stage Inquiry Cycle connects project framing, contextual reasoning, scholarly evidence, study design, analysis, interpretation, and responsible translation. The workspace includes project blueprints, evidence records, fieldnotes, Journal Club appraisals, synthetic-data exercises, methods guidance, a universal CorCon Index, and portable backups.
 
