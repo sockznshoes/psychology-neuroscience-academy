@@ -211,8 +211,7 @@
       definition: "A model-based description of directed influences among neural systems, inferred under the assumptions of a specified connectivity model.",
       example: "A neuroimaging analysis compares models describing how task-related signals may influence activity across connected regions.",
       related: ["Functional connectivity", "Structural connectivity", "Dynamic causal modeling"]
-    }
-
+    },
     {
       term: "Missing not at random", category: "Statistics", level: "Research-level",
       definition: "A missing-data mechanism in which the probability that a value is missing depends on the unobserved value itself, even after conditioning on observed information.",
