@@ -689,7 +689,7 @@
 
 
   function prepareToolWorkspaces(){
-    $("#main-content div[id$='-app']").forEach(root=>{
+    $$("#main-content div[id$='-app']").forEach(root=>{
       root.classList.add("corcon-tool-workspace");
       root.dataset.corconWorkspace=root.id.replace(/-app$/,"");
     });
