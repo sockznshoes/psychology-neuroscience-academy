@@ -544,6 +544,19 @@
     if ($("#pnra-suite-styles")) return;
     const style = document.createElement("style"); style.id = "pnra-suite-styles";
     style.textContent = `
+      .pnra-workbench{margin:18px 0;padding:22px;border:1px solid var(--color-border);border-radius:12px;background:linear-gradient(135deg,var(--color-surface),var(--color-atlas-surface));box-shadow:var(--shadow-subtle)}
+      .pnra-workbench-head{padding:4px 0 18px}.pnra-workbench-head h2{font-size:clamp(23px,3vw,34px);margin:5px 0 8px}.pnra-workbench-head p:last-child{max-width:78ch;color:var(--color-text-secondary)}
+      .pnra-workbench-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 20px}
+      .pnra-workbench-metric{padding:14px;border:1px solid var(--color-border);border-radius:9px;background:var(--color-surface);display:grid;gap:5px}.pnra-workbench-metric strong{font:700 25px var(--font-heading);color:var(--color-primary)}.pnra-workbench-metric span{font-size:11px;color:var(--color-text-secondary)}
+      .pnra-planner-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:12px 0 20px}
+      .pnra-planner-day{min-height:112px;padding:10px;border:1px solid var(--color-border);border-radius:9px;background:var(--color-surface);display:flex;flex-direction:column;gap:6px}.pnra-planner-day.is-today{border:2px solid var(--color-primary);background:var(--color-atlas-surface)}.pnra-planner-day strong{font:700 22px var(--font-heading)}.pnra-planner-day small{color:var(--color-text-secondary);font-size:10px}.pnra-planner-day-task{font-size:10px;padding:4px 5px;border-radius:4px;background:var(--color-atlas-surface);overflow-wrap:anywhere}
+      .pnra-planner-focus,.pnra-stat-samples,.pnra-stat-explainer,.pnra-concept-canvas,.pnra-notebook-sidebar,.pnra-notebook-list,.pnra-notebook-editor,.pnra-research-launch{padding:18px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);margin:12px 0}.pnra-planner-focus select,.pnra-concept-canvas select,.pnra-notebook-list input{width:100%;max-width:560px;padding:10px;border:1px solid var(--color-border-dark);border-radius:6px;background:var(--color-form-bg);color:var(--color-text)}
+      .pnra-workspace-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--color-border);margin:10px 0 16px}.pnra-workspace-tab,.pnra-notebook-category{border:1px solid var(--color-border);border-radius:7px;padding:10px 13px;background:var(--color-surface);color:var(--color-text);cursor:pointer;font-weight:700;font-size:12px}.pnra-workspace-tab.is-active,.pnra-notebook-category.is-active{background:var(--color-primary);border-color:var(--color-primary);color:white}.pnra-workspace-view{min-width:0}.pnra-workspace-view[hidden]{display:none!important}
+      .pnra-evidence-matrix{margin:16px 0;padding:16px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-atlas-surface)}.pnra-evidence-matrix input{width:100%;padding:10px;border:1px solid var(--color-border-dark);border-radius:6px;background:var(--color-form-bg);color:var(--color-text)}.pnra-evidence-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;display:block;overflow-x:auto}.pnra-evidence-table th,.pnra-evidence-table td{padding:11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--color-border);min-width:145px;max-width:290px}.pnra-evidence-table th{color:var(--color-primary);font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+      .pnra-concept-graph{margin:14px 0;padding:12px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-atlas-surface);overflow-x:auto}.pnra-concept-graph svg{width:100%;min-width:580px;height:auto;display:block}.pnra-concept-node{fill:var(--color-surface);stroke:var(--color-primary);stroke-width:2}.pnra-concept-graph g{cursor:pointer}.pnra-concept-graph g:hover .pnra-concept-node,.pnra-concept-graph g:focus .pnra-concept-node{fill:var(--color-primary);stroke-width:3}.pnra-concept-graph g:hover text,.pnra-concept-graph g:focus text{fill:white}.pnra-concept-graph text{font:600 12px Arial,sans-serif;fill:var(--color-text)}
+      .pnra-notebook-layout{display:grid;grid-template-columns:minmax(170px,.65fr) minmax(220px,1fr) minmax(260px,1.45fr);gap:12px;align-items:start}.pnra-notebook-sidebar,.pnra-notebook-list,.pnra-notebook-editor{margin:0;min-width:0}.pnra-notebook-categories{display:grid;gap:6px;margin-top:12px}.pnra-notebook-category{text-align:left}.pnra-notebook-entry{width:100%;display:grid;gap:7px;text-align:left;padding:13px;margin:7px 0;border:1px solid var(--color-border);border-radius:8px;background:var(--color-surface);color:var(--color-text);cursor:pointer}.pnra-notebook-entry:hover{border-color:var(--color-primary);transform:translateY(-1px)}.pnra-notebook-preview,.pnra-notebook-reading{font-size:12px;line-height:1.7;color:var(--color-text-secondary);white-space:pre-wrap;overflow-wrap:anywhere}.pnra-notebook-form{display:grid;gap:12px}.pnra-notebook-form label{display:grid;gap:6px;font-size:12px;font-weight:700}.pnra-notebook-form input,.pnra-notebook-form select,.pnra-notebook-form textarea{width:100%;padding:11px;border:1px solid var(--color-border-dark);border-radius:6px;background:var(--color-form-bg);color:var(--color-text);font:inherit}.pnra-notebook-form textarea{min-height:250px;resize:vertical}.pnra-notebook-welcome{margin-top:16px;padding:15px;border-left:3px solid var(--color-primary);background:var(--color-atlas-surface);color:var(--color-text-secondary);font-size:12px;line-height:1.8}
+      @media(max-width:900px){.pnra-notebook-layout{grid-template-columns:1fr 1fr}.pnra-notebook-editor{grid-column:1/-1}.pnra-planner-week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+      @media(max-width:580px){.pnra-workbench-metrics{grid-template-columns:1fr 1fr}.pnra-planner-week{grid-template-columns:repeat(2,minmax(0,1fr))}.pnra-notebook-layout{grid-template-columns:1fr}.pnra-notebook-editor{grid-column:auto}.pnra-workspace-tabs{display:grid;grid-template-columns:1fr 1fr}}
       .pnra-suite-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0;padding:15px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-surface)}
       .pnra-suite-toolbar input,.pnra-suite-toolbar select,.pnra-suite-form input,.pnra-suite-form textarea,.pnra-suite-form select{min-height:40px;padding:9px 11px;border:1px solid var(--color-border-dark);border-radius:5px;background:var(--color-form-bg);color:var(--color-text);font:13px Arial,sans-serif}
       .pnra-suite-toolbar input{flex:1;min-width:220px}
@@ -1753,15 +1766,294 @@
     dataPanel.append(dh,p,exportButton,importLabel,clear,status);root.append(panel,dataPanel);
   }
 
+
+  function workspaceElement(tag,className,text){
+    const node=document.createElement(tag);
+    if(className)node.className=className;
+    if(text!==undefined)node.textContent=text;
+    return node;
+  }
+
+  function renderNotebook(){
+    const root=$("#notebook-app");if(!root)return;root.replaceChildren();
+    const entries=load("notebook_entries",[]);
+    const shell=workspaceElement("section","pnra-workbench pnra-notebook");
+    const head=workspaceElement("div","pnra-workbench-head");
+    head.append(workspaceElement("p","pnra-suite-tag","FIELD NOTES / PRIVATE ACADEMIC RECORD"),
+      workspaceElement("h2","","The Research Notebook"),
+      workspaceElement("p","","Capture questions, annotate readings, and keep the thinking behind your work in one organized place."));
+    const layout=workspaceElement("div","pnra-notebook-layout");
+    const sidebar=workspaceElement("aside","pnra-notebook-sidebar");
+    const listArea=workspaceElement("section","pnra-notebook-list");
+    const editor=workspaceElement("section","pnra-notebook-editor");
+    const categories=["All notes","Research questions","Literature notes","Lecture notes","Methods","Reflections","Ideas"];
+    let activeCategory="All notes";
+    const count=workspaceElement("p","pnra-suite-count",entries.length+" saved entries");
+    const categoryButtons=workspaceElement("div","pnra-notebook-categories");
+    const search=workspaceElement("input","");search.type="search";search.placeholder="Search your notebook";search.setAttribute("aria-label","Search notebook");
+    const newButton=workspaceElement("button","pnra-suite-button","＋ New entry");newButton.type="button";
+    function drawList(){
+      categoryButtons.replaceChildren();
+      categories.forEach(category=>{
+        const button=workspaceElement("button","pnra-notebook-category"+(activeCategory===category?" is-active":""),category);
+        button.type="button";button.setAttribute("aria-pressed",String(activeCategory===category));
+        button.addEventListener("click",()=>{activeCategory=category;drawList();});
+        categoryButtons.append(button);
+      });
+      listArea.replaceChildren(count,search,categoryButtons);
+      const q=search.value.trim().toLowerCase();
+      const visible=entries.slice().reverse().filter(item=>{
+        const category=item.category||"";
+        const matches=activeCategory==="All notes"||category.toLowerCase()===activeCategory.toLowerCase();
+        return matches&&(!q||[item.title,item.category,item.notes].join(" ").toLowerCase().includes(q));
+      });
+      count.textContent=visible.length+" visible / "+entries.length+" saved entries";
+      if(!visible.length)listArea.append(workspaceElement("p","pnra-suite-empty",entries.length?"No entries match this view.":"Your notebook is ready. Start with a question, an observation, or a reading note."));
+      visible.forEach(item=>{
+        const card=workspaceElement("button","pnra-notebook-entry");
+        card.type="button";
+        card.append(workspaceElement("span","pnra-suite-tag",item.category||"Uncategorized"),
+          workspaceElement("strong","",item.title||"Untitled entry"),
+          workspaceElement("span","pnra-notebook-preview",(item.notes||"").slice(0,130)));
+        card.addEventListener("click",()=>openEntry(item));
+        listArea.append(card);
+      });
+    }
+    function openEntry(item){
+      editor.replaceChildren();
+      editor.append(workspaceElement("p","pnra-suite-tag",item.category||"NOTE"),
+        workspaceElement("h3","",item.title||"Untitled entry"),
+        workspaceElement("p","pnra-suite-count","Created "+(item.created?new Date(item.created).toLocaleDateString():"previously")));
+      const body=workspaceElement("div","pnra-notebook-reading",item.notes||"");
+      editor.append(body);
+      const actions=workspaceElement("div","pnra-suite-toolbar");
+      const edit=workspaceElement("button","pnra-suite-button secondary","Edit entry");edit.type="button";
+      edit.addEventListener("click",()=>showComposer(item));
+      const remove=workspaceElement("button","pnra-suite-button secondary","Delete entry");remove.type="button";
+      remove.addEventListener("click",()=>{save("notebook_entries",load("notebook_entries",[]).filter(x=>x.id!==item.id));renderNotebook();});
+      actions.append(edit,remove);editor.append(actions);
+    }
+    function showComposer(existing){
+      editor.replaceChildren();
+      editor.append(workspaceElement("p","pnra-suite-tag",existing?"EDIT FIELD NOTE":"NEW FIELD NOTE"),
+        workspaceElement("h3","",existing?"Revise your entry":"What are you thinking through?"));
+      const form=workspaceElement("form","pnra-notebook-form");
+      const title=workspaceElement("input","");title.required=true;title.placeholder="Give this entry a useful title";title.value=existing?.title||"";
+      const category=workspaceElement("select","");
+      ["Research questions","Literature notes","Lecture notes","Methods","Reflections","Ideas","Other"].forEach(value=>{const option=workspaceElement("option","",value);option.value=value;category.append(option);});
+      category.value=existing?.category||"Research questions";
+      const notes=workspaceElement("textarea","");notes.required=true;notes.rows=13;notes.placeholder="Record the idea, evidence, questions, connections, and next steps...";notes.value=existing?.notes||"";
+      const titleLabel=workspaceElement("label","","Entry title");titleLabel.append(title);
+      const categoryLabel=workspaceElement("label","","Notebook section");categoryLabel.append(category);
+      const notesLabel=workspaceElement("label","","Your notes");notesLabel.append(notes);
+      const saveButton=workspaceElement("button","pnra-suite-button","Save entry");saveButton.type="submit";
+      const cancel=workspaceElement("button","pnra-suite-button secondary","Cancel");cancel.type="button";cancel.addEventListener("click",()=>{if(existing)openEntry(existing);else editor.replaceChildren(workspaceElement("p","pnra-suite-empty","Choose an entry or start a new field note."));});
+      form.append(titleLabel,categoryLabel,notesLabel,saveButton,cancel);
+      form.addEventListener("submit",event=>{
+        event.preventDefault();
+        const all=load("notebook_entries",[]);
+        const data={title:title.value.trim(),category:category.value,notes:notes.value.trim()};
+        if(existing){const index=all.findIndex(x=>x.id===existing.id);if(index>=0)all[index]={...all[index],...data,updated:new Date().toISOString()};}
+        else all.push({id:Date.now()+"-"+Math.random().toString(36).slice(2),...data,created:new Date().toISOString(),done:false});
+        save("notebook_entries",all);renderNotebook();
+      });
+      editor.append(form);
+      title.focus();
+    }
+    newButton.addEventListener("click",()=>showComposer(null));
+    search.addEventListener("input",drawList);
+    sidebar.append(workspaceElement("p","pnra-suite-tag","NOTEBOOKS"),newButton,workspaceElement("h3","","Your sections"),categoryButtons);
+    layout.append(sidebar,listArea,editor);
+    shell.append(head,layout);root.append(shell);
+    drawList();
+    editor.append(workspaceElement("div","pnra-notebook-welcome",
+      "A good research notebook records more than conclusions. Capture uncertainty, competing explanations, methodological choices, and the next question worth investigating."));
+  }
+
+  function enhancePlannerWorkspace(){
+    const root=$("#planner-app");if(!root||root.dataset.pnraEnhanced==="true")return;root.dataset.pnraEnhanced="true";
+    const tasks=mergePlannerTaskStores();
+    const panel=workspaceElement("section","pnra-workbench pnra-planner-workbench");
+    const today=new Date();today.setHours(0,0,0,0);
+    const start=new Date(today);const dayNames=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    const head=workspaceElement("div","pnra-workbench-head");
+    head.append(workspaceElement("p","pnra-suite-tag","WEEKLY FIELD PLAN"),
+      workspaceElement("h2","","Your week, in view"),
+      workspaceElement("p","","A visual snapshot of upcoming work. Your existing tasks remain synchronized with the Academy planner."));
+    const metrics=workspaceElement("div","pnra-workbench-metrics");
+    const open=tasks.filter(t=>!t.done).length,done=tasks.filter(t=>t.done).length;
+    [[open,"Open tasks"],[done,"Completed"],[tasks.filter(t=>!t.done&&t.priority==="High").length,"High priority"]].forEach(([v,l])=>{
+      const item=workspaceElement("article","pnra-workbench-metric");item.append(workspaceElement("strong","",String(v)),workspaceElement("span","",l));metrics.append(item);
+    });
+    const week=workspaceElement("div","pnra-planner-week");
+    for(let i=0;i<7;i++){
+      const date=new Date(start);date.setDate(start.getDate()+i);
+      const key=[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
+      const dayTasks=tasks.filter(t=>!t.done&&t.date===key);
+      const cell=workspaceElement("div","pnra-planner-day"+(i===0?" is-today":""));
+      cell.append(workspaceElement("span","pnra-suite-tag",dayNames[date.getDay()]),
+        workspaceElement("strong","",String(date.getDate())),
+        workspaceElement("small","",dayTasks.length+" scheduled"));
+      dayTasks.slice(0,3).forEach(t=>cell.append(workspaceElement("span","pnra-planner-day-task",t.title)));
+      week.append(cell);
+    }
+    const focus=workspaceElement("section","pnra-planner-focus");
+    focus.append(workspaceElement("div","", ""));
+    const focusTitle=workspaceElement("h3","","Choose a focus task");
+    const select=workspaceElement("select","");select.setAttribute("aria-label","Choose a focus task");
+    const placeholder=workspaceElement("option","","Select an open task");placeholder.value="";select.append(placeholder);
+    tasks.filter(t=>!t.done).forEach(t=>{const option=workspaceElement("option","",t.title);option.value=t.id;select.append(option);});
+    const focusNote=workspaceElement("p","pnra-suite-count","Pick one task to bring it into focus. This does not change its status.");
+    const focusDetail=workspaceElement("div","pnra-planner-focus-detail","Your selected task will appear here.");
+    select.addEventListener("change",()=>{const task=tasks.find(t=>String(t.id)===select.value);focusDetail.textContent=task?[task.category||"Independent study",task.date?"Target: "+task.date:"No target date",task.description||"No additional details"].join(" · "):"Your selected task will appear here.";});
+    focus.append(focusTitle,select,focusNote,focusDetail);
+    const sectionHeading=workspaceElement("h3","","Seven-day schedule");
+    const existing=Array.from(root.children);
+    root.prepend(panel);panel.append(head,metrics,sectionHeading,week,focus);
+  }
+
+  function enhanceStatisticsWorkspace(){
+    const root=$("#statistics-app");if(!root||root.dataset.pnraEnhanced==="true")return;root.dataset.pnraEnhanced="true";
+    const firstPanel=root.querySelector(".pnra-suite-panel");if(!firstPanel)return;
+    const sample=workspaceElement("section","pnra-stat-samples");
+    sample.append(workspaceElement("p","pnra-suite-tag","START WITH A PRACTICE DATASET"),
+      workspaceElement("h3","","Explore the workbench"));
+    const description=workspaceElement("p","pnra-suite-count","These clearly labeled synthetic datasets let you test the tools without entering personal or participant data.");
+    const samples=[
+      ["Reaction-time practice","312, 298, 305, 341, 287, 319, 301, 330, 294, 315"],
+      ["Memory recall practice","6, 8, 7, 9, 5, 8, 10, 7, 6, 9"],
+      ["Study-session observations","22, 25, 18, 30, 27, 24, 21, 35, 26, 23"]
+    ];
+    const buttons=workspaceElement("div","pnra-suite-toolbar");
+    const input=firstPanel.querySelector("textarea");
+    const calculate=Array.from(firstPanel.querySelectorAll("button")).find(b=>/calculate descriptive/i.test(b.textContent));
+    samples.forEach(([label,data])=>{
+      const button=workspaceElement("button","pnra-suite-button secondary",label);button.type="button";
+      button.addEventListener("click",()=>{if(input){input.value=data;input.dispatchEvent(new Event("input",{bubbles:true}));}if(calculate)calculate.click();});
+      buttons.append(button);
+    });
+    sample.append(description,buttons);
+    firstPanel.insertBefore(sample,firstPanel.querySelector("label"));
+    const explainer=workspaceElement("section","pnra-stat-explainer");
+    explainer.append(workspaceElement("h3","","Interpretation prompts"),
+      workspaceElement("p","","After calculating, ask: What does the centre tell you? How spread out are the observations? Could an extreme value change the mean? What does this dataset not tell you about its population or how it was collected?"));
+    root.append(explainer);
+  }
+
+  function enhanceResearchWorkspace(){
+    const root=$("#research-app");if(!root||root.dataset.pnraEnhanced==="true")return;root.dataset.pnraEnhanced="true";
+    const toolkit=root.querySelector(":scope > .pnra-suite-panel:last-child");if(!toolkit)return;
+    const children=Array.from(toolkit.children);
+    const title=children[0],intro=children[1];
+    const find=(text)=>children.find(node=>node.textContent.toLowerCase().includes(text.toLowerCase()));
+    const exportPanel=children.find(node=>node.querySelector("button")&&node.textContent.includes("Research workspace backup"));
+    const guide=children.find(node=>node.classList.contains("pnra-suite-grid"));
+    const ethics=children.find(node=>node.tagName==="DETAILS");
+    const designForm=children.find(node=>node.classList.contains("pnra-suite-form")&&node.querySelector('[name="population"]'));
+    const designList=find("Saved study outlines")?.parentElement;
+    const evidence=find("Literature review evidence matrix")?.parentElement;
+    const journal=find("Research journal")?.parentElement;
+    const milestones=find("Research milestones")?.parentElement;
+    const dataLab=find("Research data lab")?.parentElement;
+    const resources=find("Scholarly reading shelf")?.parentElement;
+    const symposium=find("Research Symposium")?.parentElement;
+    const tabs=[
+      ["Overview",[title,intro,exportPanel,guide,ethics]],
+      ["Study design",[designForm,designList]],
+      ["Literature review",[evidence]],
+      ["Research journal",[journal]],
+      ["Milestones",[milestones]],
+      ["Data lab",[dataLab]],
+      ["Resources & symposium",[resources,symposium]]
+    ].map(([name,nodes])=>({name,nodes:nodes.filter(Boolean)})).filter(tab=>tab.nodes.length);
+    const nav=workspaceElement("div","pnra-workspace-tabs");const stage=workspaceElement("div","pnra-workspace-stage");
+    tabs.forEach((tab,index)=>{
+      const button=workspaceElement("button","pnra-workspace-tab"+(index===0?" is-active":""),tab.name);button.type="button";button.setAttribute("aria-pressed",String(index===0));
+      const section=workspaceElement("section","pnra-workspace-view");section.hidden=index!==0;
+      tab.nodes.forEach(node=>section.append(node));
+      button.addEventListener("click",()=>{Array.from(nav.children).forEach((b,i)=>{b.classList.toggle("is-active",i===index);b.setAttribute("aria-pressed",String(i===index));});Array.from(stage.children).forEach((view,i)=>view.hidden=i!==index);});
+      nav.append(button);stage.append(section);
+    });
+    toolkit.replaceChildren(workspaceElement("div","pnra-workbench-head",
+      "RESEARCH WORKBENCH"),nav,stage);
+    const projectIntro=root.querySelector(":scope > .pnra-suite-form");
+    if(projectIntro){
+      const welcome=workspaceElement("section","pnra-research-launch");
+      welcome.append(workspaceElement("p","pnra-suite-tag","PROJECT DESK"),
+        workspaceElement("h2","","Build a study from question to evidence"),
+        workspaceElement("p","","Start with a research question, then move through design, literature appraisal, milestones, analysis, and communication. Each workspace below keeps its own saved material."));
+      root.insertBefore(welcome,projectIntro);
+    }
+    if(evidence&&!evidence.querySelector(".pnra-evidence-table")){
+      const items=load("research_evidence",[]);
+      const matrix=workspaceElement("section","pnra-evidence-matrix");
+      matrix.append(workspaceElement("h3","","Evidence comparison matrix"),
+        workspaceElement("p","pnra-suite-count","Compare what each source investigated, how it was studied, what it found, and where caution is needed."));
+      const search=workspaceElement("input","");search.type="search";search.placeholder="Filter sources by author, method, finding, or limitation";search.setAttribute("aria-label","Filter evidence matrix");
+      const table=workspaceElement("table","pnra-evidence-table");
+      const thead=workspaceElement("thead","");const tr=workspaceElement("tr","");
+      ["Source","Design / sample","Reported findings","Limitations","Project relevance"].forEach(label=>tr.append(workspaceElement("th","",label)));
+      thead.append(tr);const tbody=workspaceElement("tbody","");table.append(thead,tbody);
+      function drawMatrix(){
+        tbody.replaceChildren();
+        const q=search.value.toLowerCase();
+        const visible=items.filter(item=>[item.citation,item.title,item.design,item.findings,item.limitations,item.relevance].join(" ").toLowerCase().includes(q));
+        visible.forEach(item=>{
+          const row=workspaceElement("tr","");
+          [item.citation||item.title,item.design,item.findings,item.limitations,item.relevance].forEach(value=>row.append(workspaceElement("td","",value||"Not recorded")));
+          tbody.append(row);
+        });
+        if(!visible.length){const row=workspaceElement("tr","");const cell=workspaceElement("td","","No saved sources match this filter. Add sources using the entry form below.");cell.colSpan=5;row.append(cell);tbody.append(row);}
+      }
+      search.addEventListener("input",drawMatrix);drawMatrix();matrix.append(search,table);
+      evidence.insertBefore(matrix,evidence.querySelector(".pnra-suite-form"));
+    }
+  }
+
+  function enhanceConceptMaps(){
+    const root=$("#concept-maps-app");if(!root||root.dataset.pnraEnhanced==="true")return;root.dataset.pnraEnhanced="true";
+    const maps=load("concept_maps",[]);
+    const panel=workspaceElement("section","pnra-concept-canvas");
+    panel.append(workspaceElement("p","pnra-suite-tag","VISUAL KNOWLEDGE GRAPH"),
+      workspaceElement("h2","","See how ideas connect"),
+      workspaceElement("p","","Select a node to inspect its role. Your saved maps appear below; the example is a demonstration and is not saved to your account."));
+    const mapSelect=workspaceElement("select","");mapSelect.setAttribute("aria-label","Choose a concept map");
+    const options=[{id:"demo",title:"Demonstration: memory systems"}].concat(maps.map(m=>({id:String(m.id),title:m.title||"Untitled map"})));
+    options.forEach(item=>{const option=workspaceElement("option","",item.title);option.value=item.id;mapSelect.append(option);});
+    const canvas=workspaceElement("div","pnra-concept-graph");
+    const detail=workspaceElement("aside","pnra-concept-detail","Select a concept to see its connection.");
+    const svgNS="http://www.w3.org/2000/svg";
+    function draw(){
+      canvas.replaceChildren();
+      const chosen=maps.find(m=>String(m.id)===mapSelect.value);
+      const terms=chosen?(chosen.concepts||"").split(",").map(x=>x.trim()).filter(Boolean):["Working memory","Attention","Encoding","Long-term memory","Retrieval"];
+      const relation=chosen?.relationship||"Attention influences what is encoded; encoding supports storage; retrieval brings stored information back into active use.";
+      const svg=document.createElementNS(svgNS,"svg");svg.setAttribute("viewBox","0 0 760 330");svg.setAttribute("role","group");svg.setAttribute("aria-label","Interactive concept map");
+      const positions=terms.slice(0,8).map((term,i)=>({term,x:90+(i%4)*190,y:i<4?90:240}));
+      for(let i=0;i<positions.length-1;i++){const a=positions[i],b=positions[i+1];const line=document.createElementNS(svgNS,"line");line.setAttribute("x1",a.x);line.setAttribute("y1",a.y);line.setAttribute("x2",b.x);line.setAttribute("y2",b.y);line.setAttribute("stroke","currentColor");line.setAttribute("stroke-opacity",".45");line.setAttribute("stroke-width","2");svg.append(line);}
+      positions.forEach((point,index)=>{
+        const group=document.createElementNS(svgNS,"g");group.setAttribute("tabindex","0");group.setAttribute("role","button");group.setAttribute("aria-label","Inspect "+point.term);
+        const circle=document.createElementNS(svgNS,"rect");circle.setAttribute("x",point.x-72);circle.setAttribute("y",point.y-25);circle.setAttribute("width","144");circle.setAttribute("height","50");circle.setAttribute("rx","12");circle.setAttribute("class","pnra-concept-node");
+        const label=document.createElementNS(svgNS,"text");label.setAttribute("x",point.x);label.setAttribute("y",point.y+5);label.setAttribute("text-anchor","middle");label.textContent=point.term.length>19?point.term.slice(0,17)+"…":point.term;
+        const activate=()=>{detail.replaceChildren(workspaceElement("p","pnra-suite-tag","CONCEPT "+(index+1)),workspaceElement("h3","",point.term),workspaceElement("p","",relation),workspaceElement("p","pnra-suite-count","Use this connection to ask what mechanism links the concepts and what evidence could support that relationship."));};
+        group.addEventListener("click",activate);group.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();activate();}});
+        group.append(circle,label);svg.append(group);
+      });
+      canvas.append(svg);
+      detail.textContent="Select a concept node to inspect its role in the map.";
+    }
+    mapSelect.addEventListener("change",draw);draw();
+    panel.append(mapSelect,canvas,detail);root.prepend(panel);
+  }
+
   function initialize(){
     addStyles();
     applyPreferences();
     Object.entries(configs).forEach(([id,config])=>renderCatalogue(id,config));
     renderCitationBuilder();
     renderAtlas();renderStatistics();renderResearch();renderMaps();renderPlanner();renderAnalytics();renderPortfolio();renderSettings();
-    renderWorkspace("notebook","notebook entry","Save a note","notebook_entries",[
-      {name:"title",label:"Note title",required:true},{name:"category",label:"Course or topic"},{name:"notes",label:"Your notes",type:"textarea",required:true}
-    ]);
+    renderNotebook();
+    enhanceStatisticsWorkspace();enhanceResearchWorkspace();enhanceConceptMaps();enhancePlannerWorkspace();
     window.AcademyDepartmentSuite={
       refresh:initialize,
       getCounts:()=>Object.fromEntries(Object.entries(configs).map(([k,v])=>[k,v.data.length]))
