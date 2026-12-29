@@ -270,7 +270,6 @@
     const status=$(".corcon-pinned-space-empty",toolbar);
     const pinned=readPinnedDepartments();
     if(!list)return;
-    list.replaceChildren();
     const available=pinned.map(id=>all.find(link=>routeId(link)===id)).filter(Boolean);
     const signature=available.map(link=>routeId(link)).join("|");
     if(list.dataset.signature===signature){
@@ -306,7 +305,7 @@
     const rail=$(".corcon-department-topic-links",toolbar);
     const navRail=$(".corcon-department-topic-rail",toolbar);
     if(!rail || !navRail)return;
-    const headings=$("h2,h3",section).filter(heading=>!heading.closest(".corcon-department-controlbar,.corcon-department-masthead,.corcon-related-spaces,.corcon-flow-navigation"));
+    const headings=$$("h2,h3",section).filter(heading=>!heading.closest(".corcon-department-controlbar,.corcon-department-masthead,.corcon-related-spaces,.corcon-flow-navigation"));
     const signature=headings.map(heading=>heading.textContent.trim()).join("|");
     if(rail.dataset.signature===signature)return;
     rail.dataset.signature=signature;
@@ -325,7 +324,7 @@
 
   function setReadingFocus(enabled){
     document.body.classList.toggle("corcon-reading-focus",enabled);
-    $(".corcon-department-controlbar [data-corcon-action='focus']").forEach(button=>{
+    $$(".corcon-department-controlbar [data-corcon-action='focus']").forEach(button=>{
       button.setAttribute("aria-pressed",String(enabled));
       button.textContent=enabled?"Exit focus":"Focus mode";
     });
@@ -402,7 +401,7 @@
         const next=items.includes(route)?items.filter(item=>item!==route):[...items,route];
         if(!writePinnedDepartments(next))return;
         refreshDepartmentPin(toolbar,route);
-        $(".corcon-department-controlbar").forEach(item=>renderPinnedSpaces(item,visibleLinks()));
+        $$(".corcon-department-controlbar").forEach(item=>renderPinnedSpaces(item,visibleLinks()));
       });
       const focus=document.createElement("button");
       focus.type="button";focus.dataset.corconAction="focus";
@@ -555,7 +554,7 @@
 
 
   function prepareToolWorkspaces(){
-    $("#main-content .page-section > div[id$='-app']").forEach(root=>{
+    $$("#main-content .page-section > div[id$='-app']").forEach(root=>{
       root.classList.add("corcon-tool-workspace");
       root.dataset.corconWorkspace=root.id.replace(/-app$/,"");
     });
@@ -587,7 +586,7 @@
         });
       },{threshold:.08,rootMargin:"0px 0px -38px 0px"});
     }
-    $(flowSurfaceSelector,section).forEach((node,index)=>{
+    $$(flowSurfaceSelector,section).forEach((node,index)=>{
       if(node.dataset.corconFlowMotion==="true")return;
       node.dataset.corconFlowMotion="true";
       node.classList.add("corcon-flow-reveal");
