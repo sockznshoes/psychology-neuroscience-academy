@@ -1800,7 +1800,7 @@
         button.addEventListener("click",()=>{activeCategory=category;drawList();});
         categoryButtons.append(button);
       });
-      listArea.replaceChildren(count,search,categoryButtons);
+      listArea.replaceChildren(count,search);
       const q=search.value.trim().toLowerCase();
       const visible=entries.slice().reverse().filter(item=>{
         const category=item.category||"";
@@ -1950,13 +1950,13 @@
     const guide=children.find(node=>node.classList.contains("pnra-suite-grid"));
     const ethics=children.find(node=>node.tagName==="DETAILS");
     const designForm=children.find(node=>node.classList.contains("pnra-suite-form")&&node.querySelector('[name="population"]'));
-    const designList=find("Saved study outlines")?.parentElement;
-    const evidence=find("Literature review evidence matrix")?.parentElement;
-    const journal=find("Research journal")?.parentElement;
-    const milestones=find("Research milestones")?.parentElement;
-    const dataLab=find("Research data lab")?.parentElement;
-    const resources=find("Scholarly reading shelf")?.parentElement;
-    const symposium=find("Research Symposium")?.parentElement;
+    const designList=find("Saved study outlines");
+    const evidence=find("Literature review evidence matrix");
+    const journal=find("Research journal");
+    const milestones=find("Research milestones");
+    const dataLab=find("Research data lab");
+    const resources=find("Scholarly reading shelf");
+    const symposium=find("Research Symposium");
     const tabs=[
       ["Overview",[title,intro,exportPanel,guide,ethics]],
       ["Study design",[designForm,designList]],
