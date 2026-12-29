@@ -12,6 +12,7 @@ const adminFunction = read("supabase/functions/corcon-admin/index.ts");
 const assessmentUi = read("classroom-assessments.js");
 const developerDashboard = read("developer-dashboard.js");
 const navigationScript = read("corcon-navigation-experience.js");
+const applicationCore = read("script.js");
 
 const styles = ["style.css", "auth.css", "developer-dashboard.css"];
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1]);
@@ -25,7 +26,12 @@ const nav = html.match(/<nav\b[^>]*class=["'][^"']*sidebar-navigation[^"']*["'][
 const navLinks = [...nav.matchAll(/<a\b[^>]*href=["']#([^"']+)["'][^>]*>/gi)].map(match => match[1]);
 if (!navLinks.length) errors.push("Sidebar navigation could not be audited.");
 if (new Set(navLinks).size !== navLinks.length) errors.push("Sidebar contains duplicate destinations.");
-for (const target of navLinks) if (!targets.has(target)) errors.push("Sidebar destination has no target: #" + target);
+const routeList = applicationCore.match(/departments:\s*\[([\s\S]*?)\]/)?.[1] || "";
+const routeRegistry = new Set([...routeList.matchAll(/"([^"]+)"/g)].map(match => match[1]));
+for (const target of navLinks) {
+  if (!targets.has(target)) errors.push("Sidebar destination has no target: #" + target);
+  if (!routeRegistry.has(target)) errors.push("Sidebar destination is missing from the central route registry: #" + target);
+}
 const htmlScripts = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => match[1]);
 const loaderScripts = [...loader.matchAll(/^\s*"([^"]+\.js(?:\?[^"]*)?)",?\s*$/gm)].map(match => match[1]);
 const localPath = raw => {
