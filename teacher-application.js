@@ -182,7 +182,7 @@
         <p>Your central space for classrooms, instruction, student work, and academic progress.</p>
         <div class="corcon-teacher-workspace">
           <section class="corcon-teacher-hero">
-            <p class="corcon-teacher-kicker">CORTEX / CONTEXT · EDUCATOR PORTAL</p>
+            <p class="corcon-teacher-kicker corcon-role-brandline"><span class="corcon-stacked-wordmark" aria-label="Cortex stacked above Context"><strong>CORTEX</strong><strong>CONTEXT</strong></span><span>EDUCATOR PORTAL</span></p>
             <h2>Welcome to your teaching workspace.</h2>
             <p>Your classrooms, enrollment, assignments, submissions, and grading are gathered here. Shared academy research and reference resources remain available in the navigation.</p>
           </section>
