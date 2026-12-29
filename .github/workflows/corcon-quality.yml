@@ -31,6 +31,8 @@ jobs:
         run: node scripts/validate-academic-experience.cjs
       - name: Validate CorCon quantitative methods and reference distributions
         run: node scripts/validate-corcon-quantitative-lab.cjs
+      - name: Validate integrated research development workspaces
+        run: node scripts/validate-research-workspaces.cjs
       - name: Validate teacher and student classroom experience
         run: node scripts/validate-classroom-experience.cjs
       - name: Validate all nine product phases
