@@ -104,48 +104,120 @@ body[data-corcon-role="individual"] .sidebar-heading { color:#8b6843; }
 }
 
 
-/* DARK THEME SIDEBAR CONTRAST FIX
-   Theme tokens own the sidebar palette. Role-specific light gradients must
-   never override a selected dark theme. */
-body[data-theme$="-dark"] .sidebar,
-body[data-theme$="-dark"][data-corcon-role] .sidebar {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--color-sidebar) 94%, var(--color-surface)),
-    var(--color-sidebar)
-  ) !important;
+/* DARK THEME ROLE SURFACES AND SIDEBAR CONTRAST
+   Use theme tokens directly. Avoid gradients and color-mix here so older
+   rendering engines cannot fall back to the role's light-mode palette. */
+body[data-theme="academia-dark"] .sidebar,
+body[data-theme="botanical-dark"] .sidebar,
+body[data-theme="oxblood-dark"] .sidebar,
+body[data-theme="slate-dark"] .sidebar,
+body[data-theme="violet-dark"] .sidebar {
+  background: var(--color-sidebar) !important;
   color: var(--color-text) !important;
   border-right-color: var(--color-border) !important;
 }
-body[data-theme$="-dark"] .sidebar-heading,
-body[data-theme$="-dark"][data-corcon-role] .sidebar-heading {
+body[data-theme="academia-dark"] .sidebar-heading,
+body[data-theme="botanical-dark"] .sidebar-heading,
+body[data-theme="oxblood-dark"] .sidebar-heading,
+body[data-theme="slate-dark"] .sidebar-heading,
+body[data-theme="violet-dark"] .sidebar-heading {
   color: var(--color-text-secondary) !important;
 }
-body[data-theme$="-dark"] .sidebar-heading::after {
-  background: var(--color-border) !important;
-}
-body[data-theme$="-dark"] .sidebar .nav-link,
-body[data-theme$="-dark"][data-corcon-role] .sidebar .nav-link {
+body[data-theme="academia-dark"] .sidebar .nav-link,
+body[data-theme="botanical-dark"] .sidebar .nav-link,
+body[data-theme="oxblood-dark"] .sidebar .nav-link,
+body[data-theme="slate-dark"] .sidebar .nav-link,
+body[data-theme="violet-dark"] .sidebar .nav-link {
   color: var(--color-text) !important;
-  background-color: transparent;
+  background: transparent;
 }
-body[data-theme$="-dark"] .sidebar .nav-link span,
-body[data-theme$="-dark"][data-corcon-role] .sidebar .nav-link span {
+body[data-theme="academia-dark"] .sidebar .nav-link span,
+body[data-theme="botanical-dark"] .sidebar .nav-link span,
+body[data-theme="oxblood-dark"] .sidebar .nav-link span,
+body[data-theme="slate-dark"] .sidebar .nav-link span,
+body[data-theme="violet-dark"] .sidebar .nav-link span {
   color: var(--color-text-secondary) !important;
 }
-body[data-theme$="-dark"] .sidebar .nav-link:hover,
-body[data-theme$="-dark"] .sidebar .nav-link:focus-visible {
+body[data-theme="academia-dark"] .sidebar .nav-link:hover,
+body[data-theme="academia-dark"] .sidebar .nav-link:focus-visible,
+body[data-theme="botanical-dark"] .sidebar .nav-link:hover,
+body[data-theme="botanical-dark"] .sidebar .nav-link:focus-visible,
+body[data-theme="oxblood-dark"] .sidebar .nav-link:hover,
+body[data-theme="oxblood-dark"] .sidebar .nav-link:focus-visible,
+body[data-theme="slate-dark"] .sidebar .nav-link:hover,
+body[data-theme="slate-dark"] .sidebar .nav-link:focus-visible,
+body[data-theme="violet-dark"] .sidebar .nav-link:hover,
+body[data-theme="violet-dark"] .sidebar .nav-link:focus-visible {
   color: var(--color-heading) !important;
-  background: color-mix(in srgb, var(--color-surface-secondary) 88%, transparent) !important;
+  background: var(--color-surface-secondary) !important;
+}
+body[data-theme="academia-dark"] .sidebar .nav-link.active,
+body[data-theme="academia-dark"] .sidebar .nav-link[aria-current="page"],
+body[data-theme="botanical-dark"] .sidebar .nav-link.active,
+body[data-theme="botanical-dark"] .sidebar .nav-link[aria-current="page"],
+body[data-theme="oxblood-dark"] .sidebar .nav-link.active,
+body[data-theme="oxblood-dark"] .sidebar .nav-link[aria-current="page"],
+body[data-theme="slate-dark"] .sidebar .nav-link.active,
+body[data-theme="slate-dark"] .sidebar .nav-link[aria-current="page"],
+body[data-theme="violet-dark"] .sidebar .nav-link.active,
+body[data-theme="violet-dark"] .sidebar .nav-link[aria-current="page"] {
+  color: var(--color-heading) !important;
+  background: var(--color-surface-secondary) !important;
+  border: 1px solid var(--color-border) !important;
+}
+body[data-theme$="-dark"] .corcon-role-hero,
+body[data-theme$="-dark"] .corcon-role-note {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+  box-shadow: none;
+}
+body[data-theme$="-dark"] .corcon-role-hero h1,
+body[data-theme$="-dark"] .corcon-role-hero h2,
+body[data-theme$="-dark"] .corcon-role-hero h3,
+body[data-theme$="-dark"] .corcon-role-note h2 {
+  color: var(--color-heading) !important;
+}
+body[data-theme$="-dark"] .corcon-role-hero p,
+body[data-theme$="-dark"] .corcon-role-note p {
+  color: var(--color-text-secondary) !important;
+}
+body[data-theme$="-dark"] .corcon-role-action {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
   border-color: var(--color-border) !important;
 }
-body[data-theme$="-dark"] .sidebar .nav-link.active,
-body[data-theme$="-dark"] .sidebar .nav-link[aria-current="page"] {
+body[data-theme$="-dark"] .corcon-role-action h3,
+body[data-theme$="-dark"] .corcon-role-action strong {
   color: var(--color-heading) !important;
-  background: color-mix(in srgb, var(--color-primary) 18%, var(--color-surface)) !important;
-  border-color: color-mix(in srgb, var(--color-primary) 42%, var(--color-border)) !important;
 }
-body[data-theme$="-dark"] .sidebar .nav-link.active span,
-body[data-theme$="-dark"] .sidebar .nav-link[aria-current="page"] span {
+body[data-theme$="-dark"] .corcon-role-action p,
+body[data-theme$="-dark"] .corcon-role-action-link,
+body[data-theme$="-dark"] .corcon-role-action-number {
+  color: var(--color-text-secondary) !important;
+}
+body[data-theme$="-dark"] .corcon-account-identity {
+  border-left-color: var(--color-border) !important;
+}
+body[data-theme$="-dark"] .corcon-account-identity-label,
+body[data-theme$="-dark"] .corcon-account-identity strong {
   color: var(--color-heading) !important;
+}
+body[data-theme$="-dark"] .corcon-role-seal {
+  background: var(--color-surface-secondary) !important;
+  color: var(--color-heading) !important;
+  border-color: var(--color-border) !important;
+}
+@media (max-width: 720px) {
+  .sidebar {
+    max-height: min(42vh, 320px);
+    overscroll-behavior: contain;
+  }
+  .sidebar-navigation {
+    gap: 5px;
+  }
+  .nav-link {
+    min-height: 40px;
+    line-height: 1.35;
+  }
 }
