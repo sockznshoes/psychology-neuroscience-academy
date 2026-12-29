@@ -258,6 +258,14 @@
     else section.insertBefore(nav,section.firstChild);
   }
 
+
+  function prepareToolWorkspaces(){
+    $("#main-content .page-section > div[id$='-app']").forEach(root=>{
+      root.classList.add("corcon-tool-workspace");
+      root.dataset.corconWorkspace=root.id.replace(/-app$/,"");
+    });
+  }
+
   function prepareDepartments(){
     const all=visibleLinks();
     all.forEach((link,index)=>{
@@ -416,8 +424,9 @@
   initializeRouteExplorer();
   createFlowNavigator();
   prepareDepartments();
+  prepareToolWorkspaces();
   window.addEventListener("resize",()=>menu(false),{passive:true});
   window.addEventListener("hashchange",updateRoute);
-  document.addEventListener("corcon:portal-ready",()=>{refreshNavigationGroups();prepareDepartments();updateRoute();});
+  document.addEventListener("corcon:portal-ready",()=>{refreshNavigationGroups();prepareDepartments();prepareToolWorkspaces();updateRoute();});
   updateRoute();
 })();
