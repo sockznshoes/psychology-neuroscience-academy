@@ -660,7 +660,7 @@
     }else{
       currentDepartmentSection=null;
     }
-    setReadingFocus(document.body.classList.contains("corcon-reading-focus"));
+    setReadingFocus(route==="dashboard"?false:document.body.classList.contains("corcon-reading-focus"));
     navigationGroups.forEach(record=>{if(current && record.links.includes(current))record.details.open=true;});
     refreshNavigationGroups();
     updateFlowNavigator(all,current,index);
@@ -765,7 +765,7 @@
   });
   document.addEventListener("keydown",event=>{
     if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();command(true);}
-    if(event.key==="Escape"){command(false);menu(false);}
+    if(event.key==="Escape"){command(false);menu(false);if(document.body.classList.contains("corcon-reading-focus"))setReadingFocus(false);}
     if(event.altKey&&event.key==="ArrowRight"){event.preventDefault();moveRoute(1);}
     if(event.altKey&&event.key==="ArrowLeft"){event.preventDefault();moveRoute(-1);}
   });
