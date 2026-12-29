@@ -33,6 +33,10 @@ try {
     filename: "vocabulary-expanded.js",
     timeout: 5000
   });
+  vm.runInNewContext(read("vocabulary-research-expansion.js"), sandbox, {
+    filename: "vocabulary-research-expansion.js",
+    timeout: 5000
+  });
 } catch (error) {
   console.error("[vocabulary-audit] Could not load vocabulary modules:", error);
   process.exit(1);
@@ -51,8 +55,8 @@ if (database) {
   const allowedLevels = new Set(database.getLevels());
   const validCategories = new Set(database.getCategories());
 
-  if (terms.length < 250) {
-    fail("Expected at least 250 vocabulary entries; found " + terms.length + ".");
+  if (terms.length < 390) {
+    fail("Expected at least 390 vocabulary entries after the CorCon research expansion; found " + terms.length + ".");
   }
 
   if (new Set(names).size !== terms.length) {
@@ -214,6 +218,7 @@ if (database) {
   const scriptNames = [
     "vocabulary.js",
     "vocabulary-expanded.js",
+    "vocabulary-research-expansion.js",
     "vocabulary-explorer.js",
     "vocabulary-practice.js"
   ];
@@ -239,6 +244,7 @@ if (database) {
   report("Subject categories: " + stats.totalCategories);
   report("Academic levels: " + JSON.stringify(stats.levelCounts));
   report("Expanded terms added: " + (window.AcademyVocabularyExpansion?.added ?? 0));
+  report("Research terms added: " + (window.AcademyResearchVocabularyExpansion?.added ?? 0));
   report("Incomplete entries: " + terms.filter(item =>
     !item.term || !item.definition || !item.example || !item.related?.length
   ).length);
