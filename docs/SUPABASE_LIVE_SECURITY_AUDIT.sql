@@ -30,7 +30,14 @@ with expected_tables(table_name) as (
     ('corcon_learner_progress'),
     ('corcon_learner_notes'),
     ('corcon_student_lesson_progress'),
-    ('corcon_student_lesson_responses')
+    ('corcon_student_lesson_responses'),
+    ('corcon_pathway_progress'),
+    ('corcon_research_projects'),
+    ('corcon_research_evidence'),
+    ('corcon_research_fieldnotes'),
+    ('corcon_researcher_profiles'),
+    ('corcon_portfolio_items'),
+    ('corcon_publication_records')
 )
 select
   e.table_name,
