@@ -90,7 +90,7 @@
       route: "notebook",
       target: "#notebook",
       title: "Keep your scholarship connected",
-      description: "The Academic Notebook and Portfolio give your ideas a place to grow. Keep notes, organize reflections, and collect work that represents your developing academic interests.",
+      description: "The Academic Notebook and Academic Portfolio give your ideas a place to grow. Keep notes, organize reflections, and collect work that represents your developing academic interests.",
       tip: "A useful research note separates what a source says, what you infer from it, and what question you want to investigate next.",
       kicker: "YOUR WORK"
     },
@@ -160,16 +160,21 @@
       localStorage.setItem(accountStorageKey(currentUser.id), String(VERSION));
     } catch (_) {}
     if (!activeClient?.auth?.updateUser) return;
-    const result = await activeClient.auth.updateUser({
-      data: {
-        corcon_tutorial_version: VERSION,
-        corcon_tutorial_completed_at: completedAt
+    try {
+      if (!activeClient?.auth?.updateUser) return;
+      const result = await activeClient.auth.updateUser({
+        data: {
+          corcon_tutorial_version: VERSION,
+          corcon_tutorial_completed_at: completedAt
+        }
+      });
+      if (result.error) {
+        console.warn("[CorCon tutorial] Completion could not be synced to the account profile:", result.error.message);
+      } else if (result.data?.user) {
+        currentUser = result.data.user;
       }
-    });
-    if (result.error) {
-      console.warn("[CorCon tutorial] Completion could not be synced to the account profile:", result.error.message);
-    } else if (result.data?.user) {
-      currentUser = result.data.user;
+    } catch (error) {
+      console.warn("[CorCon tutorial] Completion was saved in this browser but could not be synced to the account profile:", error);
     }
   }
 
