@@ -33,6 +33,8 @@ jobs:
         run: node scripts/validate-corcon-quantitative-lab.cjs
       - name: Validate integrated research development workspaces
         run: node scripts/validate-research-workspaces.cjs
+      - name: Validate first-login guided tutorial and account completion
+        run: node scripts/validate-onboarding-tour.cjs
       - name: Validate teacher and student classroom experience
         run: node scripts/validate-classroom-experience.cjs
       - name: Validate all nine product phases
