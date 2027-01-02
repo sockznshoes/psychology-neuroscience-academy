@@ -13,7 +13,7 @@
   const departmentParents=Object.freeze({
     "knowledge-base":"encyclopedia","concept-maps":"encyclopedia",
     "researchers":"academic-library","case-studies":"academic-library",
-    "planner":"analytics","statistics":"research"
+    "planner":"analytics"
   });
   const departmentParentNames=Object.freeze({
     encyclopedia:"Knowledge Studio","academic-library":"Evidence Library",
@@ -34,10 +34,6 @@
       {route:"analytics",label:"Progress Overview",root:"analytics-app",description:"Learning, assessment, study activity, and knowledge retention."},
       {route:"planner",label:"Study Planner",root:"planner-app",description:"Goals, tasks, deadlines, and study sessions in one connected plan."}
     ],
-    research:[
-      {route:"research",label:"Research Workspace",root:"research-app",description:"Research questions, study design, literature reviews, and methodology."},
-      {route:"statistics",label:"Statistics Lab",root:"statistics-app",description:"Data analysis, statistical reasoning, assumptions, and interpretation."}
-    ]
   };
   const navigationGroups = [];
   let navigationSearch = null;
