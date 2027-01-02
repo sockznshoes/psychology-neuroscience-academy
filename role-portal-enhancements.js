@@ -25,7 +25,7 @@
       ["analytics", "Learning Analytics"]
     ]],
     ["PERSONALIZED GUIDANCE", [
-      ["learning-intelligence", "AI Learning Coach", "AI"]
+      ["learning-intelligence", "The Secretary", "✦"]
     ]],
     ["RESEARCH & DISCOVERY", [
       ["corcon-institute", "CorCon Institute"], ["research", "Research Laboratory"],
@@ -64,7 +64,7 @@
         link.append(index, document.createTextNode(label));
         if (route === "learning-intelligence") {
           link.classList.add("corcon-ai-coach-nav-link");
-          link.setAttribute("aria-label", "AI Learning Coach");
+          link.setAttribute("aria-label", "The Secretary");
         }
         fragment.append(link);
       });
