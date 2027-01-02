@@ -435,7 +435,7 @@
       );
       review.appendChild(block);
     });
-    const coach = el("button", "pnra-exam-secondary", "Build my study plan in the AI Learning Coach");
+    const coach = el("button", "pnra-exam-secondary", "Build my study plan with The Secretary");
     coach.type = "button";
     coach.addEventListener("click", () => {
       window.location.hash = "learning-intelligence";
