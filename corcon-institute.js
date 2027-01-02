@@ -247,7 +247,14 @@
           node("h4", "", project.title),
           node("p", "cci-muted", project.research_question || "Research question not drafted yet.")
         );
-        const evidenceCount = (window.CorConAcademicExpansion?.getCounts?.().evidence || 0);
+        const summary = window.CorConAcademicExpansion?.getProjectSummary?.(project.id) || {};
+        card.append(node("small", "cci-muted",
+          (summary.completedStages || 0) + "/7 stages · " +
+          (summary.evidence || 0) + " evidence · " +
+          (summary.fieldnotes || 0) + " fieldnotes · " +
+          (summary.publications || 0) + " references · " +
+          (summary.portfolio || 0) + " portfolio items"
+        ));
         card.append(action("Open in Research Project Studio", () => {
           window.CorConAcademicExpansion?.openProject?.(project.id);
         }));
