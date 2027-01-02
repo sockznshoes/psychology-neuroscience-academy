@@ -155,6 +155,13 @@ async function initialize(){
  window.CorConAcademicExpansion={
   refresh:initialize,
   getProjects:()=>projects.map(project=>({...project,variables:Array.isArray(project.variables)?[...project.variables]:[]})),
+  getProjectSummary:id=>({
+   evidence:evidence.filter(item=>item.project_id===id).length,
+   fieldnotes:notes.filter(item=>item.project_id===id).length,
+   publications:publications.filter(item=>item.project_id===id).length,
+   portfolio:portfolio.filter(item=>item.project_id===id).length,
+   completedStages:projectStages.filter(item=>item.project_id===id&&item.is_complete).length
+  }),
   openProject:id=>{
    const project=projects.find(item=>item.id===id);
    if(!project)return false;
