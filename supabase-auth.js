@@ -38,7 +38,7 @@
     "https://unpkg.com/three@0.137.0/examples/js/loaders/DRACOLoader.js",
     "brain-atlas-companion.js?v=vertical-wordmark-20261229",
     "academy-departments.js?v=interactive-research-workspaces-v2-20261229",
-    "corcon-institute.js?v=shared-research-workflows-v2-20270101",
+    "corcon-institute.js?v=shared-research-workflows-v3-20270101",
     "corcon-quantitative-lab.js?v=corcon-quant-lab-20261228",
     "developer-dashboard.js?v=vertical-wordmark-20261229",
     "teacher-application.js?v=vertical-wordmark-20261229",
