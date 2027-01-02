@@ -232,8 +232,33 @@
     intro.append(cycle);
     root.append(intro);
 
-    const bridge = panel("Connect your existing Research Laboratory", "Bring existing project records, literature evidence, journal entries, and milestones into the CorCon Inquiry Cycle. The original records are preserved; this creates a working copy in Institute.");
-    const bridgeNote = node("p", "cci-muted", "Import is optional and does not delete or overwrite your existing Research Laboratory records. Review imported material for completeness before relying on it.");
+    const sharedPanel = panel("Connected projects from Research Project Studio", "These are the account-backed projects used by the shared CorCon research lifecycle. Open one to continue the same project instead of creating a separate copy in Institute.");
+    const sharedProjects = window.CorConAcademicExpansion?.getProjects?.() || [];
+    if (!sharedProjects.length) {
+      const empty = node("p", "cci-empty", "No shared research projects yet. Create a project in Research Project Studio and it will appear here automatically.");
+      const openStudio = action("Create or open a shared project", () => { window.location.hash = "project-studio"; }, true);
+      sharedPanel.append(empty, openStudio);
+    } else {
+      const sharedList = node("div", "cci-project-grid");
+      sharedProjects.forEach(project => {
+        const card = node("article", "cci-project-card");
+        card.append(
+          node("p", "cci-kicker", "SHARED PROJECT · " + String(project.stage || "frame").toUpperCase() + " · " + String(project.status || "planning")),
+          node("h4", "", project.title),
+          node("p", "cci-muted", project.research_question || "Research question not drafted yet.")
+        );
+        const evidenceCount = (window.CorConAcademicExpansion?.getCounts?.().evidence || 0);
+        card.append(action("Open in Research Project Studio", () => {
+          window.CorConAcademicExpansion?.openProject?.(project.id);
+        }));
+        sharedList.append(card);
+      });
+      sharedPanel.append(sharedList);
+    }
+    root.append(sharedPanel);
+
+    const bridge = panel("Import legacy Research Laboratory browser drafts", "This optional importer copies older browser-local project records into the Institute's local archive. It does not import or replace the current account-backed projects shown above.");
+    const bridgeNote = node("p", "cci-muted", "Import is optional, copies only older pnra_suite browser-local records, and never deletes the originals. Current shared Research Project Studio records are displayed separately above.");
     const bridgeButton = action("Import saved Research Laboratory work", () => {
       const readCollection = key => {
         try {
@@ -304,7 +329,7 @@
     bridge.append(bridgeNote, bridgeButton, bridgeStatus);
     root.append(bridge);
 
-    const create = panel("Start a research project", "Create a structured project record. You can leave fields unfinished and build the project over time.");
+    const create = panel("Create an Institute-only working draft", "These local Institute drafts are retained for compatibility with earlier work. For a project that should share the connected seven-stage lifecycle, evidence, references, fieldnotes, and portfolio, create it in Research Project Studio.");
     const form = node("form", "cci-form cci-project-form");
     form.append(
       labelInput("Working title", "title", { required: true, placeholder: "e.g., Retrieval practice and durable learning" }),
@@ -341,7 +366,7 @@
     create.append(form);
     root.append(create);
 
-    const projectPanel = panel("Your research projects", "Each project keeps its question, context, evidence, methods, analysis decisions, and next steps together.");
+    const projectPanel = panel("Institute-only drafts · local archive", "Earlier Institute drafts remain here and are not automatically synchronized with the account-backed projects shown above. You can continue or export old drafts without replacing them.");
     if (!state.projects.length) {
       projectPanel.append(node("div", "cci-empty", "No projects yet. Create your first project above to open a guided research workspace."));
     } else {
@@ -840,4 +865,7 @@
   };
 
   document.addEventListener("corcon:academy-ready", initialize, { once: true });
+  document.addEventListener("corcon:research-projects-ready", () => {
+    if (activeTab === "overview") render();
+  });
 })();
