@@ -432,7 +432,7 @@
   function renderEmpty() {
     const section = el("section", "corcon-li-empty");
     section.append(el("p", "corcon-li-kicker", "YOUR LEARNING PROFILE IS TAKING SHAPE"),
-      el("h2", "", "The coach needs a little evidence first."),
+      el("h2", "", "The Secretary needs a little evidence first."),
       el("p", "", "Complete a lesson Practice quiz or a practice examination. CorCon will look across your results, notice recurring gaps, and suggest what to study next. It will not judge your ability from one score."));
     section.appendChild(makeButton("Open Examination Center", "corcon-li-button corcon-li-primary", () => routeTo("examinations")));
     section.appendChild(makeButton("Explore the Curriculum", "corcon-li-button corcon-li-secondary", () => routeTo("curriculum")));
@@ -445,9 +445,9 @@
     const localPlan = makeLocalPlan(snapshot);
     root.replaceChildren();
     const hero = el("section", "corcon-li-hero");
-    hero.append(el("p", "corcon-li-kicker", "CORCON LEARNING INTELLIGENCE"),
-      el("h2", "", "A study plan that responds to your results."),
-      el("p", "", "CorCon looks beyond a single score. It combines lesson quizzes and practice exams, notices repeated patterns, and points you toward your next useful study action."));
+    hero.append(el("p", "corcon-li-kicker", "THE SECRETARY · CORCON ACADEMIC GUIDANCE"),
+      el("h2", "", "Your academic work, thoughtfully organized."),
+      el("p", "", "The Secretary looks beyond a single score. It combines lesson quizzes and practice exams, notices repeated patterns, and points you toward useful next steps across your courses."));
     root.appendChild(hero);
     if (!snapshot.totalResponses) {
       root.appendChild(renderEmpty());
