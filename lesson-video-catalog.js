@@ -2533,6 +2533,34 @@
     }
   ],
   "publication-bias-evidence-synthesis": [{"id":"38AAVQoXaBE","videoId":"38AAVQoXaBE","title":"Publication Bias in Meta-Analysis","creator":"Learn Meta-Analysis","source":"Learn Meta-Analysis","level":"Advanced","type":"Individual educational video","description":"Introduces publication bias in meta-analysis, including funnel plots, Egger's regression, trim-and-fill, and related concerns.","sourceUrl":"https://www.youtube.com/watch?v=38AAVQoXaBE","series":"meta-analysis"}],
+  "sampling-representativeness-selection": [
+    {
+      "id": "owN9hLq-Eac",
+      "videoId": "owN9hLq-Eac",
+      "title": "Sampling. Part 2 of 2 on Surveys and Sampling",
+      "creator": "Graham R. Gibbs",
+      "source": "University of Huddersfield graduate research-methods lecture series",
+      "level": "Graduate",
+      "type": "Graduate research-methods lecture",
+      "description": "Graduate-level lecture on drawing representative samples, probability sampling, simple and systematic sampling, stratification, multistage and cluster sampling, and non-probability approaches.",
+      "sourceUrl": "https://www.youtube.com/watch?v=owN9hLq-Eac",
+      "series": "graham-gibbs-social-research-methods"
+    }
+  ],
+  "reliability-measurement-error": [
+    {
+      "id": "dvBC6ic0ebs",
+      "videoId": "dvBC6ic0ebs",
+      "title": "Reliability and Types of Validity in Psychological Tests",
+      "creator": "Dr. Tobias C. Haupt",
+      "source": "Ludwig Maximilian University of Munich (LMU), faculty-prize-winning lecture series",
+      "level": "University",
+      "type": "Psychometrics lecture",
+      "description": "University-level lecture on reliability, test extension, test-retest and parallel-forms reliability, split-half reliability, internal consistency, and validity in psychological testing.",
+      "sourceUrl": "https://www.youtube.com/watch?v=dvBC6ic0ebs",
+      "series": "lmU-psychometrics"
+    }
+  ],
 };
   const expandedResearchLessons = new Set(["sampling-distributions-p-values","effect-sizes-confidence-intervals","validity-in-research","confounding-causal-designs","qualitative-research-thematic-analysis","mixed-methods-systematic-reviews"]);
   const curatedSingleVideoLessons = new Set(["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations","stereotypes-prejudice-intergroup-relations","major-personality-theories","attitudes-and-behavior","persuasion-and-attitude-change","personality-concepts-and-traits","big-five-trait-model","person-situation-interaction","classification-and-diagnosis","preregistration-registered-reports","reproducible-workflows-open-materials","measurement-invariance-fair-assessment","missing-data-mechanisms-responsible-analysis","bayesian-evidence-updating","publication-bias-evidence-synthesis","qualitative-methods-reflexivity","theory-driven-research-questions","prevention-theory-pathways"]);
