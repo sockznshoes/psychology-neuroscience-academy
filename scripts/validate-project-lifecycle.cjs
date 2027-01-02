@@ -13,7 +13,7 @@ const css = read("corcon-academic-expansion.css");
 const migration = read("supabase/migrations/202701010029_corcon_research_project_lifecycle.sql")
   .toLowerCase().replace(/\s+/g, " ");
 
-check(auth.includes('corcon-academic-expansion.js?v=shared-project-bridge-20270101'),
+check(auth.includes('corcon-academic-expansion.js?v=shared-project-summary-api-20270101'),
   "The authenticated bootstrap must load the connected research lifecycle module.");
 check(auth.includes('corcon-institute.js?v=connected-research-projects-20270101'),
   "The authenticated bootstrap must load the Institute shared-project bridge.");
