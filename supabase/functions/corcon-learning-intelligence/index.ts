@@ -137,8 +137,9 @@ Deno.serve(async request => {
   const authorization = request.headers.get("Authorization") || "";
   if (!authorization.startsWith("Bearer ")) return fail("A signed-in Independent Learner account is required.", origin, 401);
   if (Deno.env.get("CORCON_LEARNING_AI_ENABLED") !== "true" ||
-      Deno.env.get("CORCON_LEARNING_AI_GUARDIAN_PERMISSION_CONFIRMED") !== "true") {
-    return fail("Generative AI coaching has not been enabled by the adult platform operator. Your adaptive recommendations remain available.", origin, 503);
+      Deno.env.get("CORCON_LEARNING_AI_GUARDIAN_PERMISSION_CONFIRMED") !== "true" ||
+      Deno.env.get("CORCON_LEARNING_AI_DATA_RETENTION_REVIEWED") !== "true") {
+    return fail("Generative AI coaching has not completed the required adult-operator permission and data-retention review. Your adaptive recommendations remain available.", origin, 503);
   }
 
   const url = Deno.env.get("SUPABASE_URL");
