@@ -12,7 +12,6 @@
 
   const departmentParents=Object.freeze({
     "knowledge-base":"encyclopedia","concept-maps":"encyclopedia",
-    "case-studies":"academic-library",
     "planner":"analytics"
   });
   const departmentParentNames=Object.freeze({
@@ -27,7 +26,6 @@
     ],
     "academic-library":[
       {route:"academic-library",label:"Academic Sources",root:"academic-library-app",description:"Research papers, academic publications, textbooks, and citations."},
-      {route:"case-studies",label:"Case Studies",root:"case-studies-app",description:"Educational applications of psychological and neurological evidence."}
     ],
     analytics:[
       {route:"analytics",label:"Progress Overview",root:"analytics-app",description:"Learning, assessment, study activity, and knowledge retention."},
@@ -241,7 +239,7 @@
     "corcon-institute":["research","statistics","academic-library"],
     statistics:["corcon-institute","research","analytics"],
     "academic-library":["research","researchers","case-studies"],
-    researchers:["academic-library","encyclopedia","case-studies"],
+    researchers:["academic-library","encyclopedia","corcon-institute"],
     "case-studies":["research","encyclopedia","corcon-institute"],
     "research-pathway":["project-studio","curriculum","corcon-institute"],
     "project-studio":["research-pathway","research","journal-center"],
