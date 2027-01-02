@@ -70,7 +70,9 @@ for (const feature of [
 ]) check(institute.toLowerCase().includes(feature.toLowerCase()), "CorCon Institute shared-project bridge is missing " + feature + ".");
 for (const feature of [
   "addProjectEvidence", "addProjectFieldnote",
-  "SIMULATED TEACHING DATA ONLY", "projectLinkStatus"
+  "SIMULATED TEACHING DATA ONLY", "projectLinkStatus",
+  'window.location.hash === "#corcon-institute"',
+  "sharedProjects.some(project => project.id === activeSimulationProject)"
 ]) check(institute.includes(feature), "Institute research artifacts are not connected to shared projects: " + feature + ".");
 check(app.includes("addProjectEvidence:async") && app.includes("addProjectFieldnote:async"),
   "The shared research workspace is missing Institute evidence and fieldnote bridge operations.");
