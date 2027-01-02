@@ -66,13 +66,14 @@ for (const file of migrationFiles) {
 }
 check(/<main\b/i.test(html) && html.includes('id="main-content"'), "Main content landmark is missing.");
 check(/<nav\b[^>]*aria-label=/i.test(html), "Primary navigation needs an accessible label.");
-check(html.includes('supabase-auth.js?v=independent-dashboard-redesign-20270102'), "Authentication bootstrap cache version must be refreshed for the current release.");
+check(html.includes('supabase-auth.js?v=independent-researcher-page-20270102'), "Authentication bootstrap cache version must be refreshed for the current release.");
+check(!applicationCore.includes('"researchers":"academic-library"') && !navigationScript.includes('"researchers":"academic-library"') && !navigationScript.includes('route:"researchers",label:"Researchers"'), "Researcher Database must remain an independent destination rather than being redirected into the Evidence Library hub.");
 check(html.includes('id="learning-intelligence-app"') && html.includes('href="#learning-intelligence"'), "AI Learning Coach navigation or mount is missing.");
 check(applicationCore.includes('"learning-intelligence"'), "AI Learning Coach is missing from the central route registry.");
 check(loader.includes('"corcon-learning-intelligence.js?v=the-secretary-20270102"'), "AI Learning Coach module is missing from the authenticated loader.");
 check(/\$\$\("#main-content div\[id\$='-app'\]"\)\.forEach/.test(navigationScript), "Integrated workspace mounts must use querySelectorAll before iteration.");
 check(!/(?<!\$)\$\("#main-content div\[id\$='-app'\]"\)\.forEach/.test(navigationScript), "A single-element query must not be iterated as an app-mount collection.");
-check(loader.includes('"corcon-navigation-experience.js?v=statistics-standalone-route-20270102"'), "Freeze-safe navigation script cache reference must be current.");
+check(loader.includes('"corcon-navigation-experience.js?v=researcher-database-standalone-20270102"'), "Freeze-safe navigation script cache reference must be current.");
 check(!navigationScript.includes("new MutationObserver"), "Navigation must not observe the entire main-content subtree and rescan the active page on every mutation.");
 check(navigationScript.includes('section.dataset.corconFlowPrepared==="true"'), "Page flow decoration must be guarded so each department is prepared only once.");
 check(navigationScript.includes("details.open = true;"), "All primary navigation groups must be initially accessible.");
