@@ -20,7 +20,16 @@ CorCon is organized as two connected experiences:
 | Assessments | `lesson-quizzes.js`, `examination-center.js`, `classroom-assessments.js` |
 | Academic departments and portfolio | `academy-departments.js` |
 | Learner progress synchronization | `learner-progress-sync.js` |
+| Assessment-driven Learning Coach | `corcon-learning-intelligence.js`, `supabase/functions/corcon-learning-intelligence/index.ts` |
 | Teacher and classroom tools | `teacher-application.js`, `teacher-classrooms.js`, `classroom-learning.js` |
+
+## CorCon Learning Intelligence
+
+The AI Learning Coach is a first-class Independent Learner destination. It combines lesson Practice quiz history and Examination Center question results to calculate lesson-level accuracy, response volume, recent trends, and frequently missed vocabulary concepts. It then proposes concrete review actions with direct links into the curriculum, Flashcard Studio, and Examination Center.
+
+The adaptive recommendation engine runs locally and is available without a model-provider connection. The optional generative layer calls the protected `corcon-learning-intelligence` Supabase Edge Function. The function independently verifies the session, Student role, and Individual Learner mode, restricts model recommendations to lesson IDs present in the submitted learning summary, and uses Structured Outputs. It sends only bounded lesson-level performance summaries. It does not send names, account IDs, written notes, raw question text, or selected answers to the model provider. The Responses API request sets `store: false`.
+
+Generative AI is disabled by default. An adult platform operator must deploy the function and configure the provider secret and enablement flags only after confirming the required parent/guardian permission and completing the applicable privacy and child-safety review. See [CorCon Learning Intelligence setup](CORCON_LEARNING_INTELLIGENCE_SETUP.md). Do not place model-provider API keys in browser code or GitHub source files.
 
 ## Account data and privacy
 
