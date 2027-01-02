@@ -389,35 +389,7 @@ const DashboardModule = (() => {
       courseGrid
     );
 
-    const coachPlan = window.CorConLearningIntelligence?.getLocalPlan?.();
-    const coachPanel = element("section", "dashboard-feature-panel dashboard-overview-coach");
-    coachPanel.append(
-      sectionHeading(
-        "CORCON LEARNING INTELLIGENCE",
-        "Your next study moves",
-        "CorCon combines lesson quizzes and practice examinations to identify what is sticking, what needs another pass, and how to study next."
-      )
-    );
-    if (coachPlan?.recommendations?.length) {
-      coachPlan.recommendations.slice(0, 2).forEach(item => {
-        const row = element("div", "dashboard-activity-item");
-        row.append(
-          element("strong", "", item.title),
-          element("p", "dashboard-section-description", item.reason)
-        );
-        coachPanel.append(row);
-      });
-    } else {
-      coachPanel.append(element(
-        "p",
-        "dashboard-empty-message",
-        "Complete a lesson Practice quiz or practice examination. The Learning Coach will use your results to suggest focused review."
-      ));
-    }
-    coachPanel.append(makeButton("Open AI Learning Coach", () => {
-      window.location.hash = "learning-intelligence";
-    }, true));
-    root.append(summary, coachPanel, courseShelf);
+    root.append(summary, courseShelf);
   }
 
   function renderAll() {
