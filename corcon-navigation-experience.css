@@ -121,7 +121,8 @@ body.corcon-menu-open{overflow:hidden}
 /* Guided orientation and continuous discovery. */
 .header-actions{gap:9px}
 #corcon-tour-launch{border-color:rgba(168,135,85,.34);background:rgba(255,253,248,.58);color:var(--corcon-wine)}
-.corcon-tour-overlay{position:fixed;z-index:1200;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:24px 20px 34px;background:rgba(35,26,22,.36);backdrop-filter:blur(2px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s,visibility .24s}
+.corcon-tour-overlay{position:fixed;z-index:1200;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:24px 20px 34px;background:transparent;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s,visibility .24s}
+.corcon-tour-overlay.is-ending{background:rgba(35,26,22,.42);backdrop-filter:blur(2px)}
 .corcon-tour-overlay.is-open{opacity:1;visibility:visible;pointer-events:auto}
 .corcon-tour-card{position:relative;z-index:2;width:min(590px,100%);padding:24px 27px 20px;border:1px solid rgba(168,135,85,.42);border-radius:15px;background:#fffdf8;box-shadow:0 24px 80px rgba(25,18,15,.25);transform:translateY(18px);transition:transform .3s var(--corcon-ease)}
 .corcon-tour-overlay.is-open .corcon-tour-card{transform:translateY(0)}
@@ -138,8 +139,8 @@ body.corcon-menu-open{overflow:hidden}
 .corcon-tour-skip,.corcon-tour-back{border:1px solid #e5d9c8;background:transparent;color:#786b5d}
 .corcon-tour-next{margin-left:7px;border:1px solid #642832;background:#642832;color:#fffaf2}
 .corcon-tour-back:disabled{opacity:.4;cursor:not-allowed}
-.corcon-tour-spotlight{position:fixed;z-index:1;pointer-events:none;border:2px solid rgba(190,157,103,.95);border-radius:12px;box-shadow:0 0 0 9999px rgba(35,26,22,.34),0 0 0 5px rgba(190,157,103,.16);transition:top .3s,left .3s,width .3s,height .3s}
-.corcon-tour-target{position:relative;z-index:1201!important;scroll-margin:100px;outline:2px solid rgba(190,157,103,.9)!important;outline-offset:5px;border-radius:8px}
+.corcon-tour-spotlight{position:fixed;z-index:1;pointer-events:none;border:2px solid rgba(190,157,103,.95);border-radius:12px;background:transparent;box-shadow:0 0 0 9999px rgba(35,26,22,.48),0 0 0 5px rgba(190,157,103,.16);transition:top .3s,left .3s,width .3s,height .3s}
+.corcon-tour-target{scroll-margin:100px}
 body.corcon-tour-open{overflow:hidden}
 @media(max-width:600px){.header-actions{gap:5px}#corcon-tour-launch{width:39px;min-width:39px;padding:0;font-size:0}#corcon-tour-launch .action-glyph{font-size:17px}.corcon-tour-overlay{padding:14px 12px 18px;align-items:flex-end}.corcon-tour-card{padding:19px 18px 16px}.corcon-tour-card h2{font-size:24px}.corcon-tour-spotlight{border-radius:8px}}
 @media(prefers-reduced-motion:reduce){.corcon-tour-card,.corcon-tour-progress span,.corcon-tour-spotlight{transition:none}}
