@@ -15,7 +15,7 @@ const migration = read("supabase/migrations/202701010029_corcon_research_project
 
 check(auth.includes('corcon-academic-expansion.js?v=project-journal-simulation-link-20270101'),
   "The authenticated bootstrap must load the connected research lifecycle module.");
-check(auth.includes('corcon-institute.js?v=shared-research-workflows-20270101'),
+check(auth.includes('corcon-institute.js?v=shared-research-workflows-v2-20270101'),
   "The authenticated bootstrap must load the Institute shared-project bridge.");
 check(html.includes("corcon-academic-expansion.css?v=connected-research-lifecycle-20270101"),
   "The application shell must load the lifecycle styles.");
