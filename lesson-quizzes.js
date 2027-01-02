@@ -1087,6 +1087,11 @@
       const percentage = Math.round(
         (correctCount / quizQuestions.length) * 100
       );
+      const questionResults = quizQuestions.map((question, index) => ({
+        questionId: lessonId + "-" + index,
+        question: question.question,
+        correct: selectedAnswers[index] === question.correct
+      }));
 
       const history = readHistory();
 
@@ -1098,10 +1103,14 @@
         date: new Date().toISOString(),
         score: correctCount,
         total: quizQuestions.length,
-        percentage
+        percentage,
+        questionResults
       });
 
       saveHistory(history);
+      window.dispatchEvent(new CustomEvent("corcon:lesson-quiz-completed", {
+        detail: { lessonId, score: correctCount, total: quizQuestions.length, percentage }
+      }));
 
       questionCounter.hidden = true;
       questionHeading.hidden = true;
