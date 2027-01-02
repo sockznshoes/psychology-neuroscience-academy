@@ -18,14 +18,14 @@
   };
 
   const learnerGroups = [
-    ["YOUR LEARNING", [
+    ["START HERE", [
       ["dashboard", "Learning Overview"], ["curriculum", "Curriculum"],
+      ["learning-intelligence", "The Secretary", "✦"]
+    ]],
+    ["STUDY TOOLS", [
       ["library", "Video Library"], ["flashcards", "Flashcard Studio"],
       ["examinations", "Practice & Assessment"], ["planner", "Study Planner"],
       ["analytics", "Learning Analytics"]
-    ]],
-    ["PERSONALIZED GUIDANCE", [
-      ["learning-intelligence", "The Secretary", "✦"]
     ]],
     ["RESEARCH & DISCOVERY", [
       ["corcon-institute", "CorCon Institute"], ["research", "Research Laboratory"],
@@ -53,8 +53,13 @@
     if (!nav) return;
     const fragment = document.createDocumentFragment();
     let number = 1;
-    learnerGroups.forEach(([heading, links]) => {
-      fragment.append(create("div", "sidebar-heading", heading));
+
+    learnerGroups.forEach(([heading, links], groupIndex) => {
+      const group = create("details", "corcon-nav-group");
+      if (groupIndex === 0) group.open = true;
+      const toggle = create("summary", "corcon-nav-group-toggle", heading);
+      group.append(toggle);
+
       links.forEach(([route, label, marker]) => {
         const link = create("a", "nav-link");
         link.href = "#" + route;
@@ -66,15 +71,106 @@
           link.classList.add("corcon-ai-coach-nav-link");
           link.setAttribute("aria-label", "The Secretary");
         }
-        fragment.append(link);
+        group.append(link);
       });
+
+      fragment.append(group);
     });
+
     fragment.append(create("div", "sidebar-heading", "ACCOUNT"));
     const settings = create("a", "nav-link");
     settings.href = "#settings";
     settings.append(create("span", "", "99"), document.createTextNode("Settings"));
     fragment.append(settings);
     nav.replaceChildren(fragment);
+
+    nav.addEventListener("click", event => {
+      const link = event.target.closest("a.nav-link");
+      const group = link?.closest(".corcon-nav-group");
+      if (group) group.open = true;
+    });
+
+    const openCurrentGroup = () => {
+      const route = (window.location.hash || "").replace(/^#/, "");
+      if (!route) return;
+      nav.querySelectorAll(".corcon-nav-group").forEach(group => {
+        if ([...group.querySelectorAll("a.nav-link")].some(link => link.getAttribute("href") === "#" + route)) {
+          group.open = true;
+        }
+      });
+    };
+    openCurrentGroup();
+    document.addEventListener("navigation:changed", openCurrentGroup);
+  }
+  function disclosureSummary(title, description) {
+    const summary = create("summary", "corcon-dashboard-disclosure-summary");
+    summary.append(
+      create("span", "", title),
+      create("small", "", description)
+    );
+    return summary;
+  }
+
+  function compactDashboard(dashboard) {
+    const functional = $(".dashboard-functional-area", dashboard);
+    if (functional && functional.dataset.corconCalmLayout !== "true") {
+      const sectionHeading = [...functional.children].find(node => node.classList?.contains("dashboard-section-heading"));
+      const statistics = [...functional.children].find(node => node.classList?.contains("dashboard-statistics-grid") &&
+        !node.classList.contains("dashboard-course-grid"));
+
+      if (sectionHeading && statistics) {
+        const disclosure = create("details", "corcon-dashboard-disclosure corcon-snapshot-disclosure");
+        disclosure.append(
+          disclosureSummary("Academic snapshot", "Study time, lessons, objectives and modules")
+        );
+        const content = create("div", "corcon-dashboard-disclosure-content");
+        content.append(sectionHeading, statistics);
+        disclosure.append(content);
+        functional.insertBefore(disclosure, functional.firstChild);
+      }
+
+      const organization = $(".dashboard-organization-workspace", functional);
+      const activityPanel = organization?.querySelector(".dashboard-workspace-grid > .dashboard-feature-panel:nth-child(2)");
+      if (activityPanel && activityPanel.dataset.corconCalmLayout !== "true") {
+        const heading = $(".dashboard-section-heading", activityPanel);
+        const activity = $(".dashboard-activity-list", activityPanel);
+        if (heading && activity) {
+          const disclosure = create("details", "corcon-dashboard-disclosure corcon-activity-disclosure");
+          disclosure.append(
+            disclosureSummary("Recent activity", "A record of your latest study actions")
+          );
+          const content = create("div", "corcon-dashboard-disclosure-content");
+          content.append(heading, activity);
+          disclosure.append(content);
+          activityPanel.replaceChildren(disclosure);
+          activityPanel.dataset.corconCalmLayout = "true";
+        }
+      }
+      functional.dataset.corconCalmLayout = "true";
+    }
+
+    const overview = $(".dashboard-learning-overview", dashboard);
+    if (overview && overview.dataset.corconCalmObserver !== "true") {
+      const compactCourseShelf = () => {
+        const shelf = $(".dashboard-course-shelf", overview);
+        if (!shelf || shelf.dataset.corconCalmLayout === "true") return;
+        const content = create("div", "corcon-dashboard-disclosure-content");
+        while (shelf.firstChild) content.append(shelf.firstChild);
+        const disclosure = create("details", "corcon-dashboard-disclosure corcon-course-disclosure");
+        const count = $(".dashboard-course-grid", content)?.children.length || 0;
+        disclosure.append(
+          disclosureSummary("Browse all courses", count + " courses in your catalogue"),
+          content
+        );
+        shelf.append(disclosure);
+        shelf.dataset.corconCalmLayout = "true";
+      };
+
+      const observer = new MutationObserver(compactCourseShelf);
+      observer.observe(overview, { childList: true });
+      overview.dataset.corconCalmObserver = "true";
+      compactCourseShelf();
+    }
   }
 
   function learnerDashboard() {
@@ -152,6 +248,8 @@
         dashboard.append(explore);
       }
     }
+
+    compactDashboard(dashboard);
   }
 
   function addRoleIdentity(role) {
