@@ -667,9 +667,12 @@ async function linkJournalAppraisal(item){
       card.append(node("p", "", "Main findings: " + item.findings), node("p", "cci-muted", "Limitations: " + item.limitations));
       if (item.projectId) {
         const linkedProject = currentProjects.find(project => project.id === item.projectId);
-        card.append(node("p", "cci-muted", item.projectLinkStatus === "linked"
-          ? "Saved as evidence in shared project: " + (linkedProject?.title || "Linked research project")
-          : "Shared project link is not currently available."));
+        const projectMessage = !linkedProject
+          ? "The shared project was removed. This Journal Club appraisal remains preserved in Institute."
+          : item.projectLinkStatus === "linked"
+            ? "Saved as evidence in shared project: " + linkedProject.title
+            : "The shared project evidence link is not currently available.";
+        card.append(node("p", "cci-muted", projectMessage));
         if (linkedProject) card.append(action("Open shared project", () => window.CorConAcademicExpansion?.openProject?.(item.projectId), true));
       }
       card.append(action("Export appraisal", () => {
@@ -784,11 +787,13 @@ async function linkSimulationAnalysis(item) {
       row.append(node("strong", "", item.title), node("p", "cci-muted", "r = " + item.r.toFixed(3) + " · r² = " + item.r2.toFixed(3) + " · " + new Date(item.createdAt).toLocaleString() + " · SYNTHETIC DATA"));
       if (item.projectId) {
         const linkedProject = currentProjects.find(project => project.id === item.projectId);
-        const status = item.projectLinkStatus === "linked"
-          ? "Synthetic rehearsal fieldnote saved in " + (linkedProject?.title || "the shared project")
-          : item.projectLinkStatus === "failed"
-            ? "Shared link not saved: " + String(item.projectLinkError || "Unknown error")
-            : "Shared project note is pending.";
+        const status = !linkedProject
+          ? "The shared project was removed. This synthetic teaching analysis remains preserved in Institute only."
+          : item.projectLinkStatus === "linked"
+            ? "Synthetic rehearsal fieldnote saved in " + linkedProject.title
+            : item.projectLinkStatus === "failed"
+              ? "Shared link not saved: " + String(item.projectLinkError || "Unknown error")
+              : "Shared project note is pending.";
         row.append(node("p", "cci-muted", status));
         if (linkedProject) row.append(action("Open shared project", () => window.CorConAcademicExpansion?.openProject?.(item.projectId), true));
       } else {
