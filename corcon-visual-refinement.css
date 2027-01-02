@@ -535,3 +535,75 @@ body[data-theme$="-dark"] .corcon-route-detail-copy h3 { color: var(--color-head
   background: rgba(255,255,255,.12);
   color: #fffdf8;
 }
+
+
+/* Independent-learner dashboard: explicitly scope the refreshed hierarchy
+   to the Student account's self-directed portal. */
+body[data-corcon-portal="individual"] #dashboard { max-width: 1320px; }
+body[data-corcon-portal="individual"] #dashboard .corcon-learning-hero,
+body[data-corcon-portal="individual"] #dashboard .corcon-welcome-band {
+  border: 1px solid color-mix(in srgb, var(--corcon-gold) 54%, var(--color-border));
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(52, 32, 24, .06);
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-learning-overview-shell {
+  display: grid;
+  gap: 18px;
+  margin: 26px 0 34px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--corcon-hairline);
+  border-radius: 15px;
+  background: var(--color-surface);
+  box-shadow: var(--corcon-panel-shadow);
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-learning-overview-heading {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--corcon-hairline);
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-learning-overview { gap: 14px; }
+body[data-corcon-portal="individual"] #dashboard .dashboard-overview-progress {
+  border-radius: 11px;
+  border-color: var(--corcon-hairline);
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-course-shelf { padding-top: 20px; }
+body[data-corcon-portal="individual"] #dashboard .dashboard-functional-area {
+  display: grid;
+  gap: 24px;
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-statistics-grid:not(.dashboard-course-grid) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-stat-card,
+body[data-corcon-portal="individual"] #dashboard .dashboard-workspace-grid > .dashboard-feature-panel {
+  border: 1px solid var(--corcon-hairline);
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: var(--corcon-panel-shadow);
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-workspace-group {
+  padding: clamp(17px, 2.5vw, 25px);
+  border: 1px solid var(--corcon-hairline);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-surface-secondary) 30%, var(--color-surface));
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-explore-section {
+  border-top: 3px solid color-mix(in srgb, var(--corcon-gold) 65%, var(--color-border));
+}
+body[data-corcon-portal="individual"] .corcon-ai-coach-nav-link {
+  border-color: color-mix(in srgb, var(--corcon-gold) 58%, var(--color-border));
+  background: color-mix(in srgb, var(--corcon-gold) 11%, var(--color-surface));
+}
+body[data-corcon-portal="individual"] .corcon-ai-coach-nav-link .corcon-nav-link-marker {
+  color: var(--color-heading);
+  border-color: color-mix(in srgb, var(--corcon-gold) 60%, var(--color-border));
+}
+@media (max-width: 900px) {
+  body[data-corcon-portal="individual"] #dashboard .dashboard-statistics-grid:not(.dashboard-course-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  body[data-corcon-portal="individual"] #dashboard .dashboard-workspace-grid { grid-template-columns: 1fr; }
+  body[data-corcon-portal="individual"] #dashboard .corcon-learning-overview-shell { padding: 17px; }
+}
