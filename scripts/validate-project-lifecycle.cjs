@@ -13,9 +13,9 @@ const css = read("corcon-academic-expansion.css");
 const migration = read("supabase/migrations/202701010029_corcon_research_project_lifecycle.sql")
   .toLowerCase().replace(/\s+/g, " ");
 
-check(auth.includes('corcon-academic-expansion.js?v=shared-project-summary-api-20270101'),
+check(auth.includes('corcon-academic-expansion.js?v=project-journal-simulation-link-20270101'),
   "The authenticated bootstrap must load the connected research lifecycle module.");
-check(auth.includes('corcon-institute.js?v=connected-research-projects-v2-20270101'),
+check(auth.includes('corcon-institute.js?v=shared-research-workflows-20270101'),
   "The authenticated bootstrap must load the Institute shared-project bridge.");
 check(html.includes("corcon-academic-expansion.css?v=connected-research-lifecycle-20270101"),
   "The application shell must load the lifecycle styles.");
@@ -63,8 +63,17 @@ for (const feature of [
   "Institute-only working draft",
   "Institute-only drafts · local archive",
   "getProjects?.()", "getProjectSummary?.(project.id)",
-  "openProject?.(project.id)", "corcon:research-projects-ready"
-]) check(institute.includes(feature), "CorCon Institute shared-project bridge is missing " + feature + ".");
+  "openProject?.(project.id)", "corcon:research-projects-ready",
+  "Link Journal Club appraisals", "attach to a shared project",
+  "Shared project link is not currently available."
+]) check(institute.toLowerCase().includes(feature.toLowerCase()), "CorCon Institute shared-project bridge is missing " + feature + ".");
+for (const feature of [
+  "async function linkJournalAppraisal(", "addProjectEvidence",
+  "async function linkSimulationAnalysis(", "addProjectFieldnote",
+  "SIMULATED TEACHING DATA ONLY", "projectLinkStatus"
+]) check(institute.includes(feature), "Institute research artifacts are not connected to shared projects: " + feature + ".");
+check(app.includes("addProjectEvidence:async") && app.includes("addProjectFieldnote:async"),
+  "The shared research workspace is missing Institute evidence and fieldnote bridge operations.");
 
 check(app.includes('if(stageResult.error.code!=="42P01")') && app.includes("Your existing research workspaces remain available"),
   "The application must remain usable if migration 029 has not yet been applied.");
