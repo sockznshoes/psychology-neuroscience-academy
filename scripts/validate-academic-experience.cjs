@@ -383,7 +383,7 @@ for (const [filename, marker] of [
   ["lesson-quizzes.js", "research-integrity-assessments-20261227"],
   ["vocabulary-expanded.js", "corcon-research-glossary-20261228"],
   ["academy-departments.js", "vertical-wordmark-20261229"],
-  ["dashboard.js", "learning-overview-course-cards-20261229"],
+  ["dashboard.js", "dedicated-learning-coach-20270102"],
   ["teacher-classrooms.js", "corcon-rubric-assignment-templates-20261228"],
   ["vocabulary-explorer.js", "corcon-index-search-20261228"],
   ["teacher-classrooms.js", "corcon-rubric-assignment-templates-20261228"],
