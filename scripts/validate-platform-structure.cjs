@@ -66,7 +66,7 @@ for (const file of migrationFiles) {
 }
 check(/<main\b/i.test(html) && html.includes('id="main-content"'), "Main content landmark is missing.");
 check(/<nav\b[^>]*aria-label=/i.test(html), "Primary navigation needs an accessible label.");
-check(html.includes('supabase-auth.js?v=independent-case-study-routing-20270102'), "Authentication bootstrap cache version must be refreshed for the current release.");
+check(html.includes('supabase-auth.js?v=prevent-dashboard-layout-flash-20270102'), "Authentication bootstrap cache version must be refreshed for the current release.");
 check(html.includes('<section id="researchers"') && html.includes('id="researchers-app"') && applicationCore.includes('"researchers"'), "Researcher Database must have its own routed page and application mount.");
 check(html.includes('<section id="case-studies"') && html.includes('id="case-studies-app"') && applicationCore.includes('"case-studies"'), "Case Study Library must have its own routed page and application mount.");
 check(!applicationCore.includes('"researchers":"academic-library"') && !navigationScript.includes('"researchers":"academic-library"') && !navigationScript.includes('route:"researchers",label:"Researchers"'), "Researcher Database must remain an independent destination rather than being redirected into the Evidence Library hub.");
