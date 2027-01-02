@@ -46,7 +46,7 @@ check(migration.includes("drop policy if exists corcon_publication_records_owner
   "Project-linked publication and portfolio policies must be replaced with project-owner-aware policies.");
 
 for (const feature of [
-  "function lifecycleMarkup(", "function bindLifecycle(", "lifecycleSchemaAvailable",
+  "function lifecycleMarkup(", "function bindLifecycle(", "function syncProjectSelectors(", "syncProjectSelectors();", "lifecycleSchemaAvailable",
   'from("corcon_research_project_stages")', "data-lifecycle-stage",
   "cx-lifecycle-form", "is_complete", "completed_at",
   'row.project_id=f.get("project_id")||null',
