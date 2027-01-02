@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="role-portal-enhancements.css?v=dark-role-surfaces-20261228">
   <link rel="stylesheet" href="corcon-academic-expansion.css?v=connected-research-lifecycle-20270101">
   <link rel="stylesheet" href="corcon-navigation-experience.css?v=guided-tour-layering-fix-20270101">
+  <link rel="stylesheet" href="corcon-learning-intelligence.css?v=learning-intelligence-20270101">
 
   <!-- SUPABASE AUTHENTICATION BOOTSTRAP -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
@@ -77,6 +78,7 @@
           <div class="sidebar-heading">START HERE</div>
           <a href="#dashboard" class="nav-link active"><span>01</span> Learning Overview</a>
           <a href="#analytics" class="nav-link"><span>02</span> Progress Center</a>
+          <a href="#learning-intelligence" class="nav-link"><span>AI</span> AI Learning Coach</a>
 
           <div class="sidebar-heading">LEARN</div>
           <a href="#curriculum" class="nav-link"><span>03</span> Curriculum</a>
@@ -190,6 +192,13 @@
             <a href="#academic-library">Academic Library</a>
             <a href="#planner">Study Planner</a>
           </nav>
+        </section>
+
+        <section id="learning-intelligence" class="page-section" hidden>
+          <p class="eyebrow">START HERE / PERSONALIZED STUDY GUIDANCE</p>
+          <h1>AI Learning Coach</h1>
+          <p>Use your assessment history to identify what to revisit and build a practical next-step study plan.</p>
+          <div id="learning-intelligence-app" class="corcon-li-shell" aria-live="polite"></div>
         </section>
 
         <section id="curriculum" class="page-section" hidden>
