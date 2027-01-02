@@ -19,7 +19,7 @@ The application has its responsive page shell, authenticated entry, primary navi
 
 **Status: Implemented**
 
-The learner workspace has a dashboard, persistent academic task management, routed application sections, and account-linked private storage. The authenticated bootstrap restores the signed-in account's private `pnra_*` data and synchronizes subsequent changes.
+The learner workspace has a dashboard, persistent academic task management, routed application sections, and account-linked private storage. The authenticated bootstrap restores the signed-in account's private `pnra_*` data and synchronizes subsequent changes. The AI Learning Coach combines lesson-quiz and practice-exam results, identifies recurring lesson-level gaps and possible missed concepts, and recommends targeted lessons, active recall, and focused practice. Its explainable adaptive recommendations work locally; generative model coaching is separately gated behind secure adult-operator setup and required guardian permission.
 
 **Where it appears:** Dashboard, account controls, Study Planner, and the relevant academic workspace sections.
 
