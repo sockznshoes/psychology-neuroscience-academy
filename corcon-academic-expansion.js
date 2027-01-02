@@ -64,7 +64,7 @@ function syncProjectSelectors(){
  });
 }
 function lifecycleMarkup(p){
- if(!lifecycleSchemaAvailable)return '<section class="cx-panel cx-lifecycle-empty"><p class="cx-eyebrow">PROJECT LIFECYCLE</p><h3>Project connections are ready to activate</h3><p>Apply Supabase migration 029 to enable saved stage notes and project links between evidence, publications, and portfolio items. Your existing research workspaces remain available.</p></section>';
+ if(!lifecycleSchemaAvailable)return '<section class="cx-panel cx-lifecycle-empty"><p class="cx-eyebrow">PROJECT LIFECYCLE</p><h3>Project connections are ready to activate</h3><p>Apply Supabase migration 029 to enable saved stage notes and project links between evidence, publications, and portfolio items. Your existing research workspaces remain available. After applying it, refresh CorCon to activate the connected workflow.</p></section>';
  if(!p)return '<section class="cx-panel cx-lifecycle-empty"><p class="cx-eyebrow">PROJECT LIFECYCLE</p><h3>A connected research journey</h3><p>Create or select a project to work through its seven stages and connect evidence, fieldnotes, references, and outputs.</p></section>';
  const records=projectStages.filter(x=>x.project_id===p.id);
  const complete=new Set(records.filter(x=>x.is_complete).map(x=>x.stage));
@@ -99,8 +99,9 @@ function bindLifecycle(root,p){
   if(result.error)return say(root,result.error.message,"error");
   projectStages=projectStages.filter(x=>!(x.project_id===p.id&&x.stage===selectedLifecycleStage));
   projectStages.push(result.data);
-  say(root,"Project stage saved.","success");
   renderProjects(root);
+  const status=root.querySelector("#cx-lifecycle-form .cx-status");
+  if(status){status.textContent="Project stage saved.";status.dataset.kind="success";}
  });
 }
 function renderProjects(root){
