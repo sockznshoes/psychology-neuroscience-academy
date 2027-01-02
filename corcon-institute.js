@@ -199,7 +199,7 @@
     const tabs = node("nav", "cci-tabs");
     tabs.setAttribute("aria-label", "CorCon Institute workspaces");
     [
-      ["overview", "Project Studio"],
+      ["overview", "Institute Drafts"],
       ["journal", "Journal Club"],
       ["simulation", "Simulation Lab"],
       ["methods", "Methods Compass"]
@@ -266,7 +266,7 @@
 
     const bridge = panel("Import legacy Research Laboratory browser drafts", "This optional importer copies older browser-local project records into the Institute's local archive. It does not import or replace the current account-backed projects shown above.");
     const bridgeNote = node("p", "cci-muted", "Import is optional, copies only older pnra_suite browser-local records, and never deletes the originals. Current shared Research Project Studio records are displayed separately above.");
-    const bridgeButton = action("Import saved Research Laboratory work", () => {
+    const bridgeButton = action("Import legacy browser drafts", () => {
       const readCollection = key => {
         try {
           const parsed = JSON.parse(localStorage.getItem("pnra_suite_" + key) || "[]");
