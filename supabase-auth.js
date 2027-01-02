@@ -48,7 +48,7 @@
     "classroom-learning.js?v=fresh-discussion-status-check-20261228",
     "corcon-academic-expansion.js?v=project-journal-simulation-link-20270101",
     "role-experience.js?v=research-development-portals-20261229",
-    "role-portal-enhancements.js?v=the-secretary-independent-design-20270102",
+    "role-portal-enhancements.js?v=independent-navigation-calm-20270102",
     "corcon-navigation-experience.js?v=statistics-standalone-route-20270102"
   ];
 
