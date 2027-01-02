@@ -13,7 +13,7 @@
 
   const APP_SCRIPTS = [
     "script.js?v=statistics-direct-route-20270102",
-    "dashboard.js?v=dedicated-learning-coach-20270102",
+    "dashboard.js?v=independent-learning-first-layout-20270102",
     "curriculum.js?v=corcon-research-video-resource-shelf-20261229",
     "learner-progress-sync.js?v=clear-progress-fix-20261226",
     "lesson-experience.js?v=course-overview-navigation-20261228",
@@ -28,7 +28,7 @@
     "lesson-quizzes.js?v=research-integrity-assessments-20261227",
     "corcon-research-assessments.js?v=research-applied-question-banks-20261229",
     "examination-center.js?v=exam-review-filters-20261226",
-    "corcon-learning-intelligence.js?v=adaptive-assessment-plan-20270101",
+    "corcon-learning-intelligence.js?v=the-secretary-20270102",
     "vocabulary.js",
     "vocabulary-expanded.js?v=corcon-research-glossary-20261228",
     "vocabulary-research-expansion.js?v=corcon-research-vocabulary-20261229",
@@ -48,7 +48,7 @@
     "classroom-learning.js?v=fresh-discussion-status-check-20261228",
     "corcon-academic-expansion.js?v=project-journal-simulation-link-20270101",
     "role-experience.js?v=research-development-portals-20261229",
-    "role-portal-enhancements.js?v=ai-coach-dedicated-tab-20270102",
+    "role-portal-enhancements.js?v=the-secretary-independent-design-20270102",
     "corcon-navigation-experience.js?v=statistics-standalone-route-20270102"
   ];
 
@@ -687,6 +687,10 @@
         : APP_SCRIPTS;
       for (const src of scriptsToLoad) await loadScript(src);
       document.dispatchEvent(new Event("corcon:academy-ready"));
+      // Re-apply the independent learner portal after its dynamic dashboard has been built.
+      if (activeRole === "student" && activePortal === "individual") {
+        document.dispatchEvent(new Event("corcon:portal-ready"));
+      }
       if (activeRole === "student" && activePortal === "classroom") {
         await renderStudentClassroomHome();
         document.dispatchEvent(new Event("corcon:portal-ready"));
