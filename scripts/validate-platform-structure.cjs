@@ -66,7 +66,7 @@ for (const file of migrationFiles) {
 }
 check(/<main\b/i.test(html) && html.includes('id="main-content"'), "Main content landmark is missing.");
 check(/<nav\b[^>]*aria-label=/i.test(html), "Primary navigation needs an accessible label.");
-check(html.includes('supabase-auth.js?v=instant-route-transition-20261229'), "Authentication bootstrap cache version must be refreshed for the current release.");
+check(html.includes('supabase-auth.js?v=statistics-direct-route-20270102'), "Authentication bootstrap cache version must be refreshed for the current release.");
 check(html.includes('id="learning-intelligence-app"') && html.includes('href="#learning-intelligence"'), "AI Learning Coach navigation or mount is missing.");
 check(applicationCore.includes('"learning-intelligence"'), "AI Learning Coach is missing from the central route registry.");
 check(loader.includes('"corcon-learning-intelligence.js?v=adaptive-assessment-plan-20270101"'), "AI Learning Coach module is missing from the authenticated loader.");
