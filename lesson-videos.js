@@ -3125,6 +3125,11 @@
   }
 
   function startProgressTracking(video, container, version) {
+    // Poll less frequently and persist progress in batches. Rewriting the
+    // complete local progress object every second can compete with playback
+    // on lower-powered devices and busy browsers.
+    let lastSavedSecond = -1;
+
     progressTimer = setInterval(() => {
       if (
         version !== renderVersion ||
@@ -3143,26 +3148,25 @@
           Math.round(currentTime / duration * 100)
         );
 
-        const fill = container.querySelector(
-          ".pnra-video-progress-fill"
-        );
-
-        const label = container.querySelector(
-          ".pnra-progress-label"
-        );
+        const fill = container.querySelector(".pnra-video-progress-fill");
+        const label = container.querySelector(".pnra-progress-label");
 
         if (fill) fill.style.width = percent + "%";
         if (label) label.textContent = percent + "% watched";
 
-        saveProgress(video.id, {
-          currentTime,
-          duration,
-          watched: currentTime > 0
-        });
+        const elapsedSecond = Math.floor(currentTime);
+        if (elapsedSecond - lastSavedSecond >= 5) {
+          lastSavedSecond = elapsedSecond;
+          saveProgress(video.id, {
+            currentTime,
+            duration,
+            watched: currentTime > 0
+          });
+        }
       } catch (error) {
         console.warn(`[${MODULE_ID}] Progress update failed`, error);
       }
-    }, 1000);
+    }, 3000);
   }
 
   function startCheckpointTracking(video, container, version) {
@@ -3199,7 +3203,7 @@
         container,
         checkpoints
       );
-    }, 250);
+    }, 1000);
   }
 
   function renderCheckpoint(checkpoint, container, checkpoints) {
