@@ -29,15 +29,16 @@ check(moduleSource.includes("missedConcepts") && moduleSource.includes("recentAc
 check(moduleSource.includes("does not receive your name, written notes, or selected answers"), "The AI data-use explanation is missing.");
 check(moduleSource.includes("not a measure of intelligence, diagnosis, predicted grades"), "The learning coach must avoid fixed ability or diagnostic claims.");
 check(quizSource.includes("questionResults") && quizSource.includes("corcon:lesson-quiz-completed"), "Lesson quizzes are not saving the question-level evidence or completion event.");
-check(examSource.includes("Build my study plan in the AI Learning Coach"), "The Examination Center does not link completed exams to the coach.");
-check(quizSource.includes("See what to study next"), "Lesson quiz results do not link to the coach.");
-check(rolePortalSource.includes('["learning-intelligence", "AI Learning Coach", "AI"]') && htmlSource.includes('id="learning-intelligence-app"') && htmlSource.includes('href="#learning-intelligence"'), "The dedicated AI Learning Coach tab and application mount are missing.");
+check(examSource.includes("Build my study plan with The Secretary"), "The Examination Center does not link completed exams to the coach.");
+check(quizSource.includes("Open The Secretary"), "Lesson quiz results do not link to the coach.");
+check(rolePortalSource.includes('["learning-intelligence", "The Secretary", "✦"]') && htmlSource.includes('id="learning-intelligence-app"') && htmlSource.includes('href="#learning-intelligence"'), "The dedicated AI Learning Coach tab and application mount are missing.");
 check(dashboardSource.includes('corcon:lesson-quiz-completed'), "The Learning Overview does not refresh after a lesson quiz.");
 
-check(authSource.includes("corcon-learning-intelligence.js?v=adaptive-assessment-plan-20270101"), "The learning coach module is not loaded with the academy.");
+check(authSource.includes("corcon-learning-intelligence.js?v=the-secretary-20270102"), "The learning coach module is not loaded with the academy.");
 check(htmlSource.includes('id="learning-intelligence-app"') && htmlSource.includes('href="#learning-intelligence"'), "The coach's primary navigation or application mount is missing.");
 check(routeSource.includes('"learning-intelligence"'), "The coach's route is missing from the central route registry.");
-check(cssSource.includes(".corcon-li-hero") && cssSource.includes("@media(max-width:800px)"), "The coach's responsive academic design is missing.");
+check(cssSource.includes(".corcon-li-hero") && cssSource.includes("@media(max-width:800px)"), "The Secretary's responsive academic design is missing.");
+check(authSource.includes("Re-apply the independent learner portal after its dynamic dashboard has been built") && authSource.includes('activeRole === "student" && activePortal === "individual"'), "The Independent Learner dashboard enhancement must run after dashboard construction.");
 
 const aiSummaryStart = moduleSource.indexOf("  function aiSummary(data)");
 const aiRequestStart = moduleSource.indexOf("  async function generateAiPlan()", aiSummaryStart);
