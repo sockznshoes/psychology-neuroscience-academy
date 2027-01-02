@@ -12,7 +12,7 @@
 
   const departmentParents=Object.freeze({
     "knowledge-base":"encyclopedia","concept-maps":"encyclopedia",
-    "researchers":"academic-library","case-studies":"academic-library",
+    "case-studies":"academic-library",
     "planner":"analytics"
   });
   const departmentParentNames=Object.freeze({
@@ -27,7 +27,6 @@
     ],
     "academic-library":[
       {route:"academic-library",label:"Academic Sources",root:"academic-library-app",description:"Research papers, academic publications, textbooks, and citations."},
-      {route:"researchers",label:"Researchers",root:"researchers-app",description:"Psychologists, neuroscientists, institutions, and scholarly contributions."},
       {route:"case-studies",label:"Case Studies",root:"case-studies-app",description:"Educational applications of psychological and neurological evidence."}
     ],
     analytics:[
