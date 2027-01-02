@@ -139,6 +139,8 @@
         functional.insertAdjacentElement("afterend", explore);
       } else if (overviewShell && overviewShell.parentElement === dashboard) {
         overviewShell.insertAdjacentElement("afterend", explore);
+      } else if (explore.parentElement !== dashboard) {
+        dashboard.append(explore);
       }
     }
   }
