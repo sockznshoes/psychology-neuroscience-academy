@@ -381,29 +381,36 @@ const DashboardModule = (() => {
     });
     root.append(summary, sectionHeading("YOUR COURSE CATALOGUE", "Courses in progress", "Completion is an activity measure, not a grade or a mastery certification."), courseGrid);
 
-    const insights = (window.AcademyExaminationCenter?.getQuestionInsights?.() || []).filter(item => item.incorrect > 0);
-    const reviewPanel = element("section", "dashboard-feature-panel");
-    reviewPanel.style.marginTop = "16px";
-    reviewPanel.append(
-      sectionHeading("PERSONALIZED REVIEW", "Recommended practice", "Suggestions are based on questions missed in your previous practice examinations.")
+    const coachPlan = window.CorConLearningIntelligence?.getLocalPlan?.();
+    const coachPanel = element("section", "dashboard-feature-panel");
+    coachPanel.style.marginTop = "16px";
+    coachPanel.append(
+      sectionHeading(
+        "CORCON LEARNING INTELLIGENCE",
+        "Your next study moves",
+        "CorCon combines lesson quizzes and practice examinations to identify what is sticking, what needs another pass, and how to study next."
+      )
     );
-    if (insights.length) {
-      insights.slice(0, 3).forEach(item => {
+    if (coachPlan?.recommendations?.length) {
+      coachPlan.recommendations.slice(0, 2).forEach(item => {
         const row = element("div", "dashboard-activity-item");
         row.append(
-          element("strong", "", item.lessonTitle),
-          element("p", "dashboard-section-description",
-            item.courseTitle + " · " + item.accuracy + "% accuracy across " + item.attempts + " recorded questions")
+          element("strong", "", item.title),
+          element("p", "dashboard-section-description", item.reason)
         );
-        reviewPanel.append(row);
+        coachPanel.append(row);
       });
-      reviewPanel.append(makeButton("Open adaptive practice", () => {
-        document.querySelector('a[href="#examinations"]')?.click();
-      }, true));
     } else {
-      reviewPanel.append(element("p", "dashboard-empty-message", "Complete a practice examination to generate personalized review suggestions."));
+      coachPanel.append(element(
+        "p",
+        "dashboard-empty-message",
+        "Complete a lesson Practice quiz or practice examination. The Learning Coach will use your results to suggest focused review."
+      ));
     }
-    root.append(reviewPanel);
+    coachPanel.append(makeButton("Open AI Learning Coach", () => {
+      window.location.hash = "learning-intelligence";
+    }, true));
+    root.append(coachPanel);
   }
 
   function renderAll() {
@@ -693,6 +700,7 @@ const DashboardModule = (() => {
     });
     window.addEventListener("corcon:progress-changed", () => { renderStatistics(); renderLearningOverview(); });
     window.addEventListener("corcon:exam-completed", renderLearningOverview);
+    window.addEventListener("corcon:lesson-quiz-completed", renderLearningOverview);
     window.setTimeout(renderLearningOverview, 0);
 
     console.info("Dashboard module initialized successfully.");
