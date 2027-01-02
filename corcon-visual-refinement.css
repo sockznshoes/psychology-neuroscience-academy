@@ -340,3 +340,160 @@ body[data-theme$="-dark"] .corcon-route-detail-copy h3 { color: var(--color-head
   .nav-link, .header-action, .dashboard-card, .corcon-route-step { transition: none; }
   .nav-link:hover, .header-action:hover, .dashboard-card:hover, .corcon-route-step:hover { transform: none; }
 }
+
+ 
+/* ------------------------------------------------------------
+   CORCON DASHBOARD STRUCTURE
+   Learning first, personal work second, academy exploration last.
+   ------------------------------------------------------------ */
+#dashboard .corcon-learning-overview-shell {
+  margin: 18px 0 34px;
+}
+#dashboard .corcon-learning-overview-heading {
+  margin: 0 0 18px;
+}
+#dashboard .corcon-learning-overview-heading h2 {
+  margin: 5px 0 8px;
+}
+#dashboard .corcon-learning-overview-heading > p:last-child {
+  max-width: 760px;
+}
+#dashboard .corcon-learning-overview-shell .dashboard-learning-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+  align-items: stretch;
+  gap: 16px;
+}
+#dashboard .dashboard-overview-progress,
+#dashboard .dashboard-overview-coach {
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+}
+#dashboard .dashboard-overview-progress {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#dashboard .dashboard-overview-coach {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--color-surface-secondary);
+}
+#dashboard .dashboard-overview-coach .dashboard-button {
+  align-self: flex-start;
+  margin-top: 12px;
+}
+#dashboard .dashboard-course-shelf {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--corcon-hairline);
+}
+#dashboard .dashboard-course-shelf > .dashboard-section-heading {
+  margin-bottom: 14px;
+}
+#dashboard .dashboard-course-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 13px;
+}
+#dashboard .dashboard-course-grid .dashboard-course-card {
+  min-height: 155px;
+}
+#dashboard .dashboard-functional-area {
+  gap: 30px;
+  margin-top: 26px;
+}
+#dashboard .dashboard-functional-area > .dashboard-section-heading {
+  margin: 0;
+}
+#dashboard .dashboard-functional-area > .dashboard-statistics-grid {
+  gap: 13px;
+}
+#dashboard .dashboard-workspace-group {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 15px;
+}
+#dashboard .dashboard-workspace-group > .dashboard-section-heading {
+  margin: 0;
+}
+#dashboard .dashboard-workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 15px;
+}
+#dashboard .dashboard-workspace-grid > .dashboard-feature-panel {
+  display: flex;
+  min-width: 0;
+  min-height: 100%;
+  flex-direction: column;
+  margin: 0;
+  padding: clamp(19px, 2.3vw, 27px);
+  border-radius: var(--corcon-panel-radius);
+  box-shadow: var(--corcon-panel-shadow);
+}
+#dashboard .dashboard-workspace-grid > .dashboard-feature-panel > .dashboard-section-heading {
+  margin-bottom: 17px;
+}
+#dashboard .dashboard-task-list {
+  margin-top: 16px;
+}
+#dashboard .dashboard-explore-section {
+  margin-top: 38px;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid var(--corcon-hairline);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: var(--corcon-panel-shadow);
+}
+#dashboard .dashboard-explore-heading {
+  margin: 0 0 17px;
+}
+#dashboard .dashboard-explore-heading h2 {
+  margin: 5px 0 8px;
+  color: var(--color-heading);
+  font-size: clamp(22px, 2.7vw, 30px);
+}
+#dashboard .dashboard-explore-heading > p:last-child {
+  max-width: 720px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: 11px/1.8 var(--font-interface);
+}
+#dashboard .dashboard-explore-section .corcon-signature-entry {
+  margin: 0 0 16px;
+}
+#dashboard .dashboard-explore-section .corcon-route-explorer {
+  margin: 16px 0 0;
+}
+#dashboard .dashboard-explore-section .corcon-quick-destinations {
+  margin: 15px 0 0;
+}
+
+@media (max-width: 900px) {
+  #dashboard .corcon-learning-overview-shell .dashboard-learning-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #dashboard .dashboard-course-shelf {
+    grid-column: auto;
+  }
+  #dashboard .dashboard-statistics-grid:not(.dashboard-course-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  #dashboard .dashboard-workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #dashboard .dashboard-functional-area {
+    gap: 24px;
+  }
+  #dashboard .dashboard-explore-section {
+    margin-top: 27px;
+    padding: 17px;
+  }
+}
