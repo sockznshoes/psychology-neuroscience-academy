@@ -22,6 +22,7 @@ Reference policies:
 - [OpenAI Terms of Use](https://platform.openai.com/terms-of-use)
 - [OpenAI API: Under-18 guidance](https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance)
 - [OpenAI API: Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
+- [OpenAI API: Data controls and retention](https://developers.openai.com/api/docs/guides/your-data)
 
 Only an adult platform operator who has authority to manage the CorCon service should deploy or configure the model provider.
 
@@ -32,18 +33,19 @@ Only an adult platform operator who has authority to manage the CorCon service s
 3. In the Supabase Edge Function secrets/environment configuration, the adult operator supplies:
    - **OPENAI_API_KEY**: the server-side provider credential.
    - **CORCON_LEARNING_AI_ENABLED=true**: explicit service enablement.
-   - **CORCON_LEARNING_AI_GUARDIAN_PERMISSION_CONFIRMED=true**: an adult-operator attestation that the required guardian-permission and privacy process has been completed for all eligible minor users.
+   - **CORCON_LEARNING_AI_GUARDIAN_PERMISSION_CONFIRMED=true**: an adult-operator attestation that the required guardian-permission process has been completed for eligible minor users.
+   - **CORCON_LEARNING_AI_DATA_RETENTION_REVIEWED=true**: an adult-operator attestation that provider retention settings and the data CorCon sends have been reviewed and approved for the intended users.
    - **CORCON_LEARNING_AI_MODEL=gpt-6.1-terra**: optional model selection; the code uses this default when unset.
 4. Supabase supplies SUPABASE_URL and the publishable/anon key. The function does not need a service-role key.
 5. Test with an authorized Independent Learner account. Confirm that classroom students, teachers, and developers are rejected by the server-side account-mode checks.
 
-If the model secret or either enablement flag is missing, the Edge Function returns a clear unavailable response and the local adaptive recommendations remain usable.
+If the model secret or any enablement flag is missing, the Edge Function returns a clear unavailable response and the local adaptive recommendations remain usable.
 
 ## Data boundaries
 
 The website sends only a bounded assessment summary to the Edge Function: lesson IDs and titles, course/subject/level labels, attempt and response counts, accuracy, coarse recent trend, a few missed vocabulary labels, and aggregate assessment counts.
 
-The model request does not contain the learner's name, email, account ID, raw question text, selected or correct answer text, personal notes, journal content, or research-project content. The OpenAI Responses API request sets store to false. Recommendations are restricted on the server to lesson IDs supplied in that learner's assessment summary, then checked again in the browser before display.
+The model request does not contain the learner's name, email, account ID, raw question text, selected or correct answer text, personal notes, journal content, or research-project content. The OpenAI Responses API request sets store to false, which controls application-state storage but does not by itself disable abuse-monitoring logs. OpenAI documents default abuse-monitoring retention of up to 30 days for API content; eligible organizations may separately apply for Modified Abuse Monitoring or Zero Data Retention. The adult operator must review the current data controls and choose an appropriate configuration before enabling the service. OpenAI's under-18 guidance says personal data of children under 13 or the applicable age of digital consent must not be processed unless Zero Data Retention is implemented first. Because this academy may serve minors, the operator must ensure age-appropriate safeguards and prevent ineligible accounts from using the generative feature. Recommendations are restricted on the server to lesson IDs supplied in that learner's assessment summary, then checked again in the browser before display.
 
 The model is instructed to treat scores as limited evidence about CorCon practice items, not as intelligence, diagnoses, predicted grades, or fixed ability. The browser presents the adaptive plan even when the model service is disabled or unavailable.
 
