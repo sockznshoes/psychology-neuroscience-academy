@@ -238,7 +238,7 @@ check(pageHtml.includes('id="corcon-institute-app"') &&
   "CorCon Institute is not connected to the authenticated academy interface.");
 check(loaderSource.includes('"corcon-quantitative-lab.js?v=corcon-quant-lab-20261228"'),
   "CorCon Quantitative Methods Lab is missing from the authenticated loader or its cache version is stale.");
-check(loaderSource.includes('"corcon-institute.js?v=shared-research-workflows-v2-20270101"'),
+check(loaderSource.includes('"corcon-institute.js?v=shared-research-workflows-v3-20270101"'),
   "CorCon Institute is missing from the authenticated loader or its cache version is stale.");
 check(departmentSource.includes("pnra_corcon_institute_v1") &&
   departmentSource.includes("data.corcon_institute"),
@@ -388,7 +388,7 @@ for (const [filename, marker] of [
   ["vocabulary-explorer.js", "corcon-index-search-20261228"],
   ["teacher-classrooms.js", "corcon-rubric-assignment-templates-20261228"],
   ["classroom-assessments.js", "academy-answer-value-match2-20261228"],
-  ["corcon-institute.js", "shared-research-workflows-v2-20270101"],
+  ["corcon-institute.js", "shared-research-workflows-v3-20270101"],
   ["corcon-research-assessments.js", "research-applied-question-banks-20261229"],
   ["corcon-quantitative-lab.js", "corcon-quant-lab-20261228"]
 ]) {
