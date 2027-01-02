@@ -30,10 +30,13 @@
     ["RESEARCH & DISCOVERY", [
       ["corcon-institute", "CorCon Institute"], ["research", "Research Laboratory"],
       ["statistics", "Statistics Laboratory"], ["academic-library", "Academic Library"],
-      ["researchers", "Researcher Database"], ["case-studies", "Case Study Library"]
+      ["researchers", "Researcher Database"]
     ]],
     ["REFERENCE COLLECTIONS", [
-      ["encyclopedia", "Psychology Encyclopedia"], ["neuroscience", "Neuroscience Center"],
+      ["encyclopedia", "Psychology Encyclopedia"], ["case-studies", "Case Study Library"], ["neuroscience", "Neuroscience Center"],
+    ]],
+    ["REFERENCE COLLECTIONS", [
+      ["encyclopedia", "Psychology Encyclopedia"], ["case-studies", "Case Study Library"], ["neuroscience", "Neuroscience Center"],
       ["brain-atlas", "Interactive Brain Atlas"], ["concept-maps", "Concept Maps"],
       ["knowledge-base", "Knowledge Base"], ["notebook", "Academic Notebook"],
       ["portfolio", "Academic Portfolio"]
