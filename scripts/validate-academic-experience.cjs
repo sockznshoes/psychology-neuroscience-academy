@@ -388,7 +388,7 @@ for (const [filename, marker] of [
   ["vocabulary-explorer.js", "corcon-index-search-20261228"],
   ["teacher-classrooms.js", "corcon-rubric-assignment-templates-20261228"],
   ["classroom-assessments.js", "academy-answer-value-match2-20261228"],
-  ["corcon-institute.js", "connected-research-projects-v2-20270101"],
+  ["corcon-institute.js", "shared-research-workflows-20270101"],
   ["corcon-research-assessments.js", "research-applied-question-banks-20261229"],
   ["corcon-quantitative-lab.js", "corcon-quant-lab-20261228"]
 ]) {
