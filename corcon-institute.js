@@ -57,6 +57,7 @@
   let activeTab = "overview";
   let activeProjectTab = "blueprint";
   let activeScenario = "retrieval";
+  let activeSimulationProject = "";
   let activeMethod = "correlation";
 
   function load() {
@@ -585,12 +586,43 @@
     root.append(box);
   }
 
+async function linkJournalAppraisal(item){
+    const api = window.CorConAcademicExpansion;
+    if (!api?.addProjectEvidence) throw new Error("The shared research workspace is not ready yet.");
+    const citation = String(item.citation || "").trim();
+    const urlMatch = citation.match(/https?:\/\/\S+/i);
+    const doiMatch = citation.match(/10\.\d{4,9}\/\S+/i);
+    const doiUrl = urlMatch ? urlMatch[0].replace(/[),.;]+$/, "") : (doiMatch ? "https://doi.org/" + doiMatch[0].replace(/[),.;]+$/, "") : "");
+    return api.addProjectEvidence(item.projectId, {
+      title: item.title,
+      authors: "",
+      source_type: "journal article",
+      doi_url: doiUrl,
+      design_sample: [item.design, item.measures ? "Measures and analysis: " + item.measures : ""].filter(Boolean).join("\n\n"),
+      central_finding: [
+        "Main findings: " + item.findings,
+        item.strengths ? "Strengths: " + item.strengths : "",
+        item.generalizability ? "Generalizability and context: " + item.generalizability : ""
+      ].filter(Boolean).join("\n\n"),
+      limitations: item.limitations,
+      project_relevance: [
+        "Research question or aim: " + item.aim,
+        item.nextStudy ? "Next study: " + item.nextStudy : ""
+      ].filter(Boolean).join("\n\n")
+    });
+  }
+
   function renderJournalClub(root) {
-    const box = panel("CorCon Journal Club", "Move beyond abstract skimming. Appraise the research question, design, sample, measures, analysis, findings, limitations, and the claims the evidence can support.");
+    const box = panel("CorCon Journal Club", "Move beyond abstract skimming. Appraise the research question, design, sample, measures, analysis, findings, limitations, and the claims the evidence can support. An appraisal can also be attached to a shared research project as a source record.");
     const form = node("form", "cci-form cci-journal-form");
+    const sharedProjects = window.CorConAcademicExpansion?.getProjects?.() || [];
     form.append(
       labelInput("Article title", "title", { required: true }),
       labelInput("Citation or DOI", "citation", {}),
+      selectField("Attach to shared research project (optional)", "projectId", [
+        { value: "", label: "Keep this appraisal in Journal Club only" },
+        ...sharedProjects.map(project => ({ value: project.id, label: project.title }))
+      ]),
       labelInput("Research question or aim", "aim", { required: true, multiline: true }),
       labelInput("Design and sample", "design", { multiline: true }),
       labelInput("Measures and analysis", "measures", { multiline: true }),
@@ -601,29 +633,51 @@
       labelInput("What should the next study investigate?", "nextStudy", { multiline: true })
     );
     const add = action("Save article appraisal", () => {});
-    add.type = "submit"; form.append(add);
-    form.addEventListener("submit", event => {
+    add.type = "submit";
+    form.append(add);
+    form.addEventListener("submit", async event => {
       event.preventDefault();
       const values = new FormData(form);
       const item = { id: uid(), createdAt: new Date().toISOString() };
       ["title","citation","aim","design","measures","findings","strengths","limitations","generalizability","nextStudy"].forEach(key => item[key] = String(values.get(key) || "").trim());
       if (!item.title || !item.aim || !item.findings || !item.limitations) return;
-      state.journalClub.unshift(item); save(); render();
+      item.projectId = String(values.get("projectId") || "");
+      if (item.projectId) {
+        try {
+          const linked = await linkJournalAppraisal(item);
+          item.sharedEvidenceId = linked.id;
+          item.projectLinkStatus = "linked";
+        } catch (error) {
+          box.append(node("p", "cci-save-status", "The appraisal was not saved because its shared project evidence could not be created: " + (error.message || "Unknown error")));
+          return;
+        }
+      }
+      state.journalClub.unshift(item);
+      save();
+      render();
     });
     box.append(form);
     const list = node("div", "cci-journal-list");
     if (!state.journalClub.length) list.append(node("p", "cci-empty", "Your article appraisals will appear here."));
+    const currentProjects = window.CorConAcademicExpansion?.getProjects?.() || [];
     state.journalClub.forEach(item => {
       const card = node("article", "cci-journal-card");
       card.append(node("p", "cci-kicker", new Date(item.createdAt).toLocaleDateString()), node("h4", "", item.title));
       if (item.citation) card.append(node("p", "cci-muted", item.citation));
       card.append(node("p", "", "Main findings: " + item.findings), node("p", "cci-muted", "Limitations: " + item.limitations));
+      if (item.projectId) {
+        const linkedProject = currentProjects.find(project => project.id === item.projectId);
+        card.append(node("p", "cci-muted", item.projectLinkStatus === "linked"
+          ? "Saved as evidence in shared project: " + (linkedProject?.title || "Linked research project")
+          : "Shared project link is not currently available."));
+        if (linkedProject) card.append(action("Open shared project", () => window.CorConAcademicExpansion?.openProject?.(item.projectId), true));
+      }
       card.append(action("Export appraisal", () => {
-        const body = ["# " + item.title, "", item.citation, "", "## Research question", item.aim, "", "## Design and sample", item.design, "", "## Measures and analysis", item.measures, "", "## Findings", item.findings, "", "## Strengths", item.strengths, "", "## Limitations", item.limitations, "", "## Generalizability and context", item.generalizability, "", "## Next study", item.nextStudy].join("\n");
+        const body = ["# " + item.title, "", item.citation, item.projectId ? "Linked project: " + (currentProjects.find(project => project.id === item.projectId)?.title || item.projectId) : "", "", "## Research question", item.aim, "", "## Design and sample", item.design, "", "## Measures and analysis", item.measures, "", "## Findings", item.findings, "", "## Strengths", item.strengths, "", "## Limitations", item.limitations, "", "## Generalizability and context", item.generalizability, "", "## Next study", item.nextStudy].join("\n");
         download("corcon-journal-appraisal.md", body, "text/markdown;charset=utf-8");
       }, true));
       card.append(action("Delete appraisal", () => {
-        if (!window.confirm("Delete this article appraisal?")) return;
+        if (!window.confirm("Delete this article appraisal from Journal Club? A linked evidence record in Research Project Studio is kept so project history is not silently removed.")) return;
         state.journalClub = state.journalClub.filter(row => row.id !== item.id); save(); render();
       }, true));
       list.append(card);
@@ -632,12 +686,32 @@
     root.append(box);
   }
 
-  function mean(values) { return values.reduce((sum, value) => sum + value, 0) / values.length; }
+    function mean(values) { return values.reduce((sum, value) => sum + value, 0) / values.length; }
   function pearson(x, y) {
     const mx = mean(x), my = mean(y);
     const numerator = x.reduce((sum, value, index) => sum + (value - mx) * (y[index] - my), 0);
     const denominator = Math.sqrt(x.reduce((sum, value) => sum + (value - mx) ** 2, 0) * y.reduce((sum, value) => sum + (value - my) ** 2, 0));
     return denominator ? numerator / denominator : NaN;
+  }
+
+async function linkSimulationAnalysis(item) {
+    const api = window.CorConAcademicExpansion;
+    if (!api?.addProjectFieldnote) throw new Error("The shared research workspace is not ready yet.");
+    const body = [
+      "SIMULATED TEACHING DATA ONLY. This is a statistical practice exercise, not participant data, an empirical result, or evidence about a real population.",
+      "Dataset: " + item.title,
+      "Observations: " + item.observations,
+      "Pearson correlation (r): " + item.r.toFixed(3),
+      "Coefficient of determination (r²): " + item.r2.toFixed(3),
+      "Regression slope: " + item.slope.toFixed(3),
+      "Regression intercept: " + item.intercept.toFixed(3),
+      "Use this note to practice interpretation and identify assumptions. Correlation does not establish causation."
+    ].join("\n\n");
+    return api.addProjectFieldnote(item.projectId, {
+      title: "Synthetic analysis rehearsal: " + item.title,
+      note_type: "observation",
+      body
+    });
   }
 
   function renderSimulation(root) {
@@ -646,7 +720,15 @@
     const scenario = selectField("Teaching dataset", "scenario", Object.entries(SCENARIOS).map(([value, item]) => ({ value, label: item.title })));
     scenario.querySelector("select").value = activeScenario;
     scenario.querySelector("select").addEventListener("change", event => { activeScenario = event.target.value; render(); });
-    controls.append(scenario);
+    const sharedProjects = window.CorConAcademicExpansion?.getProjects?.() || [];
+    const projectField = selectField("Attach the exercise to a shared project (optional)", "projectId", [
+      { value: "", label: "Save in Institute only" },
+      ...sharedProjects.map(project => ({ value: project.id, label: project.title }))
+    ]);
+    const projectSelect = projectField.querySelector("select");
+    projectSelect.value = activeSimulationProject;
+    projectSelect.addEventListener("change", event => { activeSimulationProject = event.target.value; });
+    controls.append(scenario, projectField);
     const data = SCENARIOS[activeScenario];
     box.append(controls, node("h4", "", data.title), node("p", "cci-muted", data.description));
 
@@ -665,23 +747,58 @@
       box.append(stats, drawScatter(data));
       const methodNote = node("p", "cci-method-note", "Interpretation: r describes the direction and strength of a linear association. r² describes the proportion of sample variation around the mean accounted for by the fitted linear relationship. Neither statistic establishes causation.");
       box.append(methodNote);
-      box.append(action("Save this analysis to my workspace", () => {
-        state.analyses.unshift({ id: uid(), scenario: activeScenario, title: data.title, r, r2, slope, intercept, createdAt: new Date().toISOString(), synthetic: true });
-        save(); render();
-      }));
+      const saveButton = action("Save this analysis to my workspace", async () => {
+        saveButton.disabled = true;
+        const item = {
+          id: uid(), scenario: activeScenario, title: data.title,
+          observations: data.x.length, r, r2, slope, intercept,
+          createdAt: new Date().toISOString(), synthetic: true,
+          projectId: activeSimulationProject || null,
+          projectLinkStatus: activeSimulationProject ? "pending" : "local"
+        };
+        state.analyses.unshift(item);
+        save();
+        if (item.projectId) {
+          try {
+            const note = await linkSimulationAnalysis(item);
+            item.sharedFieldnoteId = note.id;
+            item.projectLinkStatus = "linked";
+            item.projectLinkError = "";
+          } catch (error) {
+            item.projectLinkStatus = "failed";
+            item.projectLinkError = error.message || "The shared project note could not be saved.";
+          }
+          save();
+        }
+        render();
+      });
+      box.append(saveButton);
     }
     box.append(node("p", "cci-caution", data.caveat));
-    const saved = panel("Saved simulation analyses", "Saved calculations remain labelled as synthetic teaching exercises.");
+    const saved = panel("Saved simulation analyses", "Saved calculations remain labelled as synthetic teaching exercises. An optional shared-project link creates an explicitly labelled rehearsal fieldnote, never a research result.");
     if (!state.analyses.length) saved.append(node("p", "cci-empty", "No simulation analyses saved yet."));
+    const currentProjects = window.CorConAcademicExpansion?.getProjects?.() || [];
     state.analyses.forEach(item => {
       const row = node("article", "cci-evidence-card");
       row.append(node("strong", "", item.title), node("p", "cci-muted", "r = " + item.r.toFixed(3) + " · r² = " + item.r2.toFixed(3) + " · " + new Date(item.createdAt).toLocaleString() + " · SYNTHETIC DATA"));
+      if (item.projectId) {
+        const linkedProject = currentProjects.find(project => project.id === item.projectId);
+        const status = item.projectLinkStatus === "linked"
+          ? "Synthetic rehearsal fieldnote saved in " + (linkedProject?.title || "the shared project")
+          : item.projectLinkStatus === "failed"
+            ? "Shared link not saved: " + String(item.projectLinkError || "Unknown error")
+            : "Shared project note is pending.";
+        row.append(node("p", "cci-muted", status));
+        if (linkedProject) row.append(action("Open shared project", () => window.CorConAcademicExpansion?.openProject?.(item.projectId), true));
+      } else {
+        row.append(node("p", "cci-muted", "Saved in Institute only; no shared project link."));
+      }
       saved.append(row);
     });
     root.append(box, saved);
   }
 
-  function drawScatter(data) {
+    function drawScatter(data) {
     const wrap = node("div", "cci-chart-wrap");
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
