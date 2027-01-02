@@ -259,6 +259,7 @@
     }
 
     setCopy(step, index);
+    overlay.classList.toggle("is-ending", Boolean(step.ending));
     overlay.inert = false;
     overlay.setAttribute("aria-hidden", "false");
     overlay.classList.add("is-open");
@@ -275,7 +276,7 @@
     closeMobileMenuIfNeeded();
     await saveCompletion();
     isOpen = false;
-    overlay.classList.remove("is-open");
+    overlay.classList.remove("is-open", "is-ending");
     overlay.setAttribute("aria-hidden", "true");
     overlay.inert = true;
     document.body.classList.remove("corcon-tour-open");
@@ -349,7 +350,13 @@
   launchButton.addEventListener("click", () => startTutorial(false));
   nextButton.addEventListener("click", next);
   backButton.addEventListener("click", previous);
-  skipButton.addEventListener("click", endEarly);
+  skipButton.addEventListener("click", () => {
+    if (steps[currentIndex]?.ending) {
+      showStep(0);
+      return;
+    }
+    endEarly();
+  });
   closeButton.addEventListener("click", endEarly);
   overlay.addEventListener("click", event => {
     if (event.target === overlay) endEarly();
