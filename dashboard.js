@@ -328,7 +328,7 @@ const DashboardModule = (() => {
       module.lessons.map(lesson => ({ course, module, lesson }))
     )).find(item => !completed.has(item.lesson.id));
 
-    const summary = element("section", "dashboard-feature-panel");
+    const summary = element("section", "dashboard-feature-panel dashboard-overview-progress");
     summary.append(
       sectionHeading("ACADEMIC PATH", "Course progress", "Track lesson completion across the structured academy curriculum.")
     );
@@ -362,7 +362,7 @@ const DashboardModule = (() => {
       summary.append(element("p", "dashboard-empty-message", "You have marked every structured lesson complete. Revisit lessons and use assessments to check retention."));
     }
 
-    const courseGrid = element("div", "dashboard-statistics-grid");
+    const courseGrid = element("div", "dashboard-statistics-grid dashboard-course-grid");
     courses.forEach(course => {
       const courseProgress = curriculum.getCourseProgress(course.id);
       const card = element("article", "dashboard-stat-card dashboard-course-card");
@@ -379,11 +379,18 @@ const DashboardModule = (() => {
       );
       courseGrid.append(card);
     });
-    root.append(summary, sectionHeading("YOUR COURSE CATALOGUE", "Courses in progress", "Completion is an activity measure, not a grade or a mastery certification."), courseGrid);
+    const courseShelf = element("section", "dashboard-course-shelf");
+    courseShelf.append(
+      sectionHeading(
+        "YOUR COURSE CATALOGUE",
+        "Courses in progress",
+        "Completion is an activity measure, not a grade or a mastery certification."
+      ),
+      courseGrid
+    );
 
     const coachPlan = window.CorConLearningIntelligence?.getLocalPlan?.();
-    const coachPanel = element("section", "dashboard-feature-panel");
-    coachPanel.style.marginTop = "16px";
+    const coachPanel = element("section", "dashboard-feature-panel dashboard-overview-coach");
     coachPanel.append(
       sectionHeading(
         "CORCON LEARNING INTELLIGENCE",
@@ -410,7 +417,7 @@ const DashboardModule = (() => {
     coachPanel.append(makeButton("Open AI Learning Coach", () => {
       window.location.hash = "learning-intelligence";
     }, true));
-    root.append(coachPanel);
+    root.append(summary, coachPanel, courseShelf);
   }
 
   function renderAll() {
@@ -438,9 +445,9 @@ const DashboardModule = (() => {
 
     container.append(
       sectionHeading(
-        "ACADEMIC PERFORMANCE",
-        "Your Progress",
-        "A live overview of your recorded academic activity."
+        "YOUR ACADEMIC SNAPSHOT",
+        "At a glance",
+        "A concise snapshot of your learning activity. Open Learning Analytics for the full picture."
       )
     );
 
@@ -449,6 +456,28 @@ const DashboardModule = (() => {
 
     elements.learningOverview = element("div", "dashboard-learning-overview");
     container.append(elements.learningOverview);
+
+    const todayWorkspace = element("section", "dashboard-workspace-group dashboard-today-workspace");
+    todayWorkspace.append(
+      sectionHeading(
+        "TODAY",
+        "Plan your study time",
+        "Your daily target and active study session belong together."
+      )
+    );
+    const todayGrid = element("div", "dashboard-workspace-grid dashboard-today-grid");
+    todayWorkspace.append(todayGrid);
+
+    const organizationWorkspace = element("section", "dashboard-workspace-group dashboard-organization-workspace");
+    organizationWorkspace.append(
+      sectionHeading(
+        "KEEP YOUR WORK MOVING",
+        "Tasks & recent activity",
+        "Manage upcoming academic work and see what you have already completed."
+      )
+    );
+    const organizationGrid = element("div", "dashboard-workspace-grid dashboard-organization-grid");
+    organizationWorkspace.append(organizationGrid);
 
     /* DAILY STUDY GOAL */
 
@@ -510,7 +539,7 @@ const DashboardModule = (() => {
       goalForm
     );
 
-    container.append(goalSection);
+    todayGrid.append(goalSection);
 
     /* STUDY SESSION TRACKER */
 
@@ -539,7 +568,7 @@ const DashboardModule = (() => {
     sessionControls.append(elements.startButton, elements.stopButton);
 
     sessionSection.append(elements.sessionStatus, sessionControls);
-    container.append(sessionSection);
+    todayGrid.append(sessionSection);
 
     /* TASK MANAGER */
 
@@ -576,7 +605,7 @@ const DashboardModule = (() => {
     elements.taskList = element("div", "dashboard-task-list");
 
     taskSection.append(taskForm, elements.taskList);
-    container.append(taskSection);
+    organizationGrid.append(taskSection);
 
     /* RECENT ACTIVITY */
 
@@ -593,8 +622,9 @@ const DashboardModule = (() => {
     elements.activityList = element("div", "dashboard-activity-list");
 
     activitySection.append(elements.activityList);
-    container.append(activitySection);
+    organizationGrid.append(activitySection);
 
+    container.append(todayWorkspace, organizationWorkspace);
     dashboard.append(container);
   }
 
@@ -702,6 +732,7 @@ const DashboardModule = (() => {
     window.addEventListener("corcon:exam-completed", renderLearningOverview);
     window.addEventListener("corcon:lesson-quiz-completed", renderLearningOverview);
     window.setTimeout(renderLearningOverview, 0);
+    document.dispatchEvent(new CustomEvent("corcon:dashboard-ready"));
 
     console.info("Dashboard module initialized successfully.");
   }
