@@ -36,6 +36,7 @@ const vocabularyExplorer = read("vocabulary-explorer.js");
 const classroomLearning = read("classroom-learning.js");
 const developerDashboard = read("developer-dashboard.js");
 const adminFunction = read("supabase/functions/corcon-admin/index.ts");
+const learningIntelligence = read("corcon-learning-intelligence.js");
 
 const phaseHeadings = [...matrix.matchAll(/^## Phase ([1-9]):/gm)].map(match => Number(match[1]));
 check(phaseHeadings.length === 9 && phaseHeadings.every((phase, index) => phase === index + 1),
@@ -57,7 +58,10 @@ const phaseChecks = [
       dashboard.includes("elements.taskInput") &&
       auth.includes("restorePrivateData") &&
       auth.includes("user_app_data") &&
-      scriptShell.includes('"planner"')
+      scriptShell.includes('"planner"') &&
+      learningIntelligence.includes("function buildSnapshot()") &&
+      learningIntelligence.includes("function makeLocalPlan") &&
+      auth.includes("corcon-learning-intelligence.js?v=adaptive-assessment-plan-20270101")
   },
   {
     phase: 3,
