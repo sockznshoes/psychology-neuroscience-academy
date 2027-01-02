@@ -3,3 +3,84 @@
 .cx-course-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cx-course-links a{display:grid;gap:8px;padding:15px;border:1px solid #decbb0;border-radius:8px;background:#f8efe2;color:#5a2b34;text-decoration:none}.cx-course-links strong{font:700 14px/1.35 Georgia,serif}.cx-course-links span{color:#77645c;font:10px/1.65 system-ui,sans-serif}.cx-course-links a:hover{border-color:#8e5c3e;background:#f0e0ce}
 @media(max-width:760px){.cx-course-links{grid-template-columns:1fr}}
 \n.cx-course-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cx-course-links a{display:grid;gap:8px;padding:15px;border:1px solid #decbb0;border-radius:8px;background:#f8efe2;color:#5a2b34;text-decoration:none}.cx-course-links strong{font:700 14px/1.35 Georgia,serif}.cx-course-links span{color:#77645c;font:10px/1.65 system-ui,sans-serif}.cx-course-links a:hover{border-color:#8e5c3e;background:#f0e0ce}@media(max-width:760px){.cx-course-links{grid-template-columns:1fr}}
+
+
+/* Connected research-project lifecycle */
+.cx-lifecycle{padding:clamp(17px,2.4vw,26px);border:1px solid #d9c5a9;background:#fffaf3}
+.cx-lifecycle-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:22px}
+.cx-lifecycle-heading h3{margin:0 0 7px;color:#592832;font:700 23px/1.2 Georgia,serif}
+.cx-lifecycle-heading>div:first-child>p:last-child{max-width:680px;margin:0;color:#75635c;font:12px/1.7 system-ui,sans-serif}
+.cx-lifecycle-progress{display:grid;gap:3px;min-width:118px;text-align:right}
+.cx-lifecycle-progress strong{color:#612a36;font:700 30px Georgia,serif}
+.cx-lifecycle-progress span{color:#8b7664;font:10px system-ui,sans-serif}
+.cx-lifecycle-track{height:7px;margin:17px 0 14px;overflow:hidden;border-radius:99px;background:#e9dece}
+.cx-lifecycle-track>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#612a36,#ae8a55);transition:width .25s ease}
+.cx-lifecycle-stages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.cx-lifecycle-stage{display:grid;align-content:start;gap:7px;min-width:0;min-height:112px;padding:11px 9px;border:1px solid #e1d3c1;border-radius:8px;background:#fffdf8;color:#51413c;text-align:left;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.cx-lifecycle-stage:hover{border-color:#a88755;transform:translateY(-2px)}
+.cx-lifecycle-stage-number{display:grid;width:27px;height:27px;place-items:center;border:1px solid #cbb797;border-radius:50%;color:#7b5b43;font:700 10px system-ui,sans-serif}
+.cx-lifecycle-stage strong{font:700 12px/1.25 Georgia,serif}
+.cx-lifecycle-stage small{align-self:end;color:#927b64;font:700 8px/1.3 system-ui,sans-serif;letter-spacing:.08em}
+.cx-lifecycle-stage.is-active{border-color:#612a36;background:#612a36;color:#fffaf2;box-shadow:0 5px 15px rgba(70,30,38,.12)}
+.cx-lifecycle-stage.is-active .cx-lifecycle-stage-number{border-color:rgba(255,255,255,.48);color:#fff8e9}
+.cx-lifecycle-stage.is-active small{color:#e2c99f}
+.cx-lifecycle-stage.is-complete:not(.is-active){border-color:#c5ad88;background:#f4ecdf}
+.cx-lifecycle-stage.is-complete:not(.is-active) .cx-lifecycle-stage-number{border-color:#8a9b77;background:#e7eedf;color:#536a49}
+.cx-lifecycle-detail{display:grid;gap:13px;margin-top:16px;padding:19px;border:1px solid #dfd0bc;border-radius:9px;background:#f8f1e7}
+.cx-lifecycle-detail h4{margin:0 0 6px;color:#592832;font:700 19px Georgia,serif}
+.cx-lifecycle-detail>div:first-child>p:last-child{margin:0;color:#75635c;font:12px/1.65 system-ui,sans-serif}
+.cx-lifecycle-detail>label{display:grid;gap:7px;color:#654c47;font:700 10px system-ui,sans-serif}
+.cx-lifecycle-detail textarea{width:100%;padding:12px;border:1px solid #d9c8b4;border-radius:6px;background:#fffdf9;color:#3e3030;font:12px/1.6 system-ui,sans-serif;resize:vertical}
+.cx-lifecycle-detail-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cx-lifecycle-detail-footer .cx-lifecycle-complete{display:flex;align-items:center;gap:8px;color:#654c47;font:600 11px system-ui,sans-serif}
+.cx-lifecycle-complete input{accent-color:#612a36}
+.cx-lifecycle-connections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}
+.cx-lifecycle-connections>div{display:grid;gap:4px;padding:13px;border:1px solid #e1d3c1;border-radius:8px;background:#fffdf8}
+.cx-lifecycle-connections span{color:#867363;font:700 9px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.cx-lifecycle-connections strong{color:#592832;font:700 24px Georgia,serif}
+.cx-lifecycle-connections a,.cx-lifecycle-next a{color:#75433b;font:700 10px system-ui,sans-serif;text-decoration:none}
+.cx-lifecycle-connections a:hover,.cx-lifecycle-next a:hover{text-decoration:underline}
+.cx-lifecycle-next{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cx-lifecycle-next a{padding:8px 11px;border:1px solid #d8c6ac;border-radius:6px;background:#f5ecdf}
+.cx-lifecycle-empty{border-left:3px solid #a88755}
+.cx-evidence-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cx-evidence-form .cx-span-2{grid-column:span 2}
+.cx-evidence-list article>div{min-width:0}
+.cx-evidence-list article p{margin:6px 0 2px;color:#62534c;font:11px/1.6 system-ui,sans-serif}
+.cx-evidence-list article small{color:#927b64;font:10px/1.5 system-ui,sans-serif}
+@media(max-width:1100px){.cx-lifecycle-stages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){
+ .cx-lifecycle-heading{display:grid;grid-template-columns:1fr auto;align-items:center}
+ .cx-lifecycle-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cx-lifecycle-connections{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cx-evidence-form{grid-template-columns:1fr 1fr}
+ .cx-evidence-form .cx-span-2{grid-column:1/-1}
+}
+@media(max-width:480px){
+ .cx-lifecycle-heading{grid-template-columns:1fr}
+ .cx-lifecycle-progress{text-align:left}
+ .cx-lifecycle-detail-footer{align-items:flex-start;flex-direction:column}
+ .cx-evidence-form{grid-template-columns:1fr}
+ .cx-evidence-form .cx-span-2{grid-column:auto}
+}
+body[data-theme$="-dark"] .cx-lifecycle,
+body[data-theme$="-dark"] .cx-lifecycle-detail,
+body[data-theme$="-dark"] .cx-lifecycle-stage,
+body[data-theme$="-dark"] .cx-lifecycle-connections>div{
+ background:var(--color-surface,#242424);color:var(--color-text,#eee);border-color:var(--color-border,#555)
+}
+body[data-theme$="-dark"] .cx-lifecycle-heading h3,
+body[data-theme$="-dark"] .cx-lifecycle-progress strong,
+body[data-theme$="-dark"] .cx-lifecycle-detail h4,
+body[data-theme$="-dark"] .cx-lifecycle-connections strong{color:var(--color-heading,#fff)}
+body[data-theme$="-dark"] .cx-lifecycle-heading>div:first-child>p:last-child,
+body[data-theme$="-dark"] .cx-lifecycle-detail>div:first-child>p:last-child,
+body[data-theme$="-dark"] .cx-lifecycle-detail>label,
+body[data-theme$="-dark"] .cx-lifecycle-detail-footer .cx-lifecycle-complete{color:var(--color-text-secondary,#bbb)}
+body[data-theme$="-dark"] .cx-lifecycle-stage.is-active{background:var(--color-primary,#612a36);color:#fff}
+body[data-theme$="-dark"] .cx-lifecycle-stage.is-complete:not(.is-active){background:var(--color-surface-secondary,#333)}
+body[data-theme$="-dark"] .cx-lifecycle-detail textarea{background:var(--color-form-bg,#1b1b1b);color:var(--color-text,#eee);border-color:var(--color-border,#555)}
+body[data-theme$="-dark"] .cx-lifecycle-connections span{color:var(--color-text-secondary,#bbb)}
+body[data-theme$="-dark"] .cx-lifecycle-connections a,
+body[data-theme$="-dark"] .cx-lifecycle-next a{color:var(--color-heading,#eee)}
+body[data-theme$="-dark"] .cx-lifecycle-next a{background:var(--color-surface-secondary,#333);border-color:var(--color-border,#555)}
