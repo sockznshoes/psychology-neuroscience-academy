@@ -607,3 +607,187 @@ body[data-corcon-portal="individual"] .corcon-ai-coach-nav-link .corcon-nav-link
   body[data-corcon-portal="individual"] #dashboard .dashboard-workspace-grid { grid-template-columns: 1fr; }
   body[data-corcon-portal="individual"] #dashboard .corcon-learning-overview-shell { padding: 17px; }
 }
+
+
+/* A quieter independent-learner workspace. Keep the full academy available,
+   but show only the essential navigation and next actions at first glance. */
+body[data-corcon-portal="individual"] .sidebar-navigation {
+  gap: 7px;
+}
+body[data-corcon-portal="individual"] .corcon-nav-group {
+  margin: 0 0 3px;
+}
+body[data-corcon-portal="individual"] .corcon-nav-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 5px 7px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font: 700 8px/1.4 var(--font-interface);
+  letter-spacing: .13em;
+  list-style: none;
+}
+body[data-corcon-portal="individual"] .corcon-nav-group-toggle::-webkit-details-marker {
+  display: none;
+}
+body[data-corcon-portal="individual"] .corcon-nav-group-toggle::after {
+  content: "+";
+  color: var(--corcon-gold);
+  font: 600 14px/1 var(--font-interface);
+}
+body[data-corcon-portal="individual"] .corcon-nav-group[open] > .corcon-nav-group-toggle::after {
+  content: "−";
+}
+body[data-corcon-portal="individual"] .corcon-nav-group-toggle:hover {
+  background: var(--color-surface);
+  color: var(--color-heading);
+}
+body[data-corcon-portal="individual"] .corcon-nav-group .nav-link {
+  margin-left: 4px;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-welcome-band {
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 18px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-welcome-aside {
+  display: none;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-welcome-copy {
+  padding: clamp(23px, 3vw, 34px);
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-welcome-copy h1 {
+  margin-bottom: 9px;
+  font-size: clamp(27px, 3vw, 36px);
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-welcome-copy > p:last-child {
+  max-width: 650px;
+  line-height: 1.7;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-learning-overview-shell {
+  gap: 13px;
+  margin: 18px 0 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-learning-overview-heading {
+  padding: 0;
+  border: 0;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-learning-overview-heading h2 {
+  margin: 3px 0 6px;
+  font-size: clamp(21px, 2.2vw, 27px);
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-learning-overview-heading > p:last-child {
+  max-width: 650px;
+  line-height: 1.65;
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-learning-overview {
+  gap: 12px;
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-overview-progress,
+body[data-corcon-portal="individual"] #dashboard .dashboard-stat-card,
+body[data-corcon-portal="individual"] #dashboard .dashboard-workspace-grid > .dashboard-feature-panel {
+  box-shadow: none;
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-course-shelf {
+  padding-top: 4px;
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-functional-area {
+  gap: 22px;
+  margin-top: 22px;
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-workspace-group {
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-workspace-group > .dashboard-section-heading {
+  margin-bottom: 0;
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-workspace-group > .dashboard-section-heading h2 {
+  margin: 3px 0 5px;
+  font-size: 20px;
+}
+body[data-corcon-portal="individual"] #dashboard .dashboard-feature-panel {
+  border-radius: 9px;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-dashboard-disclosure {
+  overflow: hidden;
+  border: 1px solid var(--corcon-hairline);
+  border-radius: 9px;
+  background: var(--color-surface);
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-dashboard-disclosure-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 16px;
+  color: var(--color-heading);
+  cursor: pointer;
+  font: 700 11px/1.45 var(--font-interface);
+  list-style: none;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-dashboard-disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-dashboard-disclosure-summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--corcon-gold);
+  font: 500 16px/1 var(--font-interface);
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-dashboard-disclosure[open] > .corcon-dashboard-disclosure-summary::after {
+  content: "−";
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-dashboard-disclosure-summary small {
+  margin-left: auto;
+  color: var(--color-text-secondary);
+  font: 10px/1.4 var(--font-interface);
+  text-align: right;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-dashboard-disclosure-content {
+  display: grid;
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-dashboard-disclosure-content > .dashboard-section-heading {
+  margin-bottom: 0;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-dashboard-disclosure-content > .dashboard-section-heading h2 {
+  margin: 2px 0 4px;
+  font-size: 18px;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-course-disclosure {
+  margin-top: 2px;
+}
+body[data-corcon-portal="individual"] #dashboard .corcon-activity-disclosure .dashboard-section-heading {
+  margin: 0;
+}
+body[data-theme$="-dark"][data-corcon-portal="individual"] #dashboard .corcon-dashboard-disclosure {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+body[data-theme$="-dark"][data-corcon-portal="individual"] .corcon-nav-group-toggle:hover {
+  background: var(--color-surface-secondary);
+}
+@media (max-width: 700px) {
+  body[data-corcon-portal="individual"] #dashboard .corcon-dashboard-disclosure-summary {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  body[data-corcon-portal="individual"] #dashboard .corcon-dashboard-disclosure-summary small {
+    margin-left: 0;
+    text-align: left;
+  }
+}
