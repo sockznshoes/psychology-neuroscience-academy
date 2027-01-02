@@ -695,7 +695,10 @@
         await renderStudentClassroomHome();
         document.dispatchEvent(new Event("corcon:portal-ready"));
       }
+      // Reveal only after the correct account portal and its layout are ready.
+      document.documentElement.classList.remove("corcon-academy-booting");
     } catch (error) {
+      document.documentElement.classList.remove("corcon-academy-booting");
       appLoaded = false;
       app.hidden = true;
       shell.hidden = false;
