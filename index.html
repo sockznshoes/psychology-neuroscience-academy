@@ -11,6 +11,10 @@
 
   <title>Cortex over Context | CorCon Academy</title>
 
+  <!-- Keep the unenhanced shell invisible while account-specific layout initializes. -->
+  <style>html.corcon-academy-booting #app{visibility:hidden!important}</style>
+  <script>document.documentElement.classList.add("corcon-academy-booting");</script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -32,7 +36,7 @@
 
   <!-- SUPABASE AUTHENTICATION BOOTSTRAP -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="supabase-auth.js?v=independent-case-study-routing-20270102" defer></script>
+  <script src="supabase-auth.js?v=prevent-dashboard-layout-flash-20270102" defer></script>
   <script src="corcon-onboarding-tour.js?v=guided-tour-overlay-cutout-20270101" defer></script>
 </head>
 
