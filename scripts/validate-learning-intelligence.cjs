@@ -49,7 +49,7 @@ check(Boolean(aiSummarySource) &&
 
 check(edgeSource.includes("await userClient.auth.getUser()"), "The AI endpoint must independently verify the signed-in session.");
 check(edgeSource.includes('.from("user_roles")') && edgeSource.includes('.from("user_learning_profiles")'), "The AI endpoint must verify the Student role and Independent Learner mode.");
-check(edgeSource.includes('CORCON_LEARNING_AI_ENABLED') && edgeSource.includes('CORCON_LEARNING_AI_GUARDIAN_PERMISSION_CONFIRMED'), "The AI endpoint must remain disabled until adult operator and guardian-permission gates are set.");
+check(edgeSource.includes('CORCON_LEARNING_AI_ENABLED') && edgeSource.includes('CORCON_LEARNING_AI_GUARDIAN_PERMISSION_CONFIRMED') && edgeSource.includes('CORCON_LEARNING_AI_DATA_RETENTION_REVIEWED'), "The AI endpoint must remain disabled until adult operator, guardian-permission, and data-retention gates are set.");
 check(edgeSource.includes('store: false'), "The AI request must disable provider response storage.");
 check(edgeSource.includes("allowedIds.has(String(item.lesson_id))"), "AI recommendations must be restricted to lesson IDs from the learner's actual results.");
 check(!/SUPABASE_SERVICE_ROLE_KEY|SUPABASE_SECRET_KEYS/.test(edgeSource), "The AI endpoint must not use a service-role key.");
