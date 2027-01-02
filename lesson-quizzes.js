@@ -1157,6 +1157,18 @@
         createElement("p", "lesson-quiz-result-message", message)
       );
 
+      const learningCoachButton = createElement(
+        "button",
+        "lesson-quiz-restart",
+        "See what to study next"
+      );
+      learningCoachButton.type = "button";
+      learningCoachButton.addEventListener("click", () => {
+        window.location.hash = "learning-intelligence";
+        window.setTimeout(() => window.CorConLearningIntelligence?.refresh?.(), 160);
+      });
+      resultsPanel.appendChild(learningCoachButton);
+
       const restartButton = createElement(
         "button",
         "lesson-quiz-restart",
