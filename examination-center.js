@@ -435,10 +435,16 @@
       );
       review.appendChild(block);
     });
+    const coach = el("button", "pnra-exam-secondary", "Build my study plan in the AI Learning Coach");
+    coach.type = "button";
+    coach.addEventListener("click", () => {
+      window.location.hash = "learning-intelligence";
+      window.setTimeout(() => window.CorConLearningIntelligence?.refresh?.(), 160);
+    });
     const again = el("button", "pnra-exam-primary", "Create another exam");
     again.type = "button";
     again.addEventListener("click", () => { exam = null; renderHome(); });
-    root.append(result, again, review);
+    root.append(result, coach, again, review);
   }
 
   function initialize() {
