@@ -22,7 +22,7 @@
     "learning-library.js",
     "lesson-video-checkpoints.js?v=chapter-anchored-personality-theories-20261227",
     "lesson-video-checkpoints-expanded.js?v=research-level-video-checkpoints-batch-3-20270101",
-    "lesson-videos.js?v=research-level-video-titles-20261229",
+    "lesson-videos.js?v=lighter-video-playback-tracking-20270102",
     "lesson-video-timeline.js",
     "lesson-flashcards.js?v=accessible-toggle-state-20261228",
     "lesson-quizzes.js?v=research-integrity-assessments-20261227",
