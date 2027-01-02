@@ -152,12 +152,26 @@ async function initialize(){
  initializing=true;
  mount();
  const roots={pathway:$("#research-pathway-app"),projects:$("#project-studio-app"),brain:$("#neuroscience-explorer-app"),journal:$("#journal-center-app"),profile:$("#researcher-profile-app"),notes:$("#fieldnotes-app")};
- window.CorConAcademicExpansion={refresh:initialize,getCounts:()=>({projects:projects.length,evidence:evidence.length,fieldnotes:notes.length,portfolio:portfolio.length,publications:publications.length,projectStages:projectStages.length,completedProjectStages:projectStages.filter(x=>x.is_complete).length})};
+ window.CorConAcademicExpansion={
+  refresh:initialize,
+  getProjects:()=>projects.map(project=>({...project,variables:Array.isArray(project.variables)?[...project.variables]:[]})),
+  openProject:id=>{
+   const project=projects.find(item=>item.id===id);
+   if(!project)return false;
+   selectedProject=project.id;selectedLifecycleStage=project.stage||"frame";
+   const root=$("#project-studio-app");
+   if(root)renderProjects(root);
+   if(window.location.hash!=="#project-studio")window.location.hash="project-studio";
+   return true;
+  },
+  getCounts:()=>({projects:projects.length,evidence:evidence.length,fieldnotes:notes.length,portfolio:portfolio.length,publications:publications.length,projectStages:projectStages.length,completedProjectStages:projectStages.filter(x=>x.is_complete).length})
+ };
  try{
   await loadData();
   renderPathway(roots.pathway);renderProjects(roots.projects);renderBrain(roots.brain);renderJournal(roots.journal);renderProfile(roots.profile);renderNotes(roots.notes);
   initialized=true;
   document.documentElement.dataset.cxExpansion="ready";
+  document.dispatchEvent(new Event("corcon:research-projects-ready"));
  }catch(error){
   Object.values(roots).forEach(r=>{
    if(!r)return;
