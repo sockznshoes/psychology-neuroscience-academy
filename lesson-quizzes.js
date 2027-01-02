@@ -1160,7 +1160,7 @@
       const learningCoachButton = createElement(
         "button",
         "lesson-quiz-restart",
-        "See what to study next"
+        "Open The Secretary"
       );
       learningCoachButton.type = "button";
       learningCoachButton.addEventListener("click", () => {
