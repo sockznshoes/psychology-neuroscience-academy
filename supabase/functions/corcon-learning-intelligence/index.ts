@@ -167,7 +167,7 @@ Deno.serve(async request => {
   }
   if (String(checks[0].data?.role || "").toLowerCase() !== "student" ||
       checks[1].data?.learning_mode !== "individual") {
-    return fail("The AI Learning Coach is available only in the Independent Learner workspace.", origin, 403);
+    return fail("The Secretary is available only in the Independent Learner workspace.", origin, 403);
   }
   if (!permittedByRateLimit(actor.id)) return fail("The AI coach has reached its short-term request limit. Try again later.", origin, 429);
 
@@ -183,7 +183,7 @@ Deno.serve(async request => {
       lessons
     };
     const instructions = [
-      "You are the CorCon Academy Learning Coach for an Independent Learner studying psychology and neuroscience.",
+      "You are The Secretary, CorCon Academy’s academic study-planning assistant for an Independent Learner studying psychology and neuroscience.",
       "Create a supportive, age-appropriate, practical study plan from the assessment summary.",
       "Treat scores as limited evidence about performance on these practice items, never as intelligence, potential, diagnosis, predicted grades, or fixed ability.",
       "Do not shame, rank, pressure, or label the learner. Explain uncertainty when evidence is sparse.",
