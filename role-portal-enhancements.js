@@ -24,6 +24,9 @@
       ["examinations", "Practice & Assessment"], ["planner", "Study Planner"],
       ["analytics", "Learning Analytics"]
     ]],
+    ["PERSONALIZED GUIDANCE", [
+      ["learning-intelligence", "AI Learning Coach", "AI"]
+    ]],
     ["RESEARCH & DISCOVERY", [
       ["corcon-institute", "CorCon Institute"], ["research", "Research Laboratory"],
       ["statistics", "Statistics Laboratory"], ["academic-library", "Academic Library"],
@@ -52,11 +55,17 @@
     let number = 1;
     learnerGroups.forEach(([heading, links]) => {
       fragment.append(create("div", "sidebar-heading", heading));
-      links.forEach(([route, label]) => {
+      links.forEach(([route, label, marker]) => {
         const link = create("a", "nav-link");
         link.href = "#" + route;
-        const index = create("span", "", String(number++).padStart(2, "0"));
+        const indexLabel = marker || String(number).padStart(2, "0");
+        if (!marker) number += 1;
+        const index = create("span", marker ? "corcon-nav-link-marker" : "", indexLabel);
         link.append(index, document.createTextNode(label));
+        if (route === "learning-intelligence") {
+          link.classList.add("corcon-ai-coach-nav-link");
+          link.setAttribute("aria-label", "AI Learning Coach");
+        }
         fragment.append(link);
       });
     });
