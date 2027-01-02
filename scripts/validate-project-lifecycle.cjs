@@ -6,14 +6,17 @@ const read = path => fs.readFileSync(path, "utf8");
 const check = (ok, message) => { if (!ok) errors.push(message); };
 
 const app = read("corcon-academic-expansion.js");
+const institute = read("corcon-institute.js");
 const auth = read("supabase-auth.js");
 const html = read("index.html");
 const css = read("corcon-academic-expansion.css");
 const migration = read("supabase/migrations/202701010029_corcon_research_project_lifecycle.sql")
   .toLowerCase().replace(/\s+/g, " ");
 
-check(auth.includes("corcon-academic-expansion.js?v=connected-research-lifecycle-20270101"),
+check(auth.includes('corcon-academic-expansion.js?v=shared-project-bridge-20270101'),
   "The authenticated bootstrap must load the connected research lifecycle module.");
+check(auth.includes('corcon-institute.js?v=connected-research-projects-20270101'),
+  "The authenticated bootstrap must load the Institute shared-project bridge.");
 check(html.includes("corcon-academic-expansion.css?v=connected-research-lifecycle-20270101"),
   "The application shell must load the lifecycle styles.");
 
@@ -52,8 +55,16 @@ for (const feature of [
   'row.project_id=f.get("project_id")||null',
   "data-open-project", "data-open-portfolio-project",
   "central_finding", "design_sample", "project_relevance",
-  "projectStages,pathway"
+  "projectStages,pathway", "getProjectSummary:id=>", "getProjects:()=>", "openProject:id=>",
+  "corcon:research-projects-ready"
 ]) check(app.includes(feature), "Project lifecycle implementation is missing " + feature + ".");
+for (const feature of [
+  "Connected projects from Research Project Studio",
+  "Institute-only working draft",
+  "Institute-only drafts · local archive",
+  "getProjects?.()", "getProjectSummary?.(project.id)",
+  "openProject?.(project.id)", "corcon:research-projects-ready"
+]) check(institute.includes(feature), "CorCon Institute shared-project bridge is missing " + feature + ".");
 
 check(app.includes('if(stageResult.error.code!=="42P01")') && app.includes("Your existing research workspaces remain available"),
   "The application must remain usable if migration 029 has not yet been applied.");
