@@ -89,10 +89,11 @@
       welcome.dataset.corconLearningHero = "true";
     }
 
+    let overviewShell = $(".corcon-learning-overview-shell", dashboard);
     const overview = $(".dashboard-learning-overview", dashboard);
     if (overview && overview.dataset.corconLearningOverviewReady !== "true") {
-      const section = create("section", "corcon-learning-overview-shell");
-      section.setAttribute("aria-labelledby", "corcon-learning-overview-title");
+      overviewShell = create("section", "corcon-learning-overview-shell");
+      overviewShell.setAttribute("aria-labelledby", "corcon-learning-overview-title");
       const heading = create("header", "corcon-learning-overview-heading");
       heading.append(
         create("p", "eyebrow", "YOUR ACADEMIC PATH"),
@@ -100,13 +101,45 @@
         create("p", "", "Pick up where you left off, see how each course is progressing, and use review suggestions to guide what comes next.")
       );
       $("h2", heading).id = "corcon-learning-overview-title";
-      section.append(heading, overview);
+      overviewShell.append(heading, overview);
       overview.dataset.corconLearningOverviewReady = "true";
 
-      const signature = $("#corcon-signature-entry", dashboard);
-      if (signature) dashboard.insertBefore(section, signature);
-      else if (welcome) welcome.insertAdjacentElement("afterend", section);
-      else dashboard.prepend(section);
+      if (welcome) welcome.insertAdjacentElement("afterend", overviewShell);
+      else dashboard.prepend(overviewShell);
+    }
+
+    const functional = $(".dashboard-functional-area", dashboard);
+    if (overviewShell && functional && functional.parentElement === dashboard) {
+      overviewShell.insertAdjacentElement("afterend", functional);
+    }
+
+    const signature = $("#corcon-signature-entry", dashboard);
+    const routeExplorer = $("#corcon-route-explorer", dashboard);
+    const quickDestinations = $(".corcon-quick-destinations", dashboard);
+    let explore = $(".dashboard-explore-section", dashboard);
+
+    if (!explore && (signature || routeExplorer || quickDestinations)) {
+      explore = create("section", "dashboard-explore-section");
+      explore.setAttribute("aria-labelledby", "dashboard-explore-heading");
+      const heading = create("header", "dashboard-explore-heading");
+      heading.append(
+        create("p", "eyebrow", "EXPLORE CORCON"),
+        create("h2", "", "A wider field of inquiry"),
+        create("p", "", "When you are ready to look beyond today's work, explore the academy's research approach, pathways, and specialist departments.")
+      );
+      $("h2", heading).id = "dashboard-explore-heading";
+      explore.append(heading);
+    }
+
+    if (explore) {
+      [signature, routeExplorer, quickDestinations].forEach(node => {
+        if (node && node.parentElement !== explore) explore.append(node);
+      });
+      if (functional && functional.parentElement === dashboard) {
+        functional.insertAdjacentElement("afterend", explore);
+      } else if (overviewShell && overviewShell.parentElement === dashboard) {
+        overviewShell.insertAdjacentElement("afterend", explore);
+      }
     }
   }
 
@@ -160,6 +193,9 @@
 
   document.addEventListener("corcon:academy-ready", apply);
   document.addEventListener("corcon:portal-ready", apply);
+  document.addEventListener("corcon:dashboard-ready", () => {
+    if (account()?.isIndividualLearner?.()) learnerDashboard();
+  });
   document.addEventListener("navigation:changed", () => {
     window.requestAnimationFrame(enhanceCards);
   });
