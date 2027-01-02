@@ -12,8 +12,8 @@
   });
 
   const APP_SCRIPTS = [
-    "script.js?v=portfolio-route-registration-20261229",
-    "dashboard.js?v=learning-overview-course-cards-20261229",
+    "script.js?v=statistics-direct-route-20270102",
+    "dashboard.js?v=dedicated-learning-coach-20270102",
     "curriculum.js?v=corcon-research-video-resource-shelf-20261229",
     "learner-progress-sync.js?v=clear-progress-fix-20261226",
     "lesson-experience.js?v=course-overview-navigation-20261228",
@@ -48,8 +48,8 @@
     "classroom-learning.js?v=fresh-discussion-status-check-20261228",
     "corcon-academic-expansion.js?v=project-journal-simulation-link-20270101",
     "role-experience.js?v=research-development-portals-20261229",
-    "role-portal-enhancements.js?v=learning-overview-entry-20261229",
-    "corcon-navigation-experience.js?v=corcon-research-route-registry-20261229"
+    "role-portal-enhancements.js?v=ai-coach-dedicated-tab-20270102",
+    "corcon-navigation-experience.js?v=statistics-standalone-route-20270102"
   ];
 
   const nativeSet = Storage.prototype.setItem;
