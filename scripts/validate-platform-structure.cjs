@@ -72,14 +72,15 @@ check(applicationCore.includes('"learning-intelligence"'), "AI Learning Coach is
 check(loader.includes('"corcon-learning-intelligence.js?v=adaptive-assessment-plan-20270101"'), "AI Learning Coach module is missing from the authenticated loader.");
 check(/\$\$\("#main-content div\[id\$='-app'\]"\)\.forEach/.test(navigationScript), "Integrated workspace mounts must use querySelectorAll before iteration.");
 check(!/(?<!\$)\$\("#main-content div\[id\$='-app'\]"\)\.forEach/.test(navigationScript), "A single-element query must not be iterated as an app-mount collection.");
-check(loader.includes('"corcon-navigation-experience.js?v=corcon-research-route-registry-20261229"'), "Freeze-safe navigation script cache reference must be current.");
+check(loader.includes('"corcon-navigation-experience.js?v=statistics-standalone-route-20270102"'), "Freeze-safe navigation script cache reference must be current.");
 check(!navigationScript.includes("new MutationObserver"), "Navigation must not observe the entire main-content subtree and rescan the active page on every mutation.");
 check(navigationScript.includes('section.dataset.corconFlowPrepared==="true"'), "Page flow decoration must be guarded so each department is prepared only once.");
 check(navigationScript.includes("details.open = true;"), "All primary navigation groups must be initially accessible.");
 check(!navigationScript.includes("void section.offsetWidth"), "Route changes must not force synchronous full-page layout recalculation.");
-for (const mount of ["planner-app","knowledge-base-app","concept-maps-app","researchers-app","case-studies-app","statistics-app"]) {
+for (const mount of ["planner-app","knowledge-base-app","concept-maps-app","researchers-app","case-studies-app"]) {
   check(html.includes('id="' + mount + '"') && navigationScript.includes('root:"' + mount + '"'), "Integrated workspace mount is missing from its parent tab configuration: #" + mount);
 }
+check(html.includes('<section id="statistics"') && html.includes('id="statistics-app"') && html.includes('href="#statistics"') && !navigationScript.includes('"statistics":"research"') && !applicationCore.includes('"statistics":"research"') && !navigationScript.includes('root:"statistics-app"'), "Statistics Laboratory must remain a directly routable page with its own application mount.");
 
 check(loader.includes("supabasePublishableKey"), "Supabase publishable-key configuration is missing.");
 check(!/service_role|service-role|secret_key/i.test(loader), "A service-role or secret-key marker appears in browser-loaded authentication code.");
