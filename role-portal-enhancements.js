@@ -84,12 +84,6 @@
     fragment.append(settings);
     nav.replaceChildren(fragment);
 
-    nav.addEventListener("click", event => {
-      const link = event.target.closest("a.nav-link");
-      const group = link?.closest(".corcon-nav-group");
-      if (group) group.open = true;
-    });
-
     const openCurrentGroup = () => {
       const route = (window.location.hash || "").replace(/^#/, "");
       if (!route) return;
@@ -99,8 +93,17 @@
         }
       });
     };
+
+    if (nav.dataset.corconGroupEventsReady !== "true") {
+      nav.addEventListener("click", event => {
+        const link = event.target.closest("a.nav-link");
+        const group = link?.closest(".corcon-nav-group");
+        if (group) group.open = true;
+      });
+      document.addEventListener("navigation:changed", openCurrentGroup);
+      nav.dataset.corconGroupEventsReady = "true";
+    }
     openCurrentGroup();
-    document.addEventListener("navigation:changed", openCurrentGroup);
   }
   function disclosureSummary(title, description) {
     const summary = create("summary", "corcon-dashboard-disclosure-summary");
