@@ -63,7 +63,7 @@ check(librarySource.includes("window.AcademyLearningLibrary"), "Learning Library
 check(examSource.includes("window.AcademyExaminationCenter"), "Examination Center public API is missing.");
 check(examSource.includes("getQuestionInsights") && examSource.includes("Practice missed topics") && examSource.includes("questionResults"), "Adaptive practice and question-level learning insights are incomplete.");
 check(examSource.includes("pnra-exam-course") && examSource.includes("pnra-exam-difficulty"), "Examination Center course and academic-level filters are missing.");
-check(dashboardSource.includes("renderLearningOverview") && dashboardSource.includes("Recommended practice") && dashboardSource.includes("corcon:exam-completed"), "Learner dashboard is missing live course progress or adaptive review recommendations.");
+check(dashboardSource.includes("renderLearningOverview") && dashboardSource.includes("Your next study moves") && dashboardSource.includes("CorConLearningIntelligence") && dashboardSource.includes("corcon:exam-completed") && dashboardSource.includes("corcon:lesson-quiz-completed"), "Learner dashboard is missing live course progress or assessment-driven Learning Coach recommendations.");
 check(quizSource.includes("getQuestionBanks: getAllQuestionBanks"), "Lesson question-bank API is missing.");
 check(flashcardSource.includes("buildSupplementalCards"), "Curriculum-linked vocabulary flashcard generation is missing.");
 check(experienceSource.includes("AcademyLessonApplications.render(lessonId)"), "Lesson application activities are not connected to the lesson experience.");
