@@ -14,6 +14,7 @@ const moduleSource = read("corcon-learning-intelligence.js");
 const quizSource = read("lesson-quizzes.js");
 const examSource = read("examination-center.js");
 const dashboardSource = read("dashboard.js");
+const rolePortalSource = read("role-portal-enhancements.js");
 const authSource = read("supabase-auth.js");
 const htmlSource = read("index.html");
 const routeSource = read("script.js");
@@ -30,7 +31,7 @@ check(moduleSource.includes("not a measure of intelligence, diagnosis, predicted
 check(quizSource.includes("questionResults") && quizSource.includes("corcon:lesson-quiz-completed"), "Lesson quizzes are not saving the question-level evidence or completion event.");
 check(examSource.includes("Build my study plan in the AI Learning Coach"), "The Examination Center does not link completed exams to the coach.");
 check(quizSource.includes("See what to study next"), "Lesson quiz results do not link to the coach.");
-check(dashboardSource.includes("Your next study moves") && dashboardSource.includes("Open AI Learning Coach"), "The Learning Overview does not feature the AI Learning Coach.");
+check(rolePortalSource.includes('["learning-intelligence", "AI Learning Coach", "AI"]') && htmlSource.includes('id="learning-intelligence-app"') && htmlSource.includes('href="#learning-intelligence"'), "The dedicated AI Learning Coach tab and application mount are missing.");
 check(dashboardSource.includes('corcon:lesson-quiz-completed'), "The Learning Overview does not refresh after a lesson quiz.");
 
 check(authSource.includes("corcon-learning-intelligence.js?v=adaptive-assessment-plan-20270101"), "The learning coach module is not loaded with the academy.");
