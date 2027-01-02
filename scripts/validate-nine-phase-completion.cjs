@@ -61,7 +61,7 @@ const phaseChecks = [
       scriptShell.includes('"planner"') &&
       learningIntelligence.includes("function buildSnapshot()") &&
       learningIntelligence.includes("function makeLocalPlan") &&
-      auth.includes("corcon-learning-intelligence.js?v=adaptive-assessment-plan-20270101")
+      auth.includes("corcon-learning-intelligence.js?v=the-secretary-20270102")
   },
   {
     phase: 3,
