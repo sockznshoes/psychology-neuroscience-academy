@@ -162,6 +162,45 @@ async function initialize(){
    portfolio:portfolio.filter(item=>item.project_id===id).length,
    completedStages:projectStages.filter(item=>item.project_id===id&&item.is_complete).length
   }),
+  addProjectEvidence:async(projectId,source={})=>{
+   const project=projects.find(item=>item.id===projectId);
+   if(!project||!db||!user)throw new Error("Choose a saved shared project before linking this evidence.");
+   const title=String(source.title||"").trim();
+   if(!title)throw new Error("A source title is required.");
+   const row={
+    owner_id:user.id,project_id:projectId,source_title:title.slice(0,300),
+    authors:String(source.authors||"").trim().slice(0,2000),
+    publication_year:Number.isInteger(source.publication_year)?source.publication_year:null,
+    source_type:String(source.source_type||"journal article").slice(0,80),
+    doi_url:String(source.doi_url||"").trim().slice(0,2000),
+    design_sample:String(source.design_sample||"").trim().slice(0,5000),
+    central_finding:String(source.central_finding||"").trim().slice(0,5000),
+    limitations:String(source.limitations||"").trim().slice(0,5000),
+    project_relevance:String(source.project_relevance||"").trim().slice(0,5000)
+   };
+   const result=await db.from("corcon_research_evidence").insert(row).select().single();
+   if(result.error)throw result.error;
+   evidence.unshift(result.data);
+   const root=$("#project-studio-app");if(root)renderProjects(root);
+   return result.data;
+  },
+  addProjectFieldnote:async(projectId,note={})=>{
+   const project=projects.find(item=>item.id===projectId);
+   if(!project||!db||!user)throw new Error("Choose a saved shared project before linking this fieldnote.");
+   const title=String(note.title||"Research note").trim().slice(0,180);
+   const body=String(note.body||"").trim();
+   if(!body)throw new Error("A fieldnote needs a body.");
+   const allowed=["research decision","observation","question","reflection","next step"];
+   const noteType=allowed.includes(note.note_type)?note.note_type:"observation";
+   const result=await db.from("corcon_research_fieldnotes").insert({
+    owner_id:user.id,project_id:projectId,title,note_type:noteType,body:body.slice(0,12000)
+   }).select().single();
+   if(result.error)throw result.error;
+   notes.unshift(result.data);
+   const projectRoot=$("#project-studio-app");if(projectRoot)renderProjects(projectRoot);
+   const notesRoot=$("#fieldnotes-app");if(notesRoot)renderNotes(notesRoot);
+   return result.data;
+  },
   openProject:id=>{
    const project=projects.find(item=>item.id===id);
    if(!project)return false;
