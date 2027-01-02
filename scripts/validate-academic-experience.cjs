@@ -238,7 +238,7 @@ check(pageHtml.includes('id="corcon-institute-app"') &&
   "CorCon Institute is not connected to the authenticated academy interface.");
 check(loaderSource.includes('"corcon-quantitative-lab.js?v=corcon-quant-lab-20261228"'),
   "CorCon Quantitative Methods Lab is missing from the authenticated loader or its cache version is stale.");
-check(loaderSource.includes('"corcon-institute.js?v=corcon-institute-export-backup-20261228"'),
+check(loaderSource.includes('"corcon-institute.js?v=connected-research-projects-v2-20270101"'),
   "CorCon Institute is missing from the authenticated loader or its cache version is stale.");
 check(departmentSource.includes("pnra_corcon_institute_v1") &&
   departmentSource.includes("data.corcon_institute"),
