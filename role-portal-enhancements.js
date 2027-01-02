@@ -34,9 +34,6 @@
     ]],
     ["REFERENCE COLLECTIONS", [
       ["encyclopedia", "Psychology Encyclopedia"], ["case-studies", "Case Study Library"], ["neuroscience", "Neuroscience Center"],
-    ]],
-    ["REFERENCE COLLECTIONS", [
-      ["encyclopedia", "Psychology Encyclopedia"], ["case-studies", "Case Study Library"], ["neuroscience", "Neuroscience Center"],
       ["brain-atlas", "Interactive Brain Atlas"], ["concept-maps", "Concept Maps"],
       ["knowledge-base", "Knowledge Base"], ["notebook", "Academic Notebook"],
       ["portfolio", "Academic Portfolio"]
