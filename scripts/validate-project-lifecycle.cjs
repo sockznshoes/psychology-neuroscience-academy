@@ -66,7 +66,7 @@ for (const feature of [
   "openProject?.(project.id)", "corcon:research-projects-ready", "async function linkJournalAppraisal(",
   "async function linkSimulationAnalysis(", "SIMULATED TEACHING DATA ONLY",
   "An appraisal can also be attached to a shared research project as a source record.", "Attach to shared research project (optional)",
-  "Shared project link is not currently available."
+  "The shared project was removed."
 ]) check(institute.toLowerCase().includes(feature.toLowerCase()), "CorCon Institute shared-project bridge is missing " + feature + ".");
 for (const feature of [
   "addProjectEvidence", "addProjectFieldnote",
