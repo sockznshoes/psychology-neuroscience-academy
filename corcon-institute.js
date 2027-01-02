@@ -721,6 +721,7 @@ async function linkSimulationAnalysis(item) {
     scenario.querySelector("select").value = activeScenario;
     scenario.querySelector("select").addEventListener("change", event => { activeScenario = event.target.value; render(); });
     const sharedProjects = window.CorConAcademicExpansion?.getProjects?.() || [];
+    if (!sharedProjects.some(project => project.id === activeSimulationProject)) activeSimulationProject = "";
     const projectField = selectField("Attach the exercise to a shared project (optional)", "projectId", [
       { value: "", label: "Save in Institute only" },
       ...sharedProjects.map(project => ({ value: project.id, label: project.title }))
@@ -991,5 +992,8 @@ async function linkSimulationAnalysis(item) {
   document.addEventListener("corcon:academy-ready", initialize, { once: true });
   document.addEventListener("corcon:research-projects-ready", () => {
     if (activeTab === "overview") render();
+  });
+  window.addEventListener("hashchange", () => {
+    if (window.location.hash === "#corcon-institute") render();
   });
 })();
