@@ -28,6 +28,7 @@
     "lesson-quizzes.js?v=research-integrity-assessments-20261227",
     "corcon-research-assessments.js?v=research-applied-question-banks-20261229",
     "examination-center.js?v=exam-review-filters-20261226",
+    "corcon-learning-intelligence.js?v=adaptive-assessment-plan-20270101",
     "vocabulary.js",
     "vocabulary-expanded.js?v=corcon-research-glossary-20261228",
     "vocabulary-research-expansion.js?v=corcon-research-vocabulary-20261229",
