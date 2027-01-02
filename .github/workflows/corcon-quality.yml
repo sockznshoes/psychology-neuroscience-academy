@@ -35,6 +35,8 @@ jobs:
         run: node scripts/validate-research-workspaces.cjs
       - name: Validate integrated research project lifecycle
         run: node scripts/validate-project-lifecycle.cjs
+      - name: Validate assessment-driven AI Learning Coach
+        run: node scripts/validate-learning-intelligence.cjs
       - name: Validate first-login guided tutorial and account completion
         run: node scripts/validate-onboarding-tour.cjs
       - name: Validate teacher and student classroom experience
