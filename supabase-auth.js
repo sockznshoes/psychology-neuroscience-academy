@@ -12,7 +12,7 @@
   });
 
   const APP_SCRIPTS = [
-    "script.js?v=researcher-database-standalone-20270102",
+    "script.js?v=researcher-case-study-independent-routes-20270102",
     "dashboard.js?v=independent-learning-first-layout-20270102",
     "curriculum.js?v=corcon-research-video-resource-shelf-20261229",
     "learner-progress-sync.js?v=clear-progress-fix-20261226",
@@ -49,7 +49,7 @@
     "corcon-academic-expansion.js?v=project-journal-simulation-link-20270101",
     "role-experience.js?v=research-development-portals-20261229",
     "role-portal-enhancements.js?v=independent-navigation-calm-20270102",
-    "corcon-navigation-experience.js?v=researcher-database-standalone-20270102"
+    "corcon-navigation-experience.js?v=researcher-case-study-independent-routes-20270102"
   ];
 
   const nativeSet = Storage.prototype.setItem;
