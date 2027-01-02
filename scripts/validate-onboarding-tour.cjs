@@ -37,14 +37,14 @@ check(tour.includes("isClassroomStudent") && tour.includes("getSupabase"),
 check(tour.includes("getTotalSteps") && tour.includes("Guided tour"),
   "The tutorial must expose its replay entry point and step count.");
 
-const targetRule = navigationCss.match(/\\.corcon-tour-target\\s*\\{([^}]*)\\}/);
-const overlayRule = navigationCss.match(/\\.corcon-tour-overlay\\s*\\{([^}]*)\\}/);
-const spotlightRule = navigationCss.match(/\\.corcon-tour-spotlight\\s*\\{([^}]*)\\}/);
-check(Boolean(targetRule) && !/z-index\\s*:/i.test(targetRule[1]),
+const targetRule = navigationCss.match(/\.corcon-tour-target\s*\{([^}]*)\}/);
+const overlayRule = navigationCss.match(/\.corcon-tour-overlay\s*\{([^}]*)\}/);
+const spotlightRule = navigationCss.match(/\.corcon-tour-spotlight\s*\{([^}]*)\}/);
+check(Boolean(targetRule) && !/z-index\s*:/i.test(targetRule[1]),
   "A highlighted tutorial target must not be raised above the tour overlay and cover its controls.");
-check(Boolean(overlayRule) && /background\\s*:\\s*transparent/i.test(overlayRule[1]),
+check(Boolean(overlayRule) && /background\s*:\s*transparent/i.test(overlayRule[1]),
   "The tutorial overlay must leave a transparent spotlight cutout over the highlighted feature.");
-check(Boolean(spotlightRule) && /box-shadow\\s*:/i.test(spotlightRule[1]),
+check(Boolean(spotlightRule) && /box-shadow\s*:/i.test(spotlightRule[1]),
   "The spotlight must dim the rest of the page without raising the highlighted target.");
 check(navigationCss.includes(".corcon-tour-overlay.is-ending"),
   "The final tutorial confirmation screen must use a separate dimmed overlay state.");
