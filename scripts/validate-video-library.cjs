@@ -50,7 +50,7 @@ if (!library || !banks) {
   const curriculumIds = [...curriculumSource.matchAll(/makeLesson\(\s*"([^"]+)"/g)]
     .map(match => match[1]);
   const catalogueLessonIds = Object.keys(library);
-  const addedVideoLessonIds = ["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations","stereotypes-prejudice-intergroup-relations","major-personality-theories","attitudes-and-behavior","persuasion-and-attitude-change","personality-concepts-and-traits","big-five-trait-model","person-situation-interaction","classification-and-diagnosis","preregistration-registered-reports","reproducible-workflows-open-materials","measurement-invariance-fair-assessment","missing-data-mechanisms-responsible-analysis","bayesian-evidence-updating","publication-bias-evidence-synthesis","qualitative-methods-reflexivity","theory-driven-research-questions","prevention-theory-pathways","sampling-representativeness-selection","reliability-measurement-error"];
+  const addedVideoLessonIds = ["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations","stereotypes-prejudice-intergroup-relations","major-personality-theories","attitudes-and-behavior","persuasion-and-attitude-change","personality-concepts-and-traits","big-five-trait-model","person-situation-interaction","classification-and-diagnosis","preregistration-registered-reports","reproducible-workflows-open-materials","measurement-invariance-fair-assessment","missing-data-mechanisms-responsible-analysis","bayesian-evidence-updating","publication-bias-evidence-synthesis","qualitative-methods-reflexivity","theory-driven-research-questions","prevention-theory-pathways","sampling-representativeness-selection","reliability-measurement-error","construct-operationalization-validity"];
   const curriculumSet = new Set(curriculumIds);
 
   if (curriculumSet.size !== curriculumIds.length) {
@@ -85,8 +85,8 @@ if (!library || !banks) {
     ids.filter(candidate => candidate === id).length > 1
   );
 
-  if (curriculumSet.size !== 69) {
-    fail("Expected 69 video-integrated curriculum lessons in this validation scope; found " + curriculumSet.size + ".");
+  if (curriculumSet.size !== 70) {
+    fail("Expected 70 video-integrated curriculum lessons in this validation scope; found " + curriculumSet.size + ".");
   }
 
   const expandedResearchLessons = new Set([
