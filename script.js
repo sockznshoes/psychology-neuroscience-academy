@@ -64,7 +64,6 @@ const APP_CONFIG = Object.freeze({
 const DEPARTMENT_NAV_PARENTS = Object.freeze({
   "knowledge-base":"encyclopedia",
   "concept-maps":"encyclopedia",
-  "case-studies":"academic-library",
   "planner":"analytics"
 });
 
