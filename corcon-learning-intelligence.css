@@ -54,3 +54,11 @@
 @media(max-width:800px){.corcon-li-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.corcon-li-signals,.corcon-li-recommendations{grid-template-columns:1fr}.corcon-li-hero{padding:24px 22px}}
 @media(max-width:480px){.corcon-li-metrics{grid-template-columns:1fr 1fr}.corcon-li-metric{padding:14px}.corcon-li-metric strong{font-size:23px}.corcon-li-ai-panel{padding:17px}}
 @media(prefers-reduced-motion:reduce){.corcon-li-button{transition:none}.corcon-li-button:hover{transform:none}}
+
+/* The Secretary identity */
+.corcon-li-hero .corcon-li-kicker {
+  color: var(--corcon-gold, #987747);
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.corcon-li-hero h2 { max-width: 760px; }
