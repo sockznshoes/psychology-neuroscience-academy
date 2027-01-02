@@ -95,7 +95,7 @@ const phaseChecks = [
       videoEngine.includes("jumpToCheckpoint") &&
       videoEngine.includes("jumpToTimestamp") &&
       videoTimeline.includes("jumpToCheckpoint") &&
-      matrix.includes("225 unique recordings and 751 linked checkpoint questions")
+      matrix.includes("231 unique recordings and 775 linked checkpoint questions")
   },
   {
     phase: 6,
