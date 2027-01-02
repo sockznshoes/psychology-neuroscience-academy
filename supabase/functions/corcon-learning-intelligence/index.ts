@@ -226,18 +226,22 @@ Deno.serve(async request => {
     }
     const rawPlan = extractText(payload);
     if (!rawPlan) return fail("The AI coach did not return a usable study plan.", origin, 502);
-    const plan = JSON.parse(rawPlan);
+    const plan = JSON.parse(rawPlan) as {
+      overview?: unknown;
+      strengths?: unknown[];
+      recommendations?: Array<Record<string, unknown>>;
+    };
     if (typeof plan.overview !== "string" || !Array.isArray(plan.strengths) || !Array.isArray(plan.recommendations)) {
       return fail("The AI coach returned an incomplete study plan.", origin, 502);
     }
-    const recommendations = plan.recommendations.slice(0, 4).filter(item =>
+    const recommendations = plan.recommendations.slice(0, 4).filter((item: Record<string, unknown>) =>
       item && allowedIds.has(String(item.lesson_id)) &&
       ["lesson_review", "vocabulary_practice", "focused_exam", "video_review", "spaced_review"].includes(String(item.action)) &&
-      Number.isInteger(item.minutes) && item.minutes >= 5 && item.minutes <= 30
-    ).map(item => ({
+      Number.isInteger(item.minutes) && Number(item.minutes) >= 5 && Number(item.minutes) <= 30
+    ).map((item: Record<string, unknown>) => ({
       lesson_id: String(item.lesson_id),
       action: String(item.action),
-      minutes: item.minutes,
+      minutes: Number(item.minutes),
       reason: clean(item.reason, 360),
       steps: clean(item.steps, 500)
     }));
@@ -245,7 +249,7 @@ Deno.serve(async request => {
     return respond({
       plan: {
         overview: clean(plan.overview, 700),
-        strengths: plan.strengths.slice(0, 3).map(value => clean(value, 240)),
+        strengths: plan.strengths.slice(0, 3).map((value: unknown) => clean(value, 240)),
         recommendations
       },
       model
