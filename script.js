@@ -66,8 +66,7 @@ const DEPARTMENT_NAV_PARENTS = Object.freeze({
   "concept-maps":"encyclopedia",
   "researchers":"academic-library",
   "case-studies":"academic-library",
-  "planner":"analytics",
-  "statistics":"research"
+  "planner":"analytics"
 });
 
 /* ------------------------------------------------------------
