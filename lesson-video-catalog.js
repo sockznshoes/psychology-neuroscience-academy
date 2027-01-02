@@ -2561,9 +2561,23 @@
       "series": "lmU-psychometrics"
     }
   ],
+  "construct-operationalization-validity": [
+    {
+      "id": "d3YpPhEC7og",
+      "videoId": "d3YpPhEC7og",
+      "title": "4.1 Operationalization | Quantitative methods | Measurement | UvA",
+      "creator": "Research Methods and Statistics (FMG, UvA)",
+      "source": "University of Amsterdam",
+      "level": "University",
+      "type": "University research-methods lecture",
+      "description": "Explains variables and operationalization, with emphasis on which aspect of a theoretical construct a measure or manipulation actually captures and what conclusions the resulting data can support.",
+      "sourceUrl": "https://www.youtube.com/watch?v=d3YpPhEC7og",
+      "series": "uva-quantitative-methods"
+    }
+  ],
 };
   const expandedResearchLessons = new Set(["sampling-distributions-p-values","effect-sizes-confidence-intervals","validity-in-research","confounding-causal-designs","qualitative-research-thematic-analysis","mixed-methods-systematic-reviews"]);
-  const curatedSingleVideoLessons = new Set(["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations","stereotypes-prejudice-intergroup-relations","major-personality-theories","attitudes-and-behavior","persuasion-and-attitude-change","personality-concepts-and-traits","big-five-trait-model","person-situation-interaction","classification-and-diagnosis","preregistration-registered-reports","reproducible-workflows-open-materials","measurement-invariance-fair-assessment","missing-data-mechanisms-responsible-analysis","bayesian-evidence-updating","publication-bias-evidence-synthesis","qualitative-methods-reflexivity","theory-driven-research-questions","prevention-theory-pathways","sampling-representativeness-selection","reliability-measurement-error"]);
+  const curatedSingleVideoLessons = new Set(["social-schemas-impression-formation","groups-and-social-identity","personality-measurement-assessment","clinical-foundations","stereotypes-prejudice-intergroup-relations","major-personality-theories","attitudes-and-behavior","persuasion-and-attitude-change","personality-concepts-and-traits","big-five-trait-model","person-situation-interaction","classification-and-diagnosis","preregistration-registered-reports","reproducible-workflows-open-materials","measurement-invariance-fair-assessment","missing-data-mechanisms-responsible-analysis","bayesian-evidence-updating","publication-bias-evidence-synthesis","qualitative-methods-reflexivity","theory-driven-research-questions","prevention-theory-pathways","sampling-representativeness-selection","reliability-measurement-error","construct-operationalization-validity"]);
   const reducedLegacyVideoMinimums = new Map([["cog-reasoning",2],["cog-attention",4]]);
   const seen = new Map();
   for (const [lessonId, videos] of Object.entries(videoLibrary)) {
