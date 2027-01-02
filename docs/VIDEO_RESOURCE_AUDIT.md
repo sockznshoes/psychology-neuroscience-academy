@@ -59,3 +59,15 @@ Four individually identified recordings have been added to three Research-level 
 Each new recording has three multiple-choice questions and one written-response prompt. Checkpoints are marked estimated because the cited public pages establish the recording and its subject matter but do not provide publisher chapter timestamps. The anchors are approximate instructional placements and require live playback review before they can be described as verified chapter markers.
 
 This batch adds four unique recordings and 16 checkpoint questions. The video-integrated curriculum scope increases from 64 to 67 lessons. The other 24 Research-level lessons still need individual recording selection and aligned checkpoints.
+
+## Research-level individual video batch 2
+
+Two additional Research-level lessons now have individually selected recordings and checkpoint banks:
+
+| Lesson | Recording | Verification | Checkpoints |
+|---|---|---|---|
+| Sampling, Representativeness, and Selection | [Graham R. Gibbs: Sampling, Part 2 of 2](https://www.youtube.com/watch?v=owN9hLq-Eac) | The recording description identifies it as part of a University of Huddersfield research-methods series for master's students and lists representative samples, probability sampling, stratified, multistage and cluster sampling, plus non-probability approaches. A [University of New England course resource page](https://mylearn.une.edu.au/mod/page/view.php?id=592031) also lists the Gibbs sampling lecture. | Four estimated anchors follow the lecture-description topic sequence. The source does not publish chapter timecodes; playback review remains required. |
+| Reliability, Measurement Error, and Score Precision | [Dr. Tobias C. Haupt: Reliability and Types of Validity in Psychological Tests](https://www.youtube.com/watch?v=dvBC6ic0ebs) | The video description identifies classical and probabilistic test theory, reliability, validity, objectivity, and multitrait-multimethod reasoning. Its published chapters identify reliability, test-retest/parallel-forms/split-half methods, internal consistency, and reliability analysis. The lecture description states that the series received a Faculty Prize for Excellence in Teaching at LMU. | Four checkpoints use the published markers: 0:00, 19:25, 33:44, and 44:38. |
+
+This batch adds two unique recordings and eight checkpoint questions. The embedded-video catalogue now covers **69 of 103 curriculum lessons**, with **227 unique recordings** and **759 linked checkpoint questions**. Research-level individual-video coverage increases from 3 to **5 of 27 lessons**; 22 Research-level lessons still require a lesson-specific recording and checkpoint bank. The sampling checkpoints are explicitly estimated, not publisher-verified; the psychometrics checkpoints retain the published chapter times. Live playback review remains separate from source validation.
+
